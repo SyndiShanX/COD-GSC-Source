@@ -744,7 +744,7 @@ function function_dc2acb90() {
   canister.var_dd21aec2 = 1 | 16;
   var_56bd59dc = getEnt("zm_can_dmg", "script_noteworthy");
   var_56bd59dc.var_22cea3da = &function_72c756bc;
-  waitresult = var_56bd59dc waittill(#"hash_31c03401c377e12b");
+  waitresult = var_56bd59dc waittill(#"canister_vacuumed");
 
   if(isDefined(waitresult.player) && isDefined(canister)) {
     if(isDefined(var_56bd59dc)) {
@@ -761,7 +761,7 @@ function function_dc2acb90() {
 
 function function_72c756bc(player, time) {
   if(time >= 2000) {
-    self notify(#"hash_31c03401c377e12b", {
+    self notify(#"canister_vacuumed", {
       #player: player
     });
   }
@@ -1193,7 +1193,7 @@ function function_d9046ad7(crate, num) {
 
           self flag::clear("crystal_active");
           self thread function_6c729e(num);
-          self notify(#"hash_33fac1f6f3a6dcc");
+          self notify(#"crystal_vacuumed");
           self playSound(#"zmb_ww_crystal_empty");
         }
 
@@ -1216,7 +1216,7 @@ function function_fbce146e(var_db089991) {
   self flag::wait_till("crystal_active");
   self clientfield::set("crystal_energy_fx", 1);
   var_db089991.var_22cea3da = &function_971d0ec8;
-  waitresult = var_db089991 waittill(#"hash_33fac1f6f3a6dcc");
+  waitresult = var_db089991 waittill(#"crystal_vacuumed");
   self.player = waitresult.player;
   self.player.crystal = self;
   self.player flag::set("hold_crystal_energy");
@@ -1272,7 +1272,7 @@ function function_6c729e(num) {
 
 function function_971d0ec8(player, time) {
   if(time >= 2000 && !player flag::get("hold_crystal_energy")) {
-    self notify(#"hash_33fac1f6f3a6dcc", {
+    self notify(#"crystal_vacuumed", {
       #player: player
     });
     player clientfield::increment("" + #"hash_196eef041ba86f9a");
@@ -1302,7 +1302,7 @@ function function_746a64df(var_15f88bee, t_damage, num) {
   level endon(#"game_ended", "receptacle_" + num + "_powered");
 
   while(true) {
-    self waittill(#"hash_33fac1f6f3a6dcc");
+    self waittill(#"crystal_vacuumed");
     assert(isDefined(self.player));
     var_15f88bee setvisibletoplayer(self.player);
     var_15f88bee sethintstringforplayer(self.player, #"hash_9a36cd75f8acaee");

@@ -18,7 +18,7 @@ function private preinit() {
 }
 
 function private function_7cb966e4() {
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_3fbda54b);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_3fbda54b);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &function_4a8e844a);
   self.var_93dc9da9 = "veh_truck_wall_imp";
   self.var_4ca92b57 = 30;

@@ -573,7 +573,7 @@ function function_8ef51109(var_fb6fa3e1, var_bbbf9a69) {
       return;
     }
 
-    assert(getdvarint(#"hash_6d3c5317001d4fc6", 0) == 0, "<dev string:x139>");
+    assert(getdvarint(#"zm_bot_soak_test", 0) == 0, "<dev string:x139>");
     level flag::set(#"all_players_dead");
     level notify(#"end_game", {
       #reason: #"all_players_dead"});
@@ -610,7 +610,7 @@ function function_3799b373(var_fb6fa3e1, var_bbbf9a69 = 0) {
       continue;
     }
 
-    if(e_player laststand::player_is_in_laststand() && e_player zm_laststand::function_618fd37e() <= 0 && !e_player namespace_791d0451::function_56cedda7(#"hash_504b3df717f88c4e") && !is_true(e_player.var_5f465b1) && !is_true(e_player.var_1399a943) && !is_true(e_player.var_b895a3ff) && !is_true(e_player.var_4db2872c)) {
+    if(e_player laststand::player_is_in_laststand() && e_player zm_laststand::get_self_revive_count() <= 0 && !e_player sr_perks::function_56cedda7(#"hash_504b3df717f88c4e") && !is_true(e_player.var_5f465b1) && !is_true(e_player.var_1399a943) && !is_true(e_player.var_b895a3ff) && !is_true(e_player.var_4db2872c)) {
       var_2af2f14d = 1;
       continue;
     }
@@ -877,7 +877,7 @@ function player_out_of_playable_area_monitor() {
         }
 
         if(self.health <= n_damage) {
-          self zm_laststand::function_3d685b5f(0);
+          self zm_laststand::set_self_revive_count(0);
           self.var_39c78617 = 1;
         }
 
@@ -1926,8 +1926,8 @@ function player_damage_override(einflictor, eattacker, idamage, idflags, smeanso
     }
   }
 
-  if(self hasperk(#"specialty_whoswho") && self zm_laststand::function_618fd37e() > 0) {
-    self zm_laststand::function_409dc98e();
+  if(self hasperk(#"specialty_whoswho") && self zm_laststand::get_self_revive_count() > 0) {
+    self zm_laststand::decrement_self_revive_count();
 
     if(isDefined(level.whoswho_laststand_func)) {
       self thread[[level.whoswho_laststand_func]]();
@@ -1935,7 +1935,7 @@ function player_damage_override(einflictor, eattacker, idamage, idflags, smeanso
     }
   }
 
-  if(self zm_laststand::function_618fd37e() > 0 || is_true(self.var_5f465b1) || self namespace_791d0451::function_56cedda7(#"hash_504b3df717f88c4e") || self namespace_e86ffa8::function_33d837e4() || is_true(self.var_b895a3ff) || is_true(self.var_4db2872c)) {
+  if(self zm_laststand::get_self_revive_count() > 0 || is_true(self.var_5f465b1) || self sr_perks::function_56cedda7(#"hash_504b3df717f88c4e") || self namespace_e86ffa8::function_33d837e4() || is_true(self.var_b895a3ff) || is_true(self.var_4db2872c)) {
     var_228d944 = 1;
   } else {
     var_228d944 = function_3799b373(self);

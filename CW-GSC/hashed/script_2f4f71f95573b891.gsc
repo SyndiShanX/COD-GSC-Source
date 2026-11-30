@@ -486,7 +486,7 @@ function private function_de07f71e() {
   level flag::set("flg_rusher_end");
   level thread function_84e3ebe0();
 
-  if(level.player hasweapon(getweapon(#"hash_6fb61bc95fdf307c"))) {
+  if(level.player hasweapon(getweapon(#"minigun_siege"))) {
     namespace_534279a::function_b5e4f3bc("graveyard_turret_group", "graveyard_retreat_delete_volume", "script_noteworthy", 0, 1);
     namespace_534279a::function_b5e4f3bc("graveyard_upper_group", "graveyard_retreat_delete_volume", "script_noteworthy", 0, 1);
   }
@@ -505,8 +505,8 @@ function private function_ea6cda92() {
 
 function private function_c40d0905() {
   a_ents = [];
-  a_ents[#"hash_363ff12eba02d468"] = getEnt("flip_table", "targetname");
-  a_ents[#"hash_363ff12eba02d468"] hide();
+  a_ents[#"table_flipped"] = getEnt("flip_table", "targetname");
+  a_ents[#"table_flipped"] hide();
   var_87b16d96 = getEnt("flip_table_visible", "targetname");
   var_87b16d96 notsolid();
   level flag::wait_till("flg_graveyard_table_flip");
@@ -522,7 +522,7 @@ function private function_c40d0905() {
 
 function function_b1f33833(var_541d697) {
   var_541d697 endoncallback(&function_6ea46f39, #"death");
-  e_table = self.scene_ents[#"hash_363ff12eba02d468"];
+  e_table = self.scene_ents[#"table_flipped"];
   e_table waittill(#"flip");
   snd::client_msg("audio_table_flip");
   physicsexplosionsphere(e_table.origin + (0, -16, 32), 60, 0, 0.1);
@@ -846,7 +846,7 @@ function function_71ff3dee() {
 
 function give_minigun() {
   self hide();
-  w_minigun = getweapon(#"hash_6fb61bc95fdf307c");
+  w_minigun = getweapon(#"minigun_siege");
   level.player giveweapon(w_minigun);
   level.player switchtoweapon(w_minigun);
 
@@ -861,7 +861,7 @@ function give_minigun() {
 }
 
 function function_914b4909() {
-  w_minigun = getweapon(#"hash_6fb61bc95fdf307c");
+  w_minigun = getweapon(#"minigun_siege");
 
   while(level.player.currentweapon != w_minigun) {
     waitframe(1);
@@ -878,7 +878,7 @@ function function_585936d9() {
   self hide();
   spawnweapon(level.player.currentweapon, level.player.origin + vectorNormalize(anglesToForward(level.player.angles)) * 10 + (0, 0, 20), level.player.angles, 0);
   level.player takeweapon(level.player.currentweapon);
-  w_minigun = getweapon(#"hash_6fb61bc95fdf307c");
+  w_minigun = getweapon(#"minigun_siege");
   level.player giveweapon(w_minigun);
   level.player switchtoweapon(w_minigun);
 }

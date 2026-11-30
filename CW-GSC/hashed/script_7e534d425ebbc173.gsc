@@ -198,7 +198,7 @@ function function_89cbd640(s_info) {
 
   self.e_user = s_info.player;
   self.e_user playgestureviewmodel(#"ges_drophand");
-  self.var_d6e3f4f1 = getweapon(#"hash_37426bfcc5bf02ac");
+  self.var_d6e3f4f1 = getweapon(#"noweapon_cp");
   self.w_player_weapon = self.e_user getcurrentweapon();
   self.var_fe8d5248 = self.e_user getammocount(self.w_player_weapon);
   self.var_c51f92d1 = self.e_user getplayercamerapos();
@@ -370,7 +370,7 @@ function function_ff7f3030(var_abfda0e9) {
   wait 2;
 
   if(var_abfda0e9.var_cec44276 && !var_abfda0e9.var_1fe4c663) {
-    namespace_c8e236da::function_abdf062(2, #"hash_69591f6984149d5a");
+    promptlist::function_abdf062(2, #"hash_69591f6984149d5a");
     var_abfda0e9.var_1fe4c663 = 1;
   }
 }
@@ -475,7 +475,7 @@ function function_1bcc08b8() {
   playrumbleonposition(#"satchel_charge_explode", var_2b96c77c.scene_ents[#"bomb"].origin);
   level.lazar.allowpain = 1;
   level.park.allowpain = 1;
-  level notify(#"hash_1ebf62c7b43dbd5e");
+  level notify(#"explosives_detonated");
   level flag::set("flg_door_breached_to_second_floor");
   playFX(level._effect[#"hash_70902b0842168222"], var_c6b0b733.origin);
   snd::client_targetname(stairwell_door, "audio_gate_breach_explosion");
@@ -509,7 +509,7 @@ function function_9f9e880e() {
   level waittill(#"hud_icon_c4_red");
   scripted_widgets::function_309bf7c2(uid, #"hud_icon_c4_red");
   snd::client_msg("audio_c4_beeps");
-  level waittill(#"hash_1ebf62c7b43dbd5e");
+  level waittill(#"explosives_detonated");
   scripted_widgets::remove(uid);
   self delete();
 }

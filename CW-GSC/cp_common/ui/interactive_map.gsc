@@ -31,9 +31,9 @@ function open(var_738a6265, top_left, bottom_right, var_879505e1 = 1, var_ff0f97
     player = getPlayers()[0];
     player actions::function_6c59e78f(0);
     player thread scripted_widgets::block_kbm_pause_menu("close_interactive_map");
-    player val::set(#"hash_46ef83540c23a2f7", "freezecontrols", 1);
+    player val::set(#"interactive_map_vals", "freezecontrols", 1);
     scripted_widgets::create(#"interactive_map", var_738a6265);
-    scripted_widgets::function_28027c42(#"interactive_map", [#"interactive_map", #"hint_tutorial", #"hash_72cc4740fa4d3da3"]);
+    scripted_widgets::function_28027c42(#"interactive_map", [#"interactive_map", #"hint_tutorial", #"promptlist"]);
     scripted_widgets::function_24e5fa63(#"interactive_map", [#"ui_confirm", #"ui_cancel"], 1);
 
     if(!isDefined(top_left)) {
@@ -209,7 +209,7 @@ function function_8b43da33() {
 }
 
 function function_2fb5abd8() {
-  level notify(#"hash_546b1fe54ba63887");
+  level notify(#"remove_map_cursor");
   player = getPlayers()[0];
   player clientfield::set_to_player("toggle_interactive_map", 0);
   util::wait_network_frame(2);
@@ -349,7 +349,7 @@ function function_cc611397(uid, flags) {
 
 function remove_object(uid) {
   if(isDefined(level.interactive_map.objects[uid])) {
-    level.interactive_map.objects[uid] notify(#"hash_7c1f9e1214f47b4e");
+    level.interactive_map.objects[uid] notify(#"map_object_removed");
 
     if(scripted_widgets::exists(#"interactive_map")) {
       function_455d4424(uid);
@@ -362,7 +362,7 @@ function remove_object(uid) {
 function function_87f0056b() {
   if(scripted_widgets::exists(#"interactive_map")) {
     foreach(uid, object in level.interactive_map.objects) {
-      level.interactive_map.objects[uid] notify(#"hash_7c1f9e1214f47b4e");
+      level.interactive_map.objects[uid] notify(#"map_object_removed");
       function_455d4424(uid);
     }
   }
@@ -542,7 +542,7 @@ function close(cleanup) {
     level.interactive_map.dims = undefined;
   }
 
-  player val::reset(#"hash_46ef83540c23a2f7", "freezecontrols");
+  player val::reset(#"interactive_map_vals", "freezecontrols");
   player actions::function_6c59e78f(1);
 }
 
@@ -575,7 +575,7 @@ function function_fabe437a(prompt_struct) {
   }
 
   if(isDefined(level.interactive_map.objects[#"map_waypoint"])) {
-    level.interactive_map.objects[#"map_waypoint"] notify(#"hash_7c1f9e1214f47b4e");
+    level.interactive_map.objects[#"map_waypoint"] notify(#"map_object_removed");
     level.interactive_map.objects[#"map_waypoint"] = waypoint;
     waypoint thread function_9dfe141f(#"map_waypoint");
     function_d0243e5b(#"map_waypoint", "image", isDefined(waypoint.interactive_map.image) ? waypoint.interactive_map.image : #"uie_map_lubyanka_marker_waypoint");
@@ -615,7 +615,7 @@ function private function_455d4424(uid) {
 
 function private function_9dfe141f(uid, update_angles, angle_offset = 0) {
   level endon(#"close_interactive_map", #"hash_64a3b02565bdf75f");
-  self endon(#"death", #"hash_7c1f9e1214f47b4e");
+  self endon(#"death", #"map_object_removed");
   self thread cleanup_on_death(uid);
 
   while(true) {
@@ -641,13 +641,13 @@ function private function_9dfe141f(uid, update_angles, angle_offset = 0) {
 
 function private cleanup_on_death(uid) {
   level endon(#"close_interactive_map", #"hash_64a3b02565bdf75f");
-  self endon(#"hash_7c1f9e1214f47b4e");
+  self endon(#"map_object_removed");
   self waittill(#"death");
   thread remove_object(uid);
 }
 
 function private update_cursor(var_ff0f9714) {
-  level endon(#"hash_546b1fe54ba63887", #"close_interactive_map", #"hash_64a3b02565bdf75f");
+  level endon(#"remove_map_cursor", #"close_interactive_map", #"hash_64a3b02565bdf75f");
   player = getPlayers()[0];
   player endon(#"death");
   level.interactive_map.cursor_object = undefined;

@@ -76,7 +76,7 @@ function event_handler[level_init] main(eventstruct) {
   level thread function_a6101b7();
   zm::init_fx();
   zm_perks::function_9760a58b(#"talent_quickrevive");
-  zm_perks::function_9760a58b(#"hash_47d7a8105237c88");
+  zm_perks::function_9760a58b(#"talent_juggernog");
   zm_perks::function_9760a58b(#"talent_staminup");
   level.var_7f72eddd = "default_zombies_silver";
   level.var_dafeed10 = "exfil_silver_";
@@ -138,7 +138,7 @@ function event_handler[level_init] main(eventstruct) {
   level thread function_b935b15c();
   level thread function_7a15a086();
   level thread function_85bd89cb();
-  level callback::function_74872db6(&function_74872db6);
+  level callback::on_round_begin(&on_round_begin);
   level callback::on_round_end(&on_round_end);
   level.var_bb6bf2e0 = 1;
   namespace_591b4396::function_fa5bd408(array("zone_proto_exterior_rear2", "zone_proto_exterior_rear"));
@@ -394,7 +394,7 @@ function function_55b0a71e(get_all = 0) {
   return s_spawn_loc;
 }
 
-function function_74872db6() {}
+function on_round_begin() {}
 
 function on_round_end() {}
 

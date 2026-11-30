@@ -105,7 +105,7 @@ function function_276264f4(str_scene) {
   level flag::wait_till(#"gameplay_started");
   level thread namespace_31c67f6d::function_82743d25(isDefined(level.var_f5552371) ? level.var_f5552371 : "", 1);
   level thread scene::play(str_scene);
-  level waittill(#"hash_475b36446c5bf12");
+  level waittill(#"level_start_fade_out");
   level thread namespace_31c67f6d::pstfx_teleport(10, 1, 1, undefined, 5);
   wait 5;
 }

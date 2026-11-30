@@ -21,7 +21,7 @@
 #namespace namespace_5f6e61d9;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_32009cf32baa31d1", &preinit, undefined, undefined, #"hash_7e93e9089f28804f");
+  system::register(#"hash_32009cf32baa31d1", &preinit, undefined, undefined, #"action_takedown");
 }
 
 function private preinit() {
@@ -209,10 +209,10 @@ function function_5654f611(body) {
   return result;
 }
 
-function function_b8268bd6(action, victim, override_scene, var_65ff9d5a) {
+function function_b8268bd6(action, victim, override_scene, fromground) {
   self notify("421a6bca2547c56f");
   self endon("421a6bca2547c56f");
-  self endoncallback(&function_39f2df3d, action.ender, #"hash_750a24acc68f40a1");
+  self endoncallback(&function_39f2df3d, action.ender, #"bodycarry_abort");
   bb::logplayermapnotification("body_pickup", self);
   self flag::set("body_pickup");
   self flag::set("in_action");
@@ -220,7 +220,7 @@ function function_b8268bd6(action, victim, override_scene, var_65ff9d5a) {
   self.var_9ebbaa46.victim = victim;
   scene_root = spawnStruct();
 
-  if(is_true(var_65ff9d5a)) {
+  if(is_true(fromground)) {
     bodymodel = self function_32d8a3e0(self.var_9ebbaa46.victim);
     var_6fbe856d = self function_5654f611(self.var_9ebbaa46.victim);
     self.takedown.body = bodymodel;
@@ -386,7 +386,7 @@ function function_9abb3f03(victim) {
 function body_drop(victim) {
   self notify(#"hash_7c3b085512be9978");
   self prompts::remove(#"stance");
-  self notify(#"hash_6e2a24679f8eca8e");
+  self notify(#"player_body_shield_view_anims_end");
   bb::logplayermapnotification("body_drop", self);
   self action_utility::gesture_play("ges_body_carry_exit");
   override = self actions::function_abaa32c("body_carry");
@@ -451,7 +451,7 @@ function function_ff5c9214(a_ents) {
   }
 
   player.var_9ebbaa46.active = undefined;
-  player notify(#"hash_51c6ae96a7e40432");
+  player notify(#"bodycarry_end");
   player flag::clear("body_carry");
   player flag::clear("body_pickup");
   player flag::clear("in_action");
@@ -459,7 +459,7 @@ function function_ff5c9214(a_ents) {
 }
 
 function start_bodyshield_gesture(a_ents) {
-  getPlayers()[0] thread namespace_6cecf2d8::function_756e29bb(level.player_actions.actions[#"body_carry"], "body_carry", undefined, undefined, undefined, 0);
+  getPlayers()[0] thread action_body_shield::function_756e29bb(level.player_actions.actions[#"body_carry"], "body_carry", undefined, undefined, undefined, 0);
 }
 
 function function_39f2df3d(notifyhash) {

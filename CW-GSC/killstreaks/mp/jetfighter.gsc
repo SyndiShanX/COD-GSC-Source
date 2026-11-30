@@ -117,18 +117,18 @@ function private function_4b3b25af(killstreak_id) {
   level.var_3e99cf4e[level.var_3e99cf4e.size] = var_ce2c18d3;
   right = anglestoright(angles);
   horizontal_offset = bundle.var_8ddf638c / 5;
-  var_f77cb43b = 0;
+  positionmultiplier = 0;
   var_196fbc4d = [];
 
   for(i = 1; i <= 5; i++) {
     if(i % 2 == 0) {
-      var_f77cb43b++;
-      var_ab422cc1 = -1;
+      positionmultiplier++;
+      directionscalar = -1;
     } else {
-      var_ab422cc1 = 1;
+      directionscalar = 1;
     }
 
-    var_367ba7d3 = startposition + vectorscale(right, var_ab422cc1 * horizontal_offset * var_f77cb43b);
+    var_367ba7d3 = startposition + vectorscale(right, directionscalar * horizontal_offset * positionmultiplier);
 
     if(!isDefined(var_196fbc4d)) {
       var_196fbc4d = [];

@@ -22,10 +22,10 @@
 #using scripts\zm_common\zm_utility;
 #using scripts\zm_common\zm_weapons;
 
-#namespace namespace_c09ae6c3;
+#namespace zm_ammo_cache;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_50d62958d724dac2", &preinit, &postinit, undefined, undefined);
+  system::register(#"zm_ammo_cache", &preinit, &postinit, undefined, undefined);
 }
 
 function preinit() {

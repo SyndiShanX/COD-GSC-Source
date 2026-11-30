@@ -7,7 +7,7 @@
 #using scripts\core_common\system_shared;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_a9076ee3;
+#namespace collectible_inspect;
 class class_d5e68311 {
   var var_21ab02f3;
   var var_2d9de19e;
@@ -210,7 +210,7 @@ class class_d5e68311 {
 }
 
 function private autoexec __init__system__() {
-  system::register(#"hash_19a39574bfda1b56", &preinit, undefined, undefined, undefined);
+  system::register(#"collectible_inspect", &preinit, undefined, undefined, undefined);
 }
 
 function string_to_vector(var_56c2f5d3) {

@@ -34,9 +34,9 @@ function main(str_objective, b_starting) {
   savegame::checkpoint_save();
   level thread function_75a82f0a();
   wait 4;
-  var_ebb73e3 = spawner::simple_spawn("defend_3_enemies", &hms_util::function_23271c2f, #"axis");
+  var_ebb73e3 = spawner::simple_spawn("defend_3_enemies", &hms_util::set_ai_team, #"axis");
   trigger::use("defend_wave_3_woods_trigger", "targetname");
-  level.var_f65bf003 usevehicle(level.player, getdvarint(#"hash_669568df1908398d", 1) ? 5 : 2);
+  level.var_f65bf003 usevehicle(level.player, getdvarint(#"door_gunner", 1) ? 5 : 2);
   level.player setplayerangles(level.player.angles + (0, -90, 0));
   level.player hms_util::function_2e7c81f6(#"lmg_light_t9");
   savegame::checkpoint_save();

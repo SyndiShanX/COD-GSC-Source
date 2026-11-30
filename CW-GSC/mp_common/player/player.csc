@@ -56,7 +56,7 @@ function on_player_spawned(localclientnum) {
 
     self renderoverridebundle::function_f4eab437(localclientnum, 0, #"hash_39109749d54991e4");
     self renderoverridebundle::function_f4eab437(localclientnum, 0, #"hash_39109a49d54996fd");
-    self flag::clear(#"hash_7e51b929877df918");
+    self flag::clear(#"codcaster_flag");
   }
 
   function_a25e8ff(localclientnum, 0);
@@ -88,7 +88,7 @@ function on_player_corpse(localclientnum, params) {
     rob = self codcaster::is_friendly(localclientnum) ? #"hash_39109749d54991e4" : #"hash_39109a49d54996fd";
 
     if(isDefined(params.playernum) && function_b3cde530(localclientnum, params.playernum)) {
-      self renderoverridebundle::start_bundle(#"hash_7e51b929877df918", rob);
+      self renderoverridebundle::start_bundle(#"codcaster_flag", rob);
       level thread function_74ce4ee8(localclientnum, params.playernum, self, rob);
       codcaster::function_12acfa84();
       return;

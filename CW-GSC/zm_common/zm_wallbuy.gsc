@@ -218,12 +218,12 @@ function function_26b21477(chalk, new_rarity) {
     cost = zm_weapons::get_weapon_cost(chalk.trigger.weapon);
     cost += zm_weapons::function_5d47055e(new_rarity);
     chalk.trigger.cost = cost;
-    hint = function_6e93c5b2(new_rarity);
+    hint = get_rarity_hint_string(new_rarity);
     chalk.trigger setHintString(hint, chalk.trigger.weapon.displayname, cost);
   }
 }
 
-function function_8183be86() {
+function get_rarity_distribution() {
   if(zm_utility::is_survival()) {
     star_rating = zm_utility::function_e3025ca5();
     n_roll = randomint(100);
@@ -290,7 +290,7 @@ function function_8183be86() {
   }
 }
 
-function function_6e93c5b2(str_rarity) {
+function get_rarity_hint_string(str_rarity) {
   switch (str_rarity) {
     case #"resource":
     case #"none":
@@ -320,7 +320,7 @@ function function_6e93c5b2(str_rarity) {
 
 function function_a1a1d2(weapon_name, var_e9040287, item_name, chalk_model, index, var_492e21a0, var_58bd64f1, str_rarity) {
   weapon = getweapon(weapon_name);
-  hint = function_6e93c5b2(str_rarity);
+  hint = get_rarity_hint_string(str_rarity);
   cost = zm_weapons::get_weapon_cost(weapon);
   cost += zm_weapons::function_5d47055e(str_rarity);
   chalk_model = self content_manager::spawn_script_model(self, chalk_model, 0, 0);
@@ -430,7 +430,7 @@ function function_d77fb9ee(s_instance) {
     }
 
     var_e9040287 = wallbuy.contentgroups[#"wallbuy_gun"][0];
-    rarity = function_8183be86();
+    rarity = get_rarity_distribution();
 
     if(zm_utility::is_classic() && isDefined(level.round_number) && level.round_number <= 1) {
       rarity = isDefined(wallbuy.script_string) ? wallbuy.script_string : "white";

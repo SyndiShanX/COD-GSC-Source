@@ -16,8 +16,8 @@ function function_5b164bbc() {
     dynent.ondestroyed = &function_61fb9b33;
     bundle = function_489009c1(dynent);
 
-    if(isDefined(bundle) && isDefined(bundle.var_e32432cf)) {
-      switch (bundle.var_e32432cf) {
+    if(isDefined(bundle) && isDefined(bundle.locomotionbehavior)) {
+      switch (bundle.locomotionbehavior) {
         case #"hash_3c27aafc8cd27c4":
           dynent.start_origin = dynent.origin;
           dynent.start_angles = dynent.angles;
@@ -109,7 +109,7 @@ function function_733e5314() {
   self.var_621ee87d = 1;
   state = 0;
 
-  for(waitresult = undefined; self.health > 0; waitresult = self waittilltimeout(randomfloatrange(3, 5), #"hash_2b397aad1337c105", #"wall_detected")) {
+  for(waitresult = undefined; self.health > 0; waitresult = self waittilltimeout(randomfloatrange(3, 5), #"be_scared", #"wall_detected")) {
     angles = undefined;
     turn_rate = var_25dac1e7;
 

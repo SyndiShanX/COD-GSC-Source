@@ -75,7 +75,7 @@ function registerbehaviorscriptfunctions() {
 function function_644621c0() {
   self namespace_250e9486::function_25b2c8a9();
   self namespace_250e9486::function_db744d28(getdvarint(#"hash_6c6cccd30dfa33fc", 2500));
-  self.var_f979e699 = 20000;
+  self.pointvalue = 20000;
   self.animrate = 1;
   self.var_1077b9da = 0;
   self.var_9540e8e7 = 0;
@@ -142,7 +142,7 @@ function function_644621c0() {
 
 function function_d140ebbd() {
   self endon(#"death");
-  self waittill(#"hash_737e3431bf19a6aa");
+  self waittill(#"dropshields");
   self function_27adf2ff(0, 0);
 }
 
@@ -164,7 +164,7 @@ function function_8ef296ea() {
     chance = 100 - level.doa.silverbacks.size * 25 + getPlayers().size * 10;
 
     foreach(monkey in level.doa.silverbacks) {
-      if(monkey.specialattack === #"hash_3dd480845ef2e135") {
+      if(monkey.specialattack === #"jumpattack") {
         if(monkey == self) {
           chance = 25;
           break;
@@ -179,7 +179,7 @@ function function_8ef296ea() {
     if(randomint(100) < chance) {
       self.var_6e5b38d9 = 0;
       self.var_1077b9da = 1;
-      self.specialattack = #"hash_3dd480845ef2e135";
+      self.specialattack = #"jumpattack";
     }
   }
 }
@@ -200,7 +200,7 @@ function function_2fdfff05() {
       if(time > var_89586b31) {
         self.var_6e5b38d9 = 0;
         self.var_1077b9da = 1;
-        self.specialattack = #"hash_3dd480845ef2e135";
+        self.specialattack = #"jumpattack";
         self.evading = 1;
         var_89586b31 = time + 10000;
         self thread namespace_6e90e490::function_47e11416(1);
@@ -438,7 +438,7 @@ function deathtouch(owner) {
 function function_ddfdaf41() {
   self.var_6e5b38d9 = 0;
   self.var_1077b9da = 1;
-  self.specialattack = #"hash_3dd480845ef2e135";
+  self.specialattack = #"jumpattack";
 }
 
 function function_7ff8a49e(inflictor, eattacker, idamage, idflags, smeansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, timeoffset, boneindex, modelindex) {
@@ -533,25 +533,25 @@ function function_7ea2ce80(entity) {
     return false;
   }
 
-  var_92423047 = [];
+  attackarray = [];
 
   if(time > entity.var_aff8ab1 && randomint(100) < 30) {
-    var_92423047[var_92423047.size] = #"hash_aea0ed21dcd8548";
+    attackarray[attackarray.size] = #"boostattack";
   }
 
   if(time > entity.var_434f2387 && randomint(100) < 50) {
-    var_92423047[var_92423047.size] = #"hash_3dd480845ef2e135";
+    attackarray[attackarray.size] = #"jumpattack";
   }
 
   if(time > entity.var_131a202d && randomint(100) < 30) {
-    var_92423047[var_92423047.size] = #"hash_65e4e48a8b85b3ac";
+    attackarray[attackarray.size] = #"bananaattack";
   }
 
-  if(var_92423047.size == 0) {
+  if(attackarray.size == 0) {
     return false;
   }
 
-  entity.specialattack = var_92423047[randomint(var_92423047.size)];
+  entity.specialattack = attackarray[randomint(attackarray.size)];
   return true;
 }
 
@@ -609,7 +609,7 @@ function function_571bb3ac() {
 
     silverback thread namespace_6e90e490::function_47e11416(6);
     silverback.var_1077b9da = 1;
-    silverback.specialattack = #"hash_3dd480845ef2e135";
+    silverback.specialattack = #"jumpattack";
     level waittilltimeout(15, #"move_to_pos_downward_cycle", #"hash_1b322de3d2e3e781");
     silverback delete();
   }
@@ -619,7 +619,7 @@ function function_2c4249ed(distsq) {
   self notify("6152e7d8ce12e7fa");
   self endon("6152e7d8ce12e7fa");
   self endon(#"death");
-  self endon(#"hash_726c573f1b22d654");
+  self endon(#"near_goal_done");
 
   while(true) {
     if(distancesquared(self.origin, self.goalpos) <= distsq) {
@@ -807,7 +807,7 @@ function function_5dfb821d() {
 }
 
 function function_393e6415(entity) {
-  return entity.specialattack === #"hash_aea0ed21dcd8548";
+  return entity.specialattack === #"boostattack";
 }
 
 function private function_6d8dd464(entity, asmstatename) {
@@ -891,7 +891,7 @@ function function_396fbf53(var_febfd0, numattacks = 1) {
     var_febfd0 notify(#"hash_531e95963631c569");
 
     if(getdvarint(#"scr_boss_debug_boost", 0)) {
-      var_febfd0 notify(#"hash_60eabc6ae83239fe");
+      var_febfd0 notify(#"killdebugorigin");
     }
   }
 
@@ -916,7 +916,7 @@ function private function_51226983(target) {
 }
 
 function function_300bba8c(entity) {
-  return entity.specialattack === #"hash_3dd480845ef2e135";
+  return entity.specialattack === #"jumpattack";
 }
 
 function private function_a1f4593d(entity, asmstatename) {
@@ -1035,7 +1035,7 @@ function function_de1c2fc3(var_febfd0, numattacks = 1) {
     var_febfd0 notify(#"hash_531e95963631c569");
 
     if(getdvarint(#"scr_boss_debug_launch", 0)) {
-      var_febfd0 notify(#"hash_60eabc6ae83239fe");
+      var_febfd0 notify(#"killdebugorigin");
     }
 
     self doa_fx::function_3ecfde67("silverback_land");
@@ -1149,7 +1149,7 @@ function move_to_position_over_time(destination, timems, elevationdelta) {
 }
 
 function function_57a2b7f5(entity) {
-  return entity.specialattack === #"hash_65e4e48a8b85b3ac";
+  return entity.specialattack === #"bananaattack";
 }
 
 function private function_ea163d5b(entity, asmstatename) {
@@ -1257,10 +1257,10 @@ function function_bcfd19b2(silverback, note, angles) {
   self namespace_e32bb68::function_3a59ec34("zmb_doa_ai_silverback_banana_explo");
   waitframe(1);
   trigger = namespace_ec06fe4a::spawntrigger("trigger_radius", self.origin, 0, 128, 64);
-  trigger thread namespace_ec06fe4a::function_52afe5df(5 + 0.1);
+  trigger thread namespace_ec06fe4a::deletemedelay(5 + 0.1);
   arrayremovevalue(level.doa.var_78fe553b, self);
   self namespace_ec06fe4a::function_8c808737();
-  self thread namespace_ec06fe4a::function_52afe5df(5 + 0.1);
+  self thread namespace_ec06fe4a::deletemedelay(5 + 0.1);
 
   if(isDefined(trigger)) {
     trigger.targetname = "banana";

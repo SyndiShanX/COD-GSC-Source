@@ -14,7 +14,7 @@
 
 #namespace player_insertion;
 
-function function_63977a98(newtime) {
+function setfadeouttime(newtime) {
   level.var_8367fa0f = newtime;
 }
 
@@ -22,7 +22,7 @@ function function_d28162a2(newtime) {
   level.var_ab0cc070 = newtime;
 }
 
-function function_1a50e8a5(newtime) {
+function setfadeintime(newtime) {
   level.var_b28c6a29 = newtime;
 }
 
@@ -315,13 +315,13 @@ function private fly_path(insertion, var_1d83d08d, fly_over_point, var_59526dd5)
       corner1 = (minimaporigins[0].origin[0], minimaporigins[0].origin[1], maxheight);
       corner2 = (minimaporigins[1].origin[0], minimaporigins[1].origin[1], maxheight);
       corner3 = (minimaporigins[0].origin[0], minimaporigins[1].origin[1], maxheight);
-      var_c8e1161c = (minimaporigins[1].origin[0], minimaporigins[0].origin[1], maxheight);
+      corner4 = (minimaporigins[1].origin[0], minimaporigins[0].origin[1], maxheight);
       debug_sphere(corner1, 750, (0, 0, 1));
       debug_sphere(corner2, 750, (0, 0, 1));
       debug_line(corner1, corner3, (0, 0, 1));
-      debug_line(corner1, var_c8e1161c, (0, 0, 1));
+      debug_line(corner1, corner4, (0, 0, 1));
       debug_line(corner2, corner3, (0, 0, 1));
-      debug_line(corner2, var_c8e1161c, (0, 0, 1));
+      debug_line(corner2, corner4, (0, 0, 1));
     }
   }
 

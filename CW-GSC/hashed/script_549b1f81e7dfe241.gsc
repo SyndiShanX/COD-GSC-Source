@@ -92,7 +92,7 @@ function main(str_objective, b_starting) {
   level thread scene::play("scene_z_stk_electronics_store", "call_listen_intro");
   level flag::set("stop_supressed_hint");
   level thread function_a3fa5d6f();
-  level waittill(#"hash_62cf567b9b989ec9");
+  level waittill(#"kraus_electronics_store");
   spy_camera::function_f785d9e9(level.var_49a292bb, 1);
 
   if(!isDefined(objectives::function_285e460(#"hash_60c266e75583e153"))) {

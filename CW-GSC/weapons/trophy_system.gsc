@@ -277,7 +277,7 @@ function trophyactive(owner) {
       }
 
       playFX(fx, traceposition, fwd, up);
-      self playSound(#"hash_59af500c63ca80ac");
+      self playSound(#"wpn_trophy_shot");
 
       if(getdvarint(#"player_sustainammo", 0) == 0) {
         if(!isDefined(self.ammo)) {

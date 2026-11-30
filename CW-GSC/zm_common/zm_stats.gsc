@@ -1763,7 +1763,7 @@ function function_b14863c1() {
 
   while(true) {
     if(zm_utility::is_survival()) {
-      level waittilltimeout(getdvarint(#"hash_40077e81a7bcd7c3", 300), #"objective_ended", #"hash_3b28fcaa0b9b4489");
+      level waittilltimeout(getdvarint(#"hash_40077e81a7bcd7c3", 300), #"objective_ended", #"capsule_deactivated");
     } else {
       level waittill(#"between_round_over", #"hash_5797e93787e36c6d");
     }
@@ -2110,8 +2110,8 @@ function function_1a222bee(params) {
       case #"hash_43e326396554e18c":
       case #"hash_43e328396554e4f2":
       case #"hash_43e329396554e6a5":
-      case #"hash_55569355da0f0f68":
-        self stats::function_622feb0d(#"hash_55569355da0f0f68", #"uses", 1);
+      case #"frenzied_guard":
+        self stats::function_622feb0d(#"frenzied_guard", #"uses", 1);
         break;
       case #"toxic_growth":
       case #"toxic_growth_5":

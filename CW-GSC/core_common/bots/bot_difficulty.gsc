@@ -28,7 +28,7 @@ function assign() {
       break;
   }
 
-  self callback::callback(#"hash_730d00ef91d71acf");
+  self callback::callback(#"bot_difficulty_assigned");
 }
 
 function private function_d46cc4f5() {
@@ -52,7 +52,7 @@ function private function_c0e2f147(team) {
     return undefined;
   }
 
-  return getgametypesetting(#"hash_7a5a6325a6e843b7" + teamstr);
+  return getgametypesetting(#"bot_difficulty_" + teamstr);
 }
 
 function private function_abad20c4(difficulty = 0) {

@@ -411,7 +411,7 @@ function function_c7676f8d() {
   level.player dialogue::queue("vox_guid3e3aaf7814c04d549e3b18721435b9fa");
 }
 
-function add_dialogue_line(name, msg, var_733709e8, duration = 8) {
+function add_dialogue_line(name, msg, name_color, duration = 8) {
   if(getdvarint(#"loc_warnings", 0)) {
     return;
   }
@@ -433,8 +433,8 @@ function add_dialogue_line(name, msg, var_733709e8, duration = 8) {
 
   color = "<dev string:x38>";
 
-  if(isDefined(var_733709e8)) {
-    switch (var_733709e8) {
+  if(isDefined(name_color)) {
+    switch (name_color) {
       case #"red":
       case #"r":
         color = "<dev string:x3e>";

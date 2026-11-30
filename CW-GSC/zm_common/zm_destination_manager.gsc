@@ -76,7 +76,7 @@ function function_f3be07d7(destination) {
   }
 
   if(!isDefined(var_58b02068)) {
-    var_58b02068 = content_manager::function_31e8da78(destination, #"start_spawn");
+    var_58b02068 = content_manager::get_content_instance(destination, #"start_spawn");
   }
 
   level.contentmanager.nextspawn = var_58b02068;
@@ -305,11 +305,11 @@ function function_dafa6af4(destination) {
 
 function private function_c62829da(destination) {
   if(function_d71c83a7()) {
-    if(isDefined(destination.contentgroups[#"hash_3460aae6bb799a99"])) {
-      var_6c486d1a = destination.contentgroups[#"hash_3460aae6bb799a99"][0];
+    if(isDefined(destination.contentgroups[#"content_fow"])) {
+      content_fow = destination.contentgroups[#"content_fow"][0];
 
-      if(isDefined(var_6c486d1a)) {
-        var_f6b2bc6f = getEnt(var_6c486d1a.targetname, "target");
+      if(isDefined(content_fow)) {
+        var_f6b2bc6f = getEnt(content_fow.targetname, "target");
 
         if(isDefined(var_f6b2bc6f)) {
           return var_f6b2bc6f;
@@ -371,7 +371,7 @@ function activate(destination) {
 
   if(zm_utility::is_survival()) {
     level thread zm_wallbuy::function_669a830(destination);
-    level thread namespace_c09ae6c3::spawn_ammo_cache(destination);
+    level thread zm_ammo_cache::spawn_ammo_cache(destination);
   }
 
   if(is_true(getgametypesetting(#"hash_7cc2f3e9453e060b"))) {
@@ -396,7 +396,7 @@ function deactivate(destination) {
     #destination: destination
   });
   content_manager::cleanup_spawned_instances();
-  level notify(#"hash_3b28fcaa0b9b4489");
+  level notify(#"capsule_deactivated");
 }
 
 function function_506afb9e(destination, var_2371bf) {

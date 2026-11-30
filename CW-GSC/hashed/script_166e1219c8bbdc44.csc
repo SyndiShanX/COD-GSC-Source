@@ -240,23 +240,23 @@ function function_ba2d251(localclientnum, target, val) {
   self.angles = vectortoangles(target_dir);
   plane_vec = perpendicularvector(target_dir);
   rotation = randomint(360);
-  var_7e699c66 = 0.8;
-  var_69c56b33 = 1.8;
+  start_speed_scale = 0.8;
+  acc_vert = 1.8;
   max_speed = 18;
 
-  var_7e699c66 = getdvarfloat(#"hash_6d7131b127a25daf", 0.8);
-  var_69c56b33 = getdvarfloat(#"hash_23bfbcbc77bc48db", 1.8);
+  start_speed_scale = getdvarfloat(#"hash_6d7131b127a25daf", 0.8);
+  acc_vert = getdvarfloat(#"hash_23bfbcbc77bc48db", 1.8);
   max_speed = getdvarfloat(#"hash_759d15e761e768c", 18);
 
-  start_speed = randomfloat(var_7e699c66) * distance / 20;
+  start_speed = randomfloat(start_speed_scale) * distance / 20;
   start_dir = rotatepointaroundaxis(plane_vec, target_dir, rotation);
-  var_d785526d = 0;
-  var_4f217ff7 = start_speed;
-  var_725ea2c9 = var_69c56b33;
-  var_a6c0e687 = var_4f217ff7 < 0.0001 ? 0 : 2 * var_4f217ff7 / sqrt(2 * distance / var_725ea2c9);
+  v_vert = 0;
+  v_hori = start_speed;
+  a_vert = acc_vert;
+  a_hori = v_hori < 0.0001 ? 0 : 2 * v_hori / sqrt(2 * distance / a_vert);
 
   while(distance > 8) {
-    move_vec = target_dir * var_d785526d + start_dir * var_4f217ff7;
+    move_vec = target_dir * v_vert + start_dir * v_hori;
 
     if(length(move_vec) < distance) {
       self moveTo(self.origin + move_vec, 0.016);
@@ -282,8 +282,8 @@ function function_ba2d251(localclientnum, target, val) {
 
     distance = distance(self.origin, target_pos);
     target_dir = vectorNormalize(target_pos - self.origin);
-    var_4f217ff7 = var_4f217ff7 < 0 ? 0 : var_4f217ff7 - var_a6c0e687;
-    var_d785526d = var_d785526d > max_speed ? max_speed : var_d785526d + var_725ea2c9;
+    v_hori = v_hori < 0 ? 0 : v_hori - a_hori;
+    v_vert = v_vert > max_speed ? max_speed : v_vert + a_vert;
   }
 
   if(isDefined(self.var_2516545b)) {

@@ -368,7 +368,7 @@ function function_af712255(localclientnum) {
   var_80324f69 = array(self function_c2a5ba97("scorestreak1"), self function_c2a5ba97("scorestreak2"), self function_c2a5ba97("scorestreak3"), self function_c2a5ba97("scorestreak4"));
 
   while(!is_true(level.gameended)) {
-    var_e1c5622e = getuimodelvalue(var_f15e30b1);
+    momentumvalue = getuimodelvalue(var_f15e30b1);
 
     for(i = 0; i < var_a74def26.size; i++) {
       var_c36aee76 = getuimodel(var_a74def26[i], "rewardAmmo");

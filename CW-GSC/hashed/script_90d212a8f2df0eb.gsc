@@ -413,7 +413,7 @@ function village_heli() {
   level endon(#"visit_restart");
   level endon(#"start_outro");
   level flag::wait_till("flag_village_start_wave_06");
-  level.player namespace_6cecf2d8::function_9fa1a484();
+  level.player action_body_shield::function_9fa1a484();
   level.var_a1414070 = vehicle::simple_spawn_single("village_heli");
   level.var_a1414070 setrotorspeed(1);
   level.var_a1414070.ignoreme = 1;
@@ -432,7 +432,7 @@ function village_heli() {
   level.var_88166dcc linkTo(var_d8bef009, "j_prop_1");
   a_ents = [];
   a_ents[#"village_heli"] = level.var_a1414070;
-  a_ents[#"hash_26400e73546a78c8"] = var_d8bef009;
+  a_ents[#"target_prop"] = var_d8bef009;
   level thread scene::add_scene_func("scene_pri_village_destruction_heli", &function_94850755, "play");
   level thread scene::init("scene_pri_village_destruction_heli", a_ents);
   waitframe(1);

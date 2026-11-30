@@ -24,7 +24,7 @@
 #namespace namespace_e1cd3aae;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_63ef0cf11243d45a", &preinit, undefined, undefined, #"hash_7ee44bf733d7a7ac");
+  system::register(#"hash_63ef0cf11243d45a", &preinit, undefined, undefined, #"action_body_shield");
 }
 
 function private preinit() {
@@ -91,7 +91,7 @@ function function_a471f3b0(action) {
 }
 
 function function_b6bc0788(action) {
-  self waittill(#"hash_244459f2eb8f0a38");
+  self waittill(#"body_shield_drop_death");
   self.takedown.body_shield.drop = "dead";
   self actions::function_8488e359("stance");
 }
@@ -100,7 +100,7 @@ function function_dc160233(action) {
   if(is_true(self.var_d5bd339b)) {
     wait 0.2;
   } else {
-    self waittill(#"hash_7884feb21ff33557");
+    self waittill(#"nondelete");
     self.var_d5bd339b = 1;
   }
 
@@ -253,7 +253,7 @@ function function_8ba805b3() {
   self.var_d3b4e4f4 = undefined;
   self.var_852e84c9 = undefined;
   prompts::function_398ab9eb();
-  self notify(#"hash_2a87a221154d292");
+  self notify(#"body_shield_finished");
 }
 
 function function_5053f358(action, body) {
@@ -262,15 +262,15 @@ function function_5053f358(action, body) {
   scene = array::random(["td_scene_bodyshield_grenade_a", "td_scene_bodyshield_grenade_b"]);
   animation = function_11b042fc(scene, "victim");
   body thread function_17414a13(body);
-  var_ae5fe668 = 4;
+  wait_seconds = 4;
   start = gettime();
   body solid();
   self function_7ead73b1(action, body, "grenade", scene, "ges_body_shield_to_grenade");
   self function_8ba805b3();
-  var_ae5fe668 -= float(gettime() - start) / 1000;
+  wait_seconds -= float(gettime() - start) / 1000;
 
-  if(var_ae5fe668 > 0) {
-    wait var_ae5fe668;
+  if(wait_seconds > 0) {
+    wait wait_seconds;
   }
 
   thread grenade_explode(body);

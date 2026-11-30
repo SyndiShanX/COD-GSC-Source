@@ -364,7 +364,7 @@ function locksighttest(target) {
     return false;
   }
 
-  if(is_true(target.var_e8ec304d)) {
+  if(is_true(target.nolockon)) {
     return false;
   }
 

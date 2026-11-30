@@ -31,7 +31,7 @@
 function preinit(bundlename) {
   profilestart();
   level.var_b3e433ae = [];
-  clientfield::register("toplayer", "" + #"hash_7c907650b14abbbe", 1, 1, "int");
+  clientfield::register("toplayer", "" + #"chopper_gunner_player", 1, 1, "int");
   clientfield::register("vehicle", "" + #"hash_4ddf67f7aa0f6884", 1, 1, "int");
   clientfield::register("vehicle", "" + #"hash_46646871455cab15", 1, 2, "int");
   clientfield::register("vehicle", "" + #"chopper_gunner_crash", 1, 1, "int");
@@ -59,7 +59,7 @@ function function_d887d24d(var_e7230502) {
   }
 }
 
-function function_5160bb1e(killstreaktype) {
+function spawnchoppergunner(killstreaktype) {
   assert(!isDefined(level.chopper_gunner));
   profilestart();
 
@@ -128,7 +128,7 @@ function function_5160bb1e(killstreaktype) {
   level.chopper_gunner killstreak_dialog::play_pilot_dialog_on_owner("arrive", "chopper_gunner", killstreak_id);
   level.chopper_gunner thread killstreaks::player_killstreak_threat_tracking("chopper_gunner", 0.866025);
   self stats::function_e24eec31(bundle.ksweapon, #"used", 1);
-  self clientfield::set_to_player("" + #"hash_7c907650b14abbbe", 1);
+  self clientfield::set_to_player("" + #"chopper_gunner_player", 1);
   profilestop();
 
   if(sessionmodeiszombiesgame() && is_true(level.var_68e3cf24) && !is_true(level.var_d5ad2e35)) {
@@ -420,9 +420,9 @@ function activatemaingunner(killstreaktype) {
     wait 0.1;
   }
 
-  self val::set(#"hash_183e74582795a108", "freezecontrols");
+  self val::set(#"spawnchoppergunner", "freezecontrols");
   result = self[[level.var_2d4792e7]](killstreaktype);
-  self val::reset(#"hash_183e74582795a108", "freezecontrols");
+  self val::reset(#"spawnchoppergunner", "freezecontrols");
 
   if(level.gameended) {
     return 1;
@@ -609,7 +609,7 @@ function function_cf58dcdd(player, var_a6648780 = 1) {
 
     player.var_5c5fca5 = undefined;
     player killstreaks::clear_using_remote();
-    player clientfield::set_to_player("" + #"hash_7c907650b14abbbe", 0);
+    player clientfield::set_to_player("" + #"chopper_gunner_player", 0);
 
     if(isDefined(level.var_399dc69a)) {
       player[[level.var_399dc69a]]();

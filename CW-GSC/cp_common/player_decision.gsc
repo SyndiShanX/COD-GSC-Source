@@ -36,7 +36,7 @@ function private function_db698ba5(dvar) {
   level.var_cc2922d[dvar.name] = int(dvar.value);
 }
 
-function private function_4f0f89(var_6176a8ab, var_de282b38) {
+function private function_4f0f89(save_field_name, var_de282b38) {
   var_6c8b1954 = savegame::get_mission_data(#"transient");
 
   if(!isDefined(var_6c8b1954.var_6e64bcd)) {
@@ -45,17 +45,17 @@ function private function_4f0f89(var_6176a8ab, var_de282b38) {
     var_6c8b1954.var_6e64bcd = array(var_6c8b1954.var_6e64bcd);
   }
 
-  var_6c8b1954.var_6e64bcd[var_6176a8ab] = var_de282b38;
+  var_6c8b1954.var_6e64bcd[save_field_name] = var_de282b38;
 }
 
-function private function_9240114e(var_6176a8ab, default_value) {
+function private function_9240114e(save_field_name, default_value) {
   var_6c8b1954 = savegame::get_mission_data(#"transient");
 
-  if(isDefined(var_6c8b1954.var_6e64bcd[var_6176a8ab])) {
-    return var_6c8b1954.var_6e64bcd[var_6176a8ab];
+  if(isDefined(var_6c8b1954.var_6e64bcd[save_field_name])) {
+    return var_6c8b1954.var_6e64bcd[save_field_name];
   }
 
-  return savegame::get_player_data(var_6176a8ab, default_value);
+  return savegame::get_player_data(save_field_name, default_value);
 }
 
 function function_d04c220e() {
@@ -65,8 +65,8 @@ function function_d04c220e() {
     return;
   }
 
-  foreach(var_6176a8ab, var_de282b38 in var_6c8b1954.var_6e64bcd) {
-    savegame::set_player_data(var_6176a8ab, var_de282b38);
+  foreach(save_field_name, var_de282b38 in var_6c8b1954.var_6e64bcd) {
+    savegame::set_player_data(save_field_name, var_de282b38);
   }
 }
 
@@ -258,11 +258,11 @@ function function_430ebd4b(var_2b7725a, var_2a51713) {
   }
 }
 
-function function_6efc0ff8(var_3740aa91, var_2b7725a) {
+function function_6efc0ff8(mission_ref, var_2b7725a) {
   assert(var_2b7725a >= 0 && var_2b7725a < 10);
   current_mission = savegame::get_mission_name();
 
-  if(var_3740aa91 == current_mission) {
+  if(mission_ref == current_mission) {
     var_6c8b1954 = savegame::get_mission_data(#"transient");
 
     if(isDefined(var_6c8b1954.var_f4d7790b) && isinarray(var_6c8b1954.var_f4d7790b, var_2b7725a)) {
@@ -271,7 +271,7 @@ function function_6efc0ff8(var_3740aa91, var_2b7725a) {
   }
 
   player = getPlayers()[0];
-  return player stats::get_stat(#"mapdata", var_3740aa91, #"hash_43a738b893199779", var_2b7725a);
+  return player stats::get_stat(#"mapdata", mission_ref, #"hash_43a738b893199779", var_2b7725a);
 }
 
 function function_ef22e409() {

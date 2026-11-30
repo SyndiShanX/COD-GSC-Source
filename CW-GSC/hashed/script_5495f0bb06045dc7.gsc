@@ -168,7 +168,7 @@ function function_3b0db3c2() {
     return;
   }
 
-  if(function_7373cc35()) {
+  if(isdevmap()) {
     return;
   }
 
@@ -340,7 +340,7 @@ function private function_23600e7d() {
     return;
   }
 
-  if(function_7373cc35()) {
+  if(isdevmap()) {
     return;
   }
 

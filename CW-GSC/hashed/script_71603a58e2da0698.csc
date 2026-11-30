@@ -53,7 +53,7 @@ function init() {
   clientfield::register("toplayer", "setCameraSide", 1, 2, "int", &setcameraside, 0, 0);
   clientfield::register("allplayers", "flipCamera", 1, 2, "int", &flipcamera, 0, 0);
   clientfield::register("toplayer", "showMap", 1, 1, "int", &showmap, 0, 0);
-  clientfield::register("toplayer", "toggleflashlight", 1, 1, "int", &function_4fd00e1f, 0, 0);
+  clientfield::register("toplayer", "toggleflashlight", 1, 1, "int", &control_flashlight, 0, 0);
   serverfield::register("lstick_input_inc", 1, 2, "int");
   serverfield::register("rstick_input_inc", 1, 2, "int");
   callback::on_localclient_connect(&on_player_connect);
@@ -87,7 +87,7 @@ function on_player_connect(localclientnum) {
   player.var_f5602976 = gettime();
   var_818c564f = function_dac0d84(localclientnum);
   rootmodel = function_5f72e972(#"doa_world");
-  uimodel = getuimodel(rootmodel, #"hash_a6a99321ab96e8d");
+  uimodel = getuimodel(rootmodel, #"showroundnumber");
   setuimodelvalue(uimodel, var_818c564f);
 }
 
@@ -615,7 +615,7 @@ function showmap(localclientnum, oldval, newval, bnewent, binitialsnap, fieldnam
   }
 }
 
-function function_4fd00e1f(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function control_flashlight(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   if(bwastimejump == 1) {
     self playSound(fieldname, #"zmb_flashlight_turn_on");
 

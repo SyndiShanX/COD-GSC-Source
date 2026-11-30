@@ -91,7 +91,7 @@ function main(str_skipto, b_starting) {
   wait 2;
   thread namespace_a052577e::function_dd4c9710();
   player thread knife_rumble();
-  level waittill(#"hash_1582572f4be81dc1");
+  level waittill(#"player_body_swap");
   player setcharacteroutfit(9);
   level flag::set("af_fade_in_complete");
   player cp_takedown_fx::function_c8bc54e4();

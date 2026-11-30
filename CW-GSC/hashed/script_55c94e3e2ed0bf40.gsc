@@ -118,7 +118,7 @@ function function_b9596ad1() {
   var_d1a24548 val::set(#"hash_70f48a440e25a27c", "magic_bullet_shield", 1);
   var_12baf921 = spawner::simple_spawn_single("lockpick_scene_enemy_desk", &function_87f353f6, #"c_t9_shg_npc_e_reshetnikov");
   level.var_eea5b22[#"soldier_door"] = var_d1a24548;
-  level.var_eea5b22[#"hash_3c251f2afff5ae77"] = var_12baf921;
+  level.var_eea5b22[#"soldier_desk"] = var_12baf921;
   var_4c5366ee = doors::get_doors("e_lockpick_door", "targetname")[0];
   level.var_eea5b22[#"door"] = var_4c5366ee.c_door.m_e_door;
   level function_4f4f437b();
@@ -181,7 +181,7 @@ function private function_bb9839d8() {
   level function_e5368a6a();
   level.player val::set(#"hash_70f48a440e25a27c", "disable_weapons", 2);
   level.player thread function_7eb32768();
-  level.player.var_97c1c267.var_8f001ddb = 1;
+  level.player.var_97c1c267.script_delete_on_fail = 1;
   level.player lockpick::cancel();
   doors::function_f35467ac("e_lockpick_door");
   util::nvidiaansel_scriptdisable(1);
@@ -203,24 +203,24 @@ function private function_bb9839d8() {
     level scene::play(#"hash_24e544fc76d24b96", "fail_woods_shoot", level.var_eea5b22);
   }
 
-  arrayremoveindex(level.var_eea5b22, #"hash_3c251f2afff5ae77", 1);
+  arrayremoveindex(level.var_eea5b22, #"soldier_desk", 1);
   level scene::play(#"hash_24e544fc76d24b96", "takedown_player_end", level.var_eea5b22);
   level flag::set(#"hash_4939af0c2a6ea11d");
 }
 
 function private function_ed97bf94() {
   self endon(#"death");
-  level waittill(#"hash_31401122f25f2d2a");
+  level waittill(#"sdr_takedown_rumble");
   self playRumbleOnEntity("glass_break");
-  level waittill(#"hash_31401122f25f2d2a");
+  level waittill(#"sdr_takedown_rumble");
   self playRumbleOnEntity("damage_heavy");
-  level waittill(#"hash_31401122f25f2d2a");
+  level waittill(#"sdr_takedown_rumble");
   self playRumbleOnEntity("damage_heavy");
-  level waittill(#"hash_31401122f25f2d2a");
+  level waittill(#"sdr_takedown_rumble");
   self playRumbleOnEntity("damage_light");
-  level waittill(#"hash_31401122f25f2d2a");
+  level waittill(#"sdr_takedown_rumble");
   self playRumbleOnEntity("reload_clipout");
-  level waittill(#"hash_31401122f25f2d2a");
+  level waittill(#"sdr_takedown_rumble");
   self playRumbleOnEntity("reload_clipin");
 }
 
@@ -396,7 +396,7 @@ function private function_29962dd8(params) {
       break;
   }
 
-  var_86514cc = level.var_eea5b22[#"hash_3c251f2afff5ae77"];
+  var_86514cc = level.var_eea5b22[#"soldier_desk"];
   var_86514cc val::reset(#"hash_70f48a440e25a27c", "magic_bullet_shield");
   var_86514cc val::reset(#"hash_70f48a440e25a27c", "takedamage");
   level.player clientfield::set_to_player("slowmo_postfx", 1);

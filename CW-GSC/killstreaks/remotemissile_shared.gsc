@@ -1221,7 +1221,7 @@ function missile_deploy(rocket, hacked) {
 }
 
 function function_2c190692(rocket, target) {
-  var_6aece548 = getweapon(#"remote_missile_bomblet");
+  missile_weapon = getweapon(#"remote_missile_bomblet");
   origin = rocket.origin;
   targetorigin = target.origin + (0, 0, 50);
 
@@ -1239,7 +1239,7 @@ function function_2c190692(rocket, target) {
     origin += (-70, 100, 0);
   }
 
-  var_67ee15f2 = magicbullet(var_6aece548, origin, targetorigin, self, target, (0, 0, 30));
+  var_67ee15f2 = magicbullet(missile_weapon, origin, targetorigin, self, target, (0, 0, 30));
 
   if(isDefined(rocket.rocket1)) {
     rocket.rocket1 delete();

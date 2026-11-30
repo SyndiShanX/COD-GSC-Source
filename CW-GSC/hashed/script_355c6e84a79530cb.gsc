@@ -31,10 +31,10 @@
 #using scripts\zm_common\zm_utility;
 #using scripts\zm_common\zm_vo;
 
-#namespace namespace_73df937d;
+#namespace sr_safehouse;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_5ff56dba9074b0b4", &preinit, undefined, &finalize, #"content_manager");
+  system::register(#"sr_safehouse", &preinit, undefined, &finalize, #"content_manager");
 }
 
 function preinit() {
@@ -291,7 +291,7 @@ function function_ae44cb3d(instance, var_eece1f6a) {
       namespace_4b9fccd8::function_cb9d309b(instance.contentgroups[#"weapon_machine"]);
       break;
     case #"beacon":
-      namespace_dbb31ff3::function_67dce9cd(instance.contentgroups[#"beacon"]);
+      sr_teleport::function_67dce9cd(instance.contentgroups[#"beacon"]);
       break;
   }
 }

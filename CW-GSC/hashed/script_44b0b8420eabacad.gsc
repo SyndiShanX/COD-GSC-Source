@@ -259,11 +259,11 @@ function function_82ca1565(spawnpoint, gametype) {
     case #"dom_flag_c":
       return (isDefined(spawnpoint.domination_flag_c) && spawnpoint.domination_flag_c);
     case #"dom_flag_d":
-      return (isDefined(spawnpoint.var_99227e72) && spawnpoint.var_99227e72);
+      return (isDefined(spawnpoint.domination_flag_d) && spawnpoint.domination_flag_d);
     case #"dom_flag_e":
-      return (isDefined(spawnpoint.var_6cd325d0) && spawnpoint.var_6cd325d0);
+      return (isDefined(spawnpoint.domination_flag_e) && spawnpoint.domination_flag_e);
     case #"dom_flag_f":
-      return (isDefined(spawnpoint.var_991d7e64) && spawnpoint.var_991d7e64);
+      return (isDefined(spawnpoint.domination_flag_f) && spawnpoint.domination_flag_f);
     case #"dem_attacker_a":
       return (isDefined(spawnpoint.demolition_attacker_a) && spawnpoint.demolition_attacker_a);
     case #"dem_attacker_b":
@@ -310,12 +310,12 @@ function function_82ca1565(spawnpoint, gametype) {
       return is_true(spawnpoint.war);
     case #"dropkick":
       return is_true(spawnpoint.dropkick);
-    case #"hash_35b3b60f0a291417":
-      return is_true(spawnpoint.var_3cb82e5e);
-    case #"hash_450dd6aacc69e524":
-      return is_true(spawnpoint.var_d8e690f8);
-    case #"hash_42f07692f7d48364":
-      return is_true(spawnpoint.var_3d72e6da);
+    case #"tdm_12v12":
+      return is_true(spawnpoint.tdm_12v12);
+    case #"dom_12v12":
+      return is_true(spawnpoint.dom_12v12);
+    case #"koth_12v12":
+      return is_true(spawnpoint.koth_12v12);
     case #"spy":
       return is_true(spawnpoint.spy);
     default:

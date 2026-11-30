@@ -100,7 +100,7 @@ function autoexec registerbehaviorscriptfunctions() {
 function private coverreloadinitialize(entity) {
   entity setblackboardattribute("_cover_mode", "cover_alert");
   keepclaimnode(entity);
-  function_43a090a8(entity);
+  reloadstart(entity);
 }
 
 function private function_6c5a8f1e(entity) {

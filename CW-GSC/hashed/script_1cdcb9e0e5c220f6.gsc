@@ -109,32 +109,32 @@ function function_1f4d29f8() {
 
   if(isDefined(level.var_bbfad301)) {
     var_53aae2e9 = struct::get("prison_door_interact", "targetname");
-    objectives::function_4eb5c04a(#"hash_7c076479fd71fa98", var_53aae2e9.origin, #"hash_4e76340f1479c31a");
-    level.var_bbfad301 prompts::set_objective(#"hash_7c076479fd71fa98");
+    objectives::function_4eb5c04a(#"obj_swap", var_53aae2e9.origin, #"hash_4e76340f1479c31a");
+    level.var_bbfad301 prompts::set_objective(#"obj_swap");
     level flag::wait_till("flag_open_basement");
   } else {
     var_b81aabcb = struct::get("rv_bread_2", "targetname");
-    objectives::function_4eb5c04a(#"hash_7c076479fd71fa98", var_b81aabcb.origin, #"hash_4e76340f1479c31a");
+    objectives::function_4eb5c04a(#"obj_swap", var_b81aabcb.origin, #"hash_4e76340f1479c31a");
   }
 
   level flag::wait_till_any(["flag_rv_bread_1", "flag_rv_bread_2", "flag_rv_bread_3", "flag_open_basement"]);
   var_b81aabcb = struct::get("rv_bread_2", "targetname");
-  objectives::update_position(#"hash_7c076479fd71fa98", var_b81aabcb.origin);
+  objectives::update_position(#"obj_swap", var_b81aabcb.origin);
   level flag::wait_till_any(["flag_rv_bread_2", "flag_rv_bread_3", "flag_rv_bread_4"]);
   var_a9f00f76 = struct::get("rv_bread_3", "targetname");
-  objectives::update_position(#"hash_7c076479fd71fa98", var_a9f00f76.origin);
+  objectives::update_position(#"obj_swap", var_a9f00f76.origin);
   level flag::wait_till_any(["flag_rv_bread_3", "flag_rv_bread_4"]);
   var_1accf12e = struct::get("rv_bread_4", "targetname");
-  objectives::update_position(#"hash_7c076479fd71fa98", var_1accf12e.origin);
+  objectives::update_position(#"obj_swap", var_1accf12e.origin);
   level flag::wait_till("flag_rv_bread_4");
   var_c8754a3 = struct::get("struct_swap_door_handle", "targetname");
-  objectives::update_position(#"hash_7c076479fd71fa98", var_c8754a3.origin);
+  objectives::update_position(#"obj_swap", var_c8754a3.origin);
   level flag::wait_till("flag_player_swap");
   callback::remove_on_ai_killed(&namespace_e77bf565::function_efb66186);
   namespace_e77bf565::function_a43c15af();
   level flag::clear("kgb_enable_context_melee");
   namespace_e77bf565::function_c4de67de();
-  objectives::complete(#"hash_7c076479fd71fa98");
+  objectives::complete(#"obj_swap");
   namespace_353d803e::music("deactivate_6.0_basement");
   level flag::wait_till("flag_player_swap_complete");
   level thread function_eb4677fe();
@@ -192,7 +192,7 @@ function player_swap_moment() {
   level flag::wait_till("flag_allow_boiler_door");
   struct = struct::get("struct_swap_door_handle", "targetname");
   struct util::create_cursor_hint(undefined, (0, 0, 0), #"hash_1b2da47a0dd85d2d", 32, 0.25, undefined, undefined, undefined, undefined, undefined, undefined, undefined, &function_32137f1e);
-  struct prompts::set_objective(#"hash_7c076479fd71fa98");
+  struct prompts::set_objective(#"obj_swap");
   struct waittill(#"trigger");
   function_9b6d9815(1);
   level.belikov = namespace_e77bf565::function_e4660071(undefined);
@@ -219,7 +219,7 @@ function player_swap_moment() {
   level thread function_4a8d44b7();
   level thread function_7c1c5aff("Fail", 0);
   util::delay_notify(6.5, "takedown_logic_cleanup");
-  level waittill(#"hash_2a29732c8cdf857f");
+  level waittill(#"takedown_done");
   level thread function_44416c38();
   level thread scene::play("scene_kgb_acquire_disguises_inside", "Insideman_Exit");
   level thread scene::play("scene_kgb_acquire_disguises_player", "Insideman_Exit");
@@ -235,7 +235,7 @@ function player_swap_moment() {
     var_d21147d1 delete();
   }
 
-  level notify(#"hash_1f303ec0c8e6bc2b");
+  level notify(#"swap_bodies");
   level thread fade_back_in();
   level.adler namespace_e77bf565::function_5770c74();
   struct = struct::get("tag_align_security");
@@ -284,7 +284,7 @@ function function_7f604b6c(a_ents) {
   level thread function_62724642();
   var_6c8e469b thread function_f5422572();
   var_56c10933 thread function_f5422572();
-  var_dd7544b0 = level.player namespace_70eba6e6::function_33bf99f8(2);
+  var_dd7544b0 = level.player personnel_profile::function_33bf99f8(2);
 
   if(var_dd7544b0 == 2) {
     var_6c8e469b setModel("c_t9_cp_rus_female_kgb_hq_officer_body1");
@@ -306,10 +306,10 @@ function function_7f604b6c(a_ents) {
   var_56c10933 detach(var_56c10933.head);
   waitframe(1);
   var_56c10933 attach("c_t9_shg_npc_e_reshetnikov_kgb");
-  level waittill(#"hash_2a29732c8cdf857f");
+  level waittill(#"takedown_done");
   var_6c8e469b notsolid();
   var_56c10933 notsolid();
-  level waittill(#"hash_1f303ec0c8e6bc2b");
+  level waittill(#"swap_bodies");
   var_56c10933 setModel("c_t9_cp_rus_kgb_hq_officer_nude_body1");
   var_6c8e469b setModel(var_4040d2b7);
 
@@ -421,7 +421,7 @@ function function_7c1c5aff(shot_name, var_8cb24cdb) {
     level scene::play("scene_kgb_acquire_disguises_inside", shot_name);
   }
 
-  level notify(#"hash_2a29732c8cdf857f");
+  level notify(#"takedown_done");
 }
 
 function function_15386625(shot_name) {

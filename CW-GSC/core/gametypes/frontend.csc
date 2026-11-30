@@ -263,7 +263,7 @@ function setupclientmenus() {
   lui_camera::function_866692f8("PressStart", #"mode_select", str_start_scene, undefined, "main", undefined);
   lui_camera::function_866692f8("PressStart", #"cp_story", #"scene_frontend_t9_cp_mission_select", undefined, "idle");
   lui_camera::function_866692f8("PressStart", #"cp_evidence", #"scene_frontend_t9_cp_evidence", undefined, "idle");
-  lui_camera::function_866692f8("PressStart", #"hash_3262189f972fcd0e", #"scene_frontend_t9_mtx_store", undefined, "idle");
+  lui_camera::function_866692f8("PressStart", #"mtx_room", #"scene_frontend_t9_mtx_store", undefined, "idle");
   lui_camera::function_866692f8("PressStart", #"arcade", #"scene_frontend_t9_arcade", undefined, "idle");
   lui_camera::function_8950260c("PressStart", #"character_room", #"lobby_pose", "idle");
   lui_camera::function_8950260c("PressStart", #"loadout_room", #"lobby_pose", "idle");
@@ -326,7 +326,7 @@ function setupclientmenus() {
   lui_camera::function_de0ab("CharacterSelectionMenu", &function_5eb72c78);
   lui_camera::function_6425472c("CharacterSelection_OperatorPreview", #"scene_frontend_t9_operator_inspect_camera", undefined, "inspect_idle");
   lui_camera::function_17384292("CharacterSelection_OperatorPreview", &function_763f40c4);
-  lui_camera::function_866692f8("CharacterSelection_OperatorPreview", #"hash_be671ade60002b", #"scene_frontend_t9_operator_inspect_camera", undefined, "inspect_idle");
+  lui_camera::function_866692f8("CharacterSelection_OperatorPreview", #"mtx_preview", #"scene_frontend_t9_operator_inspect_camera", undefined, "inspect_idle");
   lui_camera::function_6425472c("OperatorMissionsOverview", #"scene_frontend_t9_operator_inspect_camera", undefined, "operator_missions");
   lui_camera::function_17384292("OperatorMissionsOverview", &function_763f40c4);
   lui_camera::function_866692f8("OperatorMissionsOverview", #"character", #"scene_frontend_t9_operator_inspect_camera", undefined, "operator_missions", undefined);
@@ -373,10 +373,10 @@ function setupclientmenus() {
   }, "PressStart", #"character_room", "PressStart", #"loadout_room");
   lui_camera::function_55d56772({
     #var_dcfaf6c7: 0
-  }, "PressStart", #"hash_3262189f972fcd0e", "PressStart", #"loadout_room");
+  }, "PressStart", #"mtx_room", "PressStart", #"loadout_room");
   lui_camera::function_55d56772({
     #var_dcfaf6c7: 0
-  }, "PressStart", #"hash_56527b57d58c2c6a", "PressStart", #"loadout_room");
+  }, "PressStart", #"seasonal_event", "PressStart", #"loadout_room");
 }
 
 function function_3552e8e2(str_asset, str_type = "xmodel") {
@@ -1717,7 +1717,7 @@ function function_175db490(localclientnum, var_d0b01271, waitresult, params) {
 
     if(waitresult.event_name === "loadRandomCharacter") {
       [[var_d0b01271]] - > function_d72d0c2d(1);
-      params.var_90d2372c = 1;
+      params.israndomcharacter = 1;
     } else {
       [[var_d0b01271]] - > function_d72d0c2d(0);
     }
@@ -1810,7 +1810,7 @@ function function_286efebf(localclientnum, var_d0b01271, params) {
   }
 
   if([[var_d0b01271]] - > function_6b9e9618()) {
-    params.var_90d2372c = 1;
+    params.israndomcharacter = 1;
   }
 
   var_b1e821c5 = {
@@ -1835,7 +1835,7 @@ function function_5eb72c78(localclientnum, menu_data, var_80c09ee8) {
 function function_763f40c4(localclientnum, menu_name, state) {
   level endon(menu_name + "_closed");
 
-  if(menu_name === #"operatormissionsoverview" || menu_name === #"characterselection_operatorpreview" || state === #"hash_be671ade60002b") {
+  if(menu_name === #"operatormissionsoverview" || menu_name === #"characterselection_operatorpreview" || state === #"mtx_preview") {
     str_scene = #"scene_frontend_t9_operator_inspect";
     var_a68ab9c2 = "inspect_idle";
     toggle_postfx(localclientnum, 0, #"pstfx_frontend");
@@ -1845,7 +1845,7 @@ function function_763f40c4(localclientnum, menu_name, state) {
     toggle_postfx(localclientnum, 1, #"pstfx_frontend");
   }
 
-  if(!isDefined(state) || state == #"hash_be671ade60002b") {
+  if(!isDefined(state) || state == #"mtx_preview") {
     params = {
       #scene: str_scene, #var_74741b75: undefined, #var_a68ab9c2: var_a68ab9c2, #var_a34c858c: 1, #activeweapon: function_8567daf2(localclientnum, undefined, [[level.var_1c43dd3e]] - > function_25725c05()), #var_b8f20727: function_1fa47915(localclientnum, undefined, [[level.var_1c43dd3e]] - > function_25725c05()), #var_452aa9c0: function_41f5d26d(localclientnum, undefined, [[level.var_1c43dd3e]] - > function_25725c05()), #var_dcfaf6c7: 0
     };
@@ -1882,7 +1882,7 @@ function function_4b2dd0a6(mode, index) {
   return var_dde940e7;
 }
 
-function function_84ba276(localclientnum, character_index, var_90d2372c, var_7114bc8c = 0) {
+function function_84ba276(localclientnum, character_index, israndomcharacter, var_7114bc8c = 0) {
   self notify("416521263ed75f4c");
   self endon("416521263ed75f4c");
   level endon(#"hash_cf870c6cd8a0798");
@@ -1895,8 +1895,8 @@ function function_84ba276(localclientnum, character_index, var_90d2372c, var_711
   level flag::clear("waiting_for_character_change");
   var_dd102759 = character_customization::function_7474681d(localclientnum, 1, character_index);
 
-  if(isDefined(var_dd102759) || is_true(var_90d2372c)) {
-    level thread function_90cad834(localclientnum, 0, var_dd102759, undefined, var_90d2372c);
+  if(isDefined(var_dd102759) || is_true(israndomcharacter)) {
+    level thread function_90cad834(localclientnum, 0, var_dd102759, undefined, israndomcharacter);
   }
 }
 
@@ -1913,16 +1913,16 @@ function function_c5aa56cd(localclientnum, var_b9c520c2 = 0) {
     var_bec52aca = level waittill(#"hash_cf870c6cd8a0798");
     character_index = var_bec52aca.character_index;
 
-    if(isDefined(var_bec52aca.var_90d2372c) && !var_bec52aca.var_90d2372c && [[level.var_1c43dd3e]] - > function_6b9e9618()) {
+    if(isDefined(var_bec52aca.israndomcharacter) && !var_bec52aca.israndomcharacter && [[level.var_1c43dd3e]] - > function_6b9e9618()) {
       [[level.var_1c43dd3e]] - > function_d72d0c2d(0);
       b_force_update = 1;
     }
 
     if(isDefined(character_index)) {
-      if(isDefined(level.var_1c43dd3e) && ([[level.var_1c43dd3e]] - > get_character_index() != character_index || var_bec52aca.var_90d2372c || is_true(b_force_update))) {
-        if(var_bec52aca.var_90d2372c && ![[level.var_1c43dd3e]] - > function_6b9e9618()) {
+      if(isDefined(level.var_1c43dd3e) && ([[level.var_1c43dd3e]] - > get_character_index() != character_index || var_bec52aca.israndomcharacter || is_true(b_force_update))) {
+        if(var_bec52aca.israndomcharacter && ![[level.var_1c43dd3e]] - > function_6b9e9618()) {
           [[level.var_1c43dd3e]] - > function_d72d0c2d(1);
-        } else if(!var_bec52aca.var_90d2372c && [[level.var_1c43dd3e]] - > function_6b9e9618()) {
+        } else if(!var_bec52aca.israndomcharacter && [[level.var_1c43dd3e]] - > function_6b9e9618()) {
           [[level.var_1c43dd3e]] - > function_d72d0c2d(0);
         } else if(level flag::get("selected_operator")) {
           level flag::clear("selected_operator");
@@ -1930,7 +1930,7 @@ function function_c5aa56cd(localclientnum, var_b9c520c2 = 0) {
         }
 
         level.var_45cf7171 = character_index;
-        level thread function_84ba276(localclientnum, level.var_45cf7171, var_bec52aca.var_90d2372c, var_7114bc8c);
+        level thread function_84ba276(localclientnum, level.var_45cf7171, var_bec52aca.israndomcharacter, var_7114bc8c);
         var_7114bc8c = undefined;
       } else {
         level.var_45cf7171 = undefined;
@@ -2132,10 +2132,10 @@ function function_45827126() {
   while(true) {
     waitresult = level waittill(#"positiondraft_characterselected");
 
-    if(waitresult.var_90d2372c && ![[level.var_1c43dd3e]] - > function_1d4afc32()) {
+    if(waitresult.israndomcharacter && ![[level.var_1c43dd3e]] - > function_1d4afc32()) {
       [[level.var_1c43dd3e]] - > function_4a209fe9(1);
       var_5405cbdb = 1;
-    } else if(!waitresult.var_90d2372c && [[level.var_1c43dd3e]] - > function_1d4afc32()) {
+    } else if(!waitresult.israndomcharacter && [[level.var_1c43dd3e]] - > function_1d4afc32()) {
       [[level.var_1c43dd3e]] - > function_4a209fe9(0);
       var_5405cbdb = 1;
     }
@@ -2144,18 +2144,18 @@ function function_45827126() {
       var_5405cbdb = 0;
       level.var_f7aea3ff = waitresult.characterindex;
 
-      if(!waitresult.var_90d2372c) {
+      if(!waitresult.israndomcharacter) {
         battlechatter::function_ad01601e(waitresult.localclientnum, waitresult.characterindex);
       }
 
       level thread flag::set_for_time(1, "selected_operator");
       level notify(#"hash_cf870c6cd8a0798");
 
-      if(!waitresult.var_90d2372c) {
+      if(!waitresult.israndomcharacter) {
         var_4f8e8422 = character_customization::function_7474681d(waitresult.localclientnum, 1, waitresult.characterindex);
       }
 
-      level thread function_90cad834(waitresult.localclientnum, 0, var_4f8e8422, 1, waitresult.var_90d2372c);
+      level thread function_90cad834(waitresult.localclientnum, 0, var_4f8e8422, 1, waitresult.israndomcharacter);
     }
   }
 }
@@ -2247,7 +2247,7 @@ function function_f00ff0c7(localclientnum) {
                 continue;
               }
 
-              if(i == 0 && (lui_camera::is_current_menu(localclientnum, "PressStart", #"loadout_room") || lui_camera::is_current_menu(localclientnum, "PressStart", #"armory") || lui_camera::is_current_menu(localclientnum, "PressStart", #"hash_3262189f972fcd0e") || lui_camera::is_current_menu(localclientnum, "OperatorMissionsOverview"))) {
+              if(i == 0 && (lui_camera::is_current_menu(localclientnum, "PressStart", #"loadout_room") || lui_camera::is_current_menu(localclientnum, "PressStart", #"armory") || lui_camera::is_current_menu(localclientnum, "PressStart", #"mtx_room") || lui_camera::is_current_menu(localclientnum, "OperatorMissionsOverview"))) {
                 continue;
               }
 
@@ -2331,17 +2331,17 @@ function function_4fd0d58e() {
 function function_b1b8f767(localclientnum, play) {
   if(play) {
     function_b0442428(level.var_6f1da91a, 0);
-    var_bf321a0c = !isDefined(level.lastlobbystate) || level.lastlobbystate == "room2" || level.lastlobbystate == "mode_select";
-    var_f647c5b2 = var_bf321a0c ? "intro" : undefined;
+    b_play_intro = !isDefined(level.lastlobbystate) || level.lastlobbystate == "room2" || level.lastlobbystate == "mode_select";
+    var_f647c5b2 = b_play_intro ? "intro" : undefined;
     function_aba0885b(localclientnum);
     level notify(#"hash_46855140938f532c");
 
-    if(!var_bf321a0c) {
+    if(!b_play_intro) {
       function_ade16f90(localclientnum);
     }
 
     function_645ebdaf();
-    function_c47e078a(var_bf321a0c, 0, undefined, localclientnum);
+    function_c47e078a(b_play_intro, 0, undefined, localclientnum);
     var_9032876b = function_7104551f(localclientnum);
 
     if(!(getdvarint(#"hash_7f0099222a51b5f6", 7) == 3) && !(getdvarint(#"hash_7f0099222a51b5f6", 7) == 4) && !(getdvarint(#"hash_7f0099222a51b5f6", 7) == 5) && !(getdvarint(#"hash_7f0099222a51b5f6", 7) == 6) && !(getdvarint(#"hash_7f0099222a51b5f6", 7) == 7) && var_9032876b == 1) {
@@ -2412,7 +2412,7 @@ function function_c336d245(localclientnum) {
   }
 }
 
-function function_c47e078a(var_bf321a0c, var_302876c9 = 1, character, localclientnum, xuid) {
+function function_c47e078a(b_play_intro, var_302876c9 = 1, character, localclientnum, xuid) {
   level notify(#"hash_250179ae4bc30aef" + character);
   level endon(#"hash_250179ae4bc30aef" + character, #"hash_9a862f4c6d59905");
   var_dd5c339d = 1;
@@ -2769,7 +2769,7 @@ function lobby_main(localclientnum, menu_name, state) {
     level childthread function_c5aa56cd(localclientnum);
   } else if(state == #"inspect_specialist" && level.lastlobbystate !== #"inspect_specialist") {
     waitframe(1);
-    var_aa16ae79 = getuimodel(function_1df4c3b0(localclientnum, #"hash_3e045efc97005502"), "ChosenSpecialistID");
+    var_aa16ae79 = getuimodel(function_1df4c3b0(localclientnum, #"specialist_headquarters"), "ChosenSpecialistID");
 
     for(character_index = getuimodelvalue(var_aa16ae79); !isDefined(character_index) || character_index == 0; character_index = getuimodelvalue(var_aa16ae79)) {
       wait 0.1;
@@ -3438,8 +3438,8 @@ function function_49efdec6(localclientnum, menu_name, str_state) {
       break;
     case #"cp_story":
     case #"cp_evidence":
-    case #"hash_3262189f972fcd0e":
-    case #"hash_56527b57d58c2c6a":
+    case #"mtx_room":
+    case #"seasonal_event":
       blendsubmix("amb_frontend_armory", 0.25, 1);
       blendsubmix("amb_frontend_lobby", 0.25, 1);
       blendsubmix("amb_frontend_mtx", 0.25, 0);
@@ -3548,7 +3548,7 @@ function function_74e1ca20(str_notify) {
   }
 }
 
-function function_90cad834(localclientnum, var_3449052c = 0, var_7f395102, var_e6db60fc = 0, var_90d2372c = 0) {
+function function_90cad834(localclientnum, var_3449052c = 0, var_7f395102, var_e6db60fc = 0, israndomcharacter = 0) {
   level notify(#"hash_53d7a69385304e8");
   level notify(#"end_character_rotating" + localclientnum);
   level endoncallback(&function_74e1ca20, #"hash_53d7a69385304e8", #"hash_248ca22abc6b78ed", #"disconnect");
@@ -3578,7 +3578,7 @@ function function_90cad834(localclientnum, var_3449052c = 0, var_7f395102, var_e
 
     level.var_debe8147 = var_7f395102;
     params = {
-      #var_a34c858c: 1, #scene: var_16be1107, #var_74741b75: "select_outro", #var_99a89f83: 1, #var_f5332569: var_b8f75d74, #activeweapon: weapon, #var_b8f20727: var_5b38793b, #var_452aa9c0: var_f7332085
+      #var_a34c858c: 1, #scene: var_16be1107, #var_74741b75: "select_outro", #forceanimation: 1, #var_f5332569: var_b8f75d74, #activeweapon: weapon, #var_b8f20727: var_5b38793b, #var_452aa9c0: var_f7332085
     };
     [[level.var_1c43dd3e]] - > update(params);
     var_c74251a4 = scene::function_8582657c(var_16be1107, "select_outro");
@@ -3617,7 +3617,7 @@ function function_90cad834(localclientnum, var_3449052c = 0, var_7f395102, var_e
   }
 
   params = {
-    #var_a34c858c: 1, #var_c76f3e47: 1, #var_401d9a1: 1, #var_f5332569: var_b8f75d74, #var_b1e821c5: var_b1e821c5, #scene: var_16be1107, #var_74741b75: var_f647c5b2, #var_a68ab9c2: "select_idle", #var_99a89f83: 1, #activeweapon: weapon, #var_b8f20727: var_5b38793b, #var_452aa9c0: var_f7332085, #var_90d2372c: var_90d2372c
+    #var_a34c858c: 1, #var_c76f3e47: 1, #var_401d9a1: 1, #var_f5332569: var_b8f75d74, #var_b1e821c5: var_b1e821c5, #scene: var_16be1107, #var_74741b75: var_f647c5b2, #var_a68ab9c2: "select_idle", #forceanimation: 1, #activeweapon: weapon, #var_b8f20727: var_5b38793b, #var_452aa9c0: var_f7332085, #israndomcharacter: israndomcharacter
   };
   [[level.var_1c43dd3e]] - > update(params);
   level flag::clear("waiting_for_character_change");

@@ -543,7 +543,7 @@ function function_d6ad49c2() {
   }
 
   self clientfield::set("orb_soul_capture_fx", 1);
-  level notify(#"hash_221bff60f501cbaf");
+  level notify(#"onslaught_ai_killed");
 }
 
 function function_a9114898(origin, angles) {
@@ -563,7 +563,7 @@ function function_dc8f034(snowman) {
 
     if(self.health <= 0 && !is_true(self.var_9d1762d6)) {
       self.mound function_a9114898(self.origin, self.angles);
-      self function_83cb84d3(#"hash_24af9f98f7899474", 1, 0);
+      self function_83cb84d3(#"ltm_1", 1, 0);
       self setModel("tag_origin");
       self.zone.var_e600b8df--;
 
@@ -598,13 +598,13 @@ function function_3a268da9(params) {
     if(waitresult.itemname === "item_zm_ltm_holiday_gift_01" || waitresult.itemname === "item_zm_ltm_holiday_gift_02" || waitresult.itemname === "item_zm_ltm_holiday_gift_03") {
       switch (waitresult.itemname) {
         case #"item_zm_ltm_holiday_gift_01":
-          waitresult.item function_83cb84d3(#"hash_3adefdb432d5b064", 0, 1, waitresult.item.var_7b02ac6a);
+          waitresult.item function_83cb84d3(#"ltm_drop", 0, 1, waitresult.item.var_7b02ac6a);
           break;
         case #"item_zm_ltm_holiday_gift_02":
-          waitresult.item function_83cb84d3(#"hash_3adefdb432d5b064", 0, 1, waitresult.item.var_7b02ac6a);
+          waitresult.item function_83cb84d3(#"ltm_drop", 0, 1, waitresult.item.var_7b02ac6a);
           break;
         case #"item_zm_ltm_holiday_gift_03":
-          waitresult.item function_83cb84d3(#"hash_3adefdb432d5b064", 0, 1, waitresult.item.var_7b02ac6a);
+          waitresult.item function_83cb84d3(#"ltm_drop", 0, 1, waitresult.item.var_7b02ac6a);
           break;
       }
     }
@@ -622,12 +622,12 @@ function function_83cb84d3(var_20287981, var_3798631c, var_b9012667, var_63942b6
 
   if(var_3798631c === 1 && is_true(level.var_72182681) && !is_true(var_6ff6be61)) {
     level.var_72182681 = 0;
-    var_9b2da190 = "ltm_chest_item_list";
+    reward_list = "ltm_chest_item_list";
   } else if(var_3798631c === 1 && is_true(level.var_162c45e4) && is_true(var_6ff6be61)) {
     level.var_162c45e4 = 0;
-    var_9b2da190 = "ltm_chest_item_list";
+    reward_list = "ltm_chest_item_list";
   } else if(var_3798631c === 1) {
-    var_9b2da190 = namespace_58949729::function_fd5e77fa(var_20287981);
+    reward_list = namespace_58949729::function_fd5e77fa(var_20287981);
   } else if(var_b9012667 === 1) {
     var_59364773 = 0;
 
@@ -635,15 +635,15 @@ function function_83cb84d3(var_20287981, var_3798631c, var_b9012667, var_63942b6
       var_59364773 = 1;
     }
 
-    var_9b2da190 = namespace_58949729::function_257d7203(var_20287981, var_59364773);
+    reward_list = namespace_58949729::function_257d7203(var_20287981, var_59364773);
   } else {
-    var_9b2da190 = namespace_58949729::function_257d7203(var_20287981);
+    reward_list = namespace_58949729::function_257d7203(var_20287981);
   }
 
   if(var_b9012667 === 1) {
-    level thread namespace_58949729::function_f82f361c(var_7580ce3e, var_9b2da190, 0, 1);
+    level thread namespace_58949729::function_f82f361c(var_7580ce3e, reward_list, 0, 1);
   } else {
-    level thread namespace_58949729::function_f82f361c(var_7580ce3e, var_9b2da190, 2, 1);
+    level thread namespace_58949729::function_f82f361c(var_7580ce3e, reward_list, 2, 1);
   }
 
   var_7580ce3e struct::delete();
@@ -697,6 +697,6 @@ function on_ai_killed(params) {
       }
     }
 
-    self function_83cb84d3(#"hash_24af9f98f7899474", 1, 0, undefined, 1);
+    self function_83cb84d3(#"ltm_1", 1, 0, undefined, 1);
   }
 }

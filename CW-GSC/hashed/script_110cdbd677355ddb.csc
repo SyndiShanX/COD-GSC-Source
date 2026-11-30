@@ -8,10 +8,10 @@
 #using scripts\core_common\serverfield_shared;
 #using scripts\core_common\system_shared;
 
-#namespace namespace_2b049a09;
+#namespace operation_chaos;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_635ff968b6476f85", &preload, undefined, undefined, undefined);
+  system::register(#"operation_chaos", &preload, undefined, undefined, undefined);
 }
 
 function private preload() {

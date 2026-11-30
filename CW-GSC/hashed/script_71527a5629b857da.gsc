@@ -15,7 +15,7 @@
 
 function function_4e82b483() {
   while(true) {
-    level waittill(#"hash_5e64e62033b849ba");
+    level waittill(#"spawner_added_sb_q");
 
     while(level.smart_bundle.spawnq_next < level.smart_bundle.spawnq.size) {
       waittillframeend();
@@ -55,7 +55,7 @@ function function_4e82b483() {
 
     level.smart_bundle.spawnq = [];
     level.smart_bundle.spawnq_next = 0;
-    level notify(#"hash_383aa92c3a20edcd");
+    level notify(#"resume_sb_ai_queue");
   }
 }
 
@@ -74,12 +74,12 @@ function function_cf2b1b9b(vehicle) {
 
 function function_8760a4bd(spawner) {
   if(level.smart_bundle.spawnq.size > 64) {
-    level waittill(#"hash_383aa92c3a20edcd");
+    level waittill(#"resume_sb_ai_queue");
     waitframe(2);
   }
 
   level.smart_bundle.spawnq[level.smart_bundle.spawnq.size] = spawner;
-  level notify(#"hash_5e64e62033b849ba");
+  level notify(#"spawner_added_sb_q");
 }
 
 function function_bc78de5d() {
@@ -172,7 +172,7 @@ function function_c0ea60b9(spawner, ai) {
   }
 
   self.dynamic_ents[self.dynamic_ents.size] = ai;
-  self notify(#"hash_544b598ad6fe9445");
+  self notify(#"bundle_ai_spawned");
   ai.var_9785b19e = self;
   ai.spawner = spawner;
   spawner.var_de1cdf28 = ai;

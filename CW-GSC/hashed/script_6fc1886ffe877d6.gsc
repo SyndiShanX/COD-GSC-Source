@@ -47,19 +47,19 @@
 #namespace namespace_4db53432;
 
 function event_handler[level_init] main(eventstruct) {
-  clientfield::register("allplayers", "" + #"hash_63af42145e260fb5", 1, 2, "int");
-  clientfield::register("allplayers", "" + #"hash_5323a6afe3b7e366", 1, 1, "counter");
+  clientfield::register("allplayers", "" + #"control_flashlight", 1, 2, "int");
+  clientfield::register("allplayers", "" + #"turnoff_flashlight", 1, 1, "counter");
   clientfield::register("allplayers", "" + #"turnoff_scrambler", 1, 1, "counter");
-  clientfield::register("toplayer", "" + #"hash_bd79b6ca5ca6bc0", 1, 2, "int");
+  clientfield::register("toplayer", "" + #"aether_perimeter", 1, 2, "int");
   clientfield::register("toplayer", "" + #"dark_aether", 1, 1, "int");
   clientfield::register("toplayer", "" + #"teleport_blur", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_37895eb34ae6a3b0", 1, 1, "counter");
-  clientfield::register("scriptmover", "" + #"hash_2a3141c1214d6eaa", 1, 1, "counter");
+  clientfield::register("scriptmover", "" + #"aether_react", 1, 1, "counter");
+  clientfield::register("scriptmover", "" + #"aether_pulse", 1, 1, "counter");
   clientfield::register("scriptmover", "" + #"aether_beam", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_bd6060c10031f98", 1, 1, "int");
+  clientfield::register("scriptmover", "" + #"aether_aoe", 1, 1, "int");
   clientfield::register("scriptmover", "" + #"barrier_fx", 1, 1, "int");
   clientfield::register("scriptmover", "" + #"jellyfish_trail", 1, 1, "counter");
-  clientfield::register("world", "" + #"hash_77ba2c603a746873", 1, 1, "int");
+  clientfield::register("world", "" + #"holdout_fog", 1, 1, "int");
   var_a409140d = #"hash_ccc16cf6360464b";
   objective_manager::register_script(#"holdout", &function_50a0c288, &function_a0779bca, #"holdout", #"hash_12475c4fdd2e51cb", #"hash_183fac0f1cab9dc6", 10, var_a409140d);
   callback::on_spawned(&on_player_spawned);
@@ -73,7 +73,7 @@ function function_50a0c288(instance) {
   instance.var_d0682dc2 = instance.contentgroups[#"teleport_return"];
   instance.mdl_reward = instance.contentgroups[#"reward_drop"][0];
   instance.var_7b2422b6 = instance.contentgroups[#"start_collision"][0];
-  instance.var_1c417c7e = instance.contentgroups[#"hash_51bc33e4360f4d65"][0];
+  instance.var_1c417c7e = instance.contentgroups[#"aether_mass"][0];
   instance.var_fc1420f = instance.contentgroups[#"charge"];
   instance.var_48e204a7 = instance.contentgroups[#"jellyfish_small"];
   instance.var_53409bd8 = instance.contentgroups[#"monkey"];
@@ -85,7 +85,7 @@ function function_50a0c288(instance) {
 
   if(isDefined(instance.contentgroups[#"hash_6873efb1dfa0ebea"])) {
     instance.s_ammo = instance.contentgroups[#"hash_6873efb1dfa0ebea"][0];
-    namespace_c09ae6c3::function_9ed7339b(instance);
+    zm_ammo_cache::function_9ed7339b(instance);
   }
 
   if(isDefined(instance.contentgroups[#"door_blocker"])) {
@@ -148,7 +148,7 @@ function on_player_spawned() {
   if(level.contentmanager.activeobjective.content_script_name === "holdout") {
     self.b_ignore_fow_damage = 1;
     self.var_1a4a768c = 1;
-    self clientfield::set("" + #"hash_63af42145e260fb5", 1);
+    self clientfield::set("" + #"control_flashlight", 1);
     self clientfield::set_to_player("" + #"dark_aether", 1);
 
     if(level.contentmanager.activeobjective.targetname === "objective_dune_holdout") {
@@ -244,11 +244,11 @@ function aether_beam() {
   self endon(#"objective_ended");
   level flag::wait_till_all(array(#"hash_10679ff0bf4d6c8d", #"intro_scene_done"));
   self.mdl_beam clientfield::set("" + #"aether_beam", 1);
-  self.var_cf24b789 clientfield::set("" + #"hash_bd6060c10031f98", 1);
+  self.var_cf24b789 clientfield::set("" + #"aether_aoe", 1);
   self waittill(#"holdout_go");
   wait 2;
   self.mdl_beam clientfield::set("" + #"aether_beam", 0);
-  self.var_cf24b789 clientfield::set("" + #"hash_bd6060c10031f98", 0);
+  self.var_cf24b789 clientfield::set("" + #"aether_aoe", 0);
   wait 1;
   self.var_cf24b789 delete();
 }
@@ -333,7 +333,7 @@ function function_251c4fac(instance) {
   instance endon(#"objective_ended");
   self.is_staircase_up = &vehicle_emp;
   self thread player_vehicle::is_staircase_up();
-  instance flag::wait_till(#"hash_493cee968e218cc2");
+  instance flag::wait_till(#"holdout_arrived");
   self thread function_10925841();
 }
 
@@ -370,7 +370,7 @@ function function_a55eccfe() {
     }
 
     wait n_delay;
-    self.var_cf24b789 clientfield::increment("" + #"hash_2a3141c1214d6eaa");
+    self.var_cf24b789 clientfield::increment("" + #"aether_pulse");
   }
 }
 
@@ -378,14 +378,14 @@ function function_55904a22(instance, var_617b7cef) {
   self endon(#"death");
 
   if(isDefined(self) && var_617b7cef) {
-    self clientfield::set_to_player("" + #"hash_bd79b6ca5ca6bc0", 1);
+    self clientfield::set_to_player("" + #"aether_perimeter", 1);
     self thread function_8deb12b0(instance);
     return;
   }
 
   if(isDefined(self)) {
     self notify(#"outside");
-    self clientfield::set_to_player("" + #"hash_bd79b6ca5ca6bc0", 0);
+    self clientfield::set_to_player("" + #"aether_perimeter", 0);
     wait 0.8;
     self setmovespeedscale(1);
   }
@@ -484,13 +484,13 @@ function function_49115855() {
 function function_7683d028() {
   self endon(#"objective_ended");
   self waittill(#"bomb");
-  self flag::wait_till(#"hash_22d7493735317dd2");
+  self flag::wait_till(#"dark_aether_go");
   self.var_cf24b789 namespace_7589cf5c::function_ac709d66(self, #"hash_bc13063e9aa86fa");
   wait 4;
   level thread namespace_7589cf5c::play_vo("objectiveHoldoutStart");
   self flag::wait_till(#"teleport_start");
   wait 5.5;
-  self flag::wait_till(#"hash_493cee968e218cc2");
+  self flag::wait_till(#"holdout_arrived");
   wait 0.5;
   level namespace_7589cf5c::play_vo("objectiveHoldoutArrival");
   wait 0.5;
@@ -556,13 +556,13 @@ function function_e3b76ce0() {
 }
 
 function function_521d95ab() {
-  var_44d9d6da = content_manager::function_31e8da78(self.location.destination, "explore_chests_large");
-  var_635b6832 = content_manager::function_31e8da78(self.location.destination, "explore_chests");
-  var_145e2d3c = content_manager::function_31e8da78(self.location.destination, "explore_chests_small");
-  var_5854a1b2 = content_manager::function_31e8da78(self.location.destination, "harvest_essence");
-  var_f3c03df4 = content_manager::function_31e8da78(self.location.destination, "harvest_essence_small");
-  var_3357c159 = content_manager::function_31e8da78(self.location.destination, "harvest_scrap");
-  s_loot = content_manager::function_31e8da78(self.location.destination, "loot_pods");
+  var_44d9d6da = content_manager::get_content_instance(self.location.destination, "explore_chests_large");
+  var_635b6832 = content_manager::get_content_instance(self.location.destination, "explore_chests");
+  var_145e2d3c = content_manager::get_content_instance(self.location.destination, "explore_chests_small");
+  var_5854a1b2 = content_manager::get_content_instance(self.location.destination, "harvest_essence");
+  var_f3c03df4 = content_manager::get_content_instance(self.location.destination, "harvest_essence_small");
+  var_3357c159 = content_manager::get_content_instance(self.location.destination, "harvest_scrap");
+  s_loot = content_manager::get_content_instance(self.location.destination, "loot_pods");
   self thread function_b8df700f(s_loot);
   var_6fd87ba6 = getEntArray("chalk_model", "targetname");
   var_ba9ff008 = getEntArray("trigger_wallbuy", "targetname");
@@ -865,7 +865,7 @@ function function_e02a26f6() {
 
 function function_90725ab1() {
   self.starttrigger triggerenable(0);
-  self.var_5c6a2bf5 = content_manager::function_cfa4f1a0(self.var_fc1420f, #"p9_fxanim_zm_ndu_essence_bomb_body_mod", 0);
+  self.var_5c6a2bf5 = content_manager::spawn_script_models(self.var_fc1420f, #"p9_fxanim_zm_ndu_essence_bomb_body_mod", 0);
 
   foreach(mdl_charge in self.var_5c6a2bf5) {
     mdl_charge ghost();
@@ -897,7 +897,7 @@ function function_90725ab1() {
   }
 
   wait 1;
-  self.var_cf24b789 clientfield::increment("" + #"hash_37895eb34ae6a3b0");
+  self.var_cf24b789 clientfield::increment("" + #"aether_react");
   waitframe(1);
   self.var_cf24b789 thread function_a9232706(self);
   self thread function_8118e3a5();
@@ -915,7 +915,7 @@ function function_90725ab1() {
   wait 2;
 
   foreach(player in getPlayers()) {
-    player clientfield::set_to_player("" + #"hash_bd79b6ca5ca6bc0", 2);
+    player clientfield::set_to_player("" + #"aether_perimeter", 2);
   }
 
   wait 0.1;
@@ -961,7 +961,7 @@ function function_a9232706(instance) {
     player playerknockback(0);
   }
 
-  instance flag::set(#"hash_22d7493735317dd2");
+  instance flag::set(#"dark_aether_go");
 }
 
 function player_gesture(mdl_crystal) {
@@ -1094,7 +1094,7 @@ function function_2d1c1fb2() {
   self thread spawn_zombies();
   self thread namespace_7589cf5c::function_f10301b0();
   level waittill(#"survival_holdout_dest");
-  self flag::set(#"hash_493cee968e218cc2");
+  self flag::set(#"holdout_arrived");
   self thread function_561fd5f5();
   self thread function_9a090a4f();
   self thread function_5f3c406e();
@@ -1200,7 +1200,7 @@ function function_cd1515dc() {
       doors = function_c3d68575(barrier.origin, (20, 20, 20));
 
       foreach(door in doors) {
-        if(door.script_noteworthy === #"hash_4d1fb8524fdfd254") {
+        if(door.script_noteworthy === #"interactable_door") {
           a_doors[a_doors.size] = door;
           setdynentenabled(door, 0);
         }
@@ -1413,7 +1413,7 @@ function teleport_players() {
 
   for(i = 0; i < a_players.size; i++) {
     if(isDefined(a_players[i])) {
-      a_players[i] clientfield::set("" + #"hash_63af42145e260fb5", 0);
+      a_players[i] clientfield::set("" + #"control_flashlight", 0);
       a_players[i] thread player_teleport(self.var_d0682dc2[i], 0);
       a_players[i].var_1a4a768c = undefined;
 
@@ -1438,7 +1438,7 @@ function function_d90d4663() {
 }
 
 function function_3a659f7c() {
-  level clientfield::set("" + #"hash_77ba2c603a746873", 1);
+  level clientfield::set("" + #"holdout_fog", 1);
   exploder::exploder("lgtexp_dark_aether");
 
   if(self.targetname === "objective_golova_holdout") {
@@ -1478,7 +1478,7 @@ function function_3a659f7c() {
 }
 
 function function_d5b79335() {
-  level clientfield::set("" + #"hash_77ba2c603a746873", 0);
+  level clientfield::set("" + #"holdout_fog", 0);
   exploder::exploder_stop("lgtexp_dark_aether");
 
   if(self.targetname === "objective_golova_holdout") {
@@ -1524,7 +1524,7 @@ function function_99bb3ac() {
   }
 
   waitframe(1);
-  self clientfield::increment("" + #"hash_5323a6afe3b7e366");
+  self clientfield::increment("" + #"turnoff_flashlight");
 }
 
 function player_teleport(s_pos, b_state) {
@@ -1562,7 +1562,7 @@ function player_teleport(s_pos, b_state) {
   if(b_state) {
     self.b_ignore_fow_damage = 1;
     wait 2;
-    self clientfield::set("" + #"hash_63af42145e260fb5", b_state);
+    self clientfield::set("" + #"control_flashlight", b_state);
     return;
   }
 
@@ -1692,7 +1692,7 @@ function function_ed93e125(model) {
 }
 
 function function_26a50e5e() {
-  self.var_603d86e5 = content_manager::function_cfa4f1a0(self.var_2fc49a65, #"hash_2e91c0a44dae13d4", 1);
+  self.var_603d86e5 = content_manager::spawn_script_models(self.var_2fc49a65, #"hash_2e91c0a44dae13d4", 1);
 
   foreach(var_936c52b5 in self.var_603d86e5) {
     if(isDefined(self.var_2fc49a65[0].modelscale)) {
@@ -2012,7 +2012,7 @@ function private function_6b130ce9() {
 
   if(!self flag::get(#"hash_77a09d6234b7284f")) {
     self.var_6ca50f69 = 0;
-    self namespace_e292b080::zombieupdategoal(spot);
+    self sr_behavior::zombieupdategoal(spot);
     return true;
   }
 
@@ -2020,7 +2020,7 @@ function private function_6b130ce9() {
 
   if(isDefined(enemy) && !self cansee(enemy)) {
     if(isDefined(enemy.last_valid_position)) {
-      self namespace_e292b080::zombieupdategoal(enemy.last_valid_position);
+      self sr_behavior::zombieupdategoal(enemy.last_valid_position);
       return true;
     }
   }
@@ -2111,7 +2111,7 @@ function function_f04763d9() {
   wait 2;
 
   foreach(player in getPlayers()) {
-    player clientfield::increment("" + #"hash_5323a6afe3b7e366");
+    player clientfield::increment("" + #"turnoff_flashlight");
     player clientfield::increment("" + #"turnoff_scrambler");
   }
 }
@@ -2127,7 +2127,7 @@ function function_5f3c406e() {
     return;
   }
 
-  var_f2afb269 = content_manager::function_cfa4f1a0(self.var_48e204a7, #"p9_fxanim_zm_silver_jellyfish_small_01_mod", 0);
+  var_f2afb269 = content_manager::spawn_script_models(self.var_48e204a7, #"p9_fxanim_zm_silver_jellyfish_small_01_mod", 0);
   var_ca7b2d46 = getvehiclenodearray("jellyfish_start", "targetname");
 
   foreach(var_1cde429c in var_f2afb269) {

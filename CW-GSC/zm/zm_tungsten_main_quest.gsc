@@ -80,7 +80,7 @@ function init() {
   clientfield::register("actor", "" + #"abom_swallow", 1, 1, "counter");
   clientfield::register("actor", "" + #"zombie_marker", 1, 1, "counter");
   clientfield::register("actor", "" + #"electric_arc", 1, 1, "int");
-  clientfield::register("actor", "" + #"hash_6f2c45f149dc1e5d", 1, 1, "counter");
+  clientfield::register("actor", "" + #"crystal_swallow", 1, 1, "counter");
   clientfield::register("missile", "" + #"crystal_grenade", 1, 1, "int");
   clientfield::register("toplayer", "fogofwareffects", 1, 1, "int");
   clientfield::register("toplayer", "" + #"hash_1509a2aa5d40a44c", 1, 1, "int");
@@ -88,9 +88,9 @@ function init() {
   clientfield::register("scriptmover", "" + #"player_barrier", 1, 1, "int");
   clientfield::register("scriptmover", "" + #"energy_sphere", 1, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_54a76d632c7c51", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_4b03e692ae3dfa64", 1, 1, "counter");
+  clientfield::register("scriptmover", "" + #"device_assemble", 1, 1, "counter");
   clientfield::register("scriptmover", "" + #"device_shield", 1, 2, "int");
-  clientfield::register("scriptmover", "" + #"hash_2ad0f9c6cbc5eed", 1, 1, "counter");
+  clientfield::register("scriptmover", "" + #"device_refuel", 1, 1, "counter");
   clientfield::register("scriptmover", "" + #"device_rotate", 1, 1, "int");
   clientfield::register("scriptmover", "" + #"device_fuel", 1, 1, "counter");
   clientfield::register("scriptmover", "" + #"crystal_shockwave", 1, 1, "int");
@@ -113,7 +113,7 @@ function init() {
   function_e983f15a();
   level.var_3034d7b8 = &function_d5d67561;
   zm_utility::function_da0eb3e4(#"item_zmquest_tungsten_mq_quest_part_catalyzed", &function_90996ced);
-  zm_tungsten::function_994637d8(#"hash_4dd90ae5d15fe15c");
+  zm_tungsten::function_994637d8(#"mid_igc_start");
   zm_tungsten::function_994637d8(#"gp_started");
   scene::add_scene_func(#"cin_t9_zm_amerika_mid", &function_a45c2bfd, "play");
   scene::add_scene_func(#"cin_t9_zm_amerika_mid", &function_b15240c9, "done");
@@ -135,7 +135,7 @@ function init() {
 function function_e983f15a() {
   level zm_sq::register(#"tungsten_main_quest", #"hash_2cec5bd1113224f4", #"hash_342e10211feb6e85", &function_5a2421aa, &function_8a15118a);
   level zm_sq::register(#"tungsten_main_quest", #"collect_parts", #"hash_342e0d211feb696c", &function_8b524e54, &function_601878a7);
-  level zm_sq::register(#"tungsten_main_quest", #"hash_434b5ee7bea53369", #"hash_342e0e211feb6b1f", &function_b4e3ff4a, &function_28be9289);
+  level zm_sq::register(#"tungsten_main_quest", #"destroy_crystals", #"hash_342e0e211feb6b1f", &function_b4e3ff4a, &function_28be9289);
   level zm_sq::register(#"tungsten_main_quest", #"hash_31740aafc81f583a", #"hash_342e0b211feb6606", &function_dd0ca999, &function_73076ac9);
   level zm_sq::register(#"tungsten_main_quest", #"escort", #"hash_342e0c211feb67b9", &escort_setup, &function_e0567b44);
   level zm_sq::register(#"tungsten_main_quest", #"end_fight", #"hash_342e09211feb62a0", &zm_tungsten_end_fight::function_79868b3b, &zm_tungsten_end_fight::function_ec198408);
@@ -356,7 +356,7 @@ function on_item_pickup(params) {
       array::thread_all(function_a1ef346b(), &zm_intel::collect_intel, #"zmintel_tungsten_requiem_artifact_4");
       break;
     case #"item_zmquest_tungsten_mq_quest_part_housing":
-      level flag::set(#"hash_52d565520308890c");
+      level flag::set(#"housing_collected");
       level zm_ui_inventory::function_7df6bb60(#"hash_4273562945cef9c9", 1);
       self thread zm_tungsten_vo::function_d137d6a0(#"hash_405d8e05784a9b7d", #"hash_2a781c57e3f9e24d", #"hash_27914478638171d1");
       array::thread_all(function_a1ef346b(), &zm_intel::collect_intel, #"zmintel_tungsten_requiem_artifact_2");
@@ -486,7 +486,7 @@ function function_79936423() {
 
     if(isPlayer(activator)) {
       level flag::set(#"hash_1a68e69eb576f35b");
-      level flag::set(#"hash_4dd90ae5d15fe15c");
+      level flag::set(#"mid_igc_start");
 
       if(activator gestures::function_8cc27b6d(#"hash_606686a1b66827ac")) {
         activator zm_tungsten::disable_player_controls();
@@ -526,7 +526,7 @@ function function_8a15118a(b_skipped, var_19e802fa) {
   level thread function_5841db33();
   level flag::set(#"hash_264e763f3fa44810");
   level flag::set(#"hash_331ca6d639f4883d");
-  level flag::clear(#"hash_4dd90ae5d15fe15c");
+  level flag::clear(#"mid_igc_start");
 }
 
 function function_5841db33() {
@@ -1035,7 +1035,7 @@ function function_f309f0fc() {
   while(true) {
     s_result = var_8fac91c0 waittill(#"trigger");
 
-    if(s_result.activator.aitype === "spawner_bo5_abom" && s_result.activator.var_2bd7ca9d === 1) {
+    if(s_result.activator.aitype === "spawner_bo5_abom" && s_result.activator.abom_bull_charge_hit === 1) {
       level.var_4414302d show();
       var_5f9f614d clientfield::increment("" + #"wall_smash");
       playrumbleonposition("sr_prototype_generator_explosion", var_8fac91c0.origin);
@@ -1196,7 +1196,7 @@ function function_dbec41cd() {
     var_532c4db3 clientfield::set("" + #"player_barrier", 1);
   }
 
-  level clientfield::set("" + #"hash_5a36f05cbdf2580", 3);
+  level clientfield::set("" + #"tungsten_audio", 3);
   var_936c52b5 setvisibletoall();
   level flag::wait_till_any(array(#"tanks_completed", #"tanks_reset"));
   exploder::stop_exploder("lgt_env_boiler");
@@ -1230,7 +1230,7 @@ function function_dbec41cd() {
     var_532c4db3 delete();
   }
 
-  level clientfield::set("" + #"hash_5a36f05cbdf2580", 4);
+  level clientfield::set("" + #"tungsten_audio", 4);
   wait 5;
   level flag::set("spawn_zombies");
 }
@@ -1665,7 +1665,7 @@ function function_420c57c4() {
 
 function function_b2048324() {
   level flag::set(#"hash_7eb10b962195f30c");
-  level clientfield::set("" + #"hash_5a36f05cbdf2580", 1);
+  level clientfield::set("" + #"tungsten_audio", 1);
   level thread function_5f60162d();
 }
 
@@ -1979,7 +1979,7 @@ function function_5429a020() {
   level.var_d47934e1 clientfield::increment("" + #"wall_explode");
   level thread function_52ad48fd();
   hidemiscmodels("backroom_hole");
-  level clientfield::set("" + #"hash_5a36f05cbdf2580", 2);
+  level clientfield::set("" + #"tungsten_audio", 2);
   level flag::set(#"hash_1d60e20334999c12");
   mdl_monitor = function_3d102402(#"item_zmquest_tungsten_mq_quest_part_monitor", s_monitor.origin, s_monitor.angles, 0);
   wait 0.1;
@@ -2035,7 +2035,7 @@ function function_52ad48fd() {
 }
 
 function function_96558bd7() {
-  level flag::wait_till_all(array(#"hash_52d565520308890c", #"hash_77e125d6f8b2733e", #"monitor_collected"));
+  level flag::wait_till_all(array(#"housing_collected", #"hash_77e125d6f8b2733e", #"monitor_collected"));
   level flag::set(#"step_2_completed");
 }
 
@@ -2233,7 +2233,7 @@ function function_43b1545e() {
           continue;
         }
 
-        if(s_spawn.script_noteworthy === #"hash_2fe3f22c14b70850") {
+        if(s_spawn.script_noteworthy === #"soa_location") {
           self.var_29db796e[self.var_29db796e.size] = s_spawn;
         }
       }
@@ -2446,7 +2446,7 @@ function function_1e31497f(s_spot) {
       }
 
       break;
-    case #"hash_2fe3f22c14b70850":
+    case #"soa_location":
       if(self.var_d5fdc9c < self.var_6fc405f2) {
         ai_zombie = zm_ai_soa::function_e803632f(1, s_spot);
         self.var_d5fdc9c++;
@@ -2750,7 +2750,7 @@ function function_d321a931(attacker) {
     attacker.var_c8f9547a = undefined;
     self.n_id = attacker.n_id;
     self.var_ab398b8b = 1;
-    self clientfield::increment("" + #"hash_6f2c45f149dc1e5d");
+    self clientfield::increment("" + #"crystal_swallow");
     self thread function_47104ac4();
     self thread animation::play("aib_t9_zm_abom_swallow_crystal_01");
 
@@ -3182,7 +3182,7 @@ function function_ada90340() {
   level flag::set(#"device_spawn");
   level.mdl_device val::set("escort", "takedamage", 0);
   level.mdl_device pingable();
-  level.mdl_device clientfield::increment("" + #"hash_4b03e692ae3dfa64");
+  level.mdl_device clientfield::increment("" + #"device_assemble");
   level.mdl_device thread function_bc4f36d7();
   level.mdl_device.var_401b92e8 = array("tag_screen_25", "tag_screen_50", "tag_screen_full", "tag_screen_less");
   array::thread_all(function_a1ef346b(), &zm_intel::collect_intel, #"zmintel_tungsten_requiem_artifact_5");
@@ -3301,7 +3301,7 @@ function function_c02f8acc() {
   self.var_de319661 = 100;
   self.var_fce6b9f4 = 100;
   self.str_zone = zm_zonemgr::get_zone_from_position(self.origin, 1, 1);
-  level clientfield::set("" + #"hash_5a36f05cbdf2580", 12);
+  level clientfield::set("" + #"tungsten_audio", 12);
   level thread zm_tungsten_audio::function_8f85d169();
   music::setmusicstate("escort");
   level.mdl_device thread function_c8b3217e();
@@ -3348,7 +3348,7 @@ function function_c02f8acc() {
   self.var_cd2c36da enablelinkTo();
   self.var_cd2c36da linkTo(self, "tag_origin");
   self.var_cd2c36da thread function_7d757c5b();
-  self thread function_83c7caee();
+  self thread device_refuel();
   level thread zm_utility::function_9ad5aeb1(1, 1, 1, 0);
   wait 1;
   level.var_b54157cf = 1;
@@ -3430,7 +3430,7 @@ function function_7d757c5b() {
   }
 }
 
-function function_83c7caee() {
+function device_refuel() {
   level endon(#"device_done");
   self endon(#"death", #"reached_end_node");
 
@@ -3438,7 +3438,7 @@ function function_83c7caee() {
     s_result = self.var_cd2c36da waittill(#"trigger");
 
     if(zm_utility::is_player_valid(s_result.activator) && is_true(s_result.activator.var_a74ce90c)) {
-      level.mdl_device clientfield::increment("" + #"hash_2ad0f9c6cbc5eed");
+      level.mdl_device clientfield::increment("" + #"device_refuel");
       s_result.activator.var_a74ce90c = undefined;
 
       if(s_result.activator clientfield::get_to_player("" + #"hash_1509a2aa5d40a44c")) {
@@ -3468,7 +3468,7 @@ function function_5732ebe3() {
   zm_vo::function_7622cb70(#"hash_a4d87c4b79e93d");
   self waittill(#"half");
   zm_vo::function_7622cb70(#"hash_93d57c4b6b70f1");
-  self waittill(#"hash_13c0437f438490d8");
+  self waittill(#"three_quarter");
   zm_vo::function_7622cb70(#"hash_9ac47c4b7172bc");
 }
 
@@ -3588,8 +3588,8 @@ function function_d4c62e3d() {
 
 function function_843a2c7e() {
   self endon(#"death");
-  self val::set(#"hash_7215c772b9355b8f", "ignoreme", 1);
-  self val::set(#"hash_7215c772b9355b8f", "takedamage", 1);
+  self val::set(#"da_crystal", "ignoreme", 1);
+  self val::set(#"da_crystal", "takedamage", 1);
   self.health = 5;
   self clientfield::set("" + #"hash_54a76d632c7c51", 1);
 
@@ -3956,7 +3956,7 @@ function function_3d102402(str_item, v_org, v_ang, var_b17ecef0) {
   }
 
   var_eaa939f9.var_dd21aec2 = 1 | 16;
-  var_eaa939f9.itementry.var_4cd830a = 1;
+  var_eaa939f9.itementry.dontcleanup = 1;
   return var_eaa939f9;
 }
 
@@ -3982,7 +3982,7 @@ function function_f03b2c72() {
   level thread function_be1b951c();
   level flag::wait_till(#"tunnel_end");
   namespace_4b9fccd8::function_e0069640(s_pap);
-  namespace_1cc7b406::function_db05041b(s_crafting, #"hash_1e1b751abcb0c5b6", &namespace_1cc7b406::function_e3ad9f54);
+  namespace_1cc7b406::spawn_crafting_table(s_crafting, #"hash_1e1b751abcb0c5b6", &namespace_1cc7b406::function_e3ad9f54);
   namespace_dd7e54e3::function_93a99046(var_877be6db);
   namespace_82b4c2d1::spawn_perk_machine(var_a8574c85, #"perk_machine_choice", model, #"hash_4af85251966549b8", #"hash_3eac5ec7a888ddfb", 0, &namespace_82b4c2d1::function_472f16d8, undefined);
 }
@@ -4090,7 +4090,7 @@ function function_cf3ede8a(a_ents) {
 function function_b78ba960(a_ents) {
   scene::remove_scene_func(#"hash_111ad10d96cf00ac", &function_b78ba960, "Shot 020");
   level clientfield::set("" + #"hash_7b50097ac4242bc9", 0);
-  vh_heli = a_ents[#"hash_1154b5797e3db10e"];
+  vh_heli = a_ents[#"raptor_heli"];
 
   if(isDefined(vh_heli)) {
     vh_heli vehicle::toggle_tread_fx(0);
@@ -4132,7 +4132,7 @@ function function_3d0889e3(a_ents) {
 function function_6644db7b(a_ents) {
   scene::remove_scene_func(#"hash_111ad10d96cf00ac", &function_6644db7b, "Shot 070");
   level clientfield::set("" + #"hash_7b50097ac4242bc9", 2);
-  vh_heli = a_ents[#"hash_1154b5797e3db10e"];
+  vh_heli = a_ents[#"raptor_heli"];
 
   if(isDefined(vh_heli)) {
     vh_heli vehicle::toggle_tread_fx(0);
@@ -4323,8 +4323,8 @@ function cmd(cmd) {
       level zm_ui_inventory::function_7df6bb60(#"hash_4273532945cef4b0", 1);
       iprintlnbold("<dev string:x694>");
       break;
-    case #"hash_a2d020f3f18130d":
-      level flag::set(#"hash_52d565520308890c");
+    case #"collect_housing":
+      level flag::set(#"housing_collected");
       level zm_ui_inventory::function_7df6bb60(#"hash_4273562945cef9c9", 1);
       iprintlnbold("<dev string:x6ab>");
       break;
@@ -4334,7 +4334,7 @@ function cmd(cmd) {
       iprintlnbold("<dev string:x6c0>");
       break;
     case #"hash_48909ec43ecd9048":
-      level flag::set(#"hash_52d565520308890c");
+      level flag::set(#"housing_collected");
       level flag::set(#"hash_77e125d6f8b2733e");
       level flag::set(#"monitor_collected");
       level zm_ui_inventory::function_7df6bb60(#"hash_4273532945cef4b0", 1);
@@ -4399,7 +4399,7 @@ function cmd(cmd) {
       level zm_ui_inventory::function_7df6bb60(#"hash_4273532945cef4b0", 4);
       iprintlnbold("<dev string:x7d4>");
       break;
-    case #"hash_32de2812b8f91f4c":
+    case #"assemble_device":
       level thread zm_sq::function_f2dd8601(#"tungsten_main_quest", zm_sq::get_step_index(#"tungsten_main_quest", #"hash_2cec5bd1113224f4"));
       level flag::set(#"hash_331ca6d639f4883d");
       level flag::set(#"step_2_completed");

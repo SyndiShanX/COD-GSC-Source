@@ -69,7 +69,7 @@ function function_3dbef270(params) {
   trigger = namespace_ec06fe4a::spawntrigger("trigger_radius", self.origin, 2 | 1 | 512, 40, 50);
 
   if(isDefined(trigger)) {
-    trigger thread namespace_ec06fe4a::function_52afe5df(3);
+    trigger thread namespace_ec06fe4a::deletemedelay(3);
     trigger thread function_86555fba();
   }
 }

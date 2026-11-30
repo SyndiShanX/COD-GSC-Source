@@ -17,8 +17,8 @@
 #namespace killstreaks;
 
 function init_shared() {
-  clientfield::register_clientuimodel("locSel.commandMode", #"hash_5bbe0cd6740ab2b6", #"commandmode", 1, 1, "int", undefined, 0, 0);
-  clientfield::register_clientuimodel("locSel.snapTo", #"hash_5bbe0cd6740ab2b6", #"snapto", 1, 1, "int", undefined, 0, 0);
+  clientfield::register_clientuimodel("locSel.commandMode", #"loc_sel", #"commandmode", 1, 1, "int", undefined, 0, 0);
+  clientfield::register_clientuimodel("locSel.snapTo", #"loc_sel", #"snapto", 1, 1, "int", undefined, 0, 0);
   clientfield::register("vehicle", "timeout_beep", 1, 2, "int", &timeout_beep, 0, 0);
   clientfield::register("toplayer", "thermal_glow", 1, 1, "int", &function_6d265b7f, 0, 1);
   clientfield::register("toplayer", "thermal_glow_enemies_only", 12000, 1, "int", &function_c66f053, 0, 1);

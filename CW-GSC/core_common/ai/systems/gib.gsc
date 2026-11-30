@@ -25,16 +25,16 @@ function autoexec main() {
 
 #namespace gibserverutils;
 
-function private function_3aa023f1(entity, var_c3317960) {
-  if(!isDefined(entity) || !_hasgibdef(entity, var_c3317960)) {
+function private function_3aa023f1(entity, dismembermenttype) {
+  if(!isDefined(entity) || !_hasgibdef(entity, dismembermenttype)) {
     return undefined;
   }
 
   name = entity.gibdef;
 
   if(isDefined(entity.var_868d0717)) {
-    if(isDefined(entity.var_868d0717[var_c3317960])) {
-      name = entity.var_868d0717[var_c3317960];
+    if(isDefined(entity.var_868d0717[dismembermenttype])) {
+      name = entity.var_868d0717[dismembermenttype];
     } else if(isDefined(entity.var_868d0717[0])) {
       name = entity.var_868d0717[0];
     }
@@ -84,8 +84,8 @@ function private function_3aa023f1(entity, var_c3317960) {
   return gibpieces;
 }
 
-function private function_69db754(entity, gibflag, var_c3317960) {
-  gibpieces = function_3aa023f1(entity, var_c3317960);
+function private function_69db754(entity, gibflag, dismembermenttype) {
+  gibpieces = function_3aa023f1(entity, dismembermenttype);
   return gibpieces[gibflag];
 }
 
@@ -113,20 +113,20 @@ function private _getgibextramodel(entity, gibflag) {
   assertmsg("<dev string:x8c>");
 }
 
-function private _gibextra(entity, gibflag, var_c3317960) {
+function private _gibextra(entity, gibflag, dismembermenttype) {
   if(isgibbed(entity, gibflag)) {
     return false;
   }
 
-  if(!_hasgibdef(entity, var_c3317960)) {
+  if(!_hasgibdef(entity, dismembermenttype)) {
     return false;
   }
 
-  entity thread _gibextrainternal(entity, gibflag, var_c3317960);
+  entity thread _gibextrainternal(entity, gibflag, dismembermenttype);
   return true;
 }
 
-function private _gibextrainternal(entity, gibflag, var_c3317960) {
+function private _gibextrainternal(entity, gibflag, dismembermenttype) {
   if(entity.gib_time !== gettime()) {
     [[level.gib_throttle]] - > waitinqueue(entity);
   }
@@ -147,9 +147,9 @@ function private _gibextrainternal(entity, gibflag, var_c3317960) {
     }
   }
 
-  _setgibbed(entity, gibflag, undefined, var_c3317960);
+  _setgibbed(entity, gibflag, undefined, dismembermenttype);
   destructserverutils::showdestructedpieces(entity);
-  showhiddengibpieces(entity, var_c3317960);
+  showhiddengibpieces(entity, dismembermenttype);
   gibmodel = _getgibextramodel(entity, gibflag);
 
   if(isDefined(gibmodel) && entity isattached(gibmodel)) {
@@ -157,23 +157,23 @@ function private _gibextrainternal(entity, gibflag, var_c3317960) {
   }
 
   destructserverutils::reapplydestructedpieces(entity);
-  reapplyhiddengibpieces(entity, var_c3317960);
+  reapplyhiddengibpieces(entity, dismembermenttype);
 }
 
-function private _gibentity(entity, gibflag, var_c3317960) {
-  if(isgibbed(entity, gibflag) || !_hasgibpieces(entity, gibflag, var_c3317960)) {
+function private _gibentity(entity, gibflag, dismembermenttype) {
+  if(isgibbed(entity, gibflag) || !_hasgibpieces(entity, gibflag, dismembermenttype)) {
     return false;
   }
 
-  if(!_hasgibdef(entity, var_c3317960)) {
+  if(!_hasgibdef(entity, dismembermenttype)) {
     return false;
   }
 
-  entity thread _gibentityinternal(entity, gibflag, var_c3317960);
+  entity thread _gibentityinternal(entity, gibflag, dismembermenttype);
   return true;
 }
 
-function private _gibentityinternal(entity, gibflag, var_c3317960) {
+function private _gibentityinternal(entity, gibflag, dismembermenttype) {
   if(entity.gib_time !== gettime()) {
     [[level.gib_throttle]] - > waitinqueue(entity);
   }
@@ -189,14 +189,14 @@ function private _gibentityinternal(entity, gibflag, var_c3317960) {
   }
 
   destructserverutils::showdestructedpieces(entity);
-  showhiddengibpieces(entity, var_c3317960);
+  showhiddengibpieces(entity, dismembermenttype);
 
   if(!(_getgibbedstate(entity) < 16)) {
     legmodel = _getgibbedlegmodel(entity);
     entity detach(legmodel);
   }
 
-  _setgibbed(entity, gibflag, undefined, var_c3317960);
+  _setgibbed(entity, gibflag, undefined, dismembermenttype);
   entity setModel(_getgibbedtorsomodel(entity));
 
   if(!entity isattached(_getgibbedlegmodel(entity))) {
@@ -204,7 +204,7 @@ function private _gibentityinternal(entity, gibflag, var_c3317960) {
   }
 
   destructserverutils::reapplydestructedpieces(entity);
-  reapplyhiddengibpieces(entity, var_c3317960);
+  reapplyhiddengibpieces(entity, dismembermenttype);
 }
 
 function private _getgibbedlegmodel(entity) {
@@ -247,9 +247,9 @@ function private _getgibbedtorsomodel(entity) {
   return isDefined(entity.gib_data) ? entity.gib_data.torsodmg1 : entity.torsodmg1;
 }
 
-function private _hasgibdef(entity, var_c3317960) {
+function private _hasgibdef(entity, dismembermenttype) {
   if(isDefined(entity.var_868d0717)) {
-    if(isDefined(entity.var_868d0717[var_c3317960]) || isDefined(entity.var_868d0717[0])) {
+    if(isDefined(entity.var_868d0717[dismembermenttype]) || isDefined(entity.var_868d0717[0])) {
       return true;
     }
   }
@@ -257,14 +257,14 @@ function private _hasgibdef(entity, var_c3317960) {
   return isDefined(entity.gibdef);
 }
 
-function private _hasgibpieces(entity, gibflag, var_c3317960) {
-  if(16 < var_c3317960) {
-    var_c3317960 = 0;
+function private _hasgibpieces(entity, gibflag, dismembermenttype) {
+  if(16 < dismembermenttype) {
+    dismembermenttype = 0;
   }
 
   hasgibpieces = 0;
   gibstate = _getgibbedstate(entity);
-  entity.gib_state = (gibstate & 512 - 1 | gibflag & 512 - 1) + (var_c3317960 << 9);
+  entity.gib_state = (gibstate & 512 - 1 | gibflag & 512 - 1) + (dismembermenttype << 9);
 
   if(isDefined(_getgibbedtorsomodel(entity)) && isDefined(_getgibbedlegmodel(entity))) {
     hasgibpieces = 1;
@@ -274,18 +274,18 @@ function private _hasgibpieces(entity, gibflag, var_c3317960) {
   return hasgibpieces;
 }
 
-function private _setgibbed(entity, gibflag, gibdir, var_c3317960) {
-  if(16 < var_c3317960) {
-    var_c3317960 = 0;
+function private _setgibbed(entity, gibflag, gibdir, dismembermenttype) {
+  if(16 < dismembermenttype) {
+    dismembermenttype = 0;
   }
 
   if(isDefined(gibdir)) {
     angles = vectortoangles(gibdir);
     yaw = angles[1];
     yaw_bits = getbitsforangle(yaw, 3);
-    entity.gib_state = (_getgibbedstate(entity) & 512 - 1 | gibflag & 512 - 1) + (var_c3317960 << 9) + (yaw_bits << 14);
+    entity.gib_state = (_getgibbedstate(entity) & 512 - 1 | gibflag & 512 - 1) + (dismembermenttype << 9) + (yaw_bits << 14);
   } else {
-    entity.gib_state = (_getgibbedstate(entity) & 512 - 1 | gibflag & 512 - 1) + (var_c3317960 << 9);
+    entity.gib_state = (_getgibbedstate(entity) & 512 - 1 | gibflag & 512 - 1) + (dismembermenttype << 9);
   }
 
   entity.gibbed = 1;
@@ -313,32 +313,32 @@ function annihilate(entity) {
 function copygibstate(originalentity, newentity) {
   newentity.gib_state = _getgibbedstate(originalentity);
   togglespawngibs(newentity, 0);
-  var_c3317960 = newentity.gib_state >> 9 & 32 - 1;
-  reapplyhiddengibpieces(newentity, var_c3317960);
+  dismembermenttype = newentity.gib_state >> 9 & 32 - 1;
+  reapplyhiddengibpieces(newentity, dismembermenttype);
 }
 
 function isgibbed(entity, gibflag) {
   return _getgibbedstate(entity) &gibflag;
 }
 
-function gibhat(entity, var_c3317960) {
-  return _gibextra(entity, 4, var_c3317960);
+function gibhat(entity, dismembermenttype) {
+  return _gibextra(entity, 4, dismembermenttype);
 }
 
-function gibhead(entity, var_c3317960 = 0) {
-  gibhat(entity, var_c3317960);
+function gibhead(entity, dismembermenttype = 0) {
+  gibhat(entity, dismembermenttype);
   level notify(#"gib", {
     #entity: entity, #attacker: self.attacker, #area: "head"});
   entity callback::callback(#"head_gibbed");
-  return _gibextra(entity, 8, var_c3317960);
+  return _gibextra(entity, 8, dismembermenttype);
 }
 
-function gibleftarm(entity, var_c3317960 = 0) {
+function gibleftarm(entity, dismembermenttype = 0) {
   if(isgibbed(entity, 16)) {
     return false;
   }
 
-  if(_gibentity(entity, 32, var_c3317960)) {
+  if(_gibentity(entity, 32, dismembermenttype)) {
     destructserverutils::destructleftarmpieces(entity);
     level notify(#"gib", {
       #entity: entity, #attacker: self.attacker, #area: "left_arm"});
@@ -348,12 +348,12 @@ function gibleftarm(entity, var_c3317960 = 0) {
   return false;
 }
 
-function gibrightarm(entity, var_c3317960 = 0) {
+function gibrightarm(entity, dismembermenttype = 0) {
   if(isgibbed(entity, 32)) {
     return false;
   }
 
-  if(_gibentity(entity, 16, var_c3317960)) {
+  if(_gibentity(entity, 16, dismembermenttype)) {
     destructserverutils::destructrightarmpieces(entity);
     entity thread shared::dropaiweapon();
     level notify(#"gib", {
@@ -364,8 +364,8 @@ function gibrightarm(entity, var_c3317960 = 0) {
   return false;
 }
 
-function gibleftleg(entity, var_c3317960 = 0) {
-  if(_gibentity(entity, 256, var_c3317960)) {
+function gibleftleg(entity, dismembermenttype = 0) {
+  if(_gibentity(entity, 256, dismembermenttype)) {
     destructserverutils::destructleftlegpieces(entity);
     level notify(#"gib", {
       #entity: entity, #attacker: self.attacker, #area: "left_leg"});
@@ -375,8 +375,8 @@ function gibleftleg(entity, var_c3317960 = 0) {
   return false;
 }
 
-function gibrightleg(entity, var_c3317960 = 0) {
-  if(_gibentity(entity, 128, var_c3317960)) {
+function gibrightleg(entity, dismembermenttype = 0) {
+  if(_gibentity(entity, 128, dismembermenttype)) {
     destructserverutils::destructrightlegpieces(entity);
     level notify(#"gib", {
       #entity: entity, #attacker: self.attacker, #area: "right_leg"});
@@ -386,8 +386,8 @@ function gibrightleg(entity, var_c3317960 = 0) {
   return false;
 }
 
-function giblegs(entity, var_c3317960 = 0) {
-  if(_gibentity(entity, 384, var_c3317960)) {
+function giblegs(entity, dismembermenttype = 0) {
+  if(_gibentity(entity, 384, dismembermenttype)) {
     destructserverutils::destructrightlegpieces(entity);
     destructserverutils::destructleftlegpieces(entity);
     level notify(#"gib", {
@@ -400,47 +400,47 @@ function giblegs(entity, var_c3317960 = 0) {
 
 function event_handler[player_gibleftarmvel] playergibleftarmvel(entitystruct) {
   if(isDefined(entitystruct.player.body)) {
-    _setgibbed(entitystruct.player.body, 32, entitystruct.direction, entitystruct.var_c3317960);
+    _setgibbed(entitystruct.player.body, 32, entitystruct.direction, entitystruct.dismembermenttype);
   }
 }
 
 function event_handler[player_gibrightarmvel] playergibrightarmvel(entitystruct) {
   if(isDefined(entitystruct.player.body)) {
-    _setgibbed(entitystruct.player.body, 16, entitystruct.direction, entitystruct.var_c3317960);
+    _setgibbed(entitystruct.player.body, 16, entitystruct.direction, entitystruct.dismembermenttype);
   }
 }
 
 function event_handler[player_gibleftlegvel] playergibleftlegvel(entitystruct) {
   if(isDefined(entitystruct.player.body)) {
-    _setgibbed(entitystruct.player.body, 256, entitystruct.direction, entitystruct.var_c3317960);
+    _setgibbed(entitystruct.player.body, 256, entitystruct.direction, entitystruct.dismembermenttype);
   }
 }
 
 function event_handler[player_gibrightlegvel] playergibrightlegvel(entitystruct) {
   if(isDefined(entitystruct.player.body)) {
-    _setgibbed(entitystruct.player.body, 128, entitystruct.direction, entitystruct.var_c3317960);
+    _setgibbed(entitystruct.player.body, 128, entitystruct.direction, entitystruct.dismembermenttype);
   }
 }
 
 function event_handler[player_gibbothlegsvel] playergiblegsvel(entitystruct) {
   if(isDefined(entitystruct.player.body)) {
-    _setgibbed(entitystruct.player.body, 128, entitystruct.direction, entitystruct.var_c3317960);
-    _setgibbed(entitystruct.player.body, 256, entitystruct.direction, entitystruct.var_c3317960);
+    _setgibbed(entitystruct.player.body, 128, entitystruct.direction, entitystruct.dismembermenttype);
+    _setgibbed(entitystruct.player.body, 256, entitystruct.direction, entitystruct.dismembermenttype);
   }
 }
 
 function event_handler[event_5d8d772d] function_b14ffba8(entitystruct) {
   if(isDefined(entitystruct.player.body)) {
-    _setgibbed(entitystruct.player.body, 8, entitystruct.direction, entitystruct.var_c3317960);
+    _setgibbed(entitystruct.player.body, 8, entitystruct.direction, entitystruct.dismembermenttype);
   }
 }
 
-function reapplyhiddengibpieces(entity, var_c3317960) {
-  if(!_hasgibdef(entity, var_c3317960)) {
+function reapplyhiddengibpieces(entity, dismembermenttype) {
+  if(!_hasgibdef(entity, dismembermenttype)) {
     return;
   }
 
-  gibpieces = function_3aa023f1(entity, var_c3317960);
+  gibpieces = function_3aa023f1(entity, dismembermenttype);
 
   foreach(gibflag, gib in gibpieces) {
     if(!isgibbed(entity, gibflag)) {
@@ -459,12 +459,12 @@ function reapplyhiddengibpieces(entity, var_c3317960) {
   }
 }
 
-function showhiddengibpieces(entity, var_c3317960) {
-  if(!_hasgibdef(entity, var_c3317960)) {
+function showhiddengibpieces(entity, dismembermenttype) {
+  if(!_hasgibdef(entity, dismembermenttype)) {
     return;
   }
 
-  gibpieces = function_3aa023f1(entity, var_c3317960);
+  gibpieces = function_3aa023f1(entity, dismembermenttype);
 
   foreach(gib in gibpieces) {
     if(!isDefined(gib)) {
@@ -492,9 +492,9 @@ function function_96bedd91(entity) {
     return;
   }
 
-  var_c3317960 = entity.gib_state >> 9 & 32 - 1;
+  dismembermenttype = entity.gib_state >> 9 & 32 - 1;
   destructserverutils::showdestructedpieces(entity);
-  showhiddengibpieces(entity, var_c3317960);
+  showhiddengibpieces(entity, dismembermenttype);
 
   if(!(_getgibbedstate(entity) < 16)) {
     legmodel = _getgibbedlegmodel(entity);
@@ -518,7 +518,7 @@ function function_96bedd91(entity) {
   }
 
   destructserverutils::reapplydestructedpieces(entity);
-  reapplyhiddengibpieces(entity, var_c3317960);
+  reapplyhiddengibpieces(entity, dismembermenttype);
 
   if(is_true(entity.head_gibbed)) {
     var_3bb4d879 = isDefined(entity.gib_data) ? entity.gib_data.torsodmg5 : entity.torsodmg5;

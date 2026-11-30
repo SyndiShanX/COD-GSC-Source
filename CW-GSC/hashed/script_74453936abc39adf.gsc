@@ -238,7 +238,7 @@ function private function_35d61d4() {
     carrier = var_b84a8f51.target.carrier;
     var_9c4aa862.target = carrier;
     var_8cc3a02f = carrier.team;
-    level function_8f96464(var_8cc3a02f, var_9c4aa862, #"hash_2fc0534d4a96a7ea", #"camp", &function_69fcc325);
+    level function_8f96464(var_8cc3a02f, var_9c4aa862, #"skirmish_enemy", #"camp", &function_69fcc325);
     level function_8f96464(var_8cc3a02f, var_9c4aa862, #"defend", #"assault", &function_dda40c33);
 
     foreach(team in level.teams) {
@@ -306,7 +306,7 @@ function private function_8d249e99() {
   var_a5e6be6d = {};
 
   foreach(team in level.teams) {
-    level function_8f96464(team, var_a5e6be6d, #"hash_2fc0534d4a96a7ea", #"camp", &function_b4c402b);
+    level function_8f96464(team, var_a5e6be6d, #"skirmish_enemy", #"camp", &function_b4c402b);
   }
 
   zoneinfo = undefined;

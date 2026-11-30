@@ -96,8 +96,8 @@ function private function_bebdaa6b(actionparams) {
     return undefined;
   }
 
-  if(getdvarint(#"hash_7140b31f7170f18b", 0)) {
-    actionparams.debug[actionparams.debug.size] = hashtostring(#"hash_7140b31f7170f18b") + "<dev string:x44>";
+  if(getdvarint(#"audiobots", 0)) {
+    actionparams.debug[actionparams.debug.size] = hashtostring(#"audiobots") + "<dev string:x44>";
 
     return undefined;
   }

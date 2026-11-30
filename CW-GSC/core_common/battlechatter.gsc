@@ -551,7 +551,7 @@ function function_95e44f78(weapon, timedelay) {
 }
 
 function function_b06bbccf(sniper) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return false;
   }
 
@@ -601,7 +601,7 @@ function function_b06bbccf(sniper) {
 }
 
 function function_bafe1ee4(weapon) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return false;
   }
 
@@ -1364,7 +1364,7 @@ function heavyweaponkilllogic(attacker, weapon, victim) {
 }
 
 function function_9cc82a74() {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 

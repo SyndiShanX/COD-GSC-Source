@@ -27,7 +27,7 @@ function init() {
   clientfield::register("world", "" + #"hash_ec75a4d51d27449", 24000, 1, "int", &function_5cf50136, 0, 0);
   clientfield::register("world", "" + #"hash_42e33e65c5c15242", 24000, 1, "int", &function_2906accd, 0, 0);
   clientfield::register("toplayer", "" + #"hash_67d900e4df2ea942", 24000, 1, "int", &function_6b932134, 0, 0);
-  clientfield::register("scriptmover", "" + #"hash_60e4230d63925ac1", 24000, 1, "int", &function_60886116, 0, 0);
+  clientfield::register("scriptmover", "" + #"hvt_beam", 24000, 1, "int", &function_60886116, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_6d758f70ffcac945", 24000, 1, "int", &function_f7c615a4, 0, 0);
   clientfield::register("actor", "" + #"hash_3db79576e67b8cbd", 24000, 2, "int", &function_fda7f886, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_1bb601e9156b597c", 24000, 1, "int", &function_1d33d741, 0, 0);
@@ -41,9 +41,9 @@ function init() {
   clientfield::register("world", "" + #"hash_43c03ae4aff2ba0", 24000, 3, "int", &function_9b69f640, 0, 0);
   clientfield::register("world", "" + #"hash_1775e41085aba683", 24000, 1, "int", &function_c9b5b294, 0, 0);
   clientfield::register("actor", "" + #"hash_b74182bd1e44a44", 24000, 1, "int", &function_cdc867b2, 0, 0);
-  clientfield::register("actor", "" + #"hash_435db79c304e12a5", 24000, 1, "counter", &function_f15a1018, 0, 0);
+  clientfield::register("actor", "" + #"hvt_shockwave", 24000, 1, "counter", &function_f15a1018, 0, 0);
   clientfield::register("actor", "" + #"hash_3049a409503be8a0", 24000, 1, "int", &function_f471577a, 0, 0);
-  clientfield::register("scriptmover", "" + #"hash_6d05bbcab1912e5a", 24000, 1, "int", &function_691412b4, 0, 0);
+  clientfield::register("scriptmover", "" + #"hvt_trail", 24000, 1, "int", &function_691412b4, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_62ea9298804bdde2", 24000, 1, "int", &function_3b63dde3, 0, 0);
   clientfield::register("world", "" + #"hash_241bea7b7373e633", 24000, 3, "int", &function_faeec0f5, 0, 0);
   clientfield::register("world", "" + #"hash_65c1921bc2c97a5", 24000, 3, "int", &function_d8aa203, 0, 0);

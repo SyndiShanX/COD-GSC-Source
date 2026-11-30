@@ -45,7 +45,7 @@ function counteruav_think(localclientnum) {
   arrayremovevalue(level.counteruavs, undefined, 0);
   level.counteruavs[level.counteruavs.size] = self;
   self waittill(#"death", #"counteruav_off");
-  function_4236032b(localclientnum, self getentitynumber());
+  disablescrambler(localclientnum, self getentitynumber());
   arrayremovevalue(level.counteruavs, self, 0);
 }
 
@@ -68,7 +68,7 @@ function function_5a528883(localclientnum, oldval, newval, bnewent, binitialsnap
       self.var_2695439d = self playLoopSound(#"veh_uav_engine_loop", 1);
       self thread fx_think(fieldname);
     } else {
-      self notify(#"hash_286d0c022220571a");
+      self notify(#"counteruav_fx_off");
     }
   }
 
@@ -82,6 +82,6 @@ function function_5a528883(localclientnum, oldval, newval, bnewent, binitialsnap
 }
 
 function fx_think(localclientnum) {
-  self waittill(#"death", #"hash_286d0c022220571a");
+  self waittill(#"death", #"counteruav_fx_off");
   self stoploopsound(self.var_2695439d);
 }

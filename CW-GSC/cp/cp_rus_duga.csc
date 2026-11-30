@@ -47,7 +47,7 @@ function init_clientfields() {
 function onlocalplayerspawned(localclientnum) {
   wait 2;
 
-  if(function_91ba5040()) {
+  if(isjapanesesku()) {
     self serverfield::set("sf_jp_sku", 1);
   }
 

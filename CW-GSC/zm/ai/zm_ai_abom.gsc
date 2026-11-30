@@ -63,7 +63,7 @@ function function_1d787beb() {
   if(isDefined(level.var_eb59a95c)) {
     var_d7eff26a = [[level.var_eb59a95c]]();
   } else {
-    var_91562d8c = level.zm_loc_types[#"hash_b7c88561b5e9b2c"];
+    var_91562d8c = level.zm_loc_types[#"abom_location"];
 
     if(isDefined(var_91562d8c) && isDefined(var_91562d8c.size)) {
       var_d7eff26a = zm_spawner::function_20e7d186(var_91562d8c);
@@ -77,9 +77,9 @@ function function_1d787beb() {
   }
 
   if(isentity(self)) {
-    self thread namespace_361e505d::function_8a959784(self);
+    self thread archetype_abom::function_8a959784(self);
     self zm_ai_utility::function_a8dc3363(var_d7eff26a);
-    self thread namespace_361e505d::spawn_fade_in();
+    self thread archetype_abom::spawn_fade_in();
   }
 
   return true;
@@ -119,7 +119,7 @@ function function_2995325f() {
               #origin: var_9f0bcfaa
             });
             self.completed_emerging_into_playable_area = 1;
-            self thread namespace_361e505d::spawn_fade_in();
+            self thread archetype_abom::spawn_fade_in();
           }
         }
       } else {
@@ -336,7 +336,7 @@ function private function_3ec01d7a() {
       continue;
     }
 
-    if(self flag::get(#"hash_67c62575285677e4")) {
+    if(self flag::get(#"abom_beaming")) {
       continue;
     }
 

@@ -77,7 +77,7 @@ function init_settings() {
   self.stealth.reachedinvestigate = 0;
 
   self.stealth.ai_event = "<dev string:x38>";
-  self.stealth.var_29672bb5 = "<dev string:x38>";
+  self.stealth.ai_event_prev = "<dev string:x38>";
 
   self.newenemyreactiondistsq = sqr(400);
   self stealth_corpse::corpse_init_entity();

@@ -18,7 +18,7 @@
 #namespace rat;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2a909a3d7374cf00", &preinit, undefined, undefined, undefined);
+  system::register(#"sr_rat", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {

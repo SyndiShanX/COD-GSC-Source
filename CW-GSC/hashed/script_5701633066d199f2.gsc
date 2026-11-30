@@ -200,10 +200,10 @@ function registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_ed5637600484f3c", &shouldstun);
   assert(!isDefined(&function_645230f8) || isscriptfunctionptr(&function_645230f8));
   assert(!isDefined(&function_83a9ca0f) || isscriptfunctionptr(&function_83a9ca0f));
-  assert(!isDefined(&function_4bc5ddbb) || isscriptfunctionptr(&function_4bc5ddbb));
-  behaviortreenetworkutility::registerbehaviortreeaction(#"stunaction", &function_645230f8, &function_83a9ca0f, &function_4bc5ddbb);
+  assert(!isDefined(&stunactionend) || isscriptfunctionptr(&stunactionend));
+  behaviortreenetworkutility::registerbehaviortreeaction(#"stunaction", &function_645230f8, &function_83a9ca0f, &stunactionend);
   assert(isscriptfunctionptr(&stunstart));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6f551ce50701a441", &stunstart);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"doastunstart", &stunstart);
   assert(!isDefined(undefined) || isscriptfunctionptr(undefined));
   assert(!isDefined(&function_83a9ca0f) || isscriptfunctionptr(&function_83a9ca0f));
   assert(!isDefined(undefined) || isscriptfunctionptr(undefined));
@@ -390,7 +390,7 @@ function function_d138afd9() {
     return;
   }
 
-  self endon(#"hash_717d9188a95b458f");
+  self endon(#"deletemedelay");
   self waittill(#"death");
 
   if(is_true(self.marked_for_death) && isDefined(level.doa.var_a77e6349)) {
@@ -434,7 +434,7 @@ function function_db744d28(xp_gain = getdvarint(#"hash_4321f22c262c3ad1", 1000))
   self.boss = 1;
   self.var_32c5c724 = 1;
   self.ignorevortices = 1;
-  self.var_c7121c91 = 1;
+  self.ignorenuke = 1;
   self.var_3505487 = 1;
   self.var_ae3a888 = 1;
   self.var_4dcf6637 = 1;
@@ -446,17 +446,17 @@ function function_db744d28(xp_gain = getdvarint(#"hash_4321f22c262c3ad1", 1000))
   self.var_47267079 = 1;
   self.var_2b989b2e = 1;
   self.var_9be3628d = array(0, 0, 0, 0);
-  self.var_f979e699 = 5000;
+  self.pointvalue = 5000;
   self thread function_d138afd9();
   self thread function_a25f74a5();
   self thread function_39451598(xp_gain);
-  self notify(#"hash_71199e509f750629");
+  self notify(#"madeboss");
 }
 
 function ai_guard(radius = 1024, baseorigin) {
   self notify("64eed2939466a40");
   self endon("64eed2939466a40");
-  self endon(#"death", #"hash_232ad18a32353b62");
+  self endon(#"death", #"killguard");
   self notify(#"ai_guard");
 
   if(!isDefined(baseorigin)) {
@@ -544,7 +544,7 @@ function function_572e5496(radius, baseorigin) {
         }
       }
 
-      self notify(#"hash_232ad18a32353b62");
+      self notify(#"killguard");
       self.var_834ad023 = 1;
       self clearenemy();
       self.favoriteenemy = undefined;
@@ -802,7 +802,7 @@ function function_c1f37cab() {
 
     assert(!is_true(self.boss));
     self.var_c0bd8c06 = 1;
-    self thread namespace_ec06fe4a::deletemeonnotify(#"hash_12b1eb419a23e3bd");
+    self thread namespace_ec06fe4a::deletemeonnotify(#"is_despawned");
     self thread namespace_ec06fe4a::function_570729f0(5);
   }
 }
@@ -1405,7 +1405,7 @@ function updatespeed() {
     return;
   }
 
-  rand = randomintrange(level.doa.var_f4cf4e3 - 24, level.doa.var_f4cf4e3 + 24);
+  rand = randomintrange(level.doa.zombie_base_speed - 24, level.doa.zombie_base_speed + 24);
 
   if(rand <= 60) {
     self.zombie_move_speed = "run";
@@ -1530,7 +1530,7 @@ function function_21ef174b(s_params) {
 
   if(isDefined(attacker)) {
     if(!is_true(self.var_d55f22cb) && isPlayer(attacker)) {
-      attacker doa_score::enemykill(self.var_22b748b, self.var_f979e699);
+      attacker doa_score::enemykill(self.var_22b748b, self.pointvalue);
     }
 
     if(!isDefined(self.var_22b748b) || self.var_22b748b == -1) {
@@ -1633,7 +1633,7 @@ function function_83a9ca0f(behaviortreeentity, asmstatename) {
   return 4;
 }
 
-function function_4bc5ddbb(behaviortreeentity, asmstatename) {
+function stunactionend(behaviortreeentity, asmstatename) {
   stunend(asmstatename);
   return 4;
 }
@@ -1691,9 +1691,9 @@ function zombietraverseactionterminate(behaviortreeentity, asmstatename) {
 
 function function_abb6c18a(entity) {
   if(!is_true(entity.var_e5ad72a0)) {
-    if(isDefined(entity.var_d1bf288)) {
+    if(isDefined(entity.despawndelay)) {
       if(!isDefined(entity.despawntimer)) {
-        entity.despawntimer = gettime() + entity.var_d1bf288;
+        entity.despawntimer = gettime() + entity.despawndelay;
       }
     }
 
@@ -1726,7 +1726,7 @@ function function_99ed5179(entity) {
 
   entity ghost();
   entity notsolid();
-  entity notify(#"hash_12b1eb419a23e3bd");
+  entity notify(#"is_despawned");
   entity.var_e5ad72a0 = undefined;
   return 4;
 }
@@ -2324,7 +2324,7 @@ function function_e10af211(var_a349a77f, trailfx, impactfx = "turret_impact", va
       var_13aa549b doa_fx::function_3ecfde67("incoming_impact");
       var_13aa549b thread namespace_ec06fe4a::function_d55f042c(self, "death");
       var_13aa549b thread namespace_ec06fe4a::function_d55f042c(self, "dropped");
-      var_13aa549b thread namespace_ec06fe4a::function_52afe5df(5);
+      var_13aa549b thread namespace_ec06fe4a::deletemedelay(5);
     }
   }
 
@@ -2340,7 +2340,7 @@ function function_e10af211(var_a349a77f, trailfx, impactfx = "turret_impact", va
 
     if(isDefined(var_9159be43)) {
       var_9159be43 thread namespace_ec06fe4a::function_d55f042c(self, "death");
-      var_9159be43 thread namespace_ec06fe4a::function_52afe5df(2.5);
+      var_9159be43 thread namespace_ec06fe4a::deletemedelay(2.5);
       self linkTo(var_9159be43);
       var_9159be43 moveTo(groundpos, 2);
       var_9159be43 waittill(#"movedone");

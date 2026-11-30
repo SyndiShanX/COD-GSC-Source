@@ -24,10 +24,10 @@
 #using scripts\cp_common\player_decision;
 #using scripts\cp_common\util;
 
-#namespace namespace_2b049a09;
+#namespace operation_chaos;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_635ff968b6476f85", &preload, undefined, undefined, #"collectibles");
+  system::register(#"operation_chaos", &preload, undefined, undefined, #"collectibles");
 }
 
 function private preload() {
@@ -79,7 +79,7 @@ function private function_db698ba5(dvar) {
 
       if(isDefined(player)) {
         player endon(#"death");
-        player notify(#"hash_66c52f852ccf249f");
+        player notify(#"close_newspaper");
         player flag::wait_till("<dev string:xd3>");
         thread newspaper();
       }
@@ -221,7 +221,7 @@ function newspaper() {
   scripted_widgets::create(uid, #"hash_2f387cc5510b5100");
   scripted_widgets::function_d3c3e5c3(uid, #"interactive_map");
   scripted_widgets::set_state(uid, #"defaultstate");
-  var_bc8da67d = player namespace_70eba6e6::function_b6a02677();
+  var_bc8da67d = player personnel_profile::function_b6a02677();
   vox = "vox_cp_chao_01200_sims_sometimesthered_c7";
 
   switch (var_bc8da67d) {
@@ -244,7 +244,7 @@ function newspaper() {
     scripted_widgets::function_29703592(uid);
   }
 
-  player scripted_widgets::function_b0bad5ff(#"hash_66c52f852ccf249f");
+  player scripted_widgets::function_b0bad5ff(#"close_newspaper");
   player notify(#"hash_56811b455b9b0e25");
   player dialogue::function_9e580f95();
   scripted_widgets::remove(uid);
@@ -326,7 +326,7 @@ function radio_broadcast(params, num_entries = 10) {
   uid = #"radio_broadcast";
   scripted_widgets::create(uid, #"hash_7c7836c3804a86a6");
   scripted_widgets::function_d3c3e5c3(uid, #"interactive_map");
-  scripted_widgets::function_46df0bc7(uid, 50);
+  scripted_widgets::set_priority(uid, 50);
 
   if(is_true(level.var_455ccc8b[#"hash_24e6120d6a8d655d"])) {
     scripted_widgets::function_29703592(uid);
@@ -395,12 +395,12 @@ function private function_a3fafde(uid, var_28ddca2c) {
     snd::stop(level.var_751ee7b2);
     scripted_widgets::function_9ade1d9b(uid, "audioWave", 0);
     wait 1;
-    namespace_c8e236da::removelist();
-    namespace_c8e236da::function_ebf737f8(#"hash_3893375dc8d4a2a2");
-    namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
+    promptlist::removelist();
+    promptlist::addprompt(#"hash_3893375dc8d4a2a2");
+    promptlist::addprompt(#"hash_70ea6473ebf66053");
     self waittill(#"ui_alt1");
-    namespace_c8e236da::removelist();
-    namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
+    promptlist::removelist();
+    promptlist::addprompt(#"hash_70ea6473ebf66053");
   }
 }
 
@@ -435,8 +435,8 @@ function floppy_disk() {
   decrypted = player_decision::function_ee124ba3();
 
   if(!player gamepadusedlast()) {
-    namespace_c8e236da::removelist();
-    namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
+    promptlist::removelist();
+    promptlist::addprompt(#"hash_70ea6473ebf66053");
   }
 
   thread util::screen_fade_out(0.15);
@@ -594,10 +594,10 @@ function floppy_disk() {
           namespace_6f1d35e1::function_4951a2c8(3, 1);
           namespace_6f1d35e1::ShowNewLineMarker(3, 1);
           namespace_6f1d35e1::function_635c370c(3, 0);
-          namespace_c8e236da::function_abdf062(0, #"hash_1e1dd49ffc599897");
+          promptlist::function_abdf062(0, #"hash_1e1dd49ffc599897");
           ret = player waittill(#"ui_confirm", #"ui_cancel");
           player playSound(#"hash_4bf3fb6e8fee5573");
-          namespace_c8e236da::function_bf642b41(0);
+          promptlist::clearprompt(0);
 
           if(ret._notify == #"ui_confirm") {
             namespace_6f1d35e1::function_6f9dba44(3, #"hash_3e2eeb47e243c784");
@@ -694,7 +694,7 @@ function private function_5b15c4b3() {
     scripted_widgets::function_f2a9266(#"dialog_tree", index, "dialogString", anagram.anagram);
   }
 
-  scripted_widgets::function_73c9a490(#"dialog_tree", 1);
+  scripted_widgets::set_focus(#"dialog_tree", 1);
   namespace_6f1d35e1::function_f6fbe41(2, #"");
   selected = level waittill(#"dialog_tree_option_selected");
   self globallogic_ui::function_9ed5232e("OperationChaos.floppyEntry.selectedPassphraseIndex", selected.optindex);

@@ -14,7 +14,7 @@
 #namespace mp_satellite;
 
 function event_handler[level_init] main(eventstruct) {
-  namespace_66d6aa44::function_3f3466c9();
+  intro_cinematics::function_3f3466c9();
   callback::on_game_playing(&on_game_playing);
   callback::on_end_game(&on_end_game);
   killstreaks::function_257a5f13("straferun", 40);

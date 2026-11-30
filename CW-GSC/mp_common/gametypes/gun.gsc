@@ -158,7 +158,7 @@ function onendgame(var_c1e98979) {
 }
 
 function function_9ffa772e(var_ad9f582e = 0) {
-  loadouts = getscriptbundle(#"hash_64fc10899d9faf46");
+  loadouts = getscriptbundle(#"gungameloadouts");
 
   if(level.gametype === #"gun_rambo") {
     loadouts = getscriptbundle(#"hash_2deaed5c3e4b941");
@@ -235,14 +235,14 @@ function function_9ffa772e(var_ad9f582e = 0) {
   assert(level.gunprogression.size > 0, "<dev string:xd0>" + var_ad9f582e + "<dev string:x9c>");
 }
 
-function addguntoprogression(weaponname, var_45f60e0f, blueprintindex = 0, camoindex) {
+function addguntoprogression(weaponname, attachmentslist, blueprintindex = 0, camoindex) {
   if(isDefined(blueprintindex) && blueprintindex > -1) {
     blueprintindex++;
     var_c4af33 = function_f62a996b(weaponname, blueprintindex);
     weapon = var_c4af33.weapon;
     var_e91aba42 = var_c4af33.var_fd90b0bb;
   } else {
-    attachments = strtok(var_45f60e0f, " ");
+    attachments = strtok(attachmentslist, " ");
     weapon = getweapon(weaponname, attachments);
 
     if(isDefined(camoindex) && camoindex > 0) {

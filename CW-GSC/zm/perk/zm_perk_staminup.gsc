@@ -19,7 +19,7 @@
 #namespace zm_perk_staminup;
 
 function private autoexec __init__system__() {
-  system::register(#"zm_perk_staminup", &preinit, undefined, undefined, #"hash_2d064899850813e2");
+  system::register(#"zm_perk_staminup", &preinit, undefined, undefined, #"sr_perks");
 }
 
 function private preinit() {

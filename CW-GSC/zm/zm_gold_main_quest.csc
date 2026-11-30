@@ -21,13 +21,13 @@ function init() {
   clientfield::register("scriptmover", "" + #"hash_a3ff7de846a027f", 16000, 1, "counter", &function_3131e413, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_3ee70ebc06c36969", 16000, 1, "int", &function_e7b6b97f, 0, 0);
   clientfield::register("world", "" + #"hash_493518ca957daaea", 16000, 2, "int", &function_49331ac6, 0, 0);
-  clientfield::register("actor", "" + #"hash_7dc2e40e04fdfbad", 16000, 1, "counter", &function_807a046, 0, 0);
+  clientfield::register("actor", "" + #"mimic_spawn_fx", 16000, 1, "counter", &mimic_spawn_fx, 0, 0);
   clientfield::register("toplayer", "" + #"hash_5120ca20225a7324", 16000, 1, "counter", &function_95631678, 0, 0);
   clientfield::register("world", "" + #"hash_2e532832d80e7afb", 16000, 1, "int", &function_db150da1, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_33a2a9faed4bf8d9", 16000, 1, "int", &function_9f3ff6fa, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_5db889fa88fbbe02", 16000, getminbitcountfornum(4), "int", &function_d3dcbd21, 0, 0);
   clientfield::register("scriptmover", "" + #"dome_shader", 16000, 1, "int", &dome_shader, 0, 0);
-  clientfield::register("toplayer", "" + #"hash_d4826b65faa9efb", 16000, 1, "int", &function_996f5d0f, 0, 0);
+  clientfield::register("toplayer", "" + #"radiation_player_fx", 16000, 1, "int", &radiation_player_fx, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_6ab08e0e1cffcd35", 16000, 1, "int", &function_b66e99f1, 0, 0);
   clientfield::register("world", "" + #"hash_6c7ee343dab35f07", 16000, 1, "int", &function_789ec6a8, 0, 0);
 
@@ -240,7 +240,7 @@ function function_e7b6b97f(localclientnum, oldval, newval, bnewent, binitialsnap
   }
 }
 
-function function_807a046(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
+function mimic_spawn_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
   if(bwasdemojump == 1) {
     util::playFXOnTag(fieldname, #"zm_ai/fx9_mimic_prop_spawn_out", self, "j_spinelower");
   }
@@ -333,7 +333,7 @@ function dome_shader(localclientnum, oldval, newval, bnewent, binitialsnap, fiel
   self playSound(fieldname, #"hash_3a07d2cfdb8bbda7");
 }
 
-function function_996f5d0f(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
+function radiation_player_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
   self endon(#"death");
   self util::waittill_dobj(fieldname);
 

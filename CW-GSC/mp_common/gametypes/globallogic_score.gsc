@@ -69,7 +69,7 @@ function event_handler[gametype_init] main(eventstruct) {
 function event_handler[level_finalizeinit] codecallback_finalizeinitialization(eventstruct) {
   level.var_b961672f = 0.5;
 
-  if(level.var_5b544215 === 0) {
+  if(level.killstreakearn === 0) {
     level.var_43723615 = &function_3ba7c551;
     level.var_43701269 = &function_b58be5d;
     level.var_b961672f = 0;
@@ -77,7 +77,7 @@ function event_handler[level_finalizeinit] codecallback_finalizeinitialization(e
     return;
   }
 
-  if(level.var_5b544215 === 1) {
+  if(level.killstreakearn === 1) {
     level.var_43723615 = &function_5dda25b9;
     level.var_43701269 = &function_fdbd4189;
     level.var_b961672f = (isDefined(getgametypesetting(#"hash_56a31bddd92a64dc")) ? getgametypesetting(#"hash_56a31bddd92a64dc") : 0) / 100;
@@ -85,7 +85,7 @@ function event_handler[level_finalizeinit] codecallback_finalizeinitialization(e
     return;
   }
 
-  if(level.var_5b544215 === 2) {
+  if(level.killstreakearn === 2) {
     level.var_43723615 = &function_94765bca;
     level.var_43701269 = &function_4301d2e0;
     level.var_b961672f = (isDefined(getgametypesetting(#"killstreakdeathpenaltyindividualearn")) ? getgametypesetting(#"killstreakdeathpenaltyindividualearn") : 0) / 100;
@@ -125,14 +125,14 @@ function function_eaa4e6f7() {
 }
 
 function function_d68cdc5d() {
-  var_96974d12 = isDefined(getgametypesetting(#"hash_24c718cc0c526c38")) ? getgametypesetting(#"hash_24c718cc0c526c38") : 3;
-  return var_96974d12;
+  topplacements = isDefined(getgametypesetting(#"topplacements")) ? getgametypesetting(#"topplacements") : 3;
+  return topplacements;
 }
 
 function function_984a57ca(player) {
-  var_96974d12 = function_d68cdc5d();
+  topplacements = function_d68cdc5d();
 
-  for(pidx = 0; pidx < min(level.placement[#"all"].size, var_96974d12); pidx++) {
+  for(pidx = 0; pidx < min(level.placement[#"all"].size, topplacements); pidx++) {
     if(level.placement[#"all"][pidx] != player) {
       continue;
     }
@@ -149,7 +149,7 @@ function function_78e7b549(scale, outcome) {
   if(isDefined(player) && isDefined(player.pers) && scoreevents::shouldaddrankxp(player) && isDefined(player.pers[#"first_connect_time"])) {
     var_28ee869a = gettime() - player.pers[#"first_connect_time"];
     var_7f4c0762 = min(var_28ee869a / 1000 / 60, 30);
-    score = int(getdvarint(#"hash_3cccb7d9e336696a", 0) * var_7f4c0762 * scale * level.var_b4320b5b[#"hash_31b5b9e273560fa9"] + 0.5);
+    score = int(getdvarint(#"hash_3cccb7d9e336696a", 0) * var_7f4c0762 * scale * level.var_b4320b5b[#"matchbonusscalar"] + 0.5);
     player addrankxpvalue(outcome, score, 3);
     player.matchbonus = score;
   }
@@ -384,7 +384,7 @@ function roundtonearestfive(score) {
   return score + 5 - rounding;
 }
 
-function giveplayermomentumnotification(score, label, descvalue, weapon, combatefficiencybonus, eventindex = 0, event, playersaffected, var_dbaa74e2) {
+function giveplayermomentumnotification(score, label, descvalue, weapon, combatefficiencybonus, eventindex = 0, event, playersaffected, notificationparams) {
   weapon += eventindex;
 
   if(is_true(level.var_5ee570bd)) {
@@ -400,10 +400,10 @@ function giveplayermomentumnotification(score, label, descvalue, weapon, combate
       event = 1;
     }
 
-    if(var_dbaa74e2.notificationtype === #"streak") {
-      self luinotifyevent(#"hash_4aa652796cc3e19", 3, combatefficiencybonus, weapon, var_dbaa74e2.var_c874a8ab);
-      self function_8ba40d2f(#"hash_4aa652796cc3e19", 3, combatefficiencybonus, weapon, var_dbaa74e2.var_c874a8ab);
-      potm::function_bcad6f70(#"hash_4aa652796cc3e19", self, combatefficiencybonus, weapon, var_dbaa74e2.var_c874a8ab);
+    if(notificationparams.notificationtype === #"streak") {
+      self luinotifyevent(#"score_event_killstreak", 3, combatefficiencybonus, weapon, notificationparams.var_c874a8ab);
+      self function_8ba40d2f(#"score_event_killstreak", 3, combatefficiencybonus, weapon, notificationparams.var_c874a8ab);
+      potm::function_bcad6f70(#"score_event_killstreak", self, combatefficiencybonus, weapon, notificationparams.var_c874a8ab);
     } else {
       self luinotifyevent(#"score_event", 4, combatefficiencybonus, weapon, eventindex, event);
       self function_8ba40d2f(#"score_event", 4, combatefficiencybonus, weapon, eventindex, event);
@@ -483,7 +483,7 @@ function function_1ceb2820() {
   }
 }
 
-function giveplayermomentum(event, player, victim, descvalue, weapon, playersaffected, var_dbaa74e2) {
+function giveplayermomentum(event, player, victim, descvalue, weapon, playersaffected, notificationparams) {
   if(isDefined(level.disablemomentum) && level.disablemomentum == 1) {
     return;
   }
@@ -516,17 +516,17 @@ function giveplayermomentum(event, player, victim, descvalue, weapon, playersaff
   }
 
   if(!isDefined(label)) {
-    player giveplayermomentumnotification(score, #"score/blank", descvalue, weapon, 0, eventindex, event, playersaffected, var_dbaa74e2);
+    player giveplayermomentumnotification(score, #"score/blank", descvalue, weapon, 0, eventindex, event, playersaffected, notificationparams);
     return;
   }
 
-  player giveplayermomentumnotification(score, label, descvalue, weapon, 0, eventindex, event, playersaffected, var_dbaa74e2);
+  player giveplayermomentumnotification(score, label, descvalue, weapon, 0, eventindex, event, playersaffected, notificationparams);
 }
 
-function giveplayerscore(event, player, victim, descvalue, weapon = level.weaponnone, playersaffected, var_dbaa74e2) {
+function giveplayerscore(event, player, victim, descvalue, weapon = level.weaponnone, playersaffected, notificationparams) {
   scorediff = 0;
   momentum = isDefined(player.pers[#"momentum"]) ? player.pers[#"momentum"] : 0;
-  giveplayermomentum(event, player, victim, descvalue, weapon, playersaffected, var_dbaa74e2);
+  giveplayermomentum(event, player, victim, descvalue, weapon, playersaffected, notificationparams);
   newmomentum = player.pers[#"momentum"];
 
   if(level.overrideplayerscore) {
@@ -730,7 +730,7 @@ function default_onplayerscore(event, player, victim) {
   function_889ed975(victim, score, objscore, rolescore);
 
   if(!function_bb3eba01(player) && !function_a85339ff(player) && !high_value_target::function_66a9a1e4(player)) {
-    victim incpersstat(#"hash_26948141ff5e29a3", score, 0, 0);
+    victim incpersstat(#"mmscore", score, 0, 0);
   }
 }
 
@@ -824,7 +824,7 @@ function givepointstowin(points) {
 }
 
 function _setplayermomentum(player, momentum, updatescore = 1) {
-  if(level.var_5b544215 != 2 || momentum > 0) {
+  if(level.killstreakearn != 2 || momentum > 0) {
     profilestart();
 
     if(isDefined(level.var_43723615)) {
@@ -836,7 +836,7 @@ function _setplayermomentum(player, momentum, updatescore = 1) {
 }
 
 function function_3ba7c551(player, momentum, updatescore) {
-  momentum = math::clamp(momentum, 0, getdvarint(#"hash_6cc2b9f9d4cbe073", 20000));
+  momentum = math::clamp(momentum, 0, getdvarint(#"maxmomentum", 20000));
   oldmomentum = player.pers[#"momentum"];
 
   if(momentum == oldmomentum) {
@@ -889,7 +889,7 @@ function function_3ba7c551(player, momentum, updatescore) {
 }
 
 function function_5dda25b9(player, momentum, updatescore) {
-  momentum = math::clamp(momentum, 0, getdvarint(#"hash_6cc2b9f9d4cbe073", 20000));
+  momentum = math::clamp(momentum, 0, getdvarint(#"maxmomentum", 20000));
   oldmomentum = player.pers[#"momentum"];
 
   if(momentum == oldmomentum) {
@@ -963,7 +963,7 @@ function function_4301d2e0(player) {
       }
 
       var_dc3a7628 = int(floor((var_464ac60 - deathpenalty) / 10) * 10);
-      var_dc3a7628 = math::clamp(var_dc3a7628, 0, getdvarint(#"hash_6cc2b9f9d4cbe073", 20000));
+      var_dc3a7628 = math::clamp(var_dc3a7628, 0, getdvarint(#"maxmomentum", 20000));
     }
 
     player.pers[level.var_e57efb05[slot]] = var_dc3a7628;
@@ -982,7 +982,7 @@ function function_fd1f8965(player) {
 
     if(isDefined(killstreaktype)) {
       var_dc3a7628 = player.pers[level.var_e57efb05[slot]];
-      var_dc3a7628 = math::clamp(var_dc3a7628, 0, getdvarint(#"hash_6cc2b9f9d4cbe073", 20000));
+      var_dc3a7628 = math::clamp(var_dc3a7628, 0, getdvarint(#"maxmomentum", 20000));
     }
 
     player.pers[level.var_e57efb05[slot]] = var_dc3a7628;
@@ -1000,7 +1000,7 @@ function function_fdbd4189(player) {
   }
 
   var_4c619c7a = int(floor((oldmomentum - deathpenalty) / 10) * 10);
-  var_4c619c7a = math::clamp(var_4c619c7a, 0, getdvarint(#"hash_6cc2b9f9d4cbe073", 20000));
+  var_4c619c7a = math::clamp(var_4c619c7a, 0, getdvarint(#"maxmomentum", 20000));
   player.pers[#"momentum"] = var_4c619c7a;
   player.momentum = player.pers[#"momentum"];
 
@@ -1071,7 +1071,7 @@ function private function_4f4a98bf(player, momentum) {
 }
 
 function private function_c17ecb35(player, momentum) {
-  momentum = math::clamp(momentum, 0, getdvarint(#"hash_6cc2b9f9d4cbe073", 20000));
+  momentum = math::clamp(momentum, 0, getdvarint(#"maxmomentum", 20000));
   oldmomentum = player.pers[#"momentum"];
   assert(oldmomentum == 0);
 
@@ -1267,7 +1267,7 @@ function function_d6377216(player, momentum, oldmomentum, killstreaktype) {
           var_2b85d59c = 1;
         }
 
-        if(level.var_5b544215 == 2 && player killstreaks::function_55e3fed6(killstreaktype)) {
+        if(level.killstreakearn == 2 && player killstreaks::function_55e3fed6(killstreaktype)) {
           var_2b85d59c = 1;
         }
 
@@ -1425,7 +1425,7 @@ function setplayermomentumdebug() {
       }
 
       if(isDefined(player.killstreak)) {
-        _setplayermomentum(player, int(getdvarint(#"hash_6cc2b9f9d4cbe073", 20000) * var_2227c36c / 100));
+        _setplayermomentum(player, int(getdvarint(#"maxmomentum", 20000) * var_2227c36c / 100));
       }
     }
   }
@@ -2009,10 +2009,10 @@ function updatewinlossstats() {
   }
 
   if(function_d68cdc5d() > 1) {
-    var_96974d12 = min(function_d68cdc5d(), level.var_eed7c027.size);
+    topplacements = min(function_d68cdc5d(), level.var_eed7c027.size);
 
     foreach(team, ranking in level.var_eed7c027) {
-      if(ranking <= var_96974d12) {
+      if(ranking <= topplacements) {
         winners = getPlayers(team);
 
         foreach(winner in winners) {
@@ -2086,14 +2086,14 @@ function backupandclearwinstreaks() {
 
   if(!level.disablestattracking) {
     if(level.hardcoremode === 1) {
-      self.pers[#"hash_5396d3210ae83d7a"] = self stats::get_stat_global(#"hash_4a226bdcff995085");
+      self.pers[#"winstreakhc"] = self stats::get_stat_global(#"hash_4a226bdcff995085");
       self stats::set_stat_global(#"hash_4a226bdcff995085", 0);
     } else {
       self stats::set_stat_global(#"cur_win_streak", 0);
     }
 
     if(level.var_73e51905 === 1) {
-      self.pers[#"hash_130610255352357c"] = self stats::get_stat_global(#"hash_56a0e77eea02664d");
+      self.pers[#"winstreakcdl"] = self stats::get_stat_global(#"hash_56a0e77eea02664d");
       self stats::set_stat_global(#"hash_56a0e77eea02664d", 0);
     }
   }
@@ -2107,11 +2107,11 @@ function restorewinstreaks(winner) {
     winner stats::set_stat_global(#"cur_win_streak", winner.pers[#"winstreak"]);
 
     if(level.var_73e51905 === 1) {
-      winner stats::set_stat_global(#"hash_56a0e77eea02664d", winner.pers[#"hash_130610255352357c"]);
+      winner stats::set_stat_global(#"hash_56a0e77eea02664d", winner.pers[#"winstreakcdl"]);
     }
 
     if(level.hardcoremode === 1) {
-      winner stats::set_stat_global(#"hash_4a226bdcff995085", winner.pers[#"hash_5396d3210ae83d7a"]);
+      winner stats::set_stat_global(#"hash_4a226bdcff995085", winner.pers[#"winstreakhc"]);
     }
   }
 
@@ -2244,7 +2244,7 @@ function givekillstats(smeansofdeath, weapon, evictim, var_e7a369ea) {
     self updatestatratio("kdratio", "kills", "deaths");
 
     if(!killstreaks::is_killstreak_weapon(weapon)) {
-      self incpersstat(#"hash_766a818213440d53", 1, 0, 0);
+      self incpersstat(#"nonkillstreakkills", 1, 0, 0);
     }
 
     if(level.hardcoremode === 1) {

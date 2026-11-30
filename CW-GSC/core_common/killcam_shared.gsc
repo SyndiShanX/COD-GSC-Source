@@ -746,7 +746,7 @@ function final_killcam(winner) {
   }
 
   luinotifyevent(#"clear_transition");
-  luinotifyevent(#"hash_6bb70498f448d405");
+  luinotifyevent(#"hide_player_profile");
   final_killcam_internal(winner);
   util::setclientsysstate("levelNotify", "sndFKe");
   luinotifyevent(#"post_killcam_transition");

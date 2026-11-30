@@ -254,7 +254,7 @@ function function_59d43f02(var_5207017, player, var_545e45) {
     v_launch = (0, 450, 1300);
   }
 
-  v_launch = namespace_77bd50da::rotate_vector(v_launch, var_5207017.angles[1]);
+  v_launch = sr_utils::rotate_vector(v_launch, var_5207017.angles[1]);
 
   if(!isDefined(v_dest)) {
     v_dest = v_launch + player.origin;

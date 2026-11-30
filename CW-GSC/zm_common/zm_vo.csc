@@ -23,7 +23,7 @@ function private function_d1711916(var_332276f2, dialogkey) {
       return var_332276f2.var_57aeff94;
     case #"hash_5e2a1ca8dc76be67":
       return var_332276f2.var_1d7e6d4f;
-    case #"hash_e98c059b131f86c":
+    case #"zmammocache":
       return var_332276f2.var_78a321f1;
     case #"hash_2e657370192514b5":
       return var_332276f2.var_8cf2fd05;

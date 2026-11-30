@@ -119,9 +119,9 @@ function event_handler[level_init] main(eventstruct) {
   zm_platinum_vo::init();
   clientfield::register_clientuimodel("player_lives", 1, 2, "int");
   clientfield::register("toplayer", "" + #"pstfx_sprite_rain_loop", 24000, 1, "int");
-  clientfield::register("toplayer", "" + #"hash_3c8a07f3b4eaf129", 1, 1, "int");
+  clientfield::register("toplayer", "" + #"minimap_platinum", 1, 1, "int");
   clientfield::register("toplayer", "" + #"music_underscore", 1, 2, "int");
-  clientfield::register("world", "" + #"hash_2a93d12c263f2d68", 24000, getminbitcountfornum(7), "int");
+  clientfield::register("world", "" + #"platinum_audio", 24000, getminbitcountfornum(7), "int");
   clientfield::register("world", "" + #"hash_7d7dcebcb0511b14", 1, 1, "int");
   clientfield::register("world", "" + #"hash_2971ea22ea5a646a", 1, 3, "int");
   clientfield::register("scriptmover", "" + #"klaus_radio_obj", 1, 1, "int");
@@ -163,7 +163,7 @@ function event_handler[level_init] main(eventstruct) {
   level.var_dfe80386 = 1;
   callback::on_rappel(&function_a648d1a6);
   callback::function_c16ce2bc(&function_dc9b097c);
-  callback::function_74872db6(&function_a56b42c0);
+  callback::on_round_begin(&function_a56b42c0);
   util::registerclientsys("platMusUnlock");
   level.var_6f6cc58 = &function_6f6cc58;
   scene::function_497689f6(#"hash_684819b1dcad20f5", "helicopter", "tag_probe_attach", "prb_mil_ru_heli_trans");
@@ -182,8 +182,8 @@ function event_handler[level_init] main(eventstruct) {
   level.var_f30c7ef1 = 1;
   level.var_e714f814 = 1;
   callback::on_spawned(&on_player_spawned);
-  callback::on_player_killed(&namespace_207ea311::function_31b6f21e);
-  callback::add_callback(#"hash_594217387367ebb4", &function_d81240c3);
+  callback::on_player_killed(&zm_flashlight::function_31b6f21e);
+  callback::add_callback(#"on_exfil_start", &on_exfil_start);
   level._effect[#"hash_10dedae3d37c056f"] = #"hash_1337a37de3e6690";
   level.var_fc439a95 = #"ww_mega_barrel_fullauto_copycat_t9";
   level.var_7f72eddd = "default_zombies_platinum";
@@ -200,7 +200,7 @@ function event_handler[level_init] main(eventstruct) {
   level.zones = [];
   level.zone_manager_init_func = &zm_platinum_zones::zone_init;
   level thread zm_zonemgr::manage_zones("zone_rooftops_start");
-  namespace_207ea311::function_c6b98f73(["zone_east_berlin_street_alley", "zone_east_berlin_street_1", "zone_east_berlin_street_2", "zone_east_berlin_street_3", "zone_east_berlin_street_4", "zone_bar", "zone_market", "zone_electronics_store", "zone_secret_spy_tunnel", "zone_sewers_and_escape_tunnel", "zone_sewers_and_escape_tunnel2", "zone_destroyed_upper_floors", "zone_rooftops_start", "zone_rooftops_interior", "zone_east_berlin_hotel_1", "zone_east_berlin_hotel_2", "zone_east_berlin_hotel_3", "zone_east_berlin_hotel_4", "zone_hotel_jack_room", "zone_korber_roof", "zone_korber_stairs", "zone_korber_roof2", "zone_korber_sewing_room", "zone_destroyed_upper_floors2", "zone_destroyed_upper_room", "zone_east_berlin_street", "zone_ghost_station", "zone_ghost_station_2", "zone_ghost_station_3", "zone_ghost_station_4", "zone_ghost_station_stairs", "zone_basement_2", "zone_basement_1", "zone_power_substation", "zone_power_substation2", "zone_hidden_lab", "zone_lab_tunnel", "zone_safe_house", "zone_control_room", "zone_no_mans_land_2", "zone_no_mans_land_3", "zone_sewers_stairs"]);
+  zm_flashlight::function_c6b98f73(["zone_east_berlin_street_alley", "zone_east_berlin_street_1", "zone_east_berlin_street_2", "zone_east_berlin_street_3", "zone_east_berlin_street_4", "zone_bar", "zone_market", "zone_electronics_store", "zone_secret_spy_tunnel", "zone_sewers_and_escape_tunnel", "zone_sewers_and_escape_tunnel2", "zone_destroyed_upper_floors", "zone_rooftops_start", "zone_rooftops_interior", "zone_east_berlin_hotel_1", "zone_east_berlin_hotel_2", "zone_east_berlin_hotel_3", "zone_east_berlin_hotel_4", "zone_hotel_jack_room", "zone_korber_roof", "zone_korber_stairs", "zone_korber_roof2", "zone_korber_sewing_room", "zone_destroyed_upper_floors2", "zone_destroyed_upper_room", "zone_east_berlin_street", "zone_ghost_station", "zone_ghost_station_2", "zone_ghost_station_3", "zone_ghost_station_4", "zone_ghost_station_stairs", "zone_basement_2", "zone_basement_1", "zone_power_substation", "zone_power_substation2", "zone_hidden_lab", "zone_lab_tunnel", "zone_safe_house", "zone_control_room", "zone_no_mans_land_2", "zone_no_mans_land_3", "zone_sewers_stairs"]);
   level.var_666d1958 = ["zone_ghost_station_stairs", "zone_ghost_station", "zone_ghost_station_2", "zone_ghost_station_3", "zone_ghost_station_4"];
   level.var_7baf05a7 = ["zone_power_substation", "zone_power_substation2"];
   level.var_e40bce8f = ["zone_ghost_station_stairs", "zone_ghost_station", "zone_ghost_station_2", "zone_ghost_station_3", "zone_ghost_station_4", "zone_sewers_and_escape_tunnel", "zone_sewers_and_escape_tunnel2", "zone_secret_spy_tunnel", "zone_control_room"];
@@ -537,7 +537,7 @@ function function_23c31b4e() {
     return;
   }
 
-  self endoncallback(&namespace_207ea311::function_31b6f21e, #"death");
+  self endoncallback(&zm_flashlight::function_31b6f21e, #"death");
 
   if(!isDefined(self.var_19f4406e)) {
     self.var_19f4406e = 0;
@@ -555,7 +555,7 @@ function function_6e0fa6eb() {
     if(!is_true(self.var_eddb113e) && (self actionslotonebuttonPressed() || self buttonbitstate("BUTTON_BIT_FLASHLIGHT")) && !self clientfield::get_player_uimodel("hudItems.srOverlayOpen")) {
       var_ba127c46 = (is_true(self.var_c6af46f9) ? 2 : 1) + 1;
       self.var_19f4406e = (self.var_19f4406e + 1) % var_ba127c46;
-      self flag::set(#"hash_2d6980738132f263");
+      self flag::set(#"manual_flashlight_toggle");
       wait 0.5;
       continue;
     }
@@ -565,19 +565,19 @@ function function_6e0fa6eb() {
 }
 
 function function_3ba2978d() {
-  level endon(#"hash_31a61be99d69708a");
+  level endon(#"disable_flashlight");
   level flag::wait_till_all([#"intro_scene_done", "all_players_spawned", "start_zombie_round_logic"]);
   wait 1;
 
   if(!level flag::get("power_on")) {
     self thread zm_equipment::show_hint_text(#"hash_77929503066a286b", 5);
-    self flag::wait_till_timeout(5, #"hash_2d6980738132f263");
+    self flag::wait_till_timeout(5, #"manual_flashlight_toggle");
     self thread zm_equipment::function_57fbff5c();
-    self flag::clear(#"hash_2d6980738132f263");
+    self flag::clear(#"manual_flashlight_toggle");
   }
 
   while(true) {
-    var_a08cd817 = self flag::get(#"hash_2d6980738132f263");
+    var_a08cd817 = self flag::get(#"manual_flashlight_toggle");
 
     if(!var_a08cd817) {
       if(level flag::get("power_on")) {
@@ -593,32 +593,32 @@ function function_3ba2978d() {
       case 0:
       case 1:
         if(!self flag::get(#"player_on_ladder") && !self flag::get(#"hash_7fb35d12e64cf793")) {
-          self clientfield::set("" + #"hash_63af42145e260fb5", self.var_19f4406e);
-          self clientfield::set_to_player("" + #"hash_6d58634b9c00e983", 0);
+          self clientfield::set("" + #"control_flashlight", self.var_19f4406e);
+          self clientfield::set_to_player("" + #"toggle_blacklight", 0);
         } else {
-          self clientfield::set("" + #"hash_63af42145e260fb5", 0);
-          self clientfield::set_to_player("" + #"hash_6d58634b9c00e983", 0);
+          self clientfield::set("" + #"control_flashlight", 0);
+          self clientfield::set_to_player("" + #"toggle_blacklight", 0);
         }
 
         break;
       case 2:
         if(!self flag::get(#"player_on_ladder") && !self flag::get(#"hash_7fb35d12e64cf793")) {
-          self clientfield::set("" + #"hash_63af42145e260fb5", 3);
-          self clientfield::set_to_player("" + #"hash_6d58634b9c00e983", 1);
+          self clientfield::set("" + #"control_flashlight", 3);
+          self clientfield::set_to_player("" + #"toggle_blacklight", 1);
         } else {
-          self clientfield::set("" + #"hash_63af42145e260fb5", 0);
-          self clientfield::set_to_player("" + #"hash_6d58634b9c00e983", 0);
+          self clientfield::set("" + #"control_flashlight", 0);
+          self clientfield::set_to_player("" + #"toggle_blacklight", 0);
         }
 
         break;
     }
 
     if(var_a08cd817) {
-      util::waittill_any_ents(self, #"hash_2d6980738132f263", self, #"player_on_ladder", self, #"hash_7fb35d12e64cf793");
+      util::waittill_any_ents(self, #"manual_flashlight_toggle", self, #"player_on_ladder", self, #"hash_7fb35d12e64cf793");
       continue;
     }
 
-    util::waittill_any_ents(self, "zone_change", level, "power_on", self, #"hash_2d6980738132f263", self, #"player_on_ladder", self, #"hash_7fb35d12e64cf793");
+    util::waittill_any_ents(self, "zone_change", level, "power_on", self, #"manual_flashlight_toggle", self, #"player_on_ladder", self, #"hash_7fb35d12e64cf793");
   }
 }
 
@@ -809,7 +809,7 @@ function function_41a4961d(get_all = 0) {
 
       if(getPlayers().size > 1) {
         var_a6c95035 = [];
-        var_b0becd1e = namespace_19c99142::function_a64f7068();
+        var_b0becd1e = archetype_soa::function_a64f7068();
 
         if(!isDefined(var_b0becd1e)) {
           return undefined;
@@ -1208,7 +1208,7 @@ function function_388594e2(a_ents) {
 
   level clientfield::set("" + #"hash_600dd9c10bd3447b", 1);
   level namespace_b574e135::function_d508d5d8(1);
-  level clientfield::set("" + #"hash_2a93d12c263f2d68", 2);
+  level clientfield::set("" + #"platinum_audio", 2);
   level thread function_e803401a();
   level thread function_1f4205cd("south");
   level function_a67ccd4e(a_ents, 1);
@@ -1226,7 +1226,7 @@ function function_adcf116f(a_ents) {
 
   level clientfield::set("" + #"hash_600dd9c10bd3447b", 2);
   level namespace_b574e135::function_4b599595(1);
-  level clientfield::set("" + #"hash_2a93d12c263f2d68", 1);
+  level clientfield::set("" + #"platinum_audio", 1);
   level thread function_e803401a(0);
   level thread function_1f4205cd("north");
   level function_a67ccd4e(a_ents, 0);
@@ -1236,7 +1236,7 @@ function function_adcf116f(a_ents) {
 function function_1ad17524(a_ents) {
   if(!level.var_d05c528b scene::is_playing(#"p9_fxanim_zm_platinum_ghost_train_north") && !level.var_93504ea8 scene::is_playing(#"p9_fxanim_zm_platinum_ghost_train_north_sewer")) {
     level clientfield::set("" + #"hash_3a84ac42abd608d2", 0);
-    level clientfield::set("" + #"hash_2a93d12c263f2d68", 4);
+    level clientfield::set("" + #"platinum_audio", 4);
   }
 
   level clientfield::set("" + #"hash_600dd9c10bd3447b", 0);
@@ -1253,7 +1253,7 @@ function function_1ad17524(a_ents) {
 function function_5d303617(a_ents) {
   if(!level.var_e1b1f602 scene::is_playing(#"p9_fxainm_zm_platinum_ghost_train_south") && !level.var_3c41ed40 scene::is_playing(#"p9_fxainm_zm_platinum_ghost_train_south_sewer")) {
     level clientfield::set("" + #"hash_3a84ac42abd608d2", 0);
-    level clientfield::set("" + #"hash_2a93d12c263f2d68", 4);
+    level clientfield::set("" + #"platinum_audio", 4);
   }
 
   level clientfield::set("" + #"hash_600dd9c10bd3447b", 0);
@@ -2375,7 +2375,7 @@ function function_4a62319d() {
   }
 }
 
-function function_d81240c3() {
+function on_exfil_start() {
   level endon(#"game_ended", #"exfil_complete");
 
   while(!isDefined(level.var_117d5f10)) {
@@ -2544,7 +2544,7 @@ function function_dd3953d3() {
       step_name = #"hash_2eee1c712127c1ca";
       break;
     case 4:
-      step_name = #"hash_4b1700b8df69481b";
+      step_name = #"no_nukes";
       break;
     case 5:
       step_name = #"hash_63dee3cf914e5e20";
@@ -2685,7 +2685,7 @@ function function_81acf2cf() {
 
 function function_1365e765() {
   level flag::set(#"hash_5503fb2f49e6a242");
-  level flag::set(#"hash_75f07aed08b6bb5e");
+  level flag::set(#"klaus_upgraded");
 }
 
 function function_e6b581e7(var_9ff20235) {
@@ -2712,8 +2712,8 @@ function function_e6b581e7(var_9ff20235) {
     }
   }
 
-  self thread zm_perks::function_29387491(#"hash_47d7a8105237c88");
-  self thread zm_perks::function_29387491(#"hash_38c08136902fd553");
+  self thread zm_perks::function_29387491(#"talent_juggernog");
+  self thread zm_perks::function_29387491(#"talent_tombstone");
   self thread zm_perks::function_29387491(#"talent_deadshot");
   self thread zm_perks::function_29387491(#"talent_quickrevive");
   str_item_name = namespace_f999c142::function_ff28876a(3);
@@ -2835,7 +2835,7 @@ function run_step(ee, step, var_5ea5c94d) {
   self endon(#"game_ended");
   ee.started = 1;
   step.started = 1;
-  self thread function_3f795dc3(ee, step, var_5ea5c94d);
+  self thread run_step_setup(ee, step, var_5ea5c94d);
 
   if(!step.completed) {
     waitresult = self waittill(step.var_e788cdd7 + "<dev string:x4ca>", step.var_e788cdd7 + "<dev string:x4de>");
@@ -2866,7 +2866,7 @@ function run_step(ee, step, var_5ea5c94d) {
   self flag::set(ee.name + "<dev string:x4ee>");
 }
 
-function private function_3f795dc3(ee, step, var_5ea5c94d) {
+function private run_step_setup(ee, step, var_5ea5c94d) {
   if(isentity(self)) {
     self endon(#"death");
     self endon(#"disconnect");
@@ -2934,10 +2934,10 @@ function cmd(cmd) {
 
       break;
     case #"toggle_flashlight_off":
-      level notify(#"hash_31a61be99d69708a");
+      level notify(#"disable_flashlight");
 
       foreach(player in function_a1ef346b()) {
-        player clientfield::set("<dev string:x38e>" + #"hash_63af42145e260fb5", 0);
+        player clientfield::set("<dev string:x38e>" + #"control_flashlight", 0);
       }
 
       break;

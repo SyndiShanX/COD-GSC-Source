@@ -363,8 +363,8 @@ function debugdvars() {
     setDvar(#"debug_depth", "<dev string:x38>");
   }
 
-  if(getdvarstring(#"hash_1a7527951f30d85d") == "<dev string:x38>") {
-    setDvar(#"hash_1a7527951f30d85d", 0);
+  if(getdvarstring(#"debug_ik") == "<dev string:x38>") {
+    setDvar(#"debug_ik", 0);
     setDvar(#"hash_457f0b340b899504", 0);
     setDvar(#"hash_5fb2bcff79d1e458", 0);
   }
@@ -504,7 +504,7 @@ function debugdvars() {
 }
 
 function debug_ik_on_actors() {
-  toggleon = getdvarint(#"hash_1a7527951f30d85d", 0);
+  toggleon = getdvarint(#"debug_ik", 0);
 
   if(!toggleon) {
     return;

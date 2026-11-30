@@ -88,39 +88,39 @@ function function_e8822b3b(var_c8386627) {
 }
 
 function function_afe89b8c(var_c8386627) {
-  assert(isDefined(self.doa.var_484cc88b));
-  return self.doa.var_484cc88b &var_c8386627;
+  assert(isDefined(self.doa.fatemask));
+  return self.doa.fatemask &var_c8386627;
 }
 
-function function_edfc9233(var_484cc88b = 0) {
+function function_edfc9233(fatemask = 0) {
   delay = 0;
 
-  if(var_484cc88b & 1) {
+  if(fatemask & 1) {
     self function_15a789ab(1, delay, 0);
     delay += 0.5;
   }
 
-  if(var_484cc88b & 2) {
+  if(fatemask & 2) {
     self function_15a789ab(2, delay, 0);
     delay += 0.5;
   }
 
-  if(var_484cc88b & 4) {
+  if(fatemask & 4) {
     self function_15a789ab(4, delay, 0);
     delay += 0.5;
   }
 
-  if(var_484cc88b & 8) {
+  if(fatemask & 8) {
     self function_15a789ab(8, delay, 0);
     delay += 0.5;
   }
 
-  if(var_484cc88b & 16) {
+  if(fatemask & 16) {
     self function_15a789ab(16, delay, 0);
     delay += 0.5;
   }
 
-  if(var_484cc88b & 32) {
+  if(fatemask & 32) {
     self function_15a789ab(32, delay, 0);
     delay += 0.5;
   }
@@ -131,7 +131,7 @@ function function_15a789ab(var_c8386627, delay = 0, banner = 1) {
     wait delay;
   }
 
-  assert(isDefined(self.doa.var_484cc88b));
+  assert(isDefined(self.doa.fatemask));
 
   if(var_c8386627 == 0) {
     if(self function_9e59136f()) {
@@ -156,7 +156,7 @@ function function_15a789ab(var_c8386627, delay = 0, banner = 1) {
       self.doa.var_96ca2395 = 1;
     }
 
-    self.doa.var_484cc88b = 0;
+    self.doa.fatemask = 0;
     namespace_1e25ad94::debugmsg("Player's fates have been striped");
     self thread namespace_6e90e490::function_47e11416(1);
     return;
@@ -224,12 +224,12 @@ function awardfate(player, var_191ca105, banner = 1) {
     player namespace_e32bb68::function_3a59ec34(var_191ca105.sfx);
   }
 
-  player.doa.var_484cc88b |= var_191ca105.var_c8386627;
+  player.doa.fatemask |= var_191ca105.var_c8386627;
   var_9a24b67c = level.var_73ffa220[player.name];
   assert(isDefined(var_9a24b67c), "<dev string:x38>");
 
   if(isDefined(var_9a24b67c)) {
-    var_9a24b67c.var_484cc88b = player.doa.var_484cc88b;
+    var_9a24b67c.fatemask = player.doa.fatemask;
   }
 
   switch (var_191ca105.var_c8386627) {
@@ -289,8 +289,8 @@ function function_9e59136f() {
     return 0;
   }
 
-  assert(isDefined(self.doa.var_484cc88b), "<dev string:x6a>");
-  return self.doa.var_484cc88b & 1;
+  assert(isDefined(self.doa.fatemask), "<dev string:x6a>");
+  return self.doa.fatemask & 1;
 }
 
 function function_d17f9bcb() {
@@ -298,8 +298,8 @@ function function_d17f9bcb() {
     return 0;
   }
 
-  assert(isDefined(self.doa.var_484cc88b), "<dev string:x6a>");
-  return self.doa.var_484cc88b & 8;
+  assert(isDefined(self.doa.fatemask), "<dev string:x6a>");
+  return self.doa.fatemask & 8;
 }
 
 function function_d5b51f1e() {
@@ -307,8 +307,8 @@ function function_d5b51f1e() {
     return 0;
   }
 
-  assert(isDefined(self.doa.var_484cc88b), "<dev string:x6a>");
-  return self.doa.var_484cc88b & 4;
+  assert(isDefined(self.doa.fatemask), "<dev string:x6a>");
+  return self.doa.fatemask & 4;
 }
 
 function function_d438e371() {
@@ -316,8 +316,8 @@ function function_d438e371() {
     return 0;
   }
 
-  assert(isDefined(self.doa.var_484cc88b), "<dev string:x6a>");
-  return self.doa.var_484cc88b & 2;
+  assert(isDefined(self.doa.fatemask), "<dev string:x6a>");
+  return self.doa.fatemask & 2;
 }
 
 function function_8a19ece() {
@@ -325,8 +325,8 @@ function function_8a19ece() {
     return 0;
   }
 
-  assert(isDefined(self.doa.var_484cc88b), "<dev string:x6a>");
-  return self.doa.var_484cc88b & 16;
+  assert(isDefined(self.doa.fatemask), "<dev string:x6a>");
+  return self.doa.fatemask & 16;
 }
 
 function function_b01c3b20() {
@@ -334,8 +334,8 @@ function function_b01c3b20() {
     return 0;
   }
 
-  assert(isDefined(self.doa.var_484cc88b), "<dev string:x6a>");
-  return self.doa.var_484cc88b & 32;
+  assert(isDefined(self.doa.fatemask), "<dev string:x6a>");
+  return self.doa.fatemask & 32;
 }
 
 function function_42755584(delay = 0) {
@@ -421,7 +421,7 @@ function function_2ce61fb9(time) {
 }
 
 function function_11463552() {
-  level endon(#"hash_7626a6770055d63c");
+  level endon(#"wildexited");
   self notify("1ed5031487f7073d");
   self endon("1ed5031487f7073d");
   level clientfield::set("banner_eventplayer", 0);
@@ -580,7 +580,7 @@ function function_11463552() {
   }
 
   level thread doa_sound::announce(9);
-  level notify(#"hash_7626a6770055d63c", {
+  level notify(#"wildexited", {
     #banner: 46
   });
   doa_player_utility::function_f8645db3(getdvarint(#"hash_3ee59243c26b309e", 1750) + getdvarint(#"hash_3ee59243c26b309e", 1250), getdvarint(#"hash_7c5b80d878427a83", 1000) + getdvarint(#"hash_6bf35a0be925bbac", 1000));

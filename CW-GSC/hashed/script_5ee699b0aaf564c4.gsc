@@ -81,7 +81,7 @@ function function_9505e24b() {
 }
 
 function function_c3144b08() {
-  self endon(#"disconnect", #"hash_4651029f46118bc1", #"force_spawn");
+  self endon(#"disconnect", #"immediatespawn", #"force_spawn");
   level endon(#"game_ended");
   waitresult = self waittill(#"waitingtospawn");
   var_fa9f2461 = waitresult.timeuntilspawn + -0.5;
@@ -206,7 +206,7 @@ function function_96d350e9(spawn) {
     }
   }
 
-  zoffset = getdvarint(#"hash_1e5142ed6dd5c6a0", randomintrange(10000, 10100));
+  zoffset = getdvarint(#"respawnheight", randomintrange(10000, 10100));
   origin += (0, 0, zoffset);
   self thread function_2613549d(origin, angles);
 }
@@ -294,7 +294,7 @@ function function_b74c009d(groundpoint, angles) {
   r = randomintrange(150, 200);
   xoffset = r * cos(angle);
   yoffset = r * sin(angle);
-  zoffset = getdvarint(#"hash_1e5142ed6dd5c6a0", randomintrange(10000, 10100));
+  zoffset = getdvarint(#"respawnheight", randomintrange(10000, 10100));
   origin = groundpoint + (xoffset, yoffset, zoffset);
   self thread function_2613549d(origin, angles);
 }

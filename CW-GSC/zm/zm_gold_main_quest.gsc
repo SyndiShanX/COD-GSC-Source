@@ -49,13 +49,13 @@ function init() {
   clientfield::register("scriptmover", "" + #"hash_a3ff7de846a027f", 16000, 1, "counter");
   clientfield::register("scriptmover", "" + #"hash_3ee70ebc06c36969", 16000, 1, "int");
   clientfield::register("world", "" + #"hash_493518ca957daaea", 16000, 2, "int");
-  clientfield::register("actor", "" + #"hash_7dc2e40e04fdfbad", 16000, 1, "counter");
+  clientfield::register("actor", "" + #"mimic_spawn_fx", 16000, 1, "counter");
   clientfield::register("toplayer", "" + #"hash_5120ca20225a7324", 16000, 1, "counter");
   clientfield::register("world", "" + #"hash_2e532832d80e7afb", 16000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_33a2a9faed4bf8d9", 16000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_5db889fa88fbbe02", 16000, getminbitcountfornum(4), "int");
   clientfield::register("scriptmover", "" + #"dome_shader", 16000, 1, "int");
-  clientfield::register("toplayer", "" + #"hash_d4826b65faa9efb", 16000, 1, "int");
+  clientfield::register("toplayer", "" + #"radiation_player_fx", 16000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_6ab08e0e1cffcd35", 16000, 1, "int");
   clientfield::register("world", "" + #"hash_6c7ee343dab35f07", 16000, 1, "int");
   level thread function_b7fb7df6();
@@ -261,13 +261,13 @@ function function_bd9ebda() {
     wait 1;
 
     switch (self.targetname) {
-      case #"hash_285f077e557a5131":
+      case #"compound_s16":
         level thread scene::play(#"p9_fxanim_ger_tank_cabinet_metal_standing_01_bundle");
         break;
       case #"hash_20ff4f7e51aa9656":
         level thread scene::play(#"p9_fxanim_ger_tank_cabinet_metal_standing_01_bundle_02");
         break;
-      case #"hash_c5a4324c7d54618":
+      case #"compound_36":
         level thread scene::play(#"p9_fxanim_ger_tank_cabinet_metal_standing_01_bundle_03");
         break;
     }
@@ -406,7 +406,7 @@ function private function_b88f30aa(var_63b11ed2) {
 
 function private function_e8a759be(var_9c84fce2) {
   wait 5;
-  level flag::set(#"hash_2e2ac44c0ab09fa");
+  level flag::set(#"vial_breaks");
   wait 3;
   level thread function_4a9e112c();
 }
@@ -436,8 +436,8 @@ function function_2fd63927(b_skipped) {
 
 function function_ad7dbaa3() {
   level endon(#"end_game", #"hash_1943cbe07e8dd438");
-  var_13e92fe1 = struct::get(#"hash_4c49d1366b79372d", "targetname");
-  var_44a8a9e4 = struct::get(#"hash_116f2cc8bcae7371", "targetname");
+  var_13e92fe1 = struct::get(#"aac_pos", "targetname");
+  var_44a8a9e4 = struct::get(#"ac_trg", "targetname");
   e_activator = var_44a8a9e4 zm_unitrigger::function_fac87205(#"hash_407517c7604d95b7", 60);
 
   if(isPlayer(e_activator)) {
@@ -535,7 +535,7 @@ function function_b509640() {
   level flag::set(#"hash_2aa7dafe13615e92");
   level thread function_3d2f9ce0();
   mdl_mts thread function_3c3fc3c6();
-  level flag::wait_till_all([#"hash_18e72757cd139ecf", #"hash_d5792142b22f671", #"hash_18e72857cd13a082"]);
+  level flag::wait_till_all([#"hash_18e72757cd139ecf", #"got_coordinates", #"hash_18e72857cd13a082"]);
   mdl_mts zm_vo::function_d6f8bbd9(#"hash_26be0908167ccec");
   var_bb8974cd = util::spawn_model(#"p9_rus_floppy_disk_01", struct::get("fd_pos", "targetname").origin, struct::get("fd_pos", "targetname").angles);
   var_bb8974cd moveTo(struct::get("fd_pos", "targetname").origin + (5, 3, 0), 1, 0.25, 0.25);
@@ -642,7 +642,7 @@ function function_aa3414cb(a_pos, var_753342a3, str_zone_name) {
       level.spawn_mimic.var_d9558be1 = var_753342a3;
       level.spawn_mimic callback::on_death(&function_4741f2d1);
       level.spawn_mimic.var_7a5e475 = 1;
-      level.spawn_mimic callback::function_d8abfc3d(#"hash_29cb63a7ebb5d699", &zm_gold::function_b7bf6e96);
+      level.spawn_mimic callback::function_d8abfc3d(#"on_entity_hidden_in_prop", &zm_gold::function_b7bf6e96);
       level.spawn_mimic callback::function_d8abfc3d(#"on_entity_revealed", &zm_gold::function_64515cbe);
     }
   }
@@ -672,24 +672,24 @@ function function_3c3fc3c6() {
         switch (waitresult.e_who.var_646dca28.var_d9558be1) {
           case #"code_01":
             arrayremovevalue(level.var_74c83b1e, "peck_quarters");
-            level flag::set(#"hash_749935125ea3680c");
+            level flag::set(#"got_essence");
             waitresult.e_who namespace_e0966e1e::function_43cd5eff();
             self function_51657aa2();
             level flag::set(#"hash_18e72757cd139ecf");
             break;
           case #"code_02":
             arrayremovevalue(level.var_74c83b1e, "motor_pool");
-            level flag::set(#"hash_749935125ea3680c");
+            level flag::set(#"got_essence");
             waitresult.e_who namespace_e0966e1e::function_43cd5eff();
             self function_beff1fff();
             level flag::set(#"hash_18e72857cd13a082");
             break;
           case #"coordinates":
             arrayremovevalue(level.var_74c83b1e, "military_command");
-            level flag::set(#"hash_749935125ea3680c");
+            level flag::set(#"got_essence");
             waitresult.e_who namespace_e0966e1e::function_43cd5eff();
             self function_f6853a4a();
-            level flag::set(#"hash_d5792142b22f671");
+            level flag::set(#"got_coordinates");
             break;
         }
 
@@ -1370,7 +1370,7 @@ function function_d4ec7e31(s_container) {
       spawn_mimic = spawnactor("spawner_bo5_mimic", v_origin, v_angles, undefined, 1);
 
       if(isDefined(spawn_mimic)) {
-        spawn_mimic clientfield::increment("" + #"hash_7dc2e40e04fdfbad", 1);
+        spawn_mimic clientfield::increment("" + #"mimic_spawn_fx", 1);
         spawn_mimic.var_7a5e475 = 0;
 
         if(level.zombie_total > 0) {
@@ -1382,7 +1382,7 @@ function function_d4ec7e31(s_container) {
     zm_unitrigger::unregister_unitrigger(var_27495858.s_unitrigger);
   }
 
-  callback::function_74872db6(&function_3a3ca419);
+  callback::on_round_begin(&function_3a3ca419);
   level.var_f77e46b7 = [];
 
   iprintlnbold("<dev string:xcc>");
@@ -1800,21 +1800,21 @@ function function_92f65927() {
 }
 
 function function_5f6a508b(e_player) {
-  if(!isDefined(e_player) || e_player flag::get(#"hash_d4826b65faa9efb")) {
+  if(!isDefined(e_player) || e_player flag::get(#"radiation_player_fx")) {
     return;
   }
 
-  e_player flag::set(#"hash_d4826b65faa9efb");
-  e_player clientfield::set_to_player("" + #"hash_d4826b65faa9efb", 1);
+  e_player flag::set(#"radiation_player_fx");
+  e_player clientfield::set_to_player("" + #"radiation_player_fx", 1);
 }
 
 function function_882a2c43(e_player, var_468fde99 = 1) {
-  if(!isDefined(e_player) || var_468fde99 && !e_player flag::get(#"hash_d4826b65faa9efb")) {
+  if(!isDefined(e_player) || var_468fde99 && !e_player flag::get(#"radiation_player_fx")) {
     return;
   }
 
-  e_player flag::clear(#"hash_d4826b65faa9efb");
-  e_player clientfield::set_to_player("" + #"hash_d4826b65faa9efb", 0);
+  e_player flag::clear(#"radiation_player_fx");
+  e_player clientfield::set_to_player("" + #"radiation_player_fx", 0);
 }
 
 function function_7dc5b077(var_18ceba08, e_player) {
@@ -2008,7 +2008,7 @@ function function_8365add8(b_skipped) {
 
   foreach(player in getPlayers()) {
     player stoprumble(#"hash_665d7e2386e92b98");
-    player notify(#"hash_76fa1ccbdb31ec1b");
+    player notify(#"stop_rumble_sfx");
   }
 
   if(isDefined(level.var_5a3a7338)) {
@@ -2041,7 +2041,7 @@ function private function_57acf4b3(n_delay = 0.5) {
 }
 
 function function_1f427fc1() {
-  self endon(#"death", #"hash_76fa1ccbdb31ec1b");
+  self endon(#"death", #"stop_rumble_sfx");
 
   while(true) {
     self playsoundtoplayer(#"hash_7b48ab684f546cde", self);

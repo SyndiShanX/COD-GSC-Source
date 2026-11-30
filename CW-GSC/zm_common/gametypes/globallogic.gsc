@@ -1455,7 +1455,7 @@ function callback_startgametype() {
   spawning::function_6325a7c5();
   level.maxteamplayers = getgametypesetting(#"maxteamplayers");
   level.cumulativeroundscores = getgametypesetting(#"cumulativeroundscores");
-  level.var_d0e6b79d = getgametypesetting(#"hash_47df56af71e4df3");
+  level.enablecac = getgametypesetting(#"enablecac");
   level.allowhitmarkers = getgametypesetting(#"allowhitmarkers");
   level.playerqueuedrespawn = getgametypesetting(#"playerqueuedrespawn");
   level.playerforcerespawn = getgametypesetting(#"playerforcerespawn");

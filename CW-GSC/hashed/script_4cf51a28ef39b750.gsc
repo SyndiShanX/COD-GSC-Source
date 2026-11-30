@@ -31,7 +31,7 @@ function preinit() {
   level.var_e9737821 = &function_c52e8ba;
   level.var_d0fafce1 = 1;
   clientfield::register("scriptmover", "" + #"fasttravel_playfx", 1, 2, "int");
-  callback::function_74872db6(&function_786c864d);
+  callback::on_round_begin(&function_786c864d);
   level thread function_76138a38();
   level thread function_d794f3ac();
   level thread function_e663b61e();

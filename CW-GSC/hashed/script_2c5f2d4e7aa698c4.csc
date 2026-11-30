@@ -162,7 +162,7 @@ function function_b5557b14(localclientnum, oldval, newval, bnewent, binitialsnap
       str_model = #"p9_sur_machine_computer_screen_no_document";
       break;
     case 5:
-      var_d5fa8477 = self zm_intel::function_2bcfd899(fieldname, #"hash_71c51f24f7f3037d");
+      var_d5fa8477 = self zm_intel::function_2bcfd899(fieldname, #"dark_aether_computer");
       str_model = zm_intel::function_12e3769(var_d5fa8477);
       str_model = isDefined(str_model) ? str_model : #"p9_sur_machine_computer_screen_no_document";
 
@@ -173,7 +173,7 @@ function function_b5557b14(localclientnum, oldval, newval, bnewent, binitialsnap
       str_model = #"p9_sur_machine_computer_screen_no_audiolog";
       break;
     case 7:
-      var_d5fa8477 = self zm_intel::function_2bcfd899(fieldname, #"hash_71c51f24f7f3037d", #"audiolog");
+      var_d5fa8477 = self zm_intel::function_2bcfd899(fieldname, #"dark_aether_computer", #"audiolog");
       str_model = zm_intel::function_12e3769(var_d5fa8477);
       str_model = isDefined(str_model) ? str_model : #"p9_sur_machine_computer_screen_no_play_prog";
 
@@ -184,7 +184,7 @@ function function_b5557b14(localclientnum, oldval, newval, bnewent, binitialsnap
       str_model = #"p9_sur_machine_computer_screen_no_radio";
       break;
     case 9:
-      var_d5fa8477 = self zm_intel::function_2bcfd899(fieldname, #"hash_71c51f24f7f3037d");
+      var_d5fa8477 = self zm_intel::function_2bcfd899(fieldname, #"dark_aether_computer");
       str_model = zm_intel::function_12e3769(var_d5fa8477);
       str_model = isDefined(str_model) ? str_model : #"p9_sur_machine_computer_screen_no_recv_transmc";
 

@@ -23,7 +23,7 @@
 #namespace namespace_12a6a726;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_72a9f15f4124442", &preinit, undefined, undefined, #"content_manager");
+  system::register(#"sr_supply_drop", &preinit, undefined, undefined, #"content_manager");
 }
 
 function preinit() {
@@ -127,7 +127,7 @@ function function_b05e27da(magnitude = 0.3, duration = 2.5, rumble = "damage_hea
 }
 
 function function_9212e29c(s_instance, s_chest) {
-  if(isDefined(level.var_fdcaf3a6) || isDefined(s_instance) && s_instance flag::get("cleanup")) {
+  if(isDefined(level.exfil_instance) || isDefined(s_instance) && s_instance flag::get("cleanup")) {
     return;
   }
 

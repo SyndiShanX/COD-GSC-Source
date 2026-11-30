@@ -310,11 +310,11 @@ function function_f86ae9e5() {
   return self.time_played_moving > 0;
 }
 
-function function_24ca3437(team, var_efb758a8, calloutplayer) {
+function function_24ca3437(team, calloutmessage, calloutplayer) {
   players = getPlayers(team);
 
   foreach(player in players) {
-    player luinotifyevent(#"player_callout", 2, var_efb758a8, calloutplayer);
+    player luinotifyevent(#"player_callout", 2, calloutmessage, calloutplayer);
   }
 }
 
@@ -469,7 +469,7 @@ function private function_b10fc1b() {
 
   var_4c4a5215 = spawnStruct();
   var_4c4a5215.player = self;
-  var_4c4a5215.var_c3317960 = 0;
+  var_4c4a5215.dismembermenttype = 0;
 
   if(randomint(2)) {
     gibserverutils::function_b14ffba8(var_4c4a5215);
@@ -522,7 +522,7 @@ function onfinalsurvivor() {
     level.infect_awardedfinalsurvivor = 1;
   }
 
-  finalsurvivor luinotifyevent(#"hash_7cd844c6661c23d2");
+  finalsurvivor luinotifyevent(#"infect_final_survivor");
   var_816446f3 = 0;
 
   if(var_816446f3) {

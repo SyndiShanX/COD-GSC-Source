@@ -31,7 +31,7 @@ function __init__() {
   zm_powerups::register_powerup("small_ammo", &function_81558cdf);
 
   if(zm_powerups::function_cc33adc8()) {
-    zm_powerups::add_zombie_powerup("small_ammo", "p8_wz_ammo_pickup_45acp", #"hash_69256172c78db147", &zm_powerups::func_should_never_drop, 1, 0, 0);
+    zm_powerups::add_zombie_powerup("small_ammo", "p8_wz_ammo_pickup_45acp", #"zombie/powerup_small_ammo", &zm_powerups::func_should_never_drop, 1, 0, 0);
     zm_powerups::function_59f7f2c6("small_ammo", #"zmb_powerup_smallammo_spawn", #"zmb_powerup_smallammo_lp", #"zmb_powerup_smallammo_pickup");
   }
 }

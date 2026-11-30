@@ -37,10 +37,10 @@ function private _think(local_client_num) {
 
   self.notifyonbulletimpact = 1;
 
-  if(!isDefined(self.var_ac2c4043)) {
-    self.var_ac2c4043 = (0.75, 0.75, 0.75);
-  } else if(!isvec(self.var_ac2c4043)) {
-    self.var_ac2c4043 = (self.var_ac2c4043, self.var_ac2c4043, self.var_ac2c4043);
+  if(!isDefined(self.augmented_impact_fx_bounds_fraction)) {
+    self.augmented_impact_fx_bounds_fraction = (0.75, 0.75, 0.75);
+  } else if(!isvec(self.augmented_impact_fx_bounds_fraction)) {
+    self.augmented_impact_fx_bounds_fraction = (self.augmented_impact_fx_bounds_fraction, self.augmented_impact_fx_bounds_fraction, self.augmented_impact_fx_bounds_fraction);
   }
 
   data = spawnStruct();
@@ -50,12 +50,12 @@ function private _think(local_client_num) {
     data.var_afb7f7ec = getEntArray(local_client_num, self.target, "targetname");
   }
 
-  if(isDefined(self.var_9a3478b5) && !isDefined(level.var_8a1c2b55.templates[self.var_9a3478b5])) {
+  if(isDefined(self.augmented_impact_fx_template) && !isDefined(level.var_8a1c2b55.templates[self.augmented_impact_fx_template])) {
     var_4edf0398 = spawnStruct();
-    var_4edf0398.var_1e4697f4 = getEntArray(local_client_num, self.var_9a3478b5, "targetname");
+    var_4edf0398.var_1e4697f4 = getEntArray(local_client_num, self.augmented_impact_fx_template, "targetname");
     var_4edf0398.var_4ecc769d = (0, 0, 0);
     var_4edf0398.reference_angles = (0, 0, 0);
-    level.var_8a1c2b55.templates[self.var_9a3478b5] = var_4edf0398;
+    level.var_8a1c2b55.templates[self.augmented_impact_fx_template] = var_4edf0398;
     waitframe(1);
 
     foreach(index, ent in var_4edf0398.var_1e4697f4) {
@@ -93,7 +93,7 @@ function private function_8f050823() {
       mins = self getmins();
     }
 
-    bounds *= self.var_ac2c4043;
+    bounds *= self.augmented_impact_fx_bounds_fraction;
     data.gallons = abs(bounds[0] * bounds[1] * bounds[2]) / 231;
     data.var_78e64a1a = data.gallons;
 
@@ -122,11 +122,11 @@ function private function_8f050823() {
       }
 
       if(getdvarint(#"hash_4557e9caba02e597", 0)) {
-        if(isDefined(self.var_6020a9fa)) {
-          z_offset = (0, 0, bounds[2] * self.var_6020a9fa);
-          box(self.origin, mins * self.var_ac2c4043 + z_offset, maxs * self.var_ac2c4043 + z_offset, self.angles[1]);
+        if(isDefined(self.augmented_impact_fx_z_offset_fraction)) {
+          z_offset = (0, 0, bounds[2] * self.augmented_impact_fx_z_offset_fraction);
+          box(self.origin, mins * self.augmented_impact_fx_bounds_fraction + z_offset, maxs * self.augmented_impact_fx_bounds_fraction + z_offset, self.angles[1]);
         } else {
-          box(self.origin, mins * self.var_ac2c4043, maxs * self.var_ac2c4043, self.angles[1]);
+          box(self.origin, mins * self.augmented_impact_fx_bounds_fraction, maxs * self.augmented_impact_fx_bounds_fraction, self.angles[1]);
         }
       }
 
@@ -149,10 +149,10 @@ function private function_93b52d75(damage_data) {
   if(isDefined(data.gallons)) {
     maxs = self getabsmaxs();
     mins = self getabsmins();
-    height = (maxs[2] - mins[2]) * self.var_ac2c4043[2];
+    height = (maxs[2] - mins[2]) * self.augmented_impact_fx_bounds_fraction[2];
 
-    if(isDefined(self.var_6020a9fa)) {
-      mins += (0, 0, height * self.var_6020a9fa);
+    if(isDefined(self.augmented_impact_fx_z_offset_fraction)) {
+      mins += (0, 0, height * self.augmented_impact_fx_z_offset_fraction);
     }
 
     return max(0, data.gallons * (damage_data.position[2] - mins[2]) / height);
@@ -241,8 +241,8 @@ function private function_2138c62(local_client_num, augmented_impact_fx, damage_
 
     dist_squared = dist * dist;
 
-    foreach(var_b935e60d in var_b33be77) {
-      foreach(var_7aa37d9f in level.var_8a1c2b55.var_f782e821[var_b935e60d]) {
+    foreach(parent_asset in var_b33be77) {
+      foreach(var_7aa37d9f in level.var_8a1c2b55.var_f782e821[parent_asset]) {
         if(distancesquared(damage_data.position, var_7aa37d9f.position) < dist_squared) {
           var_caa96e8a = 0;
           break;
@@ -292,8 +292,8 @@ function private function_2138c62(local_client_num, augmented_impact_fx, damage_
       }
     }
 
-    if(var_6175aa99 && isDefined(self.var_9a3478b5)) {
-      var_4edf0398 = level.var_8a1c2b55.templates[self.var_9a3478b5];
+    if(var_6175aa99 && isDefined(self.augmented_impact_fx_template)) {
+      var_4edf0398 = level.var_8a1c2b55.templates[self.augmented_impact_fx_template];
       position = var_4edf0398.var_4ecc769d + rotatepoint((damage_data.position - self.origin) / self.scale, var_4edf0398.reference_angles - self.angles);
 
       foreach(var_efd324db in var_4edf0398.var_1e4697f4) {

@@ -540,7 +540,7 @@ function private function_af85a094(inflictor, attacker, damage, idflags, meansof
     org = namespace_ec06fe4a::spawnmodel(self.origin, "tag_origin", self.angles, "skeleton_org");
 
     if(isDefined(org)) {
-      org thread namespace_ec06fe4a::function_52afe5df(1);
+      org thread namespace_ec06fe4a::deletemedelay(1);
 
       if(is_true(self.boss)) {
         org doa_fx::function_3ecfde67("skeleton_giant_death");

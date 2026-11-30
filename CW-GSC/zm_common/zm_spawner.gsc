@@ -1209,33 +1209,33 @@ function is_weapon_shotgun(weapon) {
 }
 
 function function_58084b96(hitloc, weapon, var_fd90b0bb) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(isDefined(hitloc)) {
     switch (hitloc) {
       case #"head":
       case #"helmet":
-        gibserverutils::gibhead(self, var_c3317960);
+        gibserverutils::gibhead(self, dismembermenttype);
         break;
       case #"right_arm_lower":
       case #"right_arm_upper":
       case #"right_hand":
-        gibserverutils::gibrightarm(self, var_c3317960);
+        gibserverutils::gibrightarm(self, dismembermenttype);
         break;
       case #"left_arm_lower":
       case #"left_arm_upper":
       case #"left_hand":
-        gibserverutils::gibleftarm(self, var_c3317960);
+        gibserverutils::gibleftarm(self, dismembermenttype);
         break;
       case #"right_leg_upper":
       case #"right_leg_lower":
       case #"right_foot":
-        gibserverutils::gibrightleg(self, var_c3317960);
+        gibserverutils::gibrightleg(self, dismembermenttype);
         break;
       case #"left_leg_lower":
       case #"left_foot":
       case #"left_leg_upper":
-        gibserverutils::gibleftleg(self, var_c3317960);
+        gibserverutils::gibleftleg(self, dismembermenttype);
         break;
     }
   }

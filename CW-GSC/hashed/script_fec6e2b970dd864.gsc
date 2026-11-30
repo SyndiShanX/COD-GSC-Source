@@ -16,7 +16,7 @@
 #namespace scoreevents;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2f9a92f69b207b7c", &preinit, undefined, undefined, undefined);
+  system::register(#"sr_scoreevents", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {
@@ -39,7 +39,7 @@ function scoreeventsr(params) {
       });
 
       if(params.scoreevent === "defend_pristine_zm" || params.scoreevent === "escort_pristine_zm") {
-        player zm_stats::increment_challenge_stat(#"hash_66d504a1593b165");
+        player zm_stats::increment_challenge_stat(#"sr_medals");
         continue;
       }
 
@@ -68,7 +68,7 @@ function scoreeventsr(params) {
       });
 
       if(params.scoreevent === "secure_pristine_zm") {
-        player zm_stats::increment_challenge_stat(#"hash_66d504a1593b165");
+        player zm_stats::increment_challenge_stat(#"sr_medals");
       }
     }
 

@@ -86,7 +86,7 @@ function private _on_player_spawned() {
 }
 
 function function_7d5553ac() {
-  return currentsessionmode() == 4 || (isDefined(getgametypesetting(#"hash_1cc3f98086d6f5dd")) ? getgametypesetting(#"hash_1cc3f98086d6f5dd") : 0);
+  return currentsessionmode() == 4 || (isDefined(getgametypesetting(#"disableinventory")) ? getgametypesetting(#"disableinventory") : 0);
 }
 
 function function_64d3e50(var_b4d5813c) {
@@ -1532,10 +1532,10 @@ function cycle_health_item() {
 function function_fa4bb600() {
   assert(isPlayer(self));
   var_bcc2655a = undefined;
-  var_16f12c31 = self.inventory.items[17];
+  scorestreakitem = self.inventory.items[17];
 
-  if(var_16f12c31.networkid !== 32767) {
-    var_bcc2655a = var_16f12c31.itementry;
+  if(scorestreakitem.networkid !== 32767) {
+    var_bcc2655a = scorestreakitem.itementry;
   }
 
   if(getdvarint(#"hash_4cd4e3d15cf4ee7e", 1)) {
@@ -1555,10 +1555,10 @@ function function_fa4bb600() {
 function function_a50547af() {
   assert(isPlayer(self));
   var_bcc2655a = undefined;
-  var_16f12c31 = self.inventory.items[12];
+  scorestreakitem = self.inventory.items[12];
 
-  if(var_16f12c31.networkid !== 32767) {
-    var_bcc2655a = var_16f12c31.itementry;
+  if(scorestreakitem.networkid !== 32767) {
+    var_bcc2655a = scorestreakitem.itementry;
   }
 
   if(getdvarint(#"hash_4cd4e3d15cf4ee7e", 1)) {
@@ -3463,12 +3463,12 @@ function function_461de298() {
     return;
   }
 
-  var_73869e24 = function_4ba8fde(#"resource_item_loot_locker_key");
+  lootkeyitem = function_4ba8fde(#"resource_item_loot_locker_key");
   lootweapons = self item_inventory_util::get_loot_weapons();
   var_51c5992 = min(lootweapons.size, 2);
 
   if(var_51c5992 > 0) {
-    self give_inventory_item(var_73869e24, var_51c5992, 0, 10);
+    self give_inventory_item(lootkeyitem, var_51c5992, 0, 10);
   }
 }
 
@@ -5018,27 +5018,27 @@ function function_d92c6b5b(currentweapon, var_b681f360, n_pap_level, item) {
     weaponoptions = item.weaponoptions;
   }
 
-  var_51fbc989 = getcamoindex(weaponoptions);
+  n_current_index = getcamoindex(weaponoptions);
 
   if(isDefined(var_b681f360)) {
-    var_51fbc989 = var_b681f360;
+    n_current_index = var_b681f360;
   }
 
-  if(!isDefined(var_51fbc989)) {
+  if(!isDefined(n_current_index)) {
     return;
   }
 
-  if(var_51fbc989 == 0) {
+  if(n_current_index == 0) {
     self setcamo(currentweapon, var_3fa812e);
     return;
   }
 
-  if(var_51fbc989 == var_3fa812e) {
+  if(n_current_index == var_3fa812e) {
     self setcamo(currentweapon, var_18bdaab4);
     return;
   }
 
-  if(var_51fbc989 == var_18bdaab4) {
+  if(n_current_index == var_18bdaab4) {
     self setcamo(currentweapon, var_98932a5d);
   }
 }

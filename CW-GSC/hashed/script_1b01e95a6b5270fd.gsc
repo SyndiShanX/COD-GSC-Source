@@ -165,7 +165,7 @@ function function_2f73ff73() {
   level.doa.var_e2e8967b = [];
   level.doa.var_329c97a3 = [];
   level.doa.var_13e8f9c9 = undefined;
-  level.doa.var_f4cf4e3 = 24;
+  level.doa.zombie_base_speed = 24;
   level.doa.zombie_health = 1000;
   level.doa.var_2ad97fac = 0;
   level.doa.var_65a70dc = function_d7c5adee("basic_zombie");

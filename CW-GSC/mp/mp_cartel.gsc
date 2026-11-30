@@ -18,7 +18,7 @@ function event_handler[level_init] main(eventstruct) {
   killstreaks::function_257a5f13("straferun", 40);
   killstreaks::function_257a5f13("helicopter_comlink", 75);
   level.missileremotelaunchvert = 9000;
-  namespace_66d6aa44::function_3f3466c9();
+  intro_cinematics::function_3f3466c9();
   function_24198689();
   callback::on_end_game(&on_end_game);
   callback::function_6700e8b5(&function_aa95c0bb);

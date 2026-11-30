@@ -75,9 +75,9 @@ function private function_f1707039() {
 
 function function_d79281c4(off) {
   if(off) {
-    setDvar(#"hash_c4d58c161f407a2", 0);
+    setDvar(#"rtx_toggle", 0);
     return;
   }
 
-  setDvar(#"hash_c4d58c161f407a2", 1);
+  setDvar(#"rtx_toggle", 1);
 }

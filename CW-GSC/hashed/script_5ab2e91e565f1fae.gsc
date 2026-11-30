@@ -101,7 +101,7 @@ function function_90611d3c() {
 function function_77316c32() {
   self setdesiredspeed(250);
   self.pushable = 0;
-  self val::set(#"hash_5b20d1b59a41939d", "push_player", 1);
+  self val::set(#"church_allies", "push_player", 1);
   self ai::set_behavior_attribute("vignette_mode", "fast");
   self ai::set_behavior_attribute("disablepeek", 1);
   self ai::set_behavior_attribute("disablelean", 1);

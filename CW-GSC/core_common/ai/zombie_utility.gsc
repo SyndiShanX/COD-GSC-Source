@@ -1777,14 +1777,14 @@ function zombie_gib(amount, attacker, direction_vec, point, type, tagname, model
 
     self.stumble = undefined;
     b_gibbed = 1;
-    var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+    dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
     switch (self.damagelocation) {
       case #"right_arm_lower":
       case #"right_arm_upper":
       case #"right_hand":
         if(!gibserverutils::isgibbed(self, 32)) {
-          gibserverutils::gibrightarm(self, var_c3317960);
+          gibserverutils::gibrightarm(self, dismembermenttype);
         }
 
         break;
@@ -1792,7 +1792,7 @@ function zombie_gib(amount, attacker, direction_vec, point, type, tagname, model
       case #"left_arm_upper":
       case #"left_hand":
         if(!gibserverutils::isgibbed(self, 16)) {
-          gibserverutils::gibleftarm(self, var_c3317960);
+          gibserverutils::gibleftarm(self, dismembermenttype);
         }
 
         break;
@@ -1803,10 +1803,10 @@ function zombie_gib(amount, attacker, direction_vec, point, type, tagname, model
           break;
         }
 
-        gibserverutils::gibrightleg(self, var_c3317960);
+        gibserverutils::gibrightleg(self, dismembermenttype);
 
         if(randomint(100) > 75) {
-          gibserverutils::gibleftleg(self, var_c3317960);
+          gibserverutils::gibleftleg(self, dismembermenttype);
         }
 
         self function_df5afb5e(1);
@@ -1818,10 +1818,10 @@ function zombie_gib(amount, attacker, direction_vec, point, type, tagname, model
           break;
         }
 
-        gibserverutils::gibleftleg(self, var_c3317960);
+        gibserverutils::gibleftleg(self, dismembermenttype);
 
         if(randomint(100) > 75) {
-          gibserverutils::gibrightleg(self, var_c3317960);
+          gibserverutils::gibrightleg(self, dismembermenttype);
         }
 
         self function_df5afb5e(1);
@@ -2201,16 +2201,16 @@ function derive_damage_refs(weapon, var_fd90b0bb, point, var_87a07ff5 = 1) {
     closesttag = var_6844367f.tag;
   }
 
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(closesttag == "J_SpineLower" || closesttag == "J_SpineUpper" || closesttag == "J_Spine4") {
-    gibserverutils::gibrightarm(self, var_c3317960);
+    gibserverutils::gibrightarm(self, dismembermenttype);
     return;
   }
 
   if(closesttag == "J_Shoulder_LE" || closesttag == "J_Elbow_LE" || closesttag == "J_Wrist_LE") {
     if(!gibserverutils::isgibbed(self, 16)) {
-      gibserverutils::gibleftarm(self, var_c3317960);
+      gibserverutils::gibleftarm(self, dismembermenttype);
     }
 
     return;
@@ -2218,7 +2218,7 @@ function derive_damage_refs(weapon, var_fd90b0bb, point, var_87a07ff5 = 1) {
 
   if(closesttag == "J_Shoulder_RI" || closesttag == "J_Elbow_RI" || closesttag == "J_Wrist_RI") {
     if(!gibserverutils::isgibbed(self, 32)) {
-      gibserverutils::gibrightarm(self, var_c3317960);
+      gibserverutils::gibrightarm(self, dismembermenttype);
     }
 
     return;
@@ -2229,11 +2229,11 @@ function derive_damage_refs(weapon, var_fd90b0bb, point, var_87a07ff5 = 1) {
       return;
     }
 
-    gibserverutils::gibleftleg(self, var_c3317960);
+    gibserverutils::gibleftleg(self, dismembermenttype);
 
     if(var_87a07ff5) {
       if(randomint(100) > 75) {
-        gibserverutils::gibrightleg(self, var_c3317960);
+        gibserverutils::gibrightleg(self, dismembermenttype);
       }
     }
 
@@ -2246,11 +2246,11 @@ function derive_damage_refs(weapon, var_fd90b0bb, point, var_87a07ff5 = 1) {
       return;
     }
 
-    gibserverutils::gibrightleg(self, var_c3317960);
+    gibserverutils::gibrightleg(self, dismembermenttype);
 
     if(var_87a07ff5) {
       if(randomint(100) > 75) {
-        gibserverutils::gibleftleg(self, var_c3317960);
+        gibserverutils::gibleftleg(self, dismembermenttype);
       }
     }
 

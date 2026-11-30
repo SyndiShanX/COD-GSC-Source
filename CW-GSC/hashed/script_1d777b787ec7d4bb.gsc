@@ -46,7 +46,7 @@ function init() {
   clientfield::register("scriptmover", "" + #"damaged_smoke", 16000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_20b22d2242b107cc", 16000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_4cf52ac8c941f331", 16000, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_354f2f0ca110088b", 16000, 1, "counter");
+  clientfield::register("scriptmover", "" + #"collector_damage_fx", 16000, 1, "counter");
   clientfield::register("scriptmover", "" + #"hash_221e597b28199323", 16000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_48cdaba6cfee3ee8", 16000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_11d9c3835adcaece", 16000, 1, "int");
@@ -57,7 +57,7 @@ function init() {
   level.zone_occupied_func = &zone_occupied_func;
   array::thread_all(level.var_cc43b632, &function_e199d168);
   level thread function_ef4139d1();
-  callback::add_callback(#"hash_594217387367ebb4", &function_d81240c3);
+  callback::add_callback(#"on_exfil_start", &on_exfil_start);
   callback::on_ai_spawned(&function_3a3787ec);
   level.var_7dbadc8c = zm_control_point_hud::register();
 
@@ -74,8 +74,8 @@ function zone_occupied_func(str_zone) {
   return zm_zonemgr::any_player_in_zone(str_zone);
 }
 
-function function_d81240c3() {
-  callback::remove_callback(#"hash_594217387367ebb4", &function_d81240c3);
+function on_exfil_start() {
+  callback::remove_callback(#"on_exfil_start", &on_exfil_start);
 
   foreach(var_32f76af8 in level.var_cc43b632) {
     level thread zm_unitrigger::unregister_unitrigger(var_32f76af8.objective_pos.s_unitrigger);
@@ -557,7 +557,7 @@ function function_ca558ad5() {
   n_killed = 0;
 
   while(n_killed < var_10ff40e4) {
-    result = level waittill(#"hash_7de17e8051b0d8d2");
+    result = level waittill(#"charged_ai_killed");
     killed_ai = result.entity;
     attacker = result.attacker;
 
@@ -601,7 +601,7 @@ function function_559a9ad3(params) {
   damage_mod = params.smeansofdeath;
 
   if((isPlayer(e_attacker) || is_true(self.nuked)) && self.team === level.zombie_team) {
-    level notify(#"hash_7de17e8051b0d8d2", {
+    level notify(#"charged_ai_killed", {
       #entity: self, #attacker: e_attacker
     });
   }
@@ -635,7 +635,7 @@ function function_30f8cfb4(satellite, zone_index, var_14a22ccd = 0) {
       }
 
       if(!var_14a22ccd && isDefined(satellite.mdl)) {
-        satellite.mdl clientfield::increment("" + #"hash_354f2f0ca110088b");
+        satellite.mdl clientfield::increment("" + #"collector_damage_fx");
       }
     }
   }

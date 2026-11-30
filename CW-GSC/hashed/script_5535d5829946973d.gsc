@@ -1177,7 +1177,7 @@ function function_46e365fd() {
   level.player endon(#"death");
   wait 1;
   level.player thread function_64cf5653();
-  waitresult = level.player waittill(#"weapon_fired", #"hash_4477ee13336b8029", #"grenade_fire", #"offhand_fire", #"body_shield_active", #"notify_turn_off_hint_text");
+  waitresult = level.player waittill(#"weapon_fired", #"player_ads", #"grenade_fire", #"offhand_fire", #"body_shield_active", #"notify_turn_off_hint_text");
 
   if(waitresult._notify != "notify_turn_off_hint_text") {
     level.player notify(#"hide_helipad_hatchet_hint");
@@ -1194,7 +1194,7 @@ function function_64cf5653() {
     waitframe(1);
   }
 
-  level.player notify(#"hash_4477ee13336b8029");
+  level.player notify(#"player_ads");
 }
 
 function function_e25ef0de() {
@@ -1987,7 +1987,7 @@ function private function_b49d9d8a(var_ed03deed = 1) {
   b_trace = sighttracepassed(var_ec67a181, v_player_pos, 0, self);
 
   if(b_trace == 1) {
-    playFXOnTag(level._effect[#"hash_7fa91cf654f23aa0"], self, var_c197f9aa);
+    playFXOnTag(level._effect[#"fx_muz_veh_minigun_xlg_3p"], self, var_c197f9aa);
     var_1c8839e = v_player_pos + (0, 0, 16);
     magicbullet(var_e3dd3903, var_1c8839e, v_player_pos);
   } else {
@@ -2010,7 +2010,7 @@ function private function_b49d9d8a(var_ed03deed = 1) {
 }
 
 function private function_18b8dcc4(v_player_pos) {
-  if(level.player namespace_fc3e8cb::function_bcdd0822("vol_side_door_hidden") && !level.player flag::get("body_shield_active") && !level.player namespace_5f6e61d9::function_cad84e26()) {
+  if(level.player namespace_fc3e8cb::t10_food_bottle_glass_liquor_02_lod0_e1f412c1deee47a5003cc8a9d("vol_side_door_hidden") && !level.player flag::get("body_shield_active") && !level.player namespace_5f6e61d9::function_cad84e26()) {
     return 0;
   }
 

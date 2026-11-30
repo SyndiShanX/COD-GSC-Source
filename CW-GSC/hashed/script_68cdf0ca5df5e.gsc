@@ -152,7 +152,7 @@ class class_f4bf8a8 {
       if(isDefined(spot.mdl)) {
         spot.mdl setscale(spot.scale);
 
-        if(is_true(spot.var_bfbc537c)) {
+        if(is_true(spot.cutnavmesh)) {
           spot.mdl disconnectPaths();
           spot.mdl solid();
           continue;
@@ -294,7 +294,7 @@ class class_f4bf8a8 {
       assert(toks.size >= 3);
       spot.modelname = toks[0];
       spot.scale = float(toks[1]);
-      spot.var_bfbc537c = int(toks[2]);
+      spot.cutnavmesh = int(toks[2]);
 
       if(toks.size >= 4) {
         spot.maxround = int(toks[3]);
@@ -733,7 +733,7 @@ class class_f4bf8a8 {
         continue;
       }
 
-      if(is_true(spot.var_bfbc537c)) {
+      if(is_true(spot.cutnavmesh)) {
         spot.mdl connectpaths();
       }
 
@@ -856,15 +856,15 @@ function main() {
     level doa_banner::function_7a0e5387(51);
   }
 
-  level.doa.var_23fd3659 = 0;
-  level clientfield::set("setArena", level.doa.var_23fd3659);
+  level.doa.currentarena = 0;
+  level clientfield::set("setArena", level.doa.currentarena);
 
   while(true) {
-    level thread function_6d6bfe1f(level.doa.var_23fd3659);
+    level thread function_6d6bfe1f(level.doa.currentarena);
     result = level waittill(#"waiting_on_player_exit_teleporteronly", #"waiting_on_player_exit_decidechoice");
 
     if(result._notify == "waiting_on_player_exit_teleporterOnly") {
-      nextarena = level.doa.var_23fd3659 + 1;
+      nextarena = level.doa.currentarena + 1;
 
       if(nextarena >= level.doa.arenas.size) {
         nextarena = 0;
@@ -888,14 +888,14 @@ function main() {
       waitframe(1);
     }
 
-    level.doa.var_23fd3659++;
+    level.doa.currentarena++;
 
     if(getdvarint(#"scr_doa_soak_think") == 4) {
-      level.doa.var_23fd3659--;
+      level.doa.currentarena--;
     }
 
-    if(level.doa.var_23fd3659 >= level.doa.arenas.size) {
-      level.doa.var_23fd3659 = 0;
+    if(level.doa.currentarena >= level.doa.arenas.size) {
+      level.doa.currentarena = 0;
       level.doa.var_6c58d51++;
       level.doa.var_e5ef2ab4 = 0;
       level.doa.var_3e7292fc = math::clamp(100 - level.doa.var_6c58d51 * 25, 20, 100);
@@ -907,7 +907,7 @@ function main() {
       }
     }
 
-    level clientfield::set_world_uimodel("DOA_GLOBALUIMODEL_ARENANUMBER", level.doa.var_23fd3659);
+    level clientfield::set_world_uimodel("DOA_GLOBALUIMODEL_ARENANUMBER", level.doa.currentarena);
     level.doa.var_a3e53b88 = 1;
     wait 5;
 
@@ -1143,7 +1143,7 @@ function function_6d6bfe1f(arenaid, rounds = 4) {
   level.var_65efe052 = undefined;
   level function_aad0c9db();
   var_d0cb8cd4 = gettime();
-  var_4a140058 = function_1ced05a1(arenaid);
+  arenaname = function_1ced05a1(arenaid);
   level.doa.var_4cfbc260 = rounds;
   var_406866b1 = 0;
   [[level.doa.var_39e3fa99]] - > function_1e4d7a0c(1);
@@ -1167,7 +1167,7 @@ function function_6d6bfe1f(arenaid, rounds = 4) {
     level.doa.var_aa7fba18 = 0;
     level.doa.challengeactive = 0;
     level.doa.var_465867b = 0;
-    namespace_1e25ad94::debugmsg("Arena (" + var_4a140058 + ") round starting at: " + level.doa.roundstarttime + " RoundNumber: " + level.doa.roundnumber + " Rounds Left on this Arena: " + level.doa.var_4cfbc260);
+    namespace_1e25ad94::debugmsg("Arena (" + arenaname + ") round starting at: " + level.doa.roundstarttime + " RoundNumber: " + level.doa.roundnumber + " Rounds Left on this Arena: " + level.doa.var_4cfbc260);
     [[level.doa.var_39e3fa99]] - > function_9f494a87();
     [[level.doa.var_39e3fa99]] - > function_7ce9bb97();
     [[level.doa.var_39e3fa99]] - > function_a95693e1();
@@ -1184,7 +1184,7 @@ function function_6d6bfe1f(arenaid, rounds = 4) {
       }
     }
 
-    if(namespace_77eccc4f::function_379191c(var_4a140058)) {
+    if(namespace_77eccc4f::function_379191c(arenaname)) {
       result = level waittill(#"challenge_ready");
       level.doa.challengeactive = 1;
     }
@@ -1231,14 +1231,14 @@ function function_6d6bfe1f(arenaid, rounds = 4) {
       };
       function_92d1707f(#"hash_70c149ea78c8a7ac", eventparams);
     } else {
-      namespace_1e25ad94::debugmsg("Arena (" + var_4a140058 + ") round [" + level.doa.roundnumber + "] skipping DLOG event due to interference");
+      namespace_1e25ad94::debugmsg("Arena (" + arenaname + ") round [" + level.doa.roundnumber + "] skipping DLOG event due to interference");
     }
 
     level.doa.var_3ec3c9aa = undefined;
-    namespace_1e25ad94::debugmsg("Arena (" + var_4a140058 + ") round [" + level.doa.roundnumber + "] finished at: " + gettime() + " Total Time:" + float(level.doa.var_f66b524a) / 1000 + " seconds");
+    namespace_1e25ad94::debugmsg("Arena (" + arenaname + ") round [" + level.doa.roundnumber + "] finished at: " + gettime() + " Total Time:" + float(level.doa.var_f66b524a) / 1000 + " seconds");
 
     if(is_true(level.doa.var_7ada373e)) {
-      namespace_1e25ad94::function_4e3cfad("\tArena (" + var_4a140058 + ") round [" + level.doa.roundnumber + "] finished at: " + gettime() + " Total Time:" + float(level.doa.var_f66b524a) / 1000 + " seconds" + " AI Spawned:" + level.doa.var_9fcf26ea, undefined, undefined, undefined, 10);
+      namespace_1e25ad94::function_4e3cfad("\tArena (" + arenaname + ") round [" + level.doa.roundnumber + "] finished at: " + gettime() + " Total Time:" + float(level.doa.var_f66b524a) / 1000 + " seconds" + " AI Spawned:" + level.doa.var_9fcf26ea, undefined, undefined, undefined, 10);
     }
 
     level notify(#"round_over");
@@ -1273,7 +1273,7 @@ function function_6d6bfe1f(arenaid, rounds = 4) {
       }
 
       level thread function_6932cdb4();
-      namespace_1e25ad94::debugmsg("Arena (" + var_4a140058 + ") waiting for doa_exit_taken");
+      namespace_1e25ad94::debugmsg("Arena (" + arenaname + ") waiting for doa_exit_taken");
       level doa_banner::function_7a0e5387(10);
       result = level waittill(#"doa_exit_taken");
 
@@ -1281,7 +1281,7 @@ function function_6d6bfe1f(arenaid, rounds = 4) {
         playSoundAtPosition(#"evt_doa_travel_doors_chosen", (0, 0, 0));
       }
 
-      namespace_1e25ad94::debugmsg("Arena (" + var_4a140058 + ") waiting for doa_exit_taken recieved");
+      namespace_1e25ad94::debugmsg("Arena (" + arenaname + ") waiting for doa_exit_taken recieved");
       [[level.doa.var_39e3fa99]] - > function_7ce9bb97();
       var_1075516b = result.direction;
       namespace_ec06fe4a::function_de70888a();
@@ -1317,7 +1317,7 @@ function function_6d6bfe1f(arenaid, rounds = 4) {
 
     level.doa.var_4cfbc260--;
     level.doa.var_9a86a331 = [];
-    level.doa.var_f4cf4e3 += 2;
+    level.doa.zombie_base_speed += 2;
     level.doa.zombie_health += 100;
 
     if(level.doa.var_4cfbc260 > 0) {
@@ -1351,7 +1351,7 @@ function function_6d6bfe1f(arenaid, rounds = 4) {
   level thread function_6932cdb4();
   timesec = float(gettime() - var_d0cb8cd4) / 1000;
   level.doa.game_duration += timesec;
-  namespace_1e25ad94::debugmsg("Arena (" + var_4a140058 + ") time spent: " + timesec + " seconds.");
+  namespace_1e25ad94::debugmsg("Arena (" + arenaname + ") time spent: " + timesec + " seconds.");
   namespace_ec06fe4a::function_de70888a();
   level notify(#"arena_completed");
 }
@@ -1386,7 +1386,7 @@ function function_3f18205d() {
   }
 
   assert(isDefined(level.doa.var_39e3fa99), "<dev string:x27d>");
-  var_dd3eca11 = [[level.doa.var_39e3fa99]] - > function_9485c2a9();
+  spawnteleporter = [[level.doa.var_39e3fa99]] - > function_9485c2a9();
   var_c6906ae1 = undefined;
 
   if(level.doa.var_6c58d51 == 0) {
@@ -1410,17 +1410,17 @@ function function_3f18205d() {
       level thread namespace_ec06fe4a::function_87612422(hintpos.origin, hintpos.angles, 0.1, 999999, [[wild]] - > function_c8fbcc3f(var_c4f905c2));
     }
   } else {
-    var_dd3eca11 = 1;
+    spawnteleporter = 1;
   }
 
   if(is_true(level.var_e5d89122) || is_true(level.doa.var_1f2c7d5f)) {
-    var_dd3eca11 = 1;
+    spawnteleporter = 1;
     wild = undefined;
   }
 
   id = [[level.doa.var_39e3fa99]] - > getid();
 
-  if(var_dd3eca11) {
+  if(spawnteleporter) {
     namespace_1e25ad94::debugmsg("Arena " + id + " spawning teleporter");
     origin = [[level.doa.var_39e3fa99]] - > function_ffcf1d1();
     var_45041f7 = namespace_ec06fe4a::spawnmodel(origin + (0, 0, -115), "zombietron_teleporter");
@@ -2112,7 +2112,7 @@ function function_67a3bb43() {
   level endon(#"game_over");
   self notify("2f006c2033275640");
   self endon("2f006c2033275640");
-  result = self waittill(#"hash_b1f03f83d7dde45");
+  result = self waittill(#"waveactivate");
 
   if(!isDefined(self.starttime)) {
     self.starttime = gettime();
@@ -2232,7 +2232,7 @@ function function_9e0d71e5() {
       waves = array::randomize(waves);
 
       foreach(wave in waves) {
-        wave notify(#"hash_b1f03f83d7dde45", {
+        wave notify(#"waveactivate", {
           #groupnumber: groupnumber, #wanted: randomintrange(var_68280a24, var_fe3c2d16)
         });
         level.doa.var_aa7fba18 = math::clamp(level.doa.var_aa7fba18 - 1, 0, level.doa.var_aa7fba18);
@@ -2601,10 +2601,10 @@ function function_41e097fc(arenaid) {
   }
 
   level notify(#"arena_completed");
-  level.doa.var_23fd3659 = arenaid;
-  level.doa.var_f4cf4e3 = function_f15b9f04(level.doa.var_23fd3659 * 4);
-  level.doa.zombie_health = function_962e9d92(level.doa.var_23fd3659 * 4);
-  namespace_4dae815d::function_e22d3978(level.doa.var_23fd3659 * 4);
+  level.doa.currentarena = arenaid;
+  level.doa.zombie_base_speed = function_f15b9f04(level.doa.currentarena * 4);
+  level.doa.zombie_health = function_962e9d92(level.doa.currentarena * 4);
+  namespace_4dae815d::function_e22d3978(level.doa.currentarena * 4);
 
   foreach(player in getPlayers()) {
     if(isDefined(player) && isDefined(player.doa)) {
@@ -2614,5 +2614,5 @@ function function_41e097fc(arenaid) {
   }
 
   namespace_250e9486::function_d1bc3f11(level.doa.roundnumber, 1);
-  level thread function_6d6bfe1f(level.doa.var_23fd3659);
+  level thread function_6d6bfe1f(level.doa.currentarena);
 }

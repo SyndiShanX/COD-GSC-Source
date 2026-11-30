@@ -54,8 +54,8 @@ function private preinit() {
 
   for(i = 0; i < level.var_e85d5a3f.traitslist.size; i++) {
     var_fb7d23d9 = level.var_e85d5a3f.traitslist[i];
-    adddebugcommand("<dev string:xd4>" + var_fb7d23d9.var_7c0b3589 + "<dev string:x100>" + i + "<dev string:x105>" + i + "<dev string:x123>");
-    adddebugcommand("<dev string:x129>" + var_fb7d23d9.var_7c0b3589 + "<dev string:x100>" + i + "<dev string:x158>" + i + "<dev string:x123>");
+    adddebugcommand("<dev string:xd4>" + var_fb7d23d9.dev_name + "<dev string:x100>" + i + "<dev string:x105>" + i + "<dev string:x123>");
+    adddebugcommand("<dev string:x129>" + var_fb7d23d9.dev_name + "<dev string:x100>" + i + "<dev string:x158>" + i + "<dev string:x123>");
   }
 
   adddebugcommand("<dev string:x179>");

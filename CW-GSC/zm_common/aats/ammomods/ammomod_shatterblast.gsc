@@ -82,7 +82,7 @@ function result(death, attacker, mod, weapon, var_fd90b0bb, vpoint, shitloc = se
   var_fd90b0bb clientfield::increment_to_player("ammomod_shatterblast_proc", 1);
   playFX("zm_weapons/fx9_aat_bul_impact_explosive", shitloc);
   var_fd90b0bb zm_utility::function_5d356609(aat_name, tier);
-  self function_ddd30474(var_fd90b0bb, vpoint, shitloc, boneindex, tier);
+  self shatterblast_explosion(var_fd90b0bb, vpoint, shitloc, boneindex, tier);
 
   if(tier >= 5 && function_9465e5f8(var_fd90b0bb)) {
     level thread function_eb81be7e(var_fd90b0bb, vpoint, boneindex, shitloc);
@@ -163,7 +163,7 @@ function function_945cac2d(damage, attacker, weapon, shitloc, var_84ed9a13) {
       destructserverutils::function_8475c53a(self, var_84ed9a13.var_f371ebb0);
 
       if(isPlayer(attacker)) {
-        attacker zm_stats::increment_challenge_stat(#"hash_2805701e53ce32a1");
+        attacker zm_stats::increment_challenge_stat(#"armor_destroyed_s1");
         attacker zm_stats::increment_challenge_stat(#"hash_2a8df2f4c20fc21a");
         attacker stats::function_dad108fa(#"hash_20ef0c16d41d9cd2", 1);
         level scoreevents::doscoreeventcallback("scoreEventZM", {
@@ -240,7 +240,7 @@ function function_aa443b97(attacker, weapon, shitloc, vpoint, tier, extra = 0) {
   }
 }
 
-function function_ddd30474(attacker, weapon, vpoint, shitloc, tier) {
+function shatterblast_explosion(attacker, weapon, vpoint, shitloc, tier) {
   playrumbleonposition("grenade_rumble", vpoint);
 
   if(tier >= 1) {

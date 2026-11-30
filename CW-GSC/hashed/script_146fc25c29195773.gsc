@@ -7,7 +7,7 @@
 #using script_3dc93ca9902a9cda;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_6fdcb0;
+#namespace combination_lock;
 
 function function_912776e6(var_f03e723e) {
   assert(ishash(var_f03e723e));
@@ -25,12 +25,12 @@ function function_912776e6(var_f03e723e) {
 
   assert(var_272aa18c.size > 0);
 
-  if(scripted_widgets::exists(#"hash_3b32288cc17c7c50")) {
-    scripted_widgets::remove(#"hash_3b32288cc17c7c50");
+  if(scripted_widgets::exists(#"lockercombination")) {
+    scripted_widgets::remove(#"lockercombination");
   }
 
-  scripted_widgets::create(#"hash_3b32288cc17c7c50", #"hash_719a4d9188d68f7");
-  scripted_widgets::function_9ade1d9b(#"hash_3b32288cc17c7c50", "ActiveIndex", -1);
+  scripted_widgets::create(#"lockercombination", #"hash_719a4d9188d68f7");
+  scripted_widgets::function_9ade1d9b(#"lockercombination", "ActiveIndex", -1);
   function_2c85ed08(0);
 
   for(i = 0; i < var_272aa18c.size; i++) {
@@ -51,12 +51,12 @@ function function_912776e6(var_f03e723e) {
     }
 
     level.var_91d22c7d[level.var_91d22c7d.size] = isDefined(item.initial_value) ? item.initial_value : 0;
-    scripted_widgets::function_9ade1d9b(#"hash_3b32288cc17c7c50", "Combo" + i, isDefined(item.initial_value) ? item.initial_value : 0);
+    scripted_widgets::function_9ade1d9b(#"lockercombination", "Combo" + i, isDefined(item.initial_value) ? item.initial_value : 0);
   }
 
   function_2c85ed08();
-  scripted_widgets::function_9ade1d9b(#"hash_3b32288cc17c7c50", "ActiveIndex", 0);
-  scripted_widgets::function_73c9a490(#"hash_3b32288cc17c7c50", 1);
+  scripted_widgets::function_9ade1d9b(#"lockercombination", "ActiveIndex", 0);
+  scripted_widgets::set_focus(#"lockercombination", 1);
   thread function_7825ee37();
 }
 
@@ -136,7 +136,7 @@ function private function_7825ee37(var_31d7501a) {
       }
 
       level.var_91d22c7d[level.var_9cc7e850] = var_ab89de9b;
-      scripted_widgets::function_9ade1d9b(#"hash_3b32288cc17c7c50", "Combo" + level.var_9cc7e850, var_ab89de9b);
+      scripted_widgets::function_9ade1d9b(#"lockercombination", "Combo" + level.var_9cc7e850, var_ab89de9b);
 
       if(function_ab53f639()) {
         return;
@@ -152,7 +152,7 @@ function private function_7825ee37(var_31d7501a) {
       }
 
       level.var_9cc7e850 = selected;
-      scripted_widgets::function_9ade1d9b(#"hash_3b32288cc17c7c50", "ActiveIndex", selected);
+      scripted_widgets::function_9ade1d9b(#"lockercombination", "ActiveIndex", selected);
     }
 
     waitframe(1);
@@ -177,13 +177,13 @@ function private function_ab53f639() {
 }
 
 function function_2c85ed08(state = 1) {
-  scripted_widgets::function_9ade1d9b(#"hash_3b32288cc17c7c50", "State", state);
+  scripted_widgets::function_9ade1d9b(#"lockercombination", "State", state);
 }
 
 function function_838e9ba9() {
-  if(scripted_widgets::exists(#"hash_3b32288cc17c7c50")) {
-    scripted_widgets::function_73c9a490(#"hash_3b32288cc17c7c50", 0);
-    scripted_widgets::remove(#"hash_3b32288cc17c7c50");
+  if(scripted_widgets::exists(#"lockercombination")) {
+    scripted_widgets::set_focus(#"lockercombination", 0);
+    scripted_widgets::remove(#"lockercombination");
   }
 
   level.combination = undefined;

@@ -269,7 +269,7 @@ function function_fd1be627() {
 function function_d564f5b8() {
   self endon(#"death");
   var_9c77c444 = struct::get("smoke_fx_org", "targetname");
-  self waittill(#"hash_bf5bfd22f483570");
+  self waittill(#"exfil_shellshock");
   effect = getstatuseffect("blurred");
   self status_effect::status_effect_apply(effect, getweapon(#"launcher_standard_t9"), self, undefined, 11000);
   playFX(level._effect[#"hash_7527861319d5e820"], var_9c77c444.origin);
@@ -387,7 +387,7 @@ function function_b35624bf() {
   wait 0.5;
   level.player playrumblelooponentity("fallwind_loop_fast");
   level.player player_decision::function_ff7e19cb(2);
-  level waittill(#"hash_a70f40cee5c3f00");
+  level waittill(#"exfil_done");
   level.player clientfield::set_to_player("skyhook_speedblur", 0);
   player_decision::function_8c0836dd(0);
   skipto::level_completed("cp_ger_hub_post_cuba");
@@ -406,7 +406,7 @@ function function_6edd5850(s_info) {
   level.player playrumblelooponentity("fallwind_loop_fast");
   player_decision::function_ff7e19cb(1);
   function_bfdf76e6(1);
-  level waittill(#"hash_a70f40cee5c3f00");
+  level waittill(#"exfil_done");
   level.player clientfield::set_to_player("skyhook_speedblur", 0);
   player_decision::function_8c0836dd(2);
   player_decision::function_8c0836dd(0);
@@ -414,7 +414,7 @@ function function_6edd5850(s_info) {
 }
 
 function function_e179de40() {
-  level endon(#"hash_a70f40cee5c3f00");
+  level endon(#"exfil_done");
   level flag::wait_till("flg_saved_lazar");
   wait 7;
   var_10489ce6 = spawner::simple_spawn("exfil_ally_killers");
@@ -437,7 +437,7 @@ function function_4c0cb050(s_info) {
   level.player playrumblelooponentity("fallwind_loop_fast");
   player_decision::function_ff7e19cb(0);
   function_bfdf76e6(0);
-  level waittill(#"hash_a70f40cee5c3f00");
+  level waittill(#"exfil_done");
   level.player clientfield::set_to_player("skyhook_speedblur", 0);
   player_decision::function_8c0836dd(1);
   player_decision::function_8c0836dd(0);
@@ -451,12 +451,12 @@ function function_bfdf76e6(var_25d15bed) {
     level.player stats::function_505387a6(#"hash_4450cbdb180d702", #"hash_38712d5dfff8ad31", 1);
     persistent.var_d3b4c6d6 = 1;
   } else {
-    level.player stats::function_505387a6(#"hash_4450cbdb180d702", #"hash_5e8b1deaf714af9b", 1);
+    level.player stats::function_505387a6(#"hash_4450cbdb180d702", #"park_alive", 1);
     persistent.var_dd5d7d77 = 1;
   }
 
   var_6685b283 = persistent.var_d3b4c6d6 === 1 || level.player stats::function_e3eb9a8b(#"hash_4450cbdb180d702", #"hash_38712d5dfff8ad31");
-  var_9cb802f6 = persistent.var_dd5d7d77 === 1 || level.player stats::function_e3eb9a8b(#"hash_4450cbdb180d702", #"hash_5e8b1deaf714af9b");
+  var_9cb802f6 = persistent.var_dd5d7d77 === 1 || level.player stats::function_e3eb9a8b(#"hash_4450cbdb180d702", #"park_alive");
 
   if(var_6685b283 && var_9cb802f6) {
     level.player stats::function_dad108fa(#"hash_7aecba645ac8f6af", 1);
@@ -464,7 +464,7 @@ function function_bfdf76e6(var_25d15bed) {
 }
 
 function function_442dca4f() {
-  level endon(#"hash_a70f40cee5c3f00");
+  level endon(#"exfil_done");
   level flag::wait_till("flg_saved_park");
   wait 10;
   var_10489ce6 = spawner::simple_spawn("exfil_ally_killers");
@@ -549,7 +549,7 @@ function function_68558af9() {
 }
 
 function function_29758311() {
-  level endon(#"hash_5dfc215255b7bf4");
+  level endon(#"cancel_ac130");
   level.var_dab73f4a = 1;
   self notifyonplayercommand("ac130_support", "+actionslot 4");
   self thread util::show_hint_text(#"hash_28625d21da426e88", 0, "ac130_support", 8);
@@ -560,7 +560,7 @@ function function_29758311() {
   callback::on_actor_killed(&function_2bc3e89c);
   level flag::set("flg_ac130_active");
   snd::client_msg("audio_ac130_started");
-  level.player val::set(#"hash_5b59d8b239c4c3f4", "takedamage", 0);
+  level.player val::set(#"ac130_exfil", "takedamage", 0);
   weap = getweapon("ac130");
 
   if(isDefined(weap)) {
@@ -592,7 +592,7 @@ function function_29758311() {
   level flag::set("flg_ac130_done");
   snd::client_msg("audio_ac130_stopped");
   cp_nic_revolucion_fx::function_bf0e01f7();
-  level.player val::reset(#"hash_5b59d8b239c4c3f4", "takedamage");
+  level.player val::reset(#"ac130_exfil", "takedamage");
 }
 
 function function_d057152(model) {

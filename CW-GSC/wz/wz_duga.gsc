@@ -18,7 +18,7 @@ function private autoexec function_6a8a6c0e() {
   gametype = getdvarstring(#"g_gametype");
 
   if(gametype != "zsurvival") {
-    setgametypesetting(#"hash_21ac269b4a3e7e37", 0);
+    setgametypesetting(#"wzenabletankdrops", 0);
   }
 }
 
@@ -30,7 +30,7 @@ function event_handler[level_init] main(eventstruct) {
 
   level thread function_f9492b33();
 
-  namespace_66d6aa44::function_3f3466c9();
+  intro_cinematics::function_3f3466c9();
   scene::function_497689f6(#"cin_hpc_intro", "hpc_intro_air_transport", "tag_probe_attach", "probe_hpc_intro_hero_plane");
   scene::function_497689f6(#"cin_hpc_intro_allies", "hpc_intro_air_transport", "tag_probe_attach", "probe_hpc_intro_hero_plane");
   scene::function_497689f6(#"cin_hpc_outro", "helicopter", "tag_probe_cabin", "prb_tn_us_heli_lg_cabin");

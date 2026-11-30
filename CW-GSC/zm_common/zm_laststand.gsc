@@ -85,7 +85,7 @@ function private preinit() {
 
 function on_player_connect() {
   function_2806e8fd();
-  self thread function_b7c101fa();
+  self thread self_revive_player_setup();
   self thread function_6155752d();
 }
 
@@ -152,7 +152,7 @@ function player_last_stand_stats(einflictor, attacker, idamage, smeansofdeath, w
 
   self increment_downed_stat();
 
-  if(level flag::get("solo_game") && self function_618fd37e() == 0 && getnumconnectedplayers() < 2) {
+  if(level flag::get("solo_game") && self get_self_revive_count() == 0 && getnumconnectedplayers() < 2) {
     self zm_stats::increment_client_stat("deaths");
     self zm_stats::increment_player_stat("deaths");
     self zm_stats::function_8f10788e("boas_deaths");
@@ -234,7 +234,7 @@ function playerlaststand(einflictor, attacker, idamage, smeansofdeath, weapon, v
   currweapon = self getcurrentweapon();
   self stats::function_e24eec31(currweapon, #"deathsduringuse", 1);
 
-  if(self function_618fd37e() > 0 && !is_true(level.var_28bbd30a)) {
+  if(self get_self_revive_count() > 0 && !is_true(level.var_28bbd30a)) {
     if(!zm_utility::is_survival() && is_true(self.var_20f86af4)) {
       self thread wait_and_revive();
     } else {
@@ -778,7 +778,7 @@ function function_4d7504fd(notifyhash) {
   }
 
   self laststand::function_f5714974();
-  self namespace_791d0451::function_4af7e89f();
+  self sr_perks::function_4af7e89f();
 }
 
 function private function_c499895c(notifyhash) {
@@ -914,7 +914,7 @@ function bleed_out() {
   if(isarray(self.var_7341f980)) {
     foreach(talent in self.var_7341f980) {
       if(isDefined(talent)) {
-        namespace_791d0451::function_4c1d0e25(talent);
+        sr_perks::function_4c1d0e25(talent);
       }
     }
   }
@@ -925,7 +925,7 @@ function bleed_out() {
 
   self.var_3b511a7c++;
   self.var_3b511a7c = math::clamp(self.var_3b511a7c, 0, 9999);
-  self namespace_791d0451::function_a173ab53();
+  self sr_perks::function_a173ab53();
   self laststand_enable_player_weapons(1);
   self.laststand = undefined;
   self.var_67ec7eb0 = 1;
@@ -988,13 +988,13 @@ function is_suiciding(revivee) {
 function check_self_revive_for_hotjoin() {
   level notify(#"notify_check_self_revive_for_hotjoin");
   level endon(#"notify_check_self_revive_for_hotjoin");
-  var_9156a121 = 0;
+  b_solo_mode = 0;
   var_972a361b = 0;
   waitframe(1);
   a_e_players = getPlayers();
 
   if(a_e_players.size == 1) {
-    var_9156a121 = 1;
+    b_solo_mode = 1;
 
     if(!level flag::get("solo_game")) {
       var_972a361b = 1;
@@ -1007,50 +1007,50 @@ function check_self_revive_for_hotjoin() {
 
   if(var_972a361b && !zm_utility::is_standard() && !zm_utility::is_trials()) {
     foreach(e_player in a_e_players) {
-      if(is_true(e_player.var_240cf7be)) {
-        if(var_9156a121) {
-          if(!(e_player function_618fd37e() > 0)) {
-            e_player function_3d685b5f(int(max(0, e_player.var_d66589da - e_player.var_308dc243)));
+      if(is_true(e_player.b_solo_self_revive)) {
+        if(b_solo_mode) {
+          if(!(e_player get_self_revive_count() > 0)) {
+            e_player set_self_revive_count(int(max(0, e_player.var_d66589da - e_player.var_308dc243)));
           }
 
           continue;
         }
 
-        e_player function_3d685b5f(int(max(0, e_player.var_5d4c5daf - e_player.var_308dc243)));
+        e_player set_self_revive_count(int(max(0, e_player.var_5d4c5daf - e_player.var_308dc243)));
       }
     }
   }
 }
 
-function function_3d685b5f(self_revive_count) {
+function set_self_revive_count(self_revive_count) {
   self_revive_count = int(max(self_revive_count, 0));
   self.var_72249004 = self_revive_count;
   self clientfield::set_player_uimodel("ZMInventoryPersonal.self_revive_count", self_revive_count);
   self clientfield::set_world_uimodel("PlayerList.client" + self.entnum + ".self_revives", self.var_72249004);
 }
 
-function function_618fd37e() {
+function get_self_revive_count() {
   return self.var_72249004;
 }
 
-function function_3a00302e(n_count = 1, var_d47c52b4 = 1) {
+function increment_self_revive_count(n_count = 1, var_d47c52b4 = 1) {
   if(var_d47c52b4) {
     self.var_d66589da += n_count;
     self.var_5d4c5daf += n_count;
   }
 
-  self function_3d685b5f(self function_618fd37e() + n_count);
+  self set_self_revive_count(self get_self_revive_count() + n_count);
 }
 
-function function_409dc98e(n_count = 1, b_revived = 1) {
+function decrement_self_revive_count(n_count = 1, b_revived = 1) {
   if(b_revived) {
     self.var_308dc243 += n_count;
   }
 
-  self function_3d685b5f(self function_618fd37e() - n_count);
+  self set_self_revive_count(self get_self_revive_count() - n_count);
 }
 
-function function_b7c101fa() {
+function self_revive_player_setup() {
   self endon(#"disconnect");
   self.var_72249004 = 0;
   self.var_308dc243 = 0;
@@ -1073,7 +1073,7 @@ function function_b7c101fa() {
 
   if(getPlayers().size == 1) {
     self_revive_count = self.var_d66589da;
-    self.var_240cf7be = 1;
+    self.b_solo_self_revive = 1;
   } else {
     self_revive_count = self.var_5d4c5daf;
   }
@@ -1083,11 +1083,11 @@ function function_b7c101fa() {
   if(var_48f2f554) {
     self.var_d66589da = int(var_48f2f554);
     self.var_5d4c5daf = int(var_48f2f554);
-    self function_3d685b5f(var_48f2f554);
+    self set_self_revive_count(var_48f2f554);
     return;
   }
 
-  self function_3d685b5f(self_revive_count);
+  self set_self_revive_count(self_revive_count);
 }
 
 function function_3699b145() {
@@ -1309,13 +1309,13 @@ function revive_trigger_think(t_secondary) {
 function function_8fd9d8b9(e_reviver) {
   self endon(#"death");
   self zm_vo::vo_stop();
-  self notify(#"hash_1fe68a6b935c321d", {
+  self notify(#"revive_success_vo_start", {
     #reviver: e_reviver
   });
 
   if(isPlayer(e_reviver) && e_reviver != self && !isDefined(self.var_6d772cb) && !is_true(self.var_54cb40e6)) {
-    e_reviver zm_vo::function_d342796e(#"hash_3db45a32611292d9", undefined, undefined, 1, undefined, 20);
-    self thread zm_vo::function_d342796e(#"hash_3db46b326112afbc", undefined, undefined, 1, undefined, 20);
+    e_reviver zm_vo::function_d342796e(#"zmreviver", undefined, undefined, 1, undefined, 20);
+    self thread zm_vo::function_d342796e(#"zmrevivee", undefined, undefined, 1, undefined, 20);
   }
 }
 
@@ -1715,7 +1715,7 @@ function private revive_internal(reviver, b_track_stats, var_c0ab6a65 = 0, var_5
   self.var_d1e03242 = undefined;
 
   if(var_c0ab6a65) {
-    self function_409dc98e();
+    self decrement_self_revive_count();
   }
 
   self setmovespeedscale(1);
@@ -1728,7 +1728,7 @@ function private revive_internal(reviver, b_track_stats, var_c0ab6a65 = 0, var_5
     level thread popups::displayteammessagetoteam(#"hash_abc7d6b5c944b2", reviver, reviver.team, undefined, self.entnum);
 
     if(self !== reviver) {
-      if(is_true(reviver.var_b1164fd0)) {
+      if(is_true(reviver.aether_shroud_active)) {
         level scoreevents::doscoreeventcallback("scoreEventZM", {
           #attacker: reviver, #scoreevent: "aether_shroud_revive_zm"});
         reviver stats::function_622feb0d(#"aether_shroud", #"aether_shroud_revives", 1);
@@ -1776,8 +1776,8 @@ function private revive_internal(reviver, b_track_stats, var_c0ab6a65 = 0, var_5
   }
 
   if(isPlayer(reviver) && reviver != self && reviver namespace_e86ffa8::function_8923370c(4) && !var_51ac50b4) {
-    reviver thread namespace_1fd59e39::function_df6782a4(1.5, 5);
-    self thread namespace_1fd59e39::function_df6782a4(1.5, 5);
+    reviver thread namespace_1fd59e39::aether_shroud_speedup(1.5, 5);
+    self thread namespace_1fd59e39::aether_shroud_speedup(1.5, 5);
   }
 }
 
@@ -1969,13 +1969,13 @@ function instakill_player() {
 function on_ai_killed(s_params) {
   e_player = s_params.eattacker;
 
-  if(isPlayer(e_player) && (e_player namespace_791d0451::function_56cedda7(#"hash_504b3df717f88c4e") || is_true(e_player.var_5f465b1)) && e_player laststand::player_is_in_laststand() && !is_true(e_player.var_b895a3ff)) {
+  if(isPlayer(e_player) && (e_player sr_perks::function_56cedda7(#"hash_504b3df717f88c4e") || is_true(e_player.var_5f465b1)) && e_player laststand::player_is_in_laststand() && !is_true(e_player.var_b895a3ff)) {
     if(is_true(self.var_4f3445ab) || isDefined(e_player.var_bd4dd069) && gettime() - e_player.var_bd4dd069 < 1000) {
       return;
     }
 
-    if(e_player namespace_791d0451::function_56cedda7(#"hash_504b3df717f88c4e")) {
-      e_player namespace_791d0451::function_4c1d0e25(#"hash_504b3df717f88c4e");
+    if(e_player sr_perks::function_56cedda7(#"hash_504b3df717f88c4e")) {
+      e_player sr_perks::function_4c1d0e25(#"hash_504b3df717f88c4e");
       e_player playsoundtoplayer(#"evt_qr_tier_5", e_player);
     }
 
@@ -1991,14 +1991,14 @@ function on_item_pickup(s_params) {
   itementry = item.itementry;
 
   if(itementry.name === #"self_revive_sr_item") {
-    if(self function_618fd37e() < 1) {
-      self function_3a00302e(1);
+    if(self get_self_revive_count() < 1) {
+      self increment_self_revive_count(1);
     }
   }
 }
 
 function on_player_killed(s_params) {
-  self function_3d685b5f(0);
+  self set_self_revive_count(0);
 }
 
 function function_94cd8c0f() {

@@ -14,7 +14,7 @@
 
 function function_97c69304(var_e1ab1198, var_ad825676 = 1, var_4d757ace = 2, var_34c6a562 = #"hash_7cf7750cf3228d3f", var_5d0591d = #"hash_5f8dea2ec57cdca9", var_ec9a3f05 = 0) {
   if(!scripted_widgets::exists(#"note_display")) {
-    scripted_widgets::create(#"note_display", #"hash_3ddadc19cc3c44ad");
+    scripted_widgets::create(#"note_display", #"notedisplay");
   }
 
   self val::set(#"note_display", "show_crosshair", 0);
@@ -46,7 +46,7 @@ function function_97c69304(var_e1ab1198, var_ad825676 = 1, var_4d757ace = 2, var
   self playSound(var_34c6a562);
   wait var_4d757ace;
   self thread function_50f1b098(len);
-  namespace_c8e236da::function_ebf737f8(#"hash_1aefb4de625039be");
+  promptlist::addprompt(#"hash_1aefb4de625039be");
   self thread function_f432e1fd(var_5d0591d);
 }
 
@@ -69,7 +69,7 @@ function private function_f432e1fd(var_5d0591d) {
 function function_62296e85(var_5d0591d) {
   self playSound(var_5d0591d);
   prompts::function_d675f5a4();
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   scripted_widgets::function_9ade1d9b(#"note_display", "priority", 0);
 
   if(scripted_widgets::exists(#"note_display")) {

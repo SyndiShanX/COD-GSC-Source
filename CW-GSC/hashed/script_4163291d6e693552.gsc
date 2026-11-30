@@ -424,7 +424,7 @@ function function_f10301b0() {
 }
 
 function function_1e45b156(s_instance) {
-  var_c18c5f = isDefined(s_instance.contentgroups[#"hash_5819d8571ea7c838"]) ? s_instance.contentgroups[#"hash_5819d8571ea7c838"] : [];
+  var_c18c5f = isDefined(s_instance.contentgroups[#"chopper_gunner_path"]) ? s_instance.contentgroups[#"chopper_gunner_path"] : [];
 
   if(var_c18c5f.size > 0) {
     s_instance.var_44a675fe = level.var_b3e433ae;

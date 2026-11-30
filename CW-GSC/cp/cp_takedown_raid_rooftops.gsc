@@ -130,7 +130,7 @@ function takedown_tutorial() {
     player.takedown.scene[#"takedown"] = victim.takedown_scene;
     player.takedown.victim[#"body_shield"] = victim;
     action = level.player_actions.actions[#"takedown"];
-    player namespace_9c83b58d::takedown_allow_melee(0, "takedown");
+    player action_takedown::takedown_allow_melee(0, "takedown");
     player actions::function_8488e359("melee");
   }
 

@@ -27,7 +27,7 @@ function private function_1c01a227(task) {
   level.activities.var_31ac96bc = task;
 
   foreach(player in getlocalplayers()) {
-    player function_cb812d61(task, level.activities.difficulty);
+    player activitystarttask(task, level.activities.difficulty);
   }
 }
 

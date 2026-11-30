@@ -346,8 +346,8 @@ function function_e9e94ff2(var_8964d1a4) {
 
     if(!level flag::get("stop_" + var_435b4812)) {
       if(isDefined(self.script_parameters)) {
-        var_290ea79a = float(self.script_parameters);
-        scene scene::play_from_time("Shot 1", undefined, undefined, var_290ea79a, 0);
+        scene_start_time = float(self.script_parameters);
+        scene scene::play_from_time("Shot 1", undefined, undefined, scene_start_time, 0);
       } else {
         scene scene::play("Shot 1");
       }
@@ -480,7 +480,7 @@ function function_df4cd546() {
     level scene::stop("scene_z_stk_bar_alley");
   }
 
-  self notify(#"hash_81580761b9ce6a5");
+  self notify(#"stop_conversation");
   self dialogue::function_47b06180();
   waitframe(1);
   self ai::set_behavior_attribute(#"_civ_mode", "panic");
@@ -880,13 +880,13 @@ function function_262b28d4(is_civ, scenedef) {
     }
   }
 
-  if(!isalive(self) || is_true(self.var_f953d31a)) {
+  if(!isalive(self) || is_true(self.anim_reacted)) {
     return;
   }
 
-  self notify(#"hash_81580761b9ce6a5");
+  self notify(#"stop_conversation");
   self dialogue::function_47b06180();
-  self.var_f953d31a = 1;
+  self.anim_reacted = 1;
 
   if(is_true(is_civ)) {
     if(self.archetype == #"civilian") {
@@ -971,13 +971,13 @@ function function_958168b9(is_civ, var_3d23fb80) {
     level scene::stop(self.current_scene);
   }
 
-  if(!isalive(self) || is_true(self.var_f953d31a)) {
+  if(!isalive(self) || is_true(self.anim_reacted)) {
     return;
   }
 
-  self notify(#"hash_81580761b9ce6a5");
+  self notify(#"stop_conversation");
   self dialogue::function_47b06180();
-  self.var_f953d31a = 1;
+  self.anim_reacted = 1;
 
   if(is_true(is_civ)) {
     if(self flag::get("in_closet")) {
@@ -1528,15 +1528,15 @@ function function_a809c979(guard, guy, guard2, var_f430b579) {
   level.player endon(#"death");
 
   if(isDefined(guard)) {
-    guard endon(#"death", #"hash_81580761b9ce6a5");
+    guard endon(#"death", #"stop_conversation");
   }
 
   if(isDefined(guy)) {
-    guy endon(#"death", #"hash_81580761b9ce6a5");
+    guy endon(#"death", #"stop_conversation");
   }
 
   if(isDefined(guard2)) {
-    guard2 endon(#"death", #"hash_81580761b9ce6a5");
+    guard2 endon(#"death", #"stop_conversation");
   }
 
   while(true) {
@@ -1884,7 +1884,7 @@ function set_ignoreme(str_group, b_ignore = 1) {
 function function_e8e2095b() {
   assert(isPlayer(self));
   self endon(#"death");
-  self endon(#"hash_6ade70a9a975cc1a");
+  self endon(#"end_blacklight");
   self notify("e127faaf24741bf");
   self endon("e127faaf24741bf");
   level thread function_7280b1fe();
@@ -1946,28 +1946,28 @@ function private function_1f24a0cc(on) {
       rob = undefined;
 
       switch (var_fd5e9fef.script_parameters) {
-        case #"hash_7cfa2ec31028648a":
+        case #"blacklight_01":
           rob = 1;
           break;
-        case #"hash_7cfa2dc3102862d7":
+        case #"blacklight_02":
           rob = 2;
           break;
-        case #"hash_7cfa2cc310286124":
+        case #"blacklight_03":
           rob = 3;
           break;
-        case #"hash_7cfa2bc310285f71":
+        case #"blacklight_04":
           rob = 4;
           break;
-        case #"hash_7cfa2ac310285dbe":
+        case #"blacklight_05":
           rob = 5;
           break;
-        case #"hash_7cfa29c310285c0b":
+        case #"blacklight_06":
           rob = 6;
           break;
-        case #"hash_7cfa28c310285a58":
+        case #"blacklight_07":
           rob = 7;
           break;
-        case #"hash_7cfa27c3102858a5":
+        case #"blacklight_08":
           rob = 8;
           break;
       }
@@ -2002,7 +2002,7 @@ function function_e58f7713() {
   self notify("ad5f8e99086bf3d");
   self endon("ad5f8e99086bf3d");
   self function_1f24a0cc();
-  self notify(#"hash_6ade70a9a975cc1a");
+  self notify(#"end_blacklight");
   waitframe(1);
   self notifyonplayercommandremove("blacklight_toggle", "+actionslot " + 3);
   self notifyonplayercommandremove("blacklight_toggle", "+equip_toggle_actionslot " + 3);
@@ -2109,7 +2109,7 @@ function function_efa0f311() {
 
 function function_b0fa1530() {
   self endon(#"death");
-  self waittill(#"hash_75a4571200bb7047");
+  self waittill(#"tail_lights_off");
   self thread vehicle::toggle_force_driver_taillights(0);
 }
 

@@ -13,7 +13,7 @@
 #namespace namespace_f942705d;
 
 function init() {
-  level._effect[#"hash_7fa91cf654f23aa0"] = #"weapon/fx_muz_veh_minigun_xlg_3p";
+  level._effect[#"fx_muz_veh_minigun_xlg_3p"] = #"weapon/fx_muz_veh_minigun_xlg_3p";
   level._effect[#"hash_5b89c053ca995f2f"] = #"weapon/fx8_muz_rocket_xm_3p";
   level._effect[#"hash_6d7d7fc52e3d089c"] = #"hash_28d281c14272a9cd";
   level._effect[#"hash_33a7ded5abb15e2b"] = #"hash_309f11c8106ebbc6";

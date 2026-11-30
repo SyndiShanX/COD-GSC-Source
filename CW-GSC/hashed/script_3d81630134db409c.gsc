@@ -123,7 +123,7 @@ function function_eea0086d(str_objective, b_starting) {
     level.ai_woods delete();
   }
 
-  level.player namespace_9c83b58d::function_a3b724c6(1);
+  level.player action_takedown::function_a3b724c6(1);
   var_c41d0234 = [];
 
   if(!isDefined(var_c41d0234)) {
@@ -177,7 +177,7 @@ function function_eea0086d(str_objective, b_starting) {
     level.player stats::function_dad108fa(#"cp_proficient_yamantau", 1);
   }
 
-  level.player namespace_9c83b58d::function_a3b724c6(0);
+  level.player action_takedown::function_a3b724c6(0);
   namespace_b73b9191::function_29b49cb5();
   skipto::objective_completed("bunker_encounter");
 }
@@ -620,7 +620,7 @@ function function_4a6ba207() {
   s_poi_loading = struct::get("s_poi_loading", "targetname");
   wait 2;
   level thread namespace_7468806b::function_297633ed();
-  objectives::scripted(#"hash_56fd03bb3b4f0273", undefined, #"hash_533823608d027914", 1);
+  objectives::scripted(#"survey_server", undefined, #"hash_533823608d027914", 1);
   level thread function_ab20f837(s_poi_crane.origin);
 
   while(true) {
@@ -631,7 +631,7 @@ function function_4a6ba207() {
       level notify(#"hash_6b2091e6c001e49a", {
         #var_d69de23d: var_d69de23d
       });
-      objectives::complete(#"hash_56fd03bb3b4f0273");
+      objectives::complete(#"survey_server");
       objectives::complete(#"hash_177f2110897e65c0");
       level flag::set("survey_equipment_crane_line_said");
       wait 2.5;
@@ -719,7 +719,7 @@ function function_db968b0c(b_starting = 0) {
 function function_deb7a15b(var_6e96c1c2) {
   level.player endon(#"death");
   level endon(#"hash_2fe46a0db2c6edd1");
-  level notify(#"hash_2acb72769c464cfa");
+  level notify(#"new_weapon_equipped");
 
   if(isDefined(var_6e96c1c2.weapon.name)) {
     if(var_6e96c1c2.weapon.name == #"hash_165cf52ce418f5a1") {
@@ -730,7 +730,7 @@ function function_deb7a15b(var_6e96c1c2) {
 
 function function_aafaafcd(var_6e96c1c2) {
   level.player endon(#"death");
-  level endon(#"hash_2acb72769c464cfa");
+  level endon(#"new_weapon_equipped");
   level endon(#"hash_2fe46a0db2c6edd1");
   wait 0.3;
   level.player playRumbleOnEntity("reload_clipout");

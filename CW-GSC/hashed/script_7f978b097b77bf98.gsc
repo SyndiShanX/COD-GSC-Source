@@ -100,7 +100,7 @@ function private function_b0c8ef74(eventstruct) {
     self.instance.var_85c920d0 playSound(#"evt_sur_we_bc_ghost_intro");
     self.instance.var_85c920d0 playLoopSound(#"evt_sur_we_bc_ghost_lp");
     s_chest thread scene::play(#"aib_t9_zm_sr_echo_chest_spawn", self.instance.var_85c920d0);
-    level thread function_7914c7ef(self.instance.var_85c920d0, s_chest);
+    level thread echo_savior(self.instance.var_85c920d0, s_chest);
     eventstruct.activator function_bc82f900("damage_heavy");
     eventstruct.activator zm_stats::function_945c7ce2(#"hash_346e6565d0a79066", 1);
     level thread util::delay(1, undefined, &namespace_58949729::function_f82f361c, self.s_chest, namespace_58949729::function_fd5e77fa(#"black"), 3, 0, (0, 0, -8), 1);
@@ -200,9 +200,9 @@ function private function_5338581(instance) {
   var_6ef72e62.origin = s_chest.origin + v_height_offset + var_5086009e;
   var_5a4d050e.origin = s_chest.origin + v_height_offset + var_42cc652b;
   var_440ed88e.origin = s_chest.origin + v_height_offset + var_2d0a39a7;
-  var_21a5c532 = instance.contentgroups[#"hash_5e01f407a95da14a"][0];
-  var_306462af = instance.contentgroups[#"hash_5e01f307a95d9f97"][0];
-  var_b02fe248 = instance.contentgroups[#"hash_5e01f207a95d9de4"][0];
+  var_21a5c532 = instance.contentgroups[#"swarm1"][0];
+  var_306462af = instance.contentgroups[#"swarm2"][0];
+  var_b02fe248 = instance.contentgroups[#"swarm3"][0];
   function_ed1e62c9(instance, var_21a5c532, var_6ef72e62);
   function_ed1e62c9(instance, var_306462af, var_5a4d050e);
   function_ed1e62c9(instance, var_b02fe248, var_440ed88e);
@@ -331,7 +331,7 @@ function private function_66afafad(attacker) {
   }
 }
 
-function private function_7914c7ef(var_85c920d0, s_chest) {
+function private echo_savior(var_85c920d0, s_chest) {
   var_89edfa = getdvarint(#"hash_6335bbebed01383f", 180);
 
   s_chest endon(#"death");
@@ -385,8 +385,8 @@ function private function_7914c7ef(var_85c920d0, s_chest) {
       a_players = getPlayers("all", var_ff1022f3.origin, 350);
 
       foreach(player in a_players) {
-        player val::set(#"hash_7f8d812db471e5ed", "takedamage", 0);
-        player val::set(#"hash_7f8d812db471e5ed", "allowdeath", 0);
+        player val::set(#"echo_savior", "takedamage", 0);
+        player val::set(#"echo_savior", "allowdeath", 0);
         player flag::clear(#"hash_1f1e2c0dad1deebf");
       }
 
@@ -404,7 +404,7 @@ function private function_7914c7ef(var_85c920d0, s_chest) {
 
       foreach(player in a_players) {
         if(isDefined(player)) {
-          player val::reset_all(#"hash_7f8d812db471e5ed");
+          player val::reset_all(#"echo_savior");
         }
       }
 

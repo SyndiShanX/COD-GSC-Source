@@ -45,9 +45,9 @@ function function_f084faed() {
     level.var_2f11d3e5[#"domination_flag_a"] = "<dev string:xea>";
     level.var_2f11d3e5[#"domination_flag_b"] = "<dev string:xf8>";
     level.var_2f11d3e5[#"domination_flag_c"] = "<dev string:x106>";
-    level.var_2f11d3e5[#"hash_4bcbc16ff5f139bb"] = "<dev string:x114>";
-    level.var_2f11d3e5[#"hash_4bcbc06ff5f13808"] = "<dev string:x122>";
-    level.var_2f11d3e5[#"hash_4bcbc36ff5f13d21"] = "<dev string:x130>";
+    level.var_2f11d3e5[#"domination_flag_d"] = "<dev string:x114>";
+    level.var_2f11d3e5[#"domination_flag_e"] = "<dev string:x122>";
+    level.var_2f11d3e5[#"domination_flag_f"] = "<dev string:x130>";
     level.var_2f11d3e5[#"ctf"] = "<dev string:x13e>";
     level.var_2f11d3e5[#"frontline"] = "<dev string:x145>";
     level.var_2f11d3e5[#"gun"] = "<dev string:x152>";

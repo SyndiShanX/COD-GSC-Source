@@ -157,8 +157,8 @@ function wait_to_update_ammo_fx(localclientnum, oldval, newval, var_efe94974) {
   self notify(var_17b7891d);
   self endon(var_17b7891d);
 
-  if(newval === 1 && self flag::get(#"hash_7151daf10b79dc1")) {
-    self flag::wait_till_clear_timeout(1, #"hash_7151daf10b79dc1");
+  if(newval === 1 && self flag::get(#"vortex_third_person")) {
+    self flag::wait_till_clear_timeout(1, #"vortex_third_person");
   }
 
   self function_5962609c(localclientnum, oldval, newval, var_efe94974);

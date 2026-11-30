@@ -111,7 +111,7 @@ function function_edde2f10(vehicle, seatindex) {
   var_36dbb87c = is_true(self.var_8c9cccf2) && seatindex == 0;
 
   if(var_36dbb87c && !isDefined(self.var_85494d43)) {
-    self luinotifyevent(#"hash_6b67aa04e378d681", 1, 19);
+    self luinotifyevent(#"game_update_notification", 1, 19);
     self.var_85494d43 = 1;
   }
 
@@ -1049,9 +1049,9 @@ function private function_3f63e44f(item) {
     weapons = self getweaponslist();
 
     foreach(weapon in weapons) {
-      var_16f12c31 = item_world_util::function_3531b9ba(weapon.name);
+      scorestreakitem = item_world_util::function_3531b9ba(weapon.name);
 
-      if(isDefined(var_16f12c31) && self getweaponammostock(weapon) > 0) {
+      if(isDefined(scorestreakitem) && self getweaponammostock(weapon) > 0) {
         return 0;
       }
     }
@@ -1164,7 +1164,7 @@ function private function_a22bb806(item, player, networkid, itemid, itemcount, i
   }
 
   if(!isDefined(slot.var_eab2da4d)) {
-    slot luinotifyevent(#"hash_6b67aa04e378d681", 1, 18);
+    slot luinotifyevent(#"game_update_notification", 1, 18);
     slot.var_eab2da4d = 1;
   }
 
@@ -1186,7 +1186,7 @@ function private function_60d1226(item, player, networkid, itemid, itemcount, it
   }
 
   if(!isDefined(itemamount.var_a5f63144)) {
-    itemamount luinotifyevent(#"hash_6b67aa04e378d681", 1, 17);
+    itemamount luinotifyevent(#"game_update_notification", 1, 17);
     itemamount.var_a5f63144 = 1;
   }
 
@@ -1265,5 +1265,5 @@ function function_c0e544cc(params) {
     wait 1;
   }
 
-  player luinotifyevent(#"hash_6b67aa04e378d681", 1, 16);
+  player luinotifyevent(#"game_update_notification", 1, 16);
 }

@@ -292,8 +292,8 @@ function private _set_value(index, newval, force_update) {
       snd::play("<dev string:x270>", level._fx.player);
     }
 
-    var_cb9bc389 = isDefined(selected.var_cb9bc389) ? selected.var_cb9bc389 : string(newval, 1);
-    scripted_widgets::function_f2a9266(#"hash_579637b8c2a4ab78", index, "<dev string:x190>", var_cb9bc389);
+    value_string = isDefined(selected.value_string) ? selected.value_string : string(newval, 1);
+    scripted_widgets::function_f2a9266(#"hash_579637b8c2a4ab78", index, "<dev string:x190>", value_string);
     level._fx.shakemaker.data[index].value = newval;
   }
 }
@@ -446,9 +446,9 @@ function private function_3fbf6d4d(selection, newval) {
   newval = function_1ee8f56b(newval, level._fx.shakemaker.data[selection].min, level._fx.shakemaker.data[selection].max);
 
   if(newval == 0) {
-    level._fx.shakemaker.data[selection].var_cb9bc389 = "<dev string:x385>";
+    level._fx.shakemaker.data[selection].value_string = "<dev string:x385>";
   } else {
-    level._fx.shakemaker.data[selection].var_cb9bc389 = undefined;
+    level._fx.shakemaker.data[selection].value_string = undefined;
   }
 
   return newval;

@@ -25,7 +25,7 @@ function preinit() {
 
   clientfield::register("actor", "" + #"hash_2f1c34ea62d86c57", 1, 1, "int", &function_ef33ecb7, 0, 0);
   clientfield::register("toplayer", "mimic_force_stream", 1, 1, "int", &mimic_force_stream, 0, 0);
-  clientfield::register("actor", "mimic_emerge_fx", 1, 1, "int", &function_807a046, 0, 0);
+  clientfield::register("actor", "mimic_emerge_fx", 1, 1, "int", &mimic_spawn_fx, 0, 0);
   clientfield::register("toplayer", "mimic_attack_hit", 1, 1, "int", &mimic_attack_hit, 0, 0);
   clientfield::register("toplayer", "mimic_grab_hit", 1, 1, "int", &mimic_grab_hit, 0, 0);
   clientfield::register("actor", "mimic_weakpoint_fx", 1, 1, "int", &mimic_weakpoint_fx, 0, 0);
@@ -64,7 +64,7 @@ function mimic_force_stream(localclientnum, oldval, newval, bnewent, binitialsna
   util::unlock_model(#"c_t9_zmb_mimic_body");
 }
 
-function function_807a046(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function mimic_spawn_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   var_e50d2931 = self.origin;
   var_675c08c1 = anglesToForward(self.angles);
   playFX(bwastimejump, "zm_ai/fx9_mimic_emerge_base", var_e50d2931, var_675c08c1);

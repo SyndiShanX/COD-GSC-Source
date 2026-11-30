@@ -28,16 +28,16 @@ function init() {
   level.var_2645bbc0 = 0;
   function_675b2881();
   level thread function_2be12d47();
-  level thread function_4313bea3();
+  level thread init_pap_machine();
   level thread function_34427db();
   level thread function_5a72edf0();
   callback::on_start_gametype(&function_ed6d34fb);
-  callback::add_callback(#"hash_594217387367ebb4", &function_d81240c3);
+  callback::add_callback(#"on_exfil_start", &on_exfil_start);
   level thread function_aaf8fd90();
 }
 
-function function_d81240c3() {
-  callback::remove_callback(#"hash_594217387367ebb4", &function_d81240c3);
+function on_exfil_start() {
+  callback::remove_callback(#"on_exfil_start", &on_exfil_start);
   zm_sq::objective_complete(#"hash_42ebe8f41ed5edc8");
   zm_sq::objective_complete(#"hash_968256af57af0db");
   zm_sq::objective_complete(#"hash_69cca9825b7edc33");
@@ -92,7 +92,7 @@ function function_1ff92a8e() {
   }
 }
 
-function function_4313bea3() {
+function init_pap_machine() {
   level endon(#"end_game");
   var_9febe337 = struct::get("pap_machine_pos", "targetname");
   var_695c9ed4 = util::spawn_model(#"p9_fxanim_zm_gp_pap_xmodel", var_9febe337.origin, var_9febe337.angles);
@@ -206,7 +206,7 @@ function function_db073473(e_player) {
 function function_675b2881() {
   level zm_sq::register(#"gold_pap_quest", #"hash_4351d45c325720cc", #"hash_3cf982e6179123fe", &function_da010d65, &function_c3ff2857);
   level zm_sq::register(#"gold_pap_quest", #"hash_2a1f2228a0ffb82e", #"hash_3cf981e61791224b", &function_1574da8d, &function_40d62928);
-  level zm_sq::register(#"gold_pap_quest", #"hash_3163e5e53e7ce6fc", #"hash_3cf980e617912098", &function_9855e2a1, &function_db63534f);
+  level zm_sq::register(#"gold_pap_quest", #"return_to_soldier", #"hash_3cf980e617912098", &function_9855e2a1, &function_db63534f);
 }
 
 function function_5a72edf0() {
@@ -327,7 +327,7 @@ function function_b8854133() {
 }
 
 function function_9855e2a1(b_skipped) {
-  level endon(#"end_game", #"hash_3163e5e53e7ce6fc" + "_ended_early", #"start_exfil");
+  level endon(#"end_game", #"return_to_soldier" + "_ended_early", #"start_exfil");
 
   if(b_skipped || zm_utility::function_c4b020f8()) {
     return;

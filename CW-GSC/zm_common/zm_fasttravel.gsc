@@ -195,8 +195,8 @@ function function_5c18a7f4(player) {
   }
 
   if(!is_true(player.var_9c7b96ed[self.stub.var_8d5d092c])) {
-    if(isDefined(player.var_d883eecd)) {
-      n_cost = player.var_d883eecd;
+    if(isDefined(player.rock_cliff_scotland_04_closed_lod1_b45d8bc9d5647932003cc8a9d)) {
+      n_cost = player.rock_cliff_scotland_04_closed_lod1_b45d8bc9d5647932003cc8a9d;
     } else if(isDefined(self.stub)) {
       n_cost = self.stub.zombie_cost;
     } else {
@@ -316,8 +316,8 @@ function function_6cde5436() {
       continue;
     }
 
-    if(isDefined(player.var_d883eecd)) {
-      n_cost = player.var_d883eecd;
+    if(isDefined(player.rock_cliff_scotland_04_closed_lod1_b45d8bc9d5647932003cc8a9d)) {
+      n_cost = player.rock_cliff_scotland_04_closed_lod1_b45d8bc9d5647932003cc8a9d;
     } else if(isDefined(self.stub)) {
       n_cost = self.stub.zombie_cost;
     } else {
@@ -876,7 +876,7 @@ function function_62686dda(var_6c365dbf) {
     self function_2aed1d83(var_f0bbde5);
   }
 
-  str_alias = #"hash_3388d9809bf60b12";
+  str_alias = #"zmb_fasttravel_teleport_start_npc";
 
   if(isDefined(self.var_1bfa91a)) {
     str_alias += self.var_1bfa91a;
@@ -892,7 +892,7 @@ function function_62686dda(var_6c365dbf) {
     self clientfield::set_to_player("fasttravel_teleport_sfx", 0);
   }
 
-  str_alias = #"hash_52aaa9a4a2e71c73";
+  str_alias = #"zmb_fasttravel_teleport_end_npc";
 
   if(isDefined(self.var_1bfa91a)) {
     str_alias += self.var_1bfa91a;
@@ -1067,7 +1067,7 @@ function private function_fdb3b5(var_a16f5b07, s_teleport_room, var_98b11ed9) {
     self clientfield::set_to_player("fasttravel_teleport_sfx", 1);
   }
 
-  str_alias = #"hash_3388d9809bf60b12";
+  str_alias = #"zmb_fasttravel_teleport_start_npc";
 
   if(isDefined(self.var_1bfa91a)) {
     str_alias += self.var_1bfa91a;
@@ -1133,13 +1133,13 @@ function function_a78584c0(var_6c365dbf, var_896486fb, var_1f8fbe0b = 0) {
     self clientfield::set_to_player("fasttravel_teleport_sfx", 0);
   }
 
-  str_alias = #"hash_52aaa9a4a2e71c73";
+  str_alias = #"zmb_fasttravel_teleport_end_npc";
 
   if(isDefined(self.var_1bfa91a)) {
     str_alias += self.var_1bfa91a;
   }
 
-  self playSound(#"hash_52aaa9a4a2e71c73");
+  self playSound(#"zmb_fasttravel_teleport_end_npc");
   self allowcrouch(1);
   self allowprone(1);
   self notify(#"fasttravel_over", {

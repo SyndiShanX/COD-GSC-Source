@@ -478,14 +478,14 @@ function function_729da05c() {
   trigger = namespace_ec06fe4a::spawntrigger("trigger_radius", groundpos, 2 | 1 | 512, 72, 60);
 
   if(isDefined(trigger)) {
-    trigger thread namespace_ec06fe4a::function_52afe5df(10);
+    trigger thread namespace_ec06fe4a::deletemedelay(10);
     trigger thread namespace_f6712ec9::function_86555fba();
   }
 
   obj = namespace_ec06fe4a::spawnmodel(groundpos);
 
   if(isDefined(obj)) {
-    obj thread namespace_ec06fe4a::function_52afe5df(10);
+    obj thread namespace_ec06fe4a::deletemedelay(10);
     obj doa_fx::function_3ecfde67("nova_crawler_burst");
     util::wait_network_frame();
     obj thread function_66a5466d(spot, 72);

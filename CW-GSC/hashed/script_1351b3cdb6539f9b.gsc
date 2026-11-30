@@ -464,7 +464,7 @@ function function_c66297e0(flag_name, var_4462b697, vo_array, var_4f1752ba) {
 
 function function_ab3b4aa5(flag_name) {
   level flag::wait_till(flag_name);
-  level notify(#"hash_7533f961cdbec9ae");
+  level notify(#"teleport_notify");
 }
 
 function function_77cfda19(var_4f1752ba, vo_array) {
@@ -641,7 +641,7 @@ function function_19540c8c() {
 }
 
 function function_c1e6a263() {
-  if(isDefined(getDvar(#"hash_7c47b0df779cebb2")) && getDvar(#"hash_7c47b0df779cebb2") != 0) {
+  if(isDefined(getDvar(#"no_adlers")) && getDvar(#"no_adlers") != 0) {
     return;
   }
 
@@ -1375,17 +1375,17 @@ function function_d20966e6() {
   adddebugcommand("<dev string:x38>" + mapname + "<dev string:x105a>");
   adddebugcommand("<dev string:x38>" + mapname + "<dev string:x10b3>");
 
-  if(!isDefined(getDvar(#"hash_127da39afb1a835c")) && !isDefined(world.var_7f7d3c51)) {
-    setDvar(#"hash_127da39afb1a835c", "<dev string:xe2>");
+  if(!isDefined(getDvar(#"debug_visit")) && !isDefined(world.var_7f7d3c51)) {
+    setDvar(#"debug_visit", "<dev string:xe2>");
   } else if(isDefined(world.var_7f7d3c51)) {
-    setDvar(#"hash_127da39afb1a835c", "<dev string:x110f>");
+    setDvar(#"debug_visit", "<dev string:x110f>");
     level.var_5d170909 = 1;
   } else {
-    level.var_2bcc3c68 = getDvar(#"hash_127da39afb1a835c");
+    level.var_2bcc3c68 = getDvar(#"debug_visit");
   }
 
   struct = {
-    #name: #"hash_127da39afb1a835c", #value: getDvar(#"hash_127da39afb1a835c")
+    #name: #"debug_visit", #value: getDvar(#"debug_visit")
   };
   function_df5f0267(struct);
   function_cd140ee9("<dev string:x1114>", &function_df5f0267);
@@ -1458,7 +1458,7 @@ function function_7826a351(dvar) {
 }
 
 function function_df5f0267(dvar) {
-  setDvar(#"hash_127da39afb1a835c", "<dev string:xe2>");
+  setDvar(#"debug_visit", "<dev string:xe2>");
 
   switch (dvar.value) {
     case #"0":
@@ -1564,7 +1564,7 @@ function function_b96db417(str_light_targetname) {
 
   foreach(e_light in var_c9d32439) {
     if(isDefined(e_light)) {
-      e_light notify(#"hash_61d965f7baa57e7d");
+      e_light notify(#"notify_light_on");
 
       if(!isDefined(e_light.original_intensity)) {
         e_light.original_intensity = e_light getlightintensity();
@@ -2115,7 +2115,7 @@ function function_1e281213(var_82da1fa, var_d7eceb3f, var_3adcb96b, var_920349e,
 
   thread function_6bbc2f6f(var_82da1fa, var_d7eceb3f, var_3adcb96b, var_920349e);
   level flag::wait_till(var_541da9d7);
-  level notify(#"hash_eca3a855e732f7f");
+  level notify(#"endon_rob");
 }
 
 function function_6bbc2f6f(var_d9ea8d27, var_d7eceb3f, str_flagname, rob) {
@@ -2132,7 +2132,7 @@ function function_6bbc2f6f(var_d9ea8d27, var_d7eceb3f, str_flagname, rob) {
 }
 
 function function_cf08dc6f(var_63151ff2, var_d7eceb3f, rob) {
-  level waittill(#"hash_eca3a855e732f7f");
+  level waittill(#"endon_rob");
   var_63151ff2 clientfield::set(rob, var_d7eceb3f + 1);
 }
 

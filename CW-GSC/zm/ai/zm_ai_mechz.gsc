@@ -59,7 +59,7 @@ function mechzspawnsetup() {
   self.completed_emerging_into_playable_area = 1;
   self.b_ignore_cleanup = 1;
   self.is_zombie = 1;
-  self.var_5e55975f = &namespace_e292b080::zombieshouldmelee;
+  self.var_5e55975f = &sr_behavior::zombieshouldmelee;
   self.var_e34ba400 = 600;
   self.var_a87eb847 = 900;
   self.var_535fbaa3 = 1200;

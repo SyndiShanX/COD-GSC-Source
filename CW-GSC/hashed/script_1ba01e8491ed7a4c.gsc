@@ -389,7 +389,7 @@ function function_4acbe62d() {
   setslowmotion(var_b89fe77a, var_78b3d4a1, var_af6c8808);
   level flag::set("flag_rudnik_run");
   level flag::wait_till_timeout(var_970d5e06, "flag_tundra_vip_killed");
-  level.player val::reset_all(#"hash_29302a13c9b142f3");
+  level.player val::reset_all(#"breach_scene");
   setslowmotion(var_78b3d4a1, var_b89fe77a, var_af6c8808);
   level.player setmovespeedscale(var_b89fe77a);
 }
@@ -406,7 +406,7 @@ function function_8a5a9aa2() {
   level.player util::delay(0.7, undefined, &playrumbleonentity, #"damage_heavy");
   level flag::set("flag_spawn_enemy_vip");
   level thread namespace_c1cfab6c::breach();
-  level.player val::set(#"hash_29302a13c9b142f3", "disable_weapons", 1);
+  level.player val::set(#"breach_scene", "disable_weapons", 1);
   fake_player = util::spawn_player_clone(level.player);
   fake_player.targetname = "BreachFakePlayer";
   level.player playerlinktoabsolute(fake_player, "tag_player");
@@ -417,7 +417,7 @@ function function_8a5a9aa2() {
   level util::delay(1, undefined, &function_7e35860f);
   level util::delay(0.9, undefined, &function_c85c94ca);
   wait 1.7;
-  level.player val::reset(#"hash_29302a13c9b142f3", "disable_weapons");
+  level.player val::reset(#"breach_scene", "disable_weapons");
   level.player playerlinktodelta(fake_player, "tag_player", 1, 30, 30, 15, 15);
   level.player show();
   var_78b3d4a1 = 0.3;
@@ -431,7 +431,7 @@ function function_8a5a9aa2() {
   level.player util::delay(var_e382c85e, undefined, &unlink);
   fake_player util::delay(var_e382c85e, undefined, &ghost);
   level waittilltimeout(var_970d5e06, #"flag_tundra_vip_killed");
-  level.player val::reset_all(#"hash_29302a13c9b142f3");
+  level.player val::reset_all(#"breach_scene");
   setslowmotion(var_78b3d4a1, var_b89fe77a, var_af6c8808);
   level.player setmovespeedscale(var_b89fe77a);
 }
@@ -514,7 +514,7 @@ function function_38ac2a96() {
     level flag::set("cancel_ability_wheel_select_camera_hint");
     wait 0.5;
     player util::show_hint_text(#"hash_65f560d181b08c7", undefined, undefined, 8);
-    s_waitresult = player waittill(#"hash_59b80e9e535f9788", #"ability_deactivated_camera");
+    s_waitresult = player waittill(#"enter_camera_ads", #"ability_deactivated_camera");
     level flag::set("cancel_camera_up_hint");
     wait 0.5;
 
@@ -523,7 +523,7 @@ function function_38ac2a96() {
     }
 
     player util::show_hint_text(#"hash_7e88a33f7f3c1d91", undefined, "take_picture", 8);
-    s_waitresult = player waittilltimeout(2, #"hash_59b80e9e535f9788", #"hash_5512f0799022267", #"ability_deactivated_camera", #"take_picture");
+    s_waitresult = player waittilltimeout(2, #"enter_camera_ads", #"end_camera_ads_begin", #"ability_deactivated_camera", #"take_picture");
     level flag::set("cancel_hint_camera_use");
     return;
   }

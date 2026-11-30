@@ -46,7 +46,7 @@ function main() {
     player initplayer();
   }
 
-  function_72c32279();
+  on_match_start();
 }
 
 function on_player_disconnect() {
@@ -89,11 +89,11 @@ function function_143fa1b9() {
     playerdata.var_161a9fc9 = 1;
   }
 
-  self function_678f57c8(#"hash_60754262dd09efac", playerdata);
+  self function_678f57c8(#"dlog_event_zm_player_match_end", playerdata);
   self function_e5d9f30(playerdata.score, playerdata.kills, playerdata.deaths, playerdata.headshots, 0, playerdata.xp_at_start, playerdata.xp_at_end, playerdata.rank_at_start, playerdata.rank_at_end, level.doa.roundnumber, playerdata.connected_time_s);
 }
 
-function function_72c32279() {
+function on_match_start() {
   utc = getutc();
 
   if(isDefined(game.telemetry)) {
@@ -109,7 +109,7 @@ function function_72c32279() {
   matchstart.is_dedicated = isdedicated();
   matchstart.playlist_id = currentplaylistid();
   matchstart.playlist_name = hash(function_970f37d1());
-  matchstart.is_playtest = getdvarint(#"hash_4c63a0806012e032", 0);
+  matchstart.is_playtest = getdvarint(#"live_playtest", 0);
   matchstart.var_a14949d8 = getdvarstring(#"hash_164a9a28628343ef", "");
   function_92d1707f(#"hash_2976350adaf61c93", matchstart);
 
@@ -120,7 +120,7 @@ function function_72c32279() {
   level.doa.var_664849f3 = gettime();
 }
 
-function function_d519e318() {
+function on_match_end() {
   players = getPlayers();
 
   foreach(player in players) {
@@ -138,7 +138,7 @@ function function_d519e318() {
   matchend.is_dedicated = isdedicated();
   matchend.playlist_id = currentplaylistid();
   matchend.playlist_name = hash(function_970f37d1());
-  matchend.is_playtest = getdvarint(#"hash_4c63a0806012e032", 0);
+  matchend.is_playtest = getdvarint(#"live_playtest", 0);
   matchend.var_a14949d8 = getdvarstring(#"hash_164a9a28628343ef", "");
   matchend.end_round = level.doa.roundnumber;
 
@@ -152,7 +152,7 @@ function function_d519e318() {
   }
 
   level.doa.var_b6599716 = gettime();
-  function_92d1707f(#"hash_572d4a196995ede6", matchend);
+  function_92d1707f(#"dlog_event_zm_server_match_end", matchend);
 }
 
 function initplayer() {
@@ -228,7 +228,7 @@ function initplayer() {
     playerdata.var_524ab934 = self function_d40f1a0e();
     playerdata.var_504e19f4 = self function_21f71ac8();
     playerdata.var_68441d6f = self function_325dc923();
-    self function_678f57c8(#"hash_577b6d450d80cbd5", playerdata);
+    self function_678f57c8(#"dlog_event_zm_player_match_start", playerdata);
   }
 
   profilestop();
@@ -271,7 +271,7 @@ function function_cb7b5503(commit = 1) {
   }
 
   self stats::inc_stat(#"doaglobalstats", #"hash_2ee36cbdfb5f4bc1", 1);
-  self stats::inc_stat(self.doa.var_bcfd90a5, getPlayers().size - 1, #"hash_293184ce9f1b2938", 1);
+  self stats::inc_stat(self.doa.var_bcfd90a5, getPlayers().size - 1, #"dungeons_completed", 1);
 
   if(commit) {
     self commitstats();
@@ -553,7 +553,7 @@ function function_849a9028(amount = 1, commit = 1) {
 }
 
 function function_3ebf2857() {
-  return array(#"careergames", #"hash_30c3377dea0ec672", #"hash_783086b558e2dc6d", #"hash_264b2ce1e929e63", #"hash_38521164875979cf", #"hash_1328d5cabc7889be", #"hash_662517d93580ed90", #"hash_2ee36cbdfb5f4bc1", #"career_kills", #"career_deaths", #"hintmask", #"hash_72018b7229672430", #"keys", #"hash_5a6bd78423046ffb", #"lastscore", #"version");
+  return array(#"careergames", #"hash_30c3377dea0ec672", #"hash_783086b558e2dc6d", #"hash_264b2ce1e929e63", #"career_total_score", #"hash_1328d5cabc7889be", #"hash_662517d93580ed90", #"hash_2ee36cbdfb5f4bc1", #"career_kills", #"career_deaths", #"hintmask", #"hash_72018b7229672430", #"keys", #"hash_5a6bd78423046ffb", #"lastscore", #"version");
 }
 
 function function_4bcf7d44() {
@@ -575,7 +575,7 @@ function function_ce6790bd(version = 4) {
 }
 
 function function_641327ef() {
-  return array(#"totalgames", #"highest_score", #"highest_round", #"hash_16bf05d4f1efc4eb", #"gems", #"hash_293184ce9f1b2938", #"kills", #"deaths", #"version");
+  return array(#"totalgames", #"highest_score", #"highest_round", #"hash_16bf05d4f1efc4eb", #"gems", #"dungeons_completed", #"kills", #"deaths", #"version");
 }
 
 function function_f62d3c5a(base, idx, version) {
@@ -743,7 +743,7 @@ function function_bd2f140c() {
   if(isDefined(var_9a24b67c) && isDefined(self.doa)) {
     var_9a24b67c.var_87c1cd32 = self.doa.var_87c1cd32;
     var_9a24b67c.lastscore = self.doa.score.var_1397c196;
-    var_9a24b67c.var_e239d6ea = self.doa.score.var_5eac81d0;
+    var_9a24b67c.nextlife = self.doa.score.var_5eac81d0;
     var_9a24b67c.var_5229d36f = self.doa.score.var_a928c52e;
   }
 }
@@ -847,7 +847,7 @@ function commitstats(gameover) {
     self.pers[#"deaths"] = self.doa.score.var_267d0586;
     self stats::set_stat(#"doaglobalstats", #"hintmask", self.doa.hintmask);
     self stats::set_stat(#"doaglobalstats", #"hash_72018b7229672430", self.doa.var_f240d1a5);
-    var_c35ec960 = self stats::get_stat(#"doaglobalstats", #"hash_38521164875979cf");
+    var_c35ec960 = self stats::get_stat(#"doaglobalstats", #"career_total_score");
     var_98285479 = self stats::get_stat(#"hash_4e2b235aab294a3a", #"generic", 0);
     var_c35ec960 += self.doa.score.var_96798a01;
     var_98285479 += self.doa.score.var_96798a01;
@@ -860,7 +860,7 @@ function commitstats(gameover) {
       }
     }
 
-    self stats::set_stat(#"doaglobalstats", #"hash_38521164875979cf", var_c35ec960);
+    self stats::set_stat(#"doaglobalstats", #"career_total_score", var_c35ec960);
     self stats::set_stat(#"hash_4e2b235aab294a3a", #"generic", 0, var_98285479);
     self.doa.score.var_96798a01 = 0;
     namespace_1e25ad94::debugmsg("Progress towards doa_darkops_score = " + var_c35ec960);
@@ -991,13 +991,13 @@ function function_47498d07(gameover = 0, var_87786b84 = 0, var_5262eeaf = 0) {
   }
 
   if(gameover) {
-    function_d519e318();
+    on_match_end();
   }
 }
 
 function function_d717ee7b() {
   self.doa.var_e46a9e57 = {
-    #round_number: 0, #var_89e0691d: self rank::getrankxp(), #var_967bd40d: 0, #round_kills: 0, #var_dded67ba: 0, #var_8f4c7e23: 0, #total_points: 0, #var_4b3c11c6: gettime(), #var_4b01218: 0, #lives: 0, #keys: 0, #var_e519217b: 0, #var_3ff9fc8: #"", #var_9a5b8400: #"", #var_827195e5: 0, #var_920f0053: 0, #var_52df118f: 0
+    #round_number: 0, #var_89e0691d: self rank::getrankxp(), #var_967bd40d: 0, #round_kills: 0, #var_dded67ba: 0, #var_8f4c7e23: 0, #total_points: 0, #var_4b3c11c6: gettime(), #var_4b01218: 0, #lives: 0, #keys: 0, #var_e519217b: 0, #var_3ff9fc8: #"", #bonus_room: #"", #var_827195e5: 0, #var_920f0053: 0, #var_52df118f: 0
   };
 }
 

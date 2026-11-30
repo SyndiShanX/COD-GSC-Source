@@ -19,7 +19,7 @@ function private preinit() {
   level.var_63e0085 = 0;
   level.var_7c6454 = 1;
   callback::add_callback(#"hash_5ca3a1f306039e1e", &function_f565cb50);
-  callback::add_callback(#"hash_666d48a558881a36", &function_8307577f);
+  callback::add_callback(#"on_player_vehicle_enter", &on_player_vehicle_enter);
   callback::add_callback(#"hash_2c1cafe2a67dfef8", &function_6bcb016d);
 }
 
@@ -27,7 +27,7 @@ function function_f565cb50() {
   level.var_cd8f416a[level.var_cd8f416a.size] = self;
 }
 
-function function_8307577f(params) {
+function on_player_vehicle_enter(params) {
   vehicle = self;
   player = params.player;
   seatindex = params.eventstruct.seat_index;

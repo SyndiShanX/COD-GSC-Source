@@ -75,11 +75,11 @@ function function_5a528883(localclientnum, oldval, newval, bnewent, binitialsnap
       return;
     }
 
-    self notify(#"hash_780b1fb5c050cdc0");
+    self notify(#"uav_fx_off");
   }
 }
 
 function fx_think(localclientnum) {
-  self waittill(#"death", #"hash_780b1fb5c050cdc0");
+  self waittill(#"death", #"uav_fx_off");
   self stoploopsound(self.var_2695439d);
 }

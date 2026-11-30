@@ -155,19 +155,19 @@ function function_65cb78e7(origin) {
 }
 
 function function_3009b78f() {
-  if(!isDefined(level.deathcircle.var_46fc3d6e)) {
+  if(!isDefined(level.deathcircle.prevcircle)) {
     return undefined;
   }
 
-  return level.deathcircle.var_46fc3d6e.radius;
+  return level.deathcircle.prevcircle.radius;
 }
 
 function function_e32d74d8() {
-  if(!isDefined(level.deathcircle.var_46fc3d6e)) {
+  if(!isDefined(level.deathcircle.prevcircle)) {
     return undefined;
   }
 
-  return level.deathcircle.var_46fc3d6e.origin;
+  return level.deathcircle.prevcircle.origin;
 }
 
 function function_f8dae197() {
@@ -522,7 +522,7 @@ function start() {
     level clientfield::set_world_uimodel("hudItems.warzone.collapseIndex", i);
     circle = level.deathcircles[i];
     nextcircle = level.deathcircles[i + 1];
-    level.deathcircle.var_46fc3d6e = circle;
+    level.deathcircle.prevcircle = circle;
     level.deathcircle.nextcircle = nextcircle;
 
     if(isDefined(nextcircle)) {
@@ -971,10 +971,10 @@ function private cleanup_feedback(notifyhash) {
 }
 
 function function_ba02cfb5() {
-  var_46fc3d6e = level.deathcircle.var_46fc3d6e;
+  prevcircle = level.deathcircle.prevcircle;
   nextcircle = level.deathcircle.nextcircle;
 
-  if(!(isDefined(var_46fc3d6e) && isDefined(nextcircle))) {
+  if(!(isDefined(prevcircle) && isDefined(nextcircle))) {
     return;
   }
 
@@ -984,11 +984,11 @@ function function_ba02cfb5() {
     return;
   }
 
-  if(distance2dsquared(playerorigin, var_46fc3d6e.origin) >= var_46fc3d6e.radiussq) {
+  if(distance2dsquared(playerorigin, prevcircle.origin) >= prevcircle.radiussq) {
     return;
   }
 
-  nextcenter = isDefined(nextcircle) ? nextcircle.origin : var_46fc3d6e.origin;
+  nextcenter = isDefined(nextcircle) ? nextcircle.origin : prevcircle.origin;
   dir = vectorNormalize(playerorigin - nextcenter);
   nextpoint = nextcenter;
 
@@ -996,7 +996,7 @@ function function_ba02cfb5() {
     nextpoint = nextcenter + dir * nextcircle.radius;
   }
 
-  prevpoint = function_936b3f09(nextcenter, dir, var_46fc3d6e);
+  prevpoint = function_936b3f09(nextcenter, dir, prevcircle);
   totaldist = distance2d(prevpoint, nextpoint);
   playerdist = distance2d(prevpoint, playerorigin);
 
@@ -1312,7 +1312,7 @@ function private function_ded40950() {
     damageinterval = getdvarint(#"testcircledamageinterval", 60);
     waitsec = getdvarint(#"hash_5779bb38cf5f61a9", 36000);
     scalesec = getdvarint(#"hash_537f05a2ad3b9d7a", 60);
-    intensity = getdvarint(#"hash_16271dbe4d00b41e", 1);
+    intensity = getdvarint(#"testcircleintensity", 1);
     center = (level.mapcenter[0], level.mapcenter[1], 0);
 
     if(centerstr != "<dev string:x69a>") {
@@ -1331,7 +1331,7 @@ function private function_81ccccb6() {
 
   while(isDefined(level.deathcircle.var_5c54ab33)) {
     radius = getdvarint(#"testcircleradius", 0);
-    intensity = getdvarint(#"hash_16271dbe4d00b41e", 0);
+    intensity = getdvarint(#"testcircleintensity", 0);
 
     if(radius < 1) {
       radius = 1;

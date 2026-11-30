@@ -45,7 +45,7 @@ function private _objective(objective) {
     case #"hash_fde5a9c153fb103":
       break;
     case #"no_game":
-    case #"hash_6e531fb9475df744":
+    case #"dev_no_script":
       break;
     default:
 
@@ -79,7 +79,7 @@ function music_handler(str_msg, n_delay, var_37a6c96) {
     case #"4.0_adler_shoot":
       snd::client_msg(#"hash_14488fae2db8c286");
       break;
-    case #"hash_581c2b78798ae4fb":
+    case #"empty_stinger":
       music::playstinger(str_msg, n_delay);
       break;
     case #"hash_2193c42e21ea2e63":

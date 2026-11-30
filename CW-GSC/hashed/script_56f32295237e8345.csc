@@ -7,7 +7,7 @@
 #using script_78825cbb1ab9f493;
 #using scripts\core_common\callbacks_shared;
 
-#namespace namespace_cf48051e;
+#namespace groundwar_dom;
 
 function event_handler[gametype_init] main(eventstruct) {
   namespace_17baa64d::init();

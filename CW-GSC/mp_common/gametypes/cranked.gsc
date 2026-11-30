@@ -61,7 +61,7 @@ function function_2b750594() {
   self.var_358eb81d = 0;
   self stoptickingsound();
   self.var_be0cf222 = 0;
-  self notify(#"hash_b3f3215ffbef5f6");
+  self notify(#"cranked_disabled");
 }
 
 function onplayerkilled(einflictor, attacker, idamage, smeansofdeath, weapon, vdir, shitloc, psoffsettime, deathanimduration) {
@@ -172,7 +172,7 @@ function gib_player() {
 
   var_4c4a5215 = spawnStruct();
   var_4c4a5215.player = self;
-  var_4c4a5215.var_c3317960 = 0;
+  var_4c4a5215.dismembermenttype = 0;
   gibserverutils::function_b14ffba8(var_4c4a5215);
   gibserverutils::playergiblegsvel(var_4c4a5215);
   gibserverutils::playergibleftarmvel(var_4c4a5215);
@@ -312,7 +312,7 @@ function function_690ccad8() {
   self notify("5fadd76874f9725c");
   self endon("5fadd76874f9725c");
   level endon(#"game_ended");
-  self endon(#"death", #"hash_b3f3215ffbef5f6");
+  self endon(#"death", #"cranked_disabled");
   self function_498e0b1d();
   interval_time = 0.05;
 
@@ -360,7 +360,7 @@ function private function_b50524c8() {
 
   self notify("5fffdd27eb443c54");
   self endon("5fffdd27eb443c54");
-  self endon(#"death", #"hash_b3f3215ffbef5f6", #"hash_30f67e5b667473be");
+  self endon(#"death", #"cranked_disabled", #"hash_30f67e5b667473be");
   level endon(#"game_ended");
   var_b2022825 = 0;
   var_e1b74407 = 0;

@@ -70,7 +70,7 @@ function private function_62708cfa(localclientnum, oldval, newval, bnewent, bini
   }
 
   if(var_a194b407) {
-    self.var_fc558e74 = "mimic_prop_spawn";
+    self.pingable_targetname = "mimic_prop_spawn";
   }
 
   itemid = self getitemindex();

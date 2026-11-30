@@ -77,7 +77,7 @@ function private function_2733af4e(player, trigger, var_ec80d14b) {
   var_e3462120 = snd::function_ea2f17d1(var_ec80d14b.script_noteworthy, "");
 
   switch (var_e3462120) {
-    case #"hash_42ccbe8fe4a4c00":
+    case #"bridge_duck":
       addsubmix("cp_pris_bridge_walk", 0.5, 1);
       addsubmix("cp_pris_bridge_run", 0.5, 1);
       addsubmix("cp_pris_bridge_sprint", 0.5, 1);
@@ -972,13 +972,13 @@ function function_ab421080() {
 
   while(level.var_7454541e == 1) {
     thread function_500b7ed1(vol, pitch);
-    level notify(#"hash_3d359ce45bd789ce");
+    level notify(#"hallway_heartbeat");
     wait var_dff37609;
   }
 
   for(i = 0; i < var_b1dff62a; i++) {
     thread function_500b7ed1(vol, pitch);
-    level notify(#"hash_3d359ce45bd789ce");
+    level notify(#"hallway_heartbeat");
     pitch -= abs((var_4cb03c63 - var_b3f50719) / var_b1dff62a);
     vol -= abs((var_ec67eb1d - var_6b216c00) / var_b1dff62a);
     wait time;
@@ -1206,7 +1206,7 @@ function function_1159f83b(val) {
   scale = 1.5;
   x = 860 - 96 * scale;
   y = 540 - 112 * scale;
-  var_94de442b = (0.72974, 0.72974, 0.72974);
+  labelcolor = (0.72974, 0.72974, 0.72974);
   var_27dc744f = (1, 1, 1);
   alpha = 1;
   snd::function_669c57bc(x, y, val, var_27dc744f, alpha, scale);

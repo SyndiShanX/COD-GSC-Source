@@ -6,10 +6,10 @@
 #using scripts\core_common\system_shared;
 #using scripts\killstreaks\killstreakrules_shared;
 
-#namespace namespace_5e75c551;
+#namespace napalm_strike_rules;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7bd5e0fb2a57c52f", &preinit, undefined, undefined, #"killstreaks");
+  system::register(#"napalm_strike_rules", &preinit, undefined, undefined, #"killstreaks");
 }
 
 function preinit() {

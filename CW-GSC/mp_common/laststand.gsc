@@ -352,7 +352,7 @@ function function_dc7906e8(einflictor, attacker, idamage, smeansofdeath, weapon,
   self.laststandparams.var_59b19c1b = 0;
 
   if(isDefined(level.var_82b353bf)) {
-    self.laststandparams.var_60cb0c39 = self[[level.var_82b353bf]](attacker);
+    self.laststandparams.isobjectivekill = self[[level.var_82b353bf]](attacker);
   }
 
   profilestart();
@@ -824,14 +824,14 @@ function laststand_bleedout_damage() {
   }
 }
 
-function function_58f9f9c5(var_acdfb38d) {
-  attacker = player::figure_out_attacker(var_acdfb38d.eattacker);
+function function_58f9f9c5(damageparams) {
+  attacker = player::figure_out_attacker(damageparams.eattacker);
 
-  if(!isPlayer(attacker) || !isDefined(var_acdfb38d.einflictor) || var_acdfb38d.einflictor != attacker) {
+  if(!isPlayer(attacker) || !isDefined(damageparams.einflictor) || damageparams.einflictor != attacker) {
     return false;
   }
 
-  return var_acdfb38d.smeansofdeath == "MOD_MELEE" || var_acdfb38d.smeansofdeath == "MOD_MELEE_WEAPON_BUTT" || var_acdfb38d.smeansofdeath == "MOD_MELEE_ASSASSINATE";
+  return damageparams.smeansofdeath == "MOD_MELEE" || damageparams.smeansofdeath == "MOD_MELEE_WEAPON_BUTT" || damageparams.smeansofdeath == "MOD_MELEE_ASSASSINATE";
 }
 
 function is_being_revived() {
@@ -1015,7 +1015,7 @@ function bleed_out() {
 
   if(getdvarint(#"enable_new_death_cam", 1) && isPlayer(self)) {
     bleed_out_fade_time = getdvarfloat(#"bleed_out_screen_fade_speed", 1.5);
-    self playsoundtoplayer(#"hash_11d39dca0f911535", self);
+    self playsoundtoplayer(#"chr_health_laststand_die", self);
     self lui::screen_fade(bleed_out_fade_time, 1, 0, "black", 0);
     wait bleed_out_fade_time + 0.2;
     self lui::screen_fade(bleed_out_fade_time, 0, 1, "black", 0);

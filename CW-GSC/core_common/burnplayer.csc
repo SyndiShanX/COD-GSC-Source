@@ -77,7 +77,7 @@ function function_8227cec3(localclientnum) {
     }
 
     if(is_true(self.var_bd048859)) {
-      self playSound(0, #"hash_41520794c2fd8aa");
+      self playSound(0, #"chr_burn_start_light_end");
       self.var_bd048859 = 0;
     }
   }

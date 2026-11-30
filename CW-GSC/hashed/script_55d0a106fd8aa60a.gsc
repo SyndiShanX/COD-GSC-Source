@@ -115,7 +115,7 @@ function function_4fa7fc78() {
         var_edd537c0 = level.player getweaponammoclip(w_secondary);
         var_415c0571 = level.player getweaponammostock(w_secondary);
         level.player takeweapon(level.player.weapon_array_primary[i]);
-        var_b08a9ca4 = getweapon(#"hash_37426bfcc5bf02ac");
+        var_b08a9ca4 = getweapon(#"noweapon_cp");
         level.player giveweapon(var_b08a9ca4);
         var_cc5fda59 = 1;
       }
@@ -302,7 +302,7 @@ function function_2c1b9f8b(s_info) {
 function function_e936fbf4(str_objective, b_starting) {
   level.var_7ddd2b02 = 0;
   var_a6937647 = struct::get("server_attach_interact", "targetname");
-  objectives::goto(#"hash_4141fb8a6f3458b2", var_a6937647.origin + (0, 0, 30));
+  objectives::goto(#"server_attach", var_a6937647.origin + (0, 0, 30));
   objectives::complete("obj_yamantau_4");
   objectives::scripted("obj_yamantau_5", undefined, #"hash_22b60d94db70b18c");
 
@@ -320,7 +320,7 @@ function function_e936fbf4(str_objective, b_starting) {
   level flag::wait_till("flg_woods_server_nag");
   level flag::wait_till("flg_server_cable_attaching");
   level.var_17d7d4dc.var_121c5e14 setmovingplatformenabled(1);
-  objectives::complete(#"hash_4141fb8a6f3458b2");
+  objectives::complete(#"server_attach");
   level flag::wait_till("flg_server_cable_spawn_attackers");
   level.var_17d7d4dc.var_5a8a0179 solid();
   callback::on_ai_damage(&namespace_b73b9191::function_97822284);
@@ -329,11 +329,11 @@ function function_e936fbf4(str_objective, b_starting) {
   nd_server_lift_guard_02 = getnode("nd_server_lift_guard_02", "targetname");
   var_be7ede03[0] setgoal(nd_server_lift_guard_01, 1);
   var_be7ede03[1] setgoal(nd_server_lift_guard_02, 1);
-  level waittill(#"hash_23f689b82d9c89ab");
+  level waittill(#"player_gun_up");
   level.usefpsdeathcam = 1;
   level callback::on_player_killed(&function_ce966826);
   wait 0.2;
-  level.player actions::function_fc288808();
+  level.player actions::player_gun_up();
   level thread function_6dcdd6a6();
   level flag::wait_till("flg_server_cable_attached");
   level.ai_woods linkTo(level.var_17d7d4dc.var_121c5e14);

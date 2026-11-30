@@ -76,13 +76,13 @@ function function_df47057f(team, label, var_2f64048d, spawnpoints) {
   var_2e980658.name = label + var_2f64048d;
   var_2e980658.spawns = spawnpoints;
 
-  if(!isDefined(level.var_94f4ca81.dataset)) {
-    level.var_94f4ca81.dataset = [];
-  } else if(!isarray(level.var_94f4ca81.dataset)) {
-    level.var_94f4ca81.dataset = array(level.var_94f4ca81.dataset);
+  if(!isDefined(level.spawninspection.dataset)) {
+    level.spawninspection.dataset = [];
+  } else if(!isarray(level.spawninspection.dataset)) {
+    level.spawninspection.dataset = array(level.spawninspection.dataset);
   }
 
-  level.var_94f4ca81.dataset[level.var_94f4ca81.dataset.size] = var_2e980658;
+  level.spawninspection.dataset[level.spawninspection.dataset.size] = var_2e980658;
 }
 
 function function_25e7711a(list_type, team, label, var_2f64048d) {
@@ -98,9 +98,9 @@ function function_48a6b85() {
   dpad_up = 0;
   dpad_down = 0;
 
-  if(!isDefined(level.var_94f4ca81)) {
-    level.var_94f4ca81 = spawnStruct();
-    level.var_94f4ca81.dataset = [];
+  if(!isDefined(level.spawninspection)) {
+    level.spawninspection = spawnStruct();
+    level.spawninspection.dataset = [];
     var_975467b9 = "<dev string:x179>";
     function_25e7711a("<dev string:x18d>", #"none", var_975467b9, "<dev string:x19c>");
 
@@ -119,38 +119,38 @@ function function_48a6b85() {
     }
   }
 
-  level.var_94f4ca81.teamfilter = "<dev string:x1c6>";
-  level.var_94f4ca81.currentsetindex = 0;
-  level.var_94f4ca81.currentspawnindex = 0;
-  var_f94a23 = 0;
+  level.spawninspection.teamfilter = "<dev string:x1c6>";
+  level.spawninspection.currentsetindex = 0;
+  level.spawninspection.currentspawnindex = 0;
+  updateplayerposition = 0;
 
   while(true) {
     self setactionslot(3, "<dev string:x175>");
     self setactionslot(4, "<dev string:x175>");
 
     if(!dpad_up && (self buttonPressed("<dev string:x1ce>") || self buttonPressed("<dev string:x1d9>"))) {
-      level.var_94f4ca81.currentsetindex++;
+      level.spawninspection.currentsetindex++;
 
-      if(level.var_94f4ca81.currentsetindex >= level.var_94f4ca81.dataset.size) {
-        level.var_94f4ca81.currentsetindex = 0;
+      if(level.spawninspection.currentsetindex >= level.spawninspection.dataset.size) {
+        level.spawninspection.currentsetindex = 0;
       }
 
-      level.var_94f4ca81.currentspawnindex = 0;
+      level.spawninspection.currentspawnindex = 0;
       dpad_up = 1;
-      var_f94a23 = 1;
+      updateplayerposition = 1;
     } else if(!self buttonPressed("<dev string:x1ce>") || self buttonPressed("<dev string:x1d9>")) {
       dpad_up = 0;
     }
 
     if(!dpad_down && (self buttonPressed("<dev string:x1e4>") || self buttonPressed("<dev string:x1f1>"))) {
-      level.var_94f4ca81.currentsetindex--;
+      level.spawninspection.currentsetindex--;
 
-      if(level.var_94f4ca81.currentsetindex < 0) {
-        level.var_94f4ca81.currentsetindex = level.var_94f4ca81.dataset.size - 1;
+      if(level.spawninspection.currentsetindex < 0) {
+        level.spawninspection.currentsetindex = level.spawninspection.dataset.size - 1;
       }
 
-      level.var_94f4ca81.currentspawnindex = 0;
-      var_f94a23 = 1;
+      level.spawninspection.currentspawnindex = 0;
+      updateplayerposition = 1;
       dpad_down = 1;
     } else if(!self buttonPressed("<dev string:x1e4>") || self buttonPressed("<dev string:x1f1>")) {
       dpad_down = 0;
@@ -158,18 +158,18 @@ function function_48a6b85() {
 
     if(!dpad_left && (self buttonPressed("<dev string:x1fe>") || self buttonPressed("<dev string:x20b>"))) {
       while(true) {
-        level.var_94f4ca81.currentspawnindex--;
+        level.spawninspection.currentspawnindex--;
 
-        if(level.var_94f4ca81.currentspawnindex < 0) {
-          level.var_94f4ca81.currentspawnindex = level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].spawns.size - 1;
+        if(level.spawninspection.currentspawnindex < 0) {
+          level.spawninspection.currentspawnindex = level.spawninspection.dataset[level.spawninspection.currentsetindex].spawns.size - 1;
         }
 
-        if(!is_true(level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].spawns[level.var_94f4ca81.currentspawnindex].ct)) {
+        if(!is_true(level.spawninspection.dataset[level.spawninspection.currentsetindex].spawns[level.spawninspection.currentspawnindex].ct)) {
           break;
         }
       }
 
-      var_f94a23 = 1;
+      updateplayerposition = 1;
       dpad_left = 1;
     } else if(!self buttonPressed("<dev string:x1fe>") || self buttonPressed("<dev string:x20b>")) {
       dpad_left = 0;
@@ -177,34 +177,34 @@ function function_48a6b85() {
 
     if(!dpad_right && (self buttonPressed("<dev string:x218>") || self buttonPressed("<dev string:x226>"))) {
       while(true) {
-        level.var_94f4ca81.currentspawnindex++;
+        level.spawninspection.currentspawnindex++;
 
-        if(level.var_94f4ca81.currentspawnindex >= level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].spawns.size) {
-          level.var_94f4ca81.currentspawnindex = 0;
+        if(level.spawninspection.currentspawnindex >= level.spawninspection.dataset[level.spawninspection.currentsetindex].spawns.size) {
+          level.spawninspection.currentspawnindex = 0;
         }
 
-        if(!is_true(level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].spawns[level.var_94f4ca81.currentspawnindex].ct)) {
+        if(!is_true(level.spawninspection.dataset[level.spawninspection.currentsetindex].spawns[level.spawninspection.currentspawnindex].ct)) {
           break;
         }
       }
 
-      var_f94a23 = 1;
+      updateplayerposition = 1;
       dpad_right = 1;
     } else if(!self buttonPressed("<dev string:x218>") || self buttonPressed("<dev string:x226>")) {
       dpad_right = 0;
     }
 
-    if(var_f94a23 && level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].spawns.size > 0) {
-      origin = level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].spawns[level.var_94f4ca81.currentspawnindex].origin;
-      angles = level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].spawns[level.var_94f4ca81.currentspawnindex].angles;
-      println("<dev string:x234>" + level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].name);
+    if(updateplayerposition && level.spawninspection.dataset[level.spawninspection.currentsetindex].spawns.size > 0) {
+      origin = level.spawninspection.dataset[level.spawninspection.currentsetindex].spawns[level.spawninspection.currentspawnindex].origin;
+      angles = level.spawninspection.dataset[level.spawninspection.currentsetindex].spawns[level.spawninspection.currentspawnindex].angles;
+      println("<dev string:x234>" + level.spawninspection.dataset[level.spawninspection.currentsetindex].name);
       self setOrigin(origin);
       self setplayerangles(angles);
-      var_f94a23 = 0;
+      updateplayerposition = 0;
     }
 
-    debug2dtext((100, 750, 0), "<dev string:x257>" + level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].name, (1, 0, 0));
-    debug2dtext((100, 800, 0), "<dev string:x264>" + string(level.var_94f4ca81.currentspawnindex) + "<dev string:x26f>" + string(level.var_94f4ca81.dataset[level.var_94f4ca81.currentsetindex].spawns.size), (1, 0, 0));
+    debug2dtext((100, 750, 0), "<dev string:x257>" + level.spawninspection.dataset[level.spawninspection.currentsetindex].name, (1, 0, 0));
+    debug2dtext((100, 800, 0), "<dev string:x264>" + string(level.spawninspection.currentspawnindex) + "<dev string:x26f>" + string(level.spawninspection.dataset[level.spawninspection.currentsetindex].spawns.size), (1, 0, 0));
     waitframe(1);
   }
 }

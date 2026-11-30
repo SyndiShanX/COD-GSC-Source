@@ -51,7 +51,7 @@
 function function_b4fdccf1() {
   setclearanceceiling(142);
   setsaveddvar(#"hash_61cbea77be1b7b36", 1);
-  setsaveddvar(#"hash_53fc4669dcc6b181", 0);
+  setsaveddvar(#"handheldcameraenabled", 0);
   setsaveddvar(#"ik_enable_ai_terrain", 0);
   setsaveddvar(#"hkai_maxpathlengthchecksenabled", 1);
   setsaveddvar(#"hkai_navmeshusehierarchialpathfind", 1);
@@ -157,7 +157,7 @@ function function_725dd341() {
 function function_d85a809b(section) {
   self notify("5f861f6c2368fed1");
   self endon("5f861f6c2368fed1");
-  level endon(#"game_over", #"hash_77e4bcc14697c018");
+  level endon(#"game_over", #"wild_deactivated");
 
   if(section.id != 1) {
     if(!level flag::get("doa_wild_section_j2_visited")) {
@@ -286,7 +286,7 @@ function function_4b556c52() {
 
 function function_43cc18d2() {
   self endon(#"death");
-  level endon(#"game_over", #"hash_77e4bcc14697c018");
+  level endon(#"game_over", #"wild_deactivated");
   models = [];
 
   foreach(generator in level.doa.var_8acd67ef) {
@@ -317,11 +317,11 @@ function function_43cc18d2() {
   }
 
   var_27d6c1c7 = [];
-  self notify(#"hash_324ed30049158b16");
+  self notify(#"standupnow");
 }
 
 function function_4ab4dc9f(var_d8e073bd, throne) {
-  level endon(#"game_over", #"hash_77e4bcc14697c018");
+  level endon(#"game_over", #"wild_deactivated");
 
   if(isDefined(var_d8e073bd) && isDefined(throne)) {
     var_d8e073bd endon(#"death");
@@ -337,9 +337,9 @@ function function_4ab4dc9f(var_d8e073bd, throne) {
 
     while(true) {
       var_d8e073bd animScripted(var_73eec401, tagorigin, tagangles, var_73eec401, "normal", undefined, 1, 0.2);
-      result = var_d8e073bd waittill(var_73eec401, #"hash_324ed30049158b16");
+      result = var_d8e073bd waittill(var_73eec401, #"standupnow");
 
-      if(result._notify == #"hash_324ed30049158b16") {
+      if(result._notify == #"standupnow") {
         doa_sound::function_5e3127a5(undefined, "bossfight_00");
         break;
       }
@@ -387,7 +387,7 @@ function function_bd65dc78(highestround) {
 }
 
 function function_9dbdc114() {
-  level endon(#"arena_switching", #"game_over", #"hash_62332fcf2ebc16d1");
+  level endon(#"arena_switching", #"game_over", #"wild_activated");
   level doa_banner::function_7a0e5387(57);
   var_7f432780 = array::randomize(struct::get_array("island_fate_rock_loc", "targetname"));
   var_fe92efd8 = array::randomize(level.doa.var_fe92efd8);
@@ -469,7 +469,7 @@ function function_9dbdc114() {
 function function_863ffeba() {
   self notify("2cea388dce33d2d4");
   self endon("2cea388dce33d2d4");
-  level endon(#"arena_switching", #"game_over", #"hash_62332fcf2ebc16d1");
+  level endon(#"arena_switching", #"game_over", #"wild_activated");
   level thread function_a14d2338();
   [[level.doa.var_39e3fa99]] - > function_6d5262dc(28 + (getPlayers().size - 1) * getdvarint(#"hash_f59b123b8f7c868", 4) + level.doa.var_6c58d51 * 8);
 
@@ -661,7 +661,7 @@ function function_863ffeba() {
 
         if(!is_true(level.var_e5d89122)) {
           level thread function_dc41b38();
-          level waittill(#"hash_5579b42bba29dd0f");
+          level waittill(#"cutscene_completed");
           wild = doa_wild::function_d5e7454f("jungle_1");
           hintpos = [[wild]] - > function_70111aa4(0);
           level thread namespace_ec06fe4a::function_87612422(hintpos.origin, hintpos.angles, 0.5, 999999, [[wild]] - > function_c8fbcc3f(0));
@@ -678,7 +678,7 @@ function function_f1ec9045() {
 function function_529acb04() {
   self notify("781f7dce3f4b7ae3");
   self endon("781f7dce3f4b7ae3");
-  level endon(#"arena_switching", #"arena_completed", #"game_over", #"hash_62332fcf2ebc16d1");
+  level endon(#"arena_switching", #"arena_completed", #"game_over", #"wild_activated");
 
   if(level.doa.var_6c58d51 == 0) {
     level.doa.var_13e8f9c9 = "run";
@@ -808,7 +808,7 @@ function function_d723726a() {
 
   if(!is_true(level.var_e5d89122)) {
     if(var_72bee225) {
-      level waittill(#"hash_62332fcf2ebc16d1", #"arena_initialized");
+      level waittill(#"wild_activated", #"arena_initialized");
       assert(isDefined(level.doa.var_a77e6349));
 
       if(isDefined(level.doa.var_a77e6349)) {
@@ -827,7 +827,7 @@ function function_d723726a() {
               exit.trigger delete();
             }
 
-            exit notify(#"hash_7bf2519960a3852a");
+            exit notify(#"stoprotate");
             exit doa_fx::turnofffx("teleporter_dungeon_light");
             exit clientfield::set("set_icon", 0);
             exit thread function_ec356b51();
@@ -1039,7 +1039,7 @@ function function_d9967798() {
 
 function function_ef053c43() {
   if(isDefined(level.doa.var_4e7fa15)) {
-    setsaveddvar(#"hash_70e9b7babe37bd", level.doa.var_4e7fa15.var_68196321);
+    setsaveddvar(#"bg_friction", level.doa.var_4e7fa15.bg_friction);
     setsaveddvar(#"hash_49d79caf54cdbf0e", level.doa.var_4e7fa15.var_64e8274c);
     setsaveddvar(#"hash_334540b72330f0d0", level.doa.var_4e7fa15.var_751c4256);
     level.doa.var_4e7fa15 = undefined;
@@ -1056,21 +1056,21 @@ function function_4eaa5cb4() {
   [[level.doa.var_39e3fa99]] - > function_6d5262dc(32 + (getPlayers().size - 1) * getdvarint(#"hash_f59b123b8f7c868", 4) + level.doa.var_6c58d51 * 8);
   setDvar(#"hash_6bb8a71eee3d3d15", 70);
   setDvar(#"hash_4c0888d26878c503", 2);
-  var_736dd93a = getDvar(#"hash_70e9b7babe37bd");
+  var_736dd93a = getDvar(#"bg_friction");
   var_b2f4c996 = getDvar(#"hash_49d79caf54cdbf0e");
-  var_2e3fc95e = getDvar(#"hash_334540b72330f0d0");
+  defaultaccel = getDvar(#"hash_334540b72330f0d0");
   level.doa.var_4e7fa15 = {
-    #var_68196321: var_736dd93a, #var_64e8274c: var_b2f4c996, #var_751c4256: var_2e3fc95e
+    #bg_friction: var_736dd93a, #var_64e8274c: var_b2f4c996, #var_751c4256: defaultaccel
   };
 
   while(true) {
-    setsaveddvar(#"hash_70e9b7babe37bd", 0.8);
+    setsaveddvar(#"bg_friction", 0.8);
     setsaveddvar(#"hash_49d79caf54cdbf0e", 20);
     setsaveddvar(#"hash_334540b72330f0d0", 60);
     result = level waittill(#"hash_7270a59e1f502d96");
-    setsaveddvar(#"hash_70e9b7babe37bd", var_736dd93a);
+    setsaveddvar(#"bg_friction", var_736dd93a);
     setsaveddvar(#"hash_49d79caf54cdbf0e", var_b2f4c996);
-    setsaveddvar(#"hash_334540b72330f0d0", var_2e3fc95e);
+    setsaveddvar(#"hash_334540b72330f0d0", defaultaccel);
     level waittill(#"hash_7dd47c99b7707b1c");
   }
 }
@@ -1084,7 +1084,7 @@ function function_db874c99() {
 
     if(isDefined(item)) {
       item notify(#"stopidle");
-      item notify(#"hash_2a866f50cc161ca8");
+      item notify(#"stoptimeout");
     }
   }
 
@@ -1539,7 +1539,7 @@ function function_99072b0f(fidoegg) {
   }
 
   result.prize setscale(4);
-  result.prize notify(#"hash_2a866f50cc161ca8");
+  result.prize notify(#"stoptimeout");
   result.prize.var_54dddc17 = level;
   result.prize.is_dancing = 1;
   level doa_banner::function_7a0e5387(60);
@@ -2087,7 +2087,7 @@ function function_9dfe2f0b() {
   var_94f3b914 = doa_enemy::function_251ee3bd("smoke_zombie");
 
   while(true) {
-    level waittill(#"hash_46fa6c5088941b95", #"hash_c1cceae4479f2e5");
+    level waittill(#"hash_46fa6c5088941b95", #"nukedetonation");
 
     if([[level.doa.var_39e3fa99]] - > ispaused()) {
       continue;
@@ -2126,7 +2126,7 @@ function function_3e4c2ba0() {
 }
 
 function function_a14b5631() {
-  self notify(#"hash_7bf2519960a3852a");
+  self notify(#"stoprotate");
   self endon(#"death");
   self rotateTo(self.var_c9f66f0d, 4, 0, 3.8);
   self waittilltimeout(4, #"rotatedone");
@@ -2164,7 +2164,7 @@ function function_dc41b38() {
   }
 
   level.var_7dcdbe16 = undefined;
-  level notify(#"hash_5579b42bba29dd0f");
+  level notify(#"cutscene_completed");
   namespace_ec06fe4a::function_445bad70(0);
 
   while(true) {
@@ -2390,7 +2390,7 @@ function function_ae378de8() {
     bombmodel namespace_e32bb68::function_ae271c0b("evt_doa_teleporter_bomb_fuse_lp");
     bombmodel namespace_e32bb68::function_3a59ec34("evt_doa_teleporter_bomb_explo");
     bombmodel namespace_ec06fe4a::function_8c808737();
-    bombmodel thread namespace_ec06fe4a::function_52afe5df(0.5);
+    bombmodel thread namespace_ec06fe4a::deletemedelay(0.5);
   }
 }
 

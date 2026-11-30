@@ -239,7 +239,7 @@ function private notetrackdropshield(animationentity) {
 }
 
 function private notetrackgrenadethrow(animationentity) {
-  if(archetype_human_cover::function_9d8b22d8(animationentity, 1, 0)) {
+  if(archetype_human_cover::shouldthrowgrenadecondition(animationentity, 1, 0)) {
     archetype_human_cover::function_ce446f2e(animationentity);
     return;
   }

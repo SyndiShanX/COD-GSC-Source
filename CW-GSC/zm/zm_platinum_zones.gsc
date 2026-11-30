@@ -156,13 +156,13 @@ function minimap_update() {
   var_7002212e = self zm_zonemgr::is_player_in_zone(level.var_65c43c31, 0);
 
   if(var_7002212e) {
-    self clientfield::set_to_player("" + #"hash_3c8a07f3b4eaf129", 0);
+    self clientfield::set_to_player("" + #"minimap_platinum", 0);
     util::wait_network_frame();
-    self clientfield::set_to_player("" + #"hash_3c8a07f3b4eaf129", 1);
+    self clientfield::set_to_player("" + #"minimap_platinum", 1);
   } else {
-    self clientfield::set_to_player("" + #"hash_3c8a07f3b4eaf129", 1);
+    self clientfield::set_to_player("" + #"minimap_platinum", 1);
     util::wait_network_frame();
-    self clientfield::set_to_player("" + #"hash_3c8a07f3b4eaf129", 0);
+    self clientfield::set_to_player("" + #"minimap_platinum", 0);
   }
 
   var_63ee6d40 = self zm_zonemgr::is_player_in_zone(level.var_aeef5b56, 0);
@@ -181,12 +181,12 @@ function minimap_update() {
 
   while(true) {
     is_player_in_zone = self zm_zonemgr::is_player_in_zone(level.var_65c43c31, 0);
-    minimap_underground = self clientfield::get_to_player("" + #"hash_3c8a07f3b4eaf129");
+    minimap_underground = self clientfield::get_to_player("" + #"minimap_platinum");
 
     if(is_player_in_zone && minimap_underground == 0) {
-      self clientfield::set_to_player("" + #"hash_3c8a07f3b4eaf129", 1);
+      self clientfield::set_to_player("" + #"minimap_platinum", 1);
     } else if(!is_player_in_zone && minimap_underground == 1) {
-      self clientfield::set_to_player("" + #"hash_3c8a07f3b4eaf129", 0);
+      self clientfield::set_to_player("" + #"minimap_platinum", 0);
       self clientfield::set_to_player("" + #"music_underscore", 0);
     }
 

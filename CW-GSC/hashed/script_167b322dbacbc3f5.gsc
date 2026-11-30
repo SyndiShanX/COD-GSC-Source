@@ -49,10 +49,10 @@ function function_dd83b835() {
   namespace_956bd4dd::function_1cb3c52d(#"disable_perks", var_32adf91d, 0, #"hash_1d314eaef40aeb56");
   var_32adf91d++;
   namespace_956bd4dd::function_1cb3c52d(#"disable_perks", var_32adf91d, 0, #"hash_1d314eaef40aeb56");
-  namespace_956bd4dd::function_1cb3c52d(#"hash_53d8a06b13ec49d9", var_32adf91d, 0, #"hash_5a56d7c195afe83b");
+  namespace_956bd4dd::function_1cb3c52d(#"delay_health_regen", var_32adf91d, 0, #"hash_5a56d7c195afe83b");
   var_32adf91d++;
   namespace_956bd4dd::function_1cb3c52d(#"disable_perks", var_32adf91d, 0, #"hash_1d314eaef40aeb56");
-  namespace_956bd4dd::function_1cb3c52d(#"hash_53d8a06b13ec49d9", var_32adf91d, 0, #"hash_5a56d7c195afe83b");
+  namespace_956bd4dd::function_1cb3c52d(#"delay_health_regen", var_32adf91d, 0, #"hash_5a56d7c195afe83b");
   namespace_956bd4dd::function_1cb3c52d(#"dot", var_32adf91d, 0, #"hash_4a0fb4fb83a8430a");
   var_32adf91d++;
   var_32adf91d++;

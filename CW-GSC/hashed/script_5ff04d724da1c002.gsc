@@ -24,8 +24,8 @@ function preinit() {
 
 function private function_f14de68(instance) {
   instance endon(#"cleanup");
-  namespace_73df937d::function_ae44cb3d(instance, #"perk_machine_choice");
-  namespace_73df937d::function_ae44cb3d(instance, #"armor_machine");
-  namespace_73df937d::function_ae44cb3d(instance, #"weapon_machine");
-  namespace_73df937d::function_ae44cb3d(instance, #"crafting_table");
+  sr_safehouse::function_ae44cb3d(instance, #"perk_machine_choice");
+  sr_safehouse::function_ae44cb3d(instance, #"armor_machine");
+  sr_safehouse::function_ae44cb3d(instance, #"weapon_machine");
+  sr_safehouse::function_ae44cb3d(instance, #"crafting_table");
 }

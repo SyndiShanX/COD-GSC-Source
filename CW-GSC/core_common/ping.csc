@@ -172,7 +172,7 @@ function private on_ping(params) {
     }
   }
 
-  var_656750cb = params.var_44a5df === params.pinger;
+  var_656750cb = params.pingedent === params.pinger;
 
   if(!var_656750cb && function_4d08e9ce(doubletap, pingdata)) {
     return;
@@ -180,65 +180,65 @@ function private on_ping(params) {
 
   var_b5a47119 = 0;
 
-  if(isDefined(params.var_44a5df)) {
-    if(isDefined(level.var_a0b1f787[params.var_44a5df.model]) && !isDefined(params.var_44a5df.var_fc558e74)) {
-      params.var_44a5df.var_fc558e74 = level.var_a0b1f787[params.var_44a5df.model];
-    } else if(!isDefined(params.var_44a5df.var_fc558e74)) {
-      zbarrier = params.var_44a5df function_ead238b5();
+  if(isDefined(params.pingedent)) {
+    if(isDefined(level.var_a0b1f787[params.pingedent.model]) && !isDefined(params.pingedent.pingable_targetname)) {
+      params.pingedent.pingable_targetname = level.var_a0b1f787[params.pingedent.model];
+    } else if(!isDefined(params.pingedent.pingable_targetname)) {
+      zbarrier = params.pingedent function_ead238b5();
 
       if(isDefined(zbarrier)) {
-        params.var_44a5df = zbarrier;
+        params.pingedent = zbarrier;
       } else {
-        if(!isDefined(params.var_44a5df.var_fc558e74) && sessionmodeiszombiesgame()) {
-          println("<dev string:x38>" + params.var_44a5df.model);
+        if(!isDefined(params.pingedent.pingable_targetname) && sessionmodeiszombiesgame()) {
+          println("<dev string:x38>" + params.pingedent.model);
         }
       }
     }
 
-    if(isDefined(params.var_44a5df.var_fc558e74)) {
+    if(isDefined(params.pingedent.pingable_targetname)) {
       event_type = 8;
       handled = 1;
-      var_b5a47119 = is_true(level.var_d459a1cf[params.var_44a5df.var_fc558e74]);
-    } else if(isDefined(params.var_44a5df.var_3a0b3eac)) {
-      params.objectiveid = params.var_44a5df.var_3a0b3eac;
+      var_b5a47119 = is_true(level.var_d459a1cf[params.pingedent.pingable_targetname]);
+    } else if(isDefined(params.pingedent.var_3a0b3eac)) {
+      params.objectiveid = params.pingedent.var_3a0b3eac;
       handled = 0;
-    } else if(params.pinger.team != params.var_44a5df.team && params.var_44a5df.team != #"none" && params.var_44a5df.team != #"neutral") {
-      if(params.var_44a5df isPlayer()) {
+    } else if(params.pinger.team != params.pingedent.team && params.pingedent.team != #"none" && params.pingedent.team != #"neutral") {
+      if(params.pingedent isPlayer()) {
         event_type = 2;
-      } else if(params.var_44a5df isai() && sessionmodeiszombiesgame()) {
+      } else if(params.pingedent isai() && sessionmodeiszombiesgame()) {
         event_type = 10;
       } else {
         event_type = 3;
       }
 
       handled = 1;
-    } else if(params.var_44a5df isai() && sessionmodeiszombiesgame()) {
+    } else if(params.pingedent isai() && sessionmodeiszombiesgame()) {
       event_type = 10;
       handled = 1;
-    } else if(params.pinger.team === params.var_44a5df.team && !params.var_44a5df isPlayer()) {
+    } else if(params.pinger.team === params.pingedent.team && !params.pingedent isPlayer()) {
       event_type = 6;
       handled = 1;
-    } else if(params.pinger.team === params.var_44a5df.team && params.var_44a5df isPlayer() && params.var_44a5df inlaststand()) {
+    } else if(params.pinger.team === params.pingedent.team && params.pingedent isPlayer() && params.pingedent inlaststand()) {
       event_type = 12;
       handled = 1;
-    } else if(params.var_44a5df.team == #"none" || params.var_44a5df.team == #"neutral") {
+    } else if(params.pingedent.team == #"none" || params.pingedent.team == #"neutral") {
       event_type = 7;
       handled = 1;
     }
 
     if(is_true(handled)) {
-      param = params.var_44a5df getentitynumber();
+      param = params.pingedent getentitynumber();
     }
   }
 
   if(!is_true(handled) && isDefined(params.dynentid)) {
     dynent = function_8608b8fd(params.dynentid);
 
-    if(isDefined(level.var_a0b1f787[dynent.var_15d44120]) && !isDefined(dynent.var_fc558e74)) {
-      dynent.var_fc558e74 = level.var_a0b1f787[dynent.var_15d44120];
+    if(isDefined(level.var_a0b1f787[dynent.var_15d44120]) && !isDefined(dynent.pingable_targetname)) {
+      dynent.pingable_targetname = level.var_a0b1f787[dynent.var_15d44120];
     }
 
-    if(isDefined(dynent.var_fc558e74)) {
+    if(isDefined(dynent.pingable_targetname)) {
       param = params.dynentid;
       event_type = 9;
       handled = 1;
@@ -403,7 +403,7 @@ function private function_78827e7f(params) {
   local_client_num = params.localclientnum;
   remove = params.remove;
   unique_id = params.uniqueid;
-  var_43a0500c = params.var_43a0500c;
+  callouttext = params.callouttext;
   var_dcc5aade = is_true(params.var_dcc5aade);
   currentplayer = function_5c10bd79(local_client_num);
   var_df55840 = currentplayer == var_56bcf423 && !var_dcc5aade;
@@ -471,7 +471,7 @@ function private function_78827e7f(params) {
       function_3e306e80(local_client_num, unique_id, event_type, location, var_56bcf423, var_ec31db0f, param, var_d09a35d4);
       break;
     case 17:
-      function_4b08d302(local_client_num, var_56bcf423, var_43a0500c);
+      function_4b08d302(local_client_num, var_56bcf423, callouttext);
       break;
     case 15:
       if(0 || !var_df55840) {
@@ -787,11 +787,11 @@ function private function_afdaea76(local_client_num, unique_id, event_type, loca
 
       if(ent isvehicle() && isDefined(ent.displayname) && ent.displayname != #"") {
         name = ent.displayname;
-        image = ent.var_c95558ce;
+        image = ent.pingimage;
         var_52c78c2c = function_49109f3(local_client_num, ent, var_56bcf423);
       } else if(isDefined(ent.weapon)) {
         name = ent.weapon.displayname;
-        image = ent.weapon.var_c95558ce;
+        image = ent.weapon.pingimage;
         var_52c78c2c = function_43569f3b(ent);
       }
 
@@ -820,10 +820,10 @@ function private function_effa0b37(local_client_num, unique_id, event_type, loca
     assert(isDefined(dynent.itemlistbundle));
     name = dynent.displayname;
     location = dynent.origin;
-    image = dynent.itemlistbundle.var_c95558ce;
+    image = dynent.itemlistbundle.pingimage;
     var_52c78c2c = dynent.itemlistbundle.var_e9898330;
     var_166a2084 = location;
-    var_b2f64e7 = isDefined(dynent.itemlistbundle.var_136dd314) ? dynent.itemlistbundle.var_136dd314 : 40;
+    var_b2f64e7 = isDefined(dynent.itemlistbundle.pingzoffset) ? dynent.itemlistbundle.pingzoffset : 40;
     obj_id = function_1793cfaf(local_client_num, unique_id, var_56bcf423, var_ec31db0f, event_type, location, level.ping.types[event_type].objective, #"hash_7eae2f9838aa52cf", name, undefined, var_52c78c2c);
   }
 
@@ -937,20 +937,20 @@ function private function_83751d93(local_client_num, unique_id, event_type, loca
         ent callback::add_entity_callback(#"death", &function_f4f18dac);
       }
 
-      if(!isDefined(ent.var_fc558e74)) {
-        ent.var_fc558e74 = level.var_a0b1f787[ent.model];
+      if(!isDefined(ent.pingable_targetname)) {
+        ent.pingable_targetname = level.var_a0b1f787[ent.model];
       }
 
-      name = isDefined(level.var_2d1b0ac[ent.var_fc558e74]) ? level.var_2d1b0ac[ent.var_fc558e74] : undefined;
+      name = isDefined(level.var_2d1b0ac[ent.pingable_targetname]) ? level.var_2d1b0ac[ent.pingable_targetname] : undefined;
 
       if(isfunctionptr(name)) {
         name = [[name]](ent);
       }
 
-      image = isDefined(level.var_f8c1279b[ent.var_fc558e74]) ? level.var_f8c1279b[ent.var_fc558e74] : undefined;
-      var_52c78c2c = isDefined(level.var_3cbb97[ent.var_fc558e74]) ? level.var_3cbb97[ent.var_fc558e74] : undefined;
+      image = isDefined(level.var_f8c1279b[ent.pingable_targetname]) ? level.var_f8c1279b[ent.pingable_targetname] : undefined;
+      var_52c78c2c = isDefined(level.var_3cbb97[ent.pingable_targetname]) ? level.var_3cbb97[ent.pingable_targetname] : undefined;
 
-      if(ent.var_fc558e74 === "mimic_prop_spawn" && isDefined(ent.item) && isDefined(ent.item.itementry)) {
+      if(ent.pingable_targetname === "mimic_prop_spawn" && isDefined(ent.item) && isDefined(ent.item.itementry)) {
         name = item_world::get_item_name(ent.item.itementry);
         image = item_world::function_6fe428b3(ent.item.itementry);
         var_52c78c2c = item_world::function_c59d8d2b(ent.item.itementry);
@@ -960,10 +960,10 @@ function private function_83751d93(local_client_num, unique_id, event_type, loca
         var_166a2084 = ent getpointinbounds(0, 0, 1);
         var_da008149 = ent getpointinbounds(0, 0, 0);
         var_b2f64e7 = var_166a2084[2] - var_da008149[2];
-        var_b2f64e7 += isDefined(level.var_3fc6a555[ent.var_fc558e74]) ? level.var_3fc6a555[ent.var_fc558e74] : 0;
+        var_b2f64e7 += isDefined(level.var_3fc6a555[ent.pingable_targetname]) ? level.var_3fc6a555[ent.pingable_targetname] : 0;
       }
 
-      if(ent.var_fc558e74 === "double_door" || ent.var_fc558e74 === "power_double_door") {
+      if(ent.pingable_targetname === "double_door" || ent.pingable_targetname === "power_double_door") {
         var_c25008cf = struct::get_array("ping_objective_ent", "script_noteworthy");
         var_1cbbe873 = [];
 
@@ -994,7 +994,7 @@ function private function_83751d93(local_client_num, unique_id, event_type, loca
       return;
     }
 
-    if(var_6e08853c || ent.var_fc558e74 === "barricade") {
+    if(var_6e08853c || ent.pingable_targetname === "barricade") {
       obj_id = function_1793cfaf(local_client_num, unique_id, var_56bcf423, var_ec31db0f, event_type, location, level.ping.types[event_type].objective, #"hash_5052920a34135f31", name, undefined, var_52c78c2c, undefined, -1, var_d4f0ac6e);
     } else {
       obj_id = function_1793cfaf(local_client_num, unique_id, var_56bcf423, var_ec31db0f, event_type, location, level.ping.types[event_type].objective, #"hash_5052920a34135f31", name, undefined, var_52c78c2c, ent, -1, var_d4f0ac6e);
@@ -1150,7 +1150,7 @@ function private function_892476d5(local_client_num, var_ec31db0f) {
 }
 
 function private clear_all_pings(local_client_num) {
-  foreach(clientnum, var_3866572e in level.var_907386c0[local_client_num]) {
+  foreach(clientnum, clientarray in level.var_907386c0[local_client_num]) {
     function_892476d5(local_client_num, clientnum);
   }
 }

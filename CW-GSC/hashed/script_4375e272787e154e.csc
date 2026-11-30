@@ -12,7 +12,7 @@
 #using scripts\core_common\scene_shared;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_66d6aa44;
+#namespace intro_cinematics;
 
 function event_handler[level_preinit] codecallback_preinitialization(eventstruct) {
   clientfield::register("world", "hide_intro_models", 1, 1, "int", &hide_intro_models, 0, 0);

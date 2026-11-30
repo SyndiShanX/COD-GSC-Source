@@ -878,7 +878,7 @@ function function_1358b930(n_index) {
   }
 
   s_turret = _get_turret_data(n_index);
-  var_8bcad4e7 = 0;
+  last_check_time = 0;
   var_f72902ad = undefined;
   var_324bed9c = 0.173648;
 
@@ -889,8 +889,8 @@ function function_1358b930(n_index) {
   while(!isDefined(var_f72902ad)) {
     time = gettime();
 
-    if(time - var_8bcad4e7 > 500) {
-      var_8bcad4e7 = time;
+    if(time - last_check_time > 500) {
+      last_check_time = time;
       players = getPlayers();
 
       foreach(player in players) {

@@ -239,7 +239,7 @@ function callback_playerconnect() {
     self.sessionstate = "dead";
 
     if(!level flag::get(#"hash_263f55e6bcaa1891")) {
-      self namespace_66d6aa44::function_8ec328e1(0);
+      self intro_cinematics::function_8ec328e1(0);
     }
 
     self globallogic_ui::updateobjectivetext();
@@ -325,7 +325,7 @@ function function_b7c4c231() {
 
   if(self.pers[#"team"] == #"spectator") {
     [[level.spawnspectator]]();
-    self thread namespace_66d6aa44::function_a8f822ee();
+    self thread intro_cinematics::function_a8f822ee();
     return;
   } else if(util::function_52d401ed() && self globallogic_spawn::mayspawn()) {
     spawn_function = &globallogic_spawn::function_886521e2;
@@ -333,7 +333,7 @@ function function_b7c4c231() {
     spawn_function = level.spawnspectator;
 
     if(level flag::get(#"hash_263f55e6bcaa1891")) {
-      self thread namespace_66d6aa44::function_a8f822ee();
+      self thread intro_cinematics::function_a8f822ee();
     }
   }
 
@@ -430,16 +430,16 @@ function private function_db0c0406() {
     self.pers[#"headshothits"] = 0;
   }
 
-  if(!isDefined(self.pers[#"hash_156cd38474282f8d"])) {
-    self.pers[#"hash_156cd38474282f8d"] = 0;
+  if(!isDefined(self.pers[#"objectivetiers"])) {
+    self.pers[#"objectivetiers"] = 0;
   }
 
-  if(!isDefined(self.pers[#"hash_c9752eb3c681b24"])) {
-    self.pers[#"hash_c9752eb3c681b24"] = 0;
+  if(!isDefined(self.pers[#"total_packet_loss"])) {
+    self.pers[#"total_packet_loss"] = 0;
   }
 
-  if(!isDefined(self.pers[#"hash_567d2891c00748f7"])) {
-    self.pers[#"hash_567d2891c00748f7"] = 0;
+  if(!isDefined(self.pers[#"packet_loss_shots"])) {
+    self.pers[#"packet_loss_shots"] = 0;
   }
 
   if(!isDefined(self.pers[#"best_kill_streak"])) {
@@ -485,7 +485,7 @@ function private function_db0c0406() {
     if(level.onlinegame) {
       self.pers[#"hash_222259801297f7c3"] = self stats::function_ed81f25e("average_kill_streak");
       self.pers[#"hash_6f1b3f108570635b"] = self.pers[#"hash_222259801297f7c3"];
-      self.pers[#"hash_20893916fb58d59f"] = (isDefined(self stats::function_ed81f25e("wins")) ? self stats::function_ed81f25e("wins") : 0) + (isDefined(self stats::function_ed81f25e("losses")) ? self stats::function_ed81f25e("losses") : 0) + (isDefined(self stats::function_ed81f25e("ties")) ? self stats::function_ed81f25e("ties") : 0);
+      self.pers[#"gametype_games_played"] = (isDefined(self stats::function_ed81f25e("wins")) ? self stats::function_ed81f25e("wins") : 0) + (isDefined(self stats::function_ed81f25e("losses")) ? self stats::function_ed81f25e("losses") : 0) + (isDefined(self stats::function_ed81f25e("ties")) ? self stats::function_ed81f25e("ties") : 0);
     }
   }
 
@@ -797,8 +797,8 @@ function private function_efa6e25f() {
   self globallogic_score::initpersstat(#"movement_update_count", 0);
   self globallogic_score::initpersstat(#"ability_medal_count", 0);
   self globallogic_score::initpersstat(#"equipment_medal_count", 0);
-  self globallogic_score::initpersstat(#"hash_766a818213440d53", 0);
-  self globallogic_score::initpersstat(#"hash_26948141ff5e29a3", 0);
+  self globallogic_score::initpersstat(#"nonkillstreakkills", 0);
+  self globallogic_score::initpersstat(#"mmscore", 0);
   self globallogic_score::initpersstat(#"hash_1b15df9adb572d1d", 0);
 }
 

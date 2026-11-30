@@ -80,7 +80,7 @@ function function_f0404f70() {
 }
 
 function cleanup() {
-  level notify(#"hash_20a07e7129a41bb6");
+  level notify(#"end_parabolic_mic");
 
   if(isDefined(level.parabolic_mic.static)) {
     level.parabolic_mic.static delete();
@@ -114,7 +114,7 @@ function private function_af74deb4() {
 
 function private function_8ca53cc6(weapon) {
   self endon(#"death", #"hash_68632710a76257a1");
-  level endon(#"hash_20a07e7129a41bb6");
+  level endon(#"end_parabolic_mic");
 
   function_5ac4dc99("<dev string:x4f>", 0);
 
@@ -190,7 +190,7 @@ function function_afd5613e(name) {
 }
 
 function private trace() {
-  level endon(#"hash_20a07e7129a41bb6");
+  level endon(#"end_parabolic_mic");
   min_dist = 300;
   min_dist_squared = min_dist * min_dist;
   max_dist = 4096;
@@ -306,7 +306,7 @@ function private trace() {
 }
 
 function private function_c5979d91() {
-  level endon(#"hash_20a07e7129a41bb6");
+  level endon(#"end_parabolic_mic");
 
   if(level.parabolic_mic.viewents.size > 0) {
     level.parabolic_mic.static.volumescale -= 0.1;
@@ -375,7 +375,7 @@ function private function_c5979d91() {
 }
 
 function private function_5cc7f362() {
-  level endon(#"hash_20a07e7129a41bb6");
+  level endon(#"end_parabolic_mic");
 
   if(isDefined(level.parabolic_mic.static)) {
     level.parabolic_mic.static.volumescale = 0.1;
@@ -398,7 +398,7 @@ function private function_5cc7f362() {
 }
 
 function function_9a3bbf32() {
-  level endon(#"hash_20a07e7129a41bb6");
+  level endon(#"end_parabolic_mic");
   was_ads = 0;
 
   foreach(item in level.parabolic_mic.points) {
@@ -431,7 +431,7 @@ function function_9a3bbf32() {
 }
 
 function function_f4d9b06e() {
-  level notify(#"hash_20a07e7129a41bb6");
+  level notify(#"end_parabolic_mic");
   wait 0.25;
   self function_5cc7f362();
   waitframe(1);
@@ -439,7 +439,7 @@ function function_f4d9b06e() {
 }
 
 function private function_3ed9a402() {
-  level endon(#"hash_20a07e7129a41bb6");
+  level endon(#"end_parabolic_mic");
   dotlimit = function_8a7dffe8(level.parabolic_mic.dotlimit, 0.9986);
   eye = self getEye();
   fwd = anglesToForward(self getplayerangles());
@@ -618,7 +618,7 @@ function private play_sound() {
     strfunc = self.traceent.script_noteworthy;
   }
 
-  level endon(#"hash_5b32caefb30f1d4f");
+  level endon(#"stop_listening_vo");
   self thread function_85eb609f();
 
   if(isDefined(strfunc)) {
@@ -640,8 +640,8 @@ function private function_4384e133(data) {
 
 function private function_622d474a(data) {
   function_9716db11(data);
-  level endon(#"hash_5b32caefb30f1d4f");
-  data endon(#"hash_7893b918a25583b7");
+  level endon(#"stop_listening_vo");
+  data endon(#"stop_listening_early");
 
   foreach(item in data.queue) {
     alias = item[0];
@@ -703,7 +703,7 @@ function private function_32c867ae(alias, endnotify) {
 
 function private function_9716db11(data) {
   if(isDefined(data.interruptable)) {
-    level notify(#"hash_5b32caefb30f1d4f");
+    level notify(#"stop_listening_vo");
 
     foreach(item in data.queue) {
       self stopsounds();
@@ -713,7 +713,7 @@ function private function_9716db11(data) {
 
 function private function_85eb609f() {
   self endon(#"death");
-  level waittill(#"hash_5b32caefb30f1d4f");
+  level waittill(#"stop_listening_vo");
   self delete();
 }
 

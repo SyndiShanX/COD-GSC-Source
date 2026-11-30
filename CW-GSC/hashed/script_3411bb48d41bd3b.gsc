@@ -331,7 +331,7 @@ function function_2089690e() {
 
   self endon(#"death");
 
-  if(is_true(self.var_83fa6083) || self isragdoll()) {
+  if(is_true(self.b_skip_spawn_anim) || self isragdoll()) {
     return;
   }
 
@@ -1587,11 +1587,11 @@ function function_13d991c7(vehicle) {
   if(distancesquared(vehicle.var_a5b3bf1, vehicle.origin) > sqr(var_d556ca21) || !isDefined(vehicle.attack_spots)) {
     vehicle.var_a5b3bf1 = vehicle.origin;
     vehicle_forward = anglesToForward(vehicle.angles);
-    var_63017913 = anglestoright(vehicle.angles);
+    vehicle_right = anglestoright(vehicle.angles);
     var_328f42e5 = function_5ea39be1(vehicle);
     var_11560bb5 = isDefined(var_328f42e5[1]) ? var_328f42e5[1] : 0;
     front_dist = isDefined(var_328f42e5[0]) ? var_328f42e5[0] : 0;
-    var_35bc98c = var_63017913 * var_11560bb5;
+    var_35bc98c = vehicle_right * var_11560bb5;
     vehicle.var_cef3270f = [];
     vehicle.attack_spots = [];
     vehicle.var_d9381ace = [[], [], [], []];
@@ -1643,7 +1643,7 @@ function function_13d991c7(vehicle) {
       spot = function_8b9f2fd7(vehicle, yy, -1 + var_a8beb071, -1);
 
       for(spot_index = 0; spot_index < var_98185c02; spot_index++) {
-        spot -= var_63017913 * 35;
+        spot -= vehicle_right * 35;
         function_3c2e73c7(vehicle, spot, side);
       }
 
@@ -1728,14 +1728,14 @@ function function_98e73b11(vehicle) {
 
 function private function_758df15d(vehicle, position) {
   vehicle_forward = anglesToForward((0, vehicle.angles[1], 0));
-  var_63017913 = anglestoright((0, vehicle.angles[1], 0));
+  vehicle_right = anglestoright((0, vehicle.angles[1], 0));
   half_bounds = function_5ea39be1(vehicle);
   var_b62b2d3 = vehicle.origin + vehicle_forward * half_bounds[0];
   var_3cf03ef4 = vehicle.origin - vehicle_forward * half_bounds[0];
-  var_24927517 = vehicle.origin + var_63017913 * half_bounds[1];
-  var_456fde32 = vehicle.origin - var_63017913 * half_bounds[1];
-  b_right = vectordot(var_63017913, position - var_24927517) > 0;
-  b_left = vectordot(var_63017913 * -1, position - var_456fde32) > 0;
+  var_24927517 = vehicle.origin + vehicle_right * half_bounds[1];
+  var_456fde32 = vehicle.origin - vehicle_right * half_bounds[1];
+  b_right = vectordot(vehicle_right, position - var_24927517) > 0;
+  b_left = vectordot(vehicle_right * -1, position - var_456fde32) > 0;
   var_47c54be9 = vectordot(vehicle_forward, position - var_b62b2d3) > 0;
   var_7253c519 = vectordot(vehicle_forward * -1, position - var_3cf03ef4) > 0;
 
@@ -2320,9 +2320,9 @@ function function_8f57dc52(dynent, var_83085b86 = 0) {
 
 function function_4c48a301(dynent) {
   should_break = 0;
-  var_144ce0a0 = dynent.script_noteworthy == #"hash_4d1fb8524fdfd254";
+  is_interactable = dynent.script_noteworthy == #"interactable_door";
 
-  if(var_144ce0a0 || dynent.destructible) {
+  if(is_interactable || dynent.destructible) {
     bundle = isDefined(dynent.bundle) ? dynent.bundle : zm_utility::function_b42da08a(dynent);
     state = function_ffdbe8c2(dynent);
     should_break = !is_true(bundle.dynentstates[state].var_b7401b42);
@@ -2663,59 +2663,59 @@ function function_caa890e2(origin, &spawn_points, var_79d43d2f, height, outer_ra
     spawn_point = array::pop(queryresult.data, randomint(queryresult.data.size), 0);
     trace_start = (spawn_point.origin[0], spawn_point.origin[1], spawn_point.origin[2] + height);
     traceresult = physicstraceex(trace_start, spawn_point.origin, (-15, -15, 0), (15, 15, 72));
-    var_d1a33279 = traceresult[#"position"];
+    point_on_ground = traceresult[#"position"];
 
-    if(traceresult[#"fraction"] > 0 && abs(var_d1a33279[2] - spawn_point.origin[2]) < 32) {
-      spawn_points[spawn_points.size] = var_d1a33279 - origin;
+    if(traceresult[#"fraction"] > 0 && abs(point_on_ground[2] - spawn_point.origin[2]) < 32) {
+      spawn_points[spawn_points.size] = point_on_ground - origin;
     }
   }
 }
 
-function function_6b273d22(origin, var_1faf023a, outer_radius, inner_radius, var_b28b1642) {
+function function_6b273d22(origin, spawn_point_offset, outer_radius, inner_radius, var_b28b1642) {
   if(!isDefined(origin)) {
     return [];
   }
 
-  point_start = (origin[0] + var_1faf023a[0], origin[1] + var_1faf023a[1], origin[2] + var_1faf023a[2]);
-  point_end = (origin[0] + var_1faf023a[0], origin[1] + var_1faf023a[1], origin[2] - var_1faf023a[2]);
+  point_start = (origin[0] + spawn_point_offset[0], origin[1] + spawn_point_offset[1], origin[2] + spawn_point_offset[2]);
+  point_end = (origin[0] + spawn_point_offset[0], origin[1] + spawn_point_offset[1], origin[2] - spawn_point_offset[2]);
   traceresult = physicstraceex(point_start, point_end, (-15, -15, 0), (15, 15, 72));
-  var_d1a33279 = traceresult[#"position"];
+  point_on_ground = traceresult[#"position"];
 
   if(is_true(var_b28b1642)) {
     waitframe(1);
   }
 
-  if(traceresult[#"fraction"] > 0 && isDefined(var_d1a33279)) {
-    var_47efca42 = getclosestpointonnavmesh(var_d1a33279, 500, 32);
+  if(traceresult[#"fraction"] > 0 && isDefined(point_on_ground)) {
+    point_on_navmesh = getclosestpointonnavmesh(point_on_ground, 500, 32);
   }
 
-  if(isDefined(var_47efca42) && abs(var_d1a33279[2] - var_47efca42[2]) < 32) {
-    if(distance2dsquared(var_47efca42, origin) <= sqr(outer_radius) && (!isDefined(inner_radius) || distance2dsquared(var_47efca42, origin) >= sqr(inner_radius))) {
-      final_point = (var_47efca42[0], var_47efca42[1], max(var_d1a33279[2], var_47efca42[2]));
+  if(isDefined(point_on_navmesh) && abs(point_on_ground[2] - point_on_navmesh[2]) < 32) {
+    if(distance2dsquared(point_on_navmesh, origin) <= sqr(outer_radius) && (!isDefined(inner_radius) || distance2dsquared(point_on_navmesh, origin) >= sqr(inner_radius))) {
+      final_point = (point_on_navmesh[0], point_on_navmesh[1], max(point_on_ground[2], point_on_navmesh[2]));
     }
   }
 
   return final_point;
 }
 
-function function_5f4ef4d0(origin, angles, var_1faf023a, width, length, height) {
-  point_start = (origin[0] + var_1faf023a[0], origin[1] + var_1faf023a[1], origin[2] + var_1faf023a[2]);
-  point_end = (origin[0] + var_1faf023a[0], origin[1] + var_1faf023a[1], origin[2] - var_1faf023a[2]);
+function function_5f4ef4d0(origin, angles, spawn_point_offset, width, length, height) {
+  point_start = (origin[0] + spawn_point_offset[0], origin[1] + spawn_point_offset[1], origin[2] + spawn_point_offset[2]);
+  point_end = (origin[0] + spawn_point_offset[0], origin[1] + spawn_point_offset[1], origin[2] - spawn_point_offset[2]);
   traceresult = physicstraceex(point_start, point_end, (-15, -15, 0), (15, 15, 72));
-  var_d1a33279 = traceresult[#"position"];
+  point_on_ground = traceresult[#"position"];
 
-  if(traceresult[#"fraction"] > 0 && isDefined(var_d1a33279)) {
-    var_47efca42 = var_d1a33279;
+  if(traceresult[#"fraction"] > 0 && isDefined(point_on_ground)) {
+    point_on_navmesh = point_on_ground;
   }
 
-  if(isDefined(var_47efca42) && abs(var_d1a33279[2] - var_47efca42[2]) < 32) {
-    rotated_offset = var_47efca42 - origin;
+  if(isDefined(point_on_navmesh) && abs(point_on_ground[2] - point_on_navmesh[2]) < 32) {
+    rotated_offset = point_on_navmesh - origin;
     var_1e98886a = function_72c0c267(rotated_offset, angles);
     mins = (-0.5 * width, -0.5 * length, -0.5 * height);
     maxs = mins * -1;
 
     if(function_fc3f770b(mins, maxs, var_1e98886a)) {
-      final_point = (var_47efca42[0], var_47efca42[1], max(var_d1a33279[2], var_47efca42[2]));
+      final_point = (point_on_navmesh[0], point_on_navmesh[1], max(point_on_ground[2], point_on_navmesh[2]));
     }
   }
 
@@ -2864,15 +2864,15 @@ function function_eb8e8b81(id) {
 }
 
 function function_61418721(point, line_start, line_end) {
-  var_1ad356b8 = vectorNormalize(line_end - line_start);
-  var_f6451fc1 = vectordot(point - line_start, var_1ad356b8);
+  line_direction = vectorNormalize(line_end - line_start);
+  var_f6451fc1 = vectordot(point - line_start, line_direction);
   var_f6451fc1 = min(max(var_f6451fc1, 0), length(line_end - line_start));
-  closest_point = line_start + var_1ad356b8 * var_f6451fc1;
+  closest_point = line_start + line_direction * var_f6451fc1;
   return closest_point;
 }
 
-function function_5ba8b9d4(entity, var_21bdf069, dynent, var_f3fec032, dynentstate, var_144ce0a0) {
-  if(var_144ce0a0 && dynentstate != 0 || is_true(var_f3fec032.dynentstates[dynentstate].var_b7401b42) || !isDefined(dynent.collisiontest)) {
+function function_5ba8b9d4(entity, var_21bdf069, dynent, var_f3fec032, dynentstate, is_interactable) {
+  if(is_interactable && dynentstate != 0 || is_true(var_f3fec032.dynentstates[dynentstate].var_b7401b42) || !isDefined(dynent.collisiontest)) {
     return false;
   }
 
@@ -2906,10 +2906,10 @@ function function_dce54c8d(player, radius) {
     }
 
     should_break = 0;
-    var_144ce0a0 = dynent.script_noteworthy == #"hash_4d1fb8524fdfd254";
+    is_interactable = dynent.script_noteworthy == #"interactable_door";
     entity = undefined;
 
-    if(var_144ce0a0 || dynent.destructible) {
+    if(is_interactable || dynent.destructible) {
       state = function_ffdbe8c2(dynent);
 
       if(dynent.collisiontest.state !== state || is_true(dynent.var_e3efbaaa)) {
@@ -2926,7 +2926,7 @@ function function_dce54c8d(player, radius) {
       bundle = isDefined(dynent.bundle) ? dynent.bundle : zm_utility::function_b42da08a(dynent);
 
       foreach(ai in nearby_ai) {
-        should_break = function_5ba8b9d4(ai, sqr(isDefined(ai.var_c50d964) ? ai.var_c50d964 : ai getpathfindingradius()), dynent, bundle, state, var_144ce0a0);
+        should_break = function_5ba8b9d4(ai, sqr(isDefined(ai.var_c50d964) ? ai.var_c50d964 : ai getpathfindingradius()), dynent, bundle, state, is_interactable);
 
         if(should_break) {
           entity = ai;

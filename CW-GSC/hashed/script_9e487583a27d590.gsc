@@ -126,7 +126,7 @@ function function_119e27a3() {
   self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("flag_adler_dialog_option2_unlocked", #"hash_5226e5277e6dbd91", undefined, "dt_07", "waiting_idle", 0, "flag_adler_dialog_option3_unlocked");
   self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("flag_adler_dialog_option2_unlocked", #"hash_5226e2277e6db878", undefined, "dt_08", "waiting_idle", 0, "flag_adler_dialog_option3_unlocked");
 
-  if(level.player namespace_70eba6e6::function_b6a02677() == 2) {
+  if(level.player personnel_profile::function_b6a02677() == 2) {
     self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("flag_adler_dialog_option2_unlocked", #"hash_5226e3277e6dba2b", undefined, ["dt_12_alt_mi6", "dt_12"], "waiting_idle", 0, "flag_adler_dialog_option3_unlocked");
   } else {
     self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("flag_adler_dialog_option2_unlocked", #"hash_5226e3277e6dba2b", undefined, ["dt_09", "dt_11", "dt_12"], "waiting_idle", 0, "flag_adler_dialog_option3_unlocked");
@@ -149,7 +149,7 @@ function function_119e27a3() {
 }
 
 function function_12e71d53() {
-  self waittill(#"hash_12324459eb2bc76d");
+  self waittill(#"dialog_tree_scene_response_complete");
 
   if(level.lazar flag::get("flag_in_scene")) {
     level.lazar thread dialogue::queue("vox_cp_sh1a_00500_lazr_311393DEBB08452B");
@@ -160,7 +160,7 @@ function function_12e71d53() {
 }
 
 function function_4ae640f1() {
-  self waittill(#"hash_12324459eb2bc76d");
+  self waittill(#"dialog_tree_scene_response_complete");
   level thread scene::play(self.var_ba1eee16.var_f2190d3d, "waiting_idle");
   level.sims thread dialogue::queue("vox_cp_sh1a_00500_sims_8CCF752E1BF74BAF");
 }
@@ -180,7 +180,7 @@ function function_1c60d4db() {
   self.var_ba1eee16.s_tree dialog_tree::add_option(#"hash_19a3f35edaae0f8c", undefined, "dt_01", "waiting_idle");
   self.var_ba1eee16.s_tree dialog_tree::function_9e36808(#"hash_3fa6482d95c4bfda", undefined, "dt_02", "waiting_idle");
 
-  if(level.player namespace_70eba6e6::function_b6a02677() == 2) {
+  if(level.player personnel_profile::function_b6a02677() == 2) {
     self.var_ba1eee16.s_tree dialog_tree::add_option(#"hash_19a3f65edaae14a5", undefined, "dt_03_alt_mi6", "waiting_idle");
   } else {
     self.var_ba1eee16.s_tree dialog_tree::add_option(#"hash_19a3f65edaae14a5", undefined, "dt_03", "waiting_idle");

@@ -37,7 +37,7 @@ function function_4df027f2() {}
 
 function razspawnsetup() {
   self.closest_player_override = &zm_utility::function_3d70ba7a;
-  self.melee_distance_check = &namespace_e292b080::function_e8983bf3;
+  self.melee_distance_check = &sr_behavior::function_e8983bf3;
 }
 
 function spawn_single(b_force_spawn, var_eb3a8721 = 0, var_bc66d64b) {

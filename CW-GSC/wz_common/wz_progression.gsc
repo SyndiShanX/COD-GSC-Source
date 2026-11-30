@@ -89,7 +89,7 @@ function player_connected() {
   player.pers[#"jointime"] = gettime();
   player.pers[#"deathtime"] = 0;
   player.pers[#"teameliminatedtime"] = 0;
-  player.pers[#"hash_77f848fcd417ea53"] = 0;
+  player.pers[#"aecommitted"] = 0;
   player.pers[#"placement_player"] = 0;
   player.pers[#"placement_team"] = 0;
 }
@@ -102,7 +102,7 @@ function function_2c8aac6() {
     return;
   }
 
-  if(is_true(player.pers[#"hash_77f848fcd417ea53"])) {
+  if(is_true(player.pers[#"aecommitted"])) {
     println("<dev string:x38>" + (isDefined(player.name) ? player.name : "<dev string:x43>") + "<dev string:x55>");
     return;
   }
@@ -112,15 +112,15 @@ function function_2c8aac6() {
   }
 
   if(player.pers[#"teameliminatedtime"]) {
-    var_c06441ec = max(gettime() - self.pers[#"teameliminatedtime"], 0);
+    ui_icon_weapon_t10_me_p30_cleaver_cartoon_dfx_preview_flipbook = max(gettime() - self.pers[#"teameliminatedtime"], 0);
   } else {
-    var_c06441ec = 0;
+    ui_icon_weapon_t10_me_p30_cleaver_cartoon_dfx_preview_flipbook = 0;
   }
 
   var_3e32dc53 = 0;
 
   if(isDefined(self.pers[#"first_connect_time"])) {
-    var_3e32dc53 = max(gettime() - self.pers[#"first_connect_time"] - var_c06441ec, 0);
+    var_3e32dc53 = max(gettime() - self.pers[#"first_connect_time"] - ui_icon_weapon_t10_me_p30_cleaver_cartoon_dfx_preview_flipbook, 0);
   }
 
   player contracts::function_78083139();
@@ -132,7 +132,7 @@ function function_2c8aac6() {
 
   player function_4835d26a();
   println("<dev string:x78>" + (isDefined(player.name) ? player.name : "<dev string:x43>") + "<dev string:x9f>" + (isDefined(player.pers[#"placement_player"]) ? player.pers[#"placement_player"] : "<dev string:xb7>") + "<dev string:xc2>" + "<dev string:xc7>" + (isDefined(player.pers[#"placement_team"]) ? player.pers[#"placement_team"] : "<dev string:xb7>") + "<dev string:xc2>" + "<dev string:xdd>" + (isDefined(player.pers[#"kills"]) ? player.pers[#"kills"] : "<dev string:xb7>") + "<dev string:xc2>");
-  player.pers[#"hash_77f848fcd417ea53"] = 1;
+  player.pers[#"aecommitted"] = 1;
 }
 
 function player_disconnected() {
@@ -143,19 +143,19 @@ function player_disconnected() {
 function private function_fb20ad56() {
   player = self;
   assert(isPlayer(player));
-  player stats::function_d40764f3(#"hash_6d5e162204f447f4", 1);
+  player stats::function_d40764f3(#"top_25_placement_player", 1);
 }
 
 function private function_d61fdbef() {
   player = self;
   assert(isPlayer(player));
-  player stats::function_d40764f3(#"hash_25f4611fc9d40aa8", 1);
+  player stats::function_d40764f3(#"top_10_placement_player", 1);
 }
 
 function private function_67949803() {
   player = self;
   assert(isPlayer(player));
-  player stats::function_d40764f3(#"hash_63307a0460c698ac", 1);
+  player stats::function_d40764f3(#"top_5_placement_player", 1);
 }
 
 function private function_a0fea1a9() {
@@ -167,7 +167,7 @@ function private function_a0fea1a9() {
 function private function_3217b0d2() {
   player = self;
   assert(isPlayer(player));
-  player stats::function_d40764f3(#"hash_7b8d2c77874a1c24", 1);
+  player stats::function_d40764f3(#"top_10_placement_team", 1);
 
   if(player function_ec3a8858()) {
     player stats::function_d40764f3(#"hash_337e05385393e3a6", 1);
@@ -181,7 +181,7 @@ function private function_3217b0d2() {
 function private function_6a7970fe() {
   player = self;
   assert(isPlayer(player));
-  player stats::function_d40764f3(#"hash_5e9a745460a10f80", 1);
+  player stats::function_d40764f3(#"top_5_placement_team", 1);
 
   if(is_true(player.avenger)) {
     player stats::function_d40764f3(#"top_5_avenger", 1);

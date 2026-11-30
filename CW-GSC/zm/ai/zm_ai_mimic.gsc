@@ -64,15 +64,15 @@ function preinit() {
 
 function postinit() {
   if(zm_utility::is_classic()) {
-    callback::add_callback(#"hash_3065435e3005a796", &function_ff1fe53a);
-    callback::add_callback(#"hash_2745091e63972f13", &function_59042f87);
+    callback::add_callback(#"on_mimic_player_grab_start", &on_mimic_player_grab_start);
+    callback::add_callback(#"on_mimic_player_grab_end", &on_mimic_player_grab_end);
     level flag::wait_till("start_zombie_round_logic");
     waittillframeend();
     function_218c4ce8();
   }
 }
 
-function function_ff1fe53a(params) {
+function on_mimic_player_grab_start(params) {
   if(!isDefined(params.player)) {
     return;
   }
@@ -84,7 +84,7 @@ function function_ff1fe53a(params) {
   }
 }
 
-function function_59042f87(params) {
+function on_mimic_player_grab_end(params) {
   if(!isDefined(params.player)) {
     return;
   }
@@ -104,7 +104,7 @@ function function_76433e31() {
   self.var_22492afd = "mimic_range_hit";
   self.var_f6fd2062 = &function_c8444dac;
   self.closest_player_override = &zm_utility::function_3d70ba7a;
-  self.melee_distance_check = &namespace_e292b080::function_e8983bf3;
+  self.melee_distance_check = &sr_behavior::function_e8983bf3;
   self callback::function_d8abfc3d(#"on_entity_revealed", &on_entity_revealed);
   aiutility::addaioverridedamagecallback(self, &function_fe78c504);
   level thread zm_spawner::zombie_death_event(self);
@@ -116,7 +116,7 @@ function function_820e5ac3() {
   self.var_58c4c69b = 1;
   self.var_318a0ac8 = &function_c41a996d;
   self.var_154478e3 = 8192;
-  self callback::function_d8abfc3d(#"hash_29cb63a7ebb5d699", &function_5c2b66f6);
+  self callback::function_d8abfc3d(#"on_entity_hidden_in_prop", &function_5c2b66f6);
 
   if(!is_true(self.hidden_in_prop) && is_true(self.var_7a5e475)) {
     self function_8b6bfa1();
@@ -145,7 +145,7 @@ function function_c8444dac(player) {
 
 function on_entity_revealed(params) {
   self.b_ignore_cleanup = undefined;
-  self val::reset_all(#"hash_195d34d606e6ced8");
+  self val::reset_all(#"hide_in_props");
   self clientfield::set("mimic_show_on_minimap", 0);
   random_activator = array::random(params.activators);
   self.favoriteenemy = random_activator;
@@ -153,8 +153,8 @@ function on_entity_revealed(params) {
 
 function function_5c2b66f6(prop) {
   self.b_ignore_cleanup = 1;
-  self val::set(#"hash_195d34d606e6ced8", "takedamage", 0);
-  self val::set(#"hash_195d34d606e6ced8", "allowdeath", 0);
+  self val::set(#"hide_in_props", "takedamage", 0);
+  self val::set(#"hide_in_props", "allowdeath", 0);
   self clientfield::set("mimic_show_on_minimap", 1);
 }
 
@@ -323,7 +323,7 @@ function function_8b6bfa1() {
   self endon(#"death");
   var_f6e30076 = randomintrangeinclusive(3, 5);
 
-  if(mimic_prop_spawn::function_1541ff3a(var_f6e30076, self)) {
+  if(mimic_prop_spawn::can_spawn_props(var_f6e30076, self)) {
     mimic_prop_spawn::function_861757a2(self);
     self val::set(#"mimic_spawn", "hide", 1);
     self notsolid();
@@ -342,7 +342,7 @@ function function_8b6bfa1() {
       zone = self function_a7a45f60(target_player);
     }
 
-    spawn_points = function_7b8e26b3(level.var_6e175eb, zone.name, "script_noteworthy");
+    spawn_points = function_7b8e26b3(level.mimic_prop_spawn_points, zone.name, "script_noteworthy");
 
     if(isDefined(zone) && (!isDefined(spawn_points) || !spawn_points.size)) {
       spawn_points = function_64aa9d51(self.origin, var_f6e30076, zone);
@@ -511,8 +511,8 @@ function function_f826fb47(spawn_loc) {
 }
 
 function function_218c4ce8() {
-  if(!isDefined(level.var_6e175eb)) {
-    level.var_6e175eb = [];
+  if(!isDefined(level.mimic_prop_spawn_points)) {
+    level.mimic_prop_spawn_points = [];
   }
 
   var_8e76d54d = [{
@@ -550,7 +550,7 @@ function function_218c4ce8() {
           }
 
           struct.lure_prop_type = info.type;
-          level.var_6e175eb[level.var_6e175eb.size] = struct;
+          level.mimic_prop_spawn_points[level.mimic_prop_spawn_points.size] = struct;
         }
       }
     }
@@ -561,7 +561,7 @@ function function_218c4ce8() {
   if(isDefined(level.var_976841f)) {
     foreach(trigger_stub in level.var_976841f) {
       trigger_stub.lure_prop_type = 1;
-      level.var_6e175eb[level.var_6e175eb.size] = trigger_stub;
+      level.mimic_prop_spawn_points[level.mimic_prop_spawn_points.size] = trigger_stub;
     }
 
     mimic_prop_spawn::function_da3be96b(1, &function_c4a57e80, &function_9542c864);
@@ -578,7 +578,7 @@ function function_218c4ce8() {
           var_926eb7ac = {
             #lure_prop_type: 2, #prop: e_pod, #angles: e_pod.angles, #origin: e_pod.origin
           };
-          level.var_6e175eb[level.var_6e175eb.size] = var_926eb7ac;
+          level.mimic_prop_spawn_points[level.mimic_prop_spawn_points.size] = var_926eb7ac;
         }
       }
     }
@@ -593,7 +593,7 @@ function function_218c4ce8() {
       spawn_struct = {
         #lure_prop_type: 3, #prop: vehicle, #angles: vehicle.angles, #origin: vehicle.origin
       };
-      level.var_6e175eb[level.var_6e175eb.size] = spawn_struct;
+      level.mimic_prop_spawn_points[level.mimic_prop_spawn_points.size] = spawn_struct;
     }
   }
 
@@ -613,18 +613,18 @@ function function_42e3209f() {
   return function_d59a3443(var_39ab7f8c);
 }
 
-function function_9542c864(var_e663e7c5) {
-  if(!isDefined(var_e663e7c5.zone_name)) {
-    navmesh_point = getclosestpointonnavmesh(var_e663e7c5.origin + anglesToForward(var_e663e7c5.angles) * 32, 128);
+function function_9542c864(lure_prop_struct) {
+  if(!isDefined(lure_prop_struct.zone_name)) {
+    navmesh_point = getclosestpointonnavmesh(lure_prop_struct.origin + anglesToForward(lure_prop_struct.angles) * 32, 128);
 
     if(!isDefined(navmesh_point)) {
       return false;
     }
 
-    var_e663e7c5.zone_name = zm_zonemgr::get_zone_from_position(navmesh_point + (0, 0, 15), 1);
+    lure_prop_struct.zone_name = zm_zonemgr::get_zone_from_position(navmesh_point + (0, 0, 15), 1);
   }
 
-  if(!zm_zonemgr::zone_is_enabled(var_e663e7c5.zone_name)) {
+  if(!zm_zonemgr::zone_is_enabled(lure_prop_struct.zone_name)) {
     return false;
   }
 
@@ -681,7 +681,7 @@ function function_8afb304d() {
   self endon(#"death");
   waitresult = self waittill(#"trigger");
   player = waitresult.activator;
-  self.stub.machine notify(#"hash_1e8aabc2641542e", {
+  self.stub.machine notify(#"mimic_prop_activated", {
     #activator: player
   });
 }

@@ -36,7 +36,7 @@
 
 function function_4f8b33df(instance) {
   instance.var_7a9e6505 = 1;
-  s_loot = content_manager::function_31e8da78(instance.location.destination, "loot_pods");
+  s_loot = content_manager::get_content_instance(instance.location.destination, "loot_pods");
   instance thread function_c97fdd1d(s_loot);
   self function_9e96f231(#"laser");
   self.var_aa4b496 = 0;
@@ -47,7 +47,7 @@ function function_4f8b33df(instance) {
   self vehicle::lights_off();
   self vehicle::get_on_path(getvehiclenode("node_phase_rover", "targetname"));
   self.overridevehicledamage = &function_978eec63;
-  namespace_c09ae6c3::function_9ed7339b(instance);
+  zm_ammo_cache::function_9ed7339b(instance);
   function_4e0f32cf(instance);
   self thread function_81f989d5(instance);
   level flag::wait_till(#"hash_4b060b9820d4141d");
@@ -77,12 +77,12 @@ function function_540c0d15(instance) {
   self playrumblelooponentity(#"sr_machinery_rumble");
   self clientfield::increment("" + #"payload_health");
   self clientfield::set("" + #"payload_activate", 1);
-  self clientfield::set("" + #"hash_3178e1dcaee33fd3", 1);
+  self clientfield::set("" + #"rover_laser", 1);
   wait 2;
 
   if(isDefined(self.mdl_orb)) {
     if(isDefined(self.mdl_orb.e_fx)) {
-      self.mdl_orb.e_fx clientfield::set("" + #"hash_4bedc093642e28f6", 1);
+      self.mdl_orb.e_fx clientfield::set("" + #"orb_agitated", 1);
     }
 
     self.mdl_orb notify(#"hash_62901a3385d3e7af");
@@ -90,13 +90,13 @@ function function_540c0d15(instance) {
   }
 
   wait 1;
-  self clientfield::set("" + #"hash_1e59af4706036a79", 1);
+  self clientfield::set("" + #"rover_shield", 1);
   self playRumbleOnEntity(#"hash_2d43d9987e4a73a8");
   self thread function_3c40b07a();
   self thread function_1e4eea8e(instance);
   self thread function_d30f71c4(instance);
   wait 2;
-  self clientfield::set("" + #"hash_3178e1dcaee33fd3", 0);
+  self clientfield::set("" + #"rover_laser", 0);
   wait 2;
   function_f928c8f5();
   self thread function_c8b3217e(instance);
@@ -267,7 +267,7 @@ function function_2db63909(instance) {
   level flag::set(#"in_dark_side");
 
   foreach(player in getPlayers()) {
-    player clientfield::set_to_player("" + #"hash_34af381c063f6611", 1);
+    player clientfield::set_to_player("" + #"map_scramble", 1);
     player.var_e5f956c5 = 1;
   }
 
@@ -286,7 +286,7 @@ function function_2db63909(instance) {
     player.var_41c16555 = undefined;
   }
 
-  self clientfield::set("" + #"hash_1e59af4706036a79", 0);
+  self clientfield::set("" + #"rover_shield", 0);
   self waittill(#"reached_end_node");
 
   foreach(mdl_clip in getEntArray("sr_boundary_clip_island", "targetname")) {
@@ -308,7 +308,7 @@ function function_2db63909(instance) {
   wait 2;
 
   if(isDefined(self.mdl_orb)) {
-    self.mdl_orb.e_fx clientfield::set("" + #"hash_4bedc093642e28f6", 0);
+    self.mdl_orb.e_fx clientfield::set("" + #"orb_agitated", 0);
     self.mdl_orb fx::play(#"hash_1b9b90f45278a5ae", self.mdl_orb.origin + (0, 0, 22), self.mdl_orb.angles, #"hash_62901a3385d3e7af", 1);
     self.mdl_orb playSound(#"hash_75c73a4779a02dbb");
   }
@@ -802,7 +802,7 @@ function function_d30f71c4(instance) {
   self waittill(#"death");
 
   if(isDefined(self)) {
-    self clientfield::set("" + #"hash_1e59af4706036a79", 0);
+    self clientfield::set("" + #"rover_shield", 0);
     self.var_a123c71 = 0;
   }
 

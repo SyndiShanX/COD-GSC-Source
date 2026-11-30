@@ -86,7 +86,7 @@ function start_collapse(var_63c85287 = 600, var_1f7b3936 = int(600 / 5)) {
     level.var_e6512c09 = "gameover_survival_halloween";
   }
 
-  namespace_9b972177::function_9f5c2ff2(str_musicstate);
+  sr_music::function_9f5c2ff2(str_musicstate);
   level thread function_e0d97436();
   var_135e25da = function_a42a57d2();
 
@@ -375,11 +375,11 @@ function function_ab0f88ca() {
     n_delay = 20;
   }
 
-  var_ca838126 = getailimit();
+  n_max_ai = getailimit();
 
   while(true) {
     a_players = function_a1ef346b();
-    var_62455b3e = min(var_ca838126 / (a_players.size + 1), var_ca838126 / 3);
+    var_62455b3e = min(n_max_ai / (a_players.size + 1), n_max_ai / 3);
 
     foreach(player in a_players) {
       if(player laststand::player_is_in_laststand()) {
@@ -438,7 +438,7 @@ function function_a42a57d2() {
 }
 
 function function_a68a96e7() {
-  var_1dc01e72 = [];
+  a_exfil_instances = [];
   var_b81a64be = [];
 
   if(isDefined(level.contentmanager.currentdestination)) {
@@ -458,14 +458,14 @@ function function_a68a96e7() {
           }
 
           if(!is_true(instance.var_ea25c617)) {
-            if(!isDefined(var_1dc01e72)) {
-              var_1dc01e72 = [];
-            } else if(!isarray(var_1dc01e72)) {
-              var_1dc01e72 = array(var_1dc01e72);
+            if(!isDefined(a_exfil_instances)) {
+              a_exfil_instances = [];
+            } else if(!isarray(a_exfil_instances)) {
+              a_exfil_instances = array(a_exfil_instances);
             }
 
-            if(!isinarray(var_1dc01e72, instance)) {
-              var_1dc01e72[var_1dc01e72.size] = instance;
+            if(!isinarray(a_exfil_instances, instance)) {
+              a_exfil_instances[a_exfil_instances.size] = instance;
             }
           }
         }
@@ -480,7 +480,7 @@ function function_a68a96e7() {
   }
 
   v_pos /= function_a1ef346b().size;
-  var_e2062f3 = arraygetfarthest(v_pos, var_1dc01e72);
+  var_e2062f3 = arraygetfarthest(v_pos, a_exfil_instances);
 
   if(!isDefined(var_e2062f3)) {
     var_e2062f3 = array::random(var_b81a64be);

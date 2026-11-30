@@ -1348,8 +1348,8 @@ function function_7cf87afb() {
 }
 
 function function_38d13158() {
-  level notify(#"hash_5eb6abccef31804a");
-  level endon(#"hash_5eb6abccef31804a");
+  level notify(#"woods_dialog");
+  level endon(#"woods_dialog");
   wait 2;
   level.ai_woods dialogue::function_47b06180();
   hms_util::dialogue("vox_cp_ymnt_02100_blkv_isserverbigbeca_97", 1);
@@ -1358,8 +1358,8 @@ function function_38d13158() {
 }
 
 function function_49572f9a() {
-  level notify(#"hash_5eb6abccef31804a");
-  level endon(#"hash_5eb6abccef31804a");
+  level notify(#"woods_dialog");
+  level endon(#"woods_dialog");
   level.ai_woods dialogue::function_47b06180();
   wait 2;
   level.ai_woods hms_util::dialogue("vox_cp_ymnt_02100_wood_dimitriwereinpo_5d");

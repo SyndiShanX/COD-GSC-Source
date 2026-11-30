@@ -328,7 +328,7 @@ function private function_1e099116() {
     eventname = wait_result.event;
     subjectlist = wait_result.targets;
 
-    if(getdvarint(#"hash_3ca672bc9412d156")) {
+    if(getdvarint(#"debug_stealth_noteworthy")) {
       foreach(subject in subjectlist) {
         if(isDefined(subject)) {
           iprintln("<dev string:x6a>" + eventname + "<dev string:x83>" + subject getentitynumber());

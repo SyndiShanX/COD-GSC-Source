@@ -25,20 +25,20 @@ function event_handler[level_preinit] function_b489bb7b(eventstruct) {
   level.var_f49d7de7 = 0;
   level.var_fcc804e = [];
   level.var_fcc804e[#"$default"] = "exterior";
-  level.var_fcc804e[#"hash_3c9de9e174a1f135"] = "exterior";
-  level.var_fcc804e[#"hash_518b3efa37b8a021"] = "partial";
+  level.var_fcc804e[#"outdoor_default"] = "exterior";
+  level.var_fcc804e[#"outdoor_partial"] = "partial";
   level.var_fcc804e[#"hash_79390a23c1ba4e9"] = "partial";
   level.var_fcc804e[#"hash_7cd1406b6fff34fc"] = "exterior";
   level.var_fcc804e[#"hash_89ecb8b7103ae4f"] = "interior";
   level.var_fcc804e[#"interior"] = "interior";
-  level.var_fcc804e[#"hash_6093da13c6946b3c"] = "interior";
+  level.var_fcc804e[#"safehouse_living"] = "interior";
   level.var_fcc804e[#"hash_2214a39f32953d12"] = "interior";
   level.var_fcc804e[#"hash_1247ef0df6bdec86"] = "interior";
   level.var_fcc804e[#"hash_2d7a442e3b81b941"] = "interior";
-  level.var_fcc804e[#"hash_5f36a7b103c5e73"] = "interior";
-  level.var_fcc804e[#"hash_14ce099dab27f97b"] = "interior";
-  level.var_fcc804e[#"hash_221ca84e4f537477"] = "interior";
-  level.var_fcc804e[#"hash_411d880f42c49416"] = "interior";
+  level.var_fcc804e[#"safehouse_kitchen"] = "interior";
+  level.var_fcc804e[#"safehouse_bedroom"] = "interior";
+  level.var_fcc804e[#"safehouse_bathroom"] = "interior";
+  level.var_fcc804e[#"safehouse_stairwell"] = "interior";
   level.var_fcc804e[#"hash_7720a25f1e57b4ba"] = "interior";
   level.var_fcc804e[#"hash_35fddf07b040ef25"] = "interior";
   level.var_fcc804e[#"hash_3b879280dd0810a7"] = "interior";
@@ -49,24 +49,24 @@ function event_handler[level_preinit] function_b489bb7b(eventstruct) {
   level.var_fcc804e[#"hash_1d13e973071b6add"] = "partial";
   level.var_fcc804e[#"wall_interior"] = "interior";
   level.var_fcc804e[#"hash_304e1e4e8e4b37c3"] = "partial";
-  level.var_fcc804e[#"hash_53d96923d8b6fe97"] = "interior";
+  level.var_fcc804e[#"bar_interior"] = "interior";
   level.var_fcc804e[#"hash_298d7dd4f9de95ae"] = "interior";
   level.var_fcc804e[#"hash_7b5b0ff491893e3b"] = "interior";
-  level.var_fcc804e[#"hash_75c761e13a5376bb"] = "interior";
+  level.var_fcc804e[#"alley_interior"] = "interior";
   level.var_fcc804e[#"hash_7653453e97d91868"] = "partial";
   level.var_fcc804e[#"hash_729ef74d34a9dcfc"] = "partial";
-  level.var_fcc804e[#"hash_42cefca9ced49356"] = "interior";
-  level.var_fcc804e[#"hash_2f17839ed5ce619c"] = "interior";
-  level.var_fcc804e[#"hash_33546d8e70f4aebe"] = "interior";
-  level.var_fcc804e[#"hash_2af67058f30f9a7a"] = "interior";
-  level.var_fcc804e[#"hash_e2369e15044a00a"] = "interior";
-  level.var_fcc804e[#"hash_d4428d6d3e159a9"] = "interior";
+  level.var_fcc804e[#"alley_garage"] = "interior";
+  level.var_fcc804e[#"alley_bar"] = "interior";
+  level.var_fcc804e[#"alley_basement"] = "interior";
+  level.var_fcc804e[#"apartment_lobby"] = "interior";
+  level.var_fcc804e[#"apartment_interior"] = "interior";
+  level.var_fcc804e[#"warehouse_interior"] = "interior";
   level.var_fcc804e[#"hash_eb17c50a622449e"] = "interior";
   level.var_fcc804e[#"hash_49b03c7c4557ad22"] = "exterior";
   level.var_fcc804e[#"hash_72d7f5a7e6339511"] = "exterior";
   level.var_fcc804e[#"hash_49a0ef561b09b7f9"] = "exterior";
   level.var_fcc804e[#"hash_3dd3f5f36d38c9c5"] = "exterior";
-  level.var_fcc804e[#"hash_2efada4491df359c"] = "exterior";
+  level.var_fcc804e[#"courtyard_electronics"] = "exterior";
   level.var_fcc804e[#"hash_6b04acbbe73735df"] = "exterior";
   level.var_fcc804e[#"electronics_store"] = "interior";
 }
@@ -79,7 +79,7 @@ function event_handler[event_cc819519] function_686b88aa(eventstruct) {
   audio::function_21f8b7c3();
   level thread element_init();
   level thread function_73ed916e();
-  level notify(#"hash_2712b72478766d1c");
+  level notify(#"emitters_started");
 }
 
 function private _objective(objective) {
@@ -119,7 +119,7 @@ function private _objective(objective) {
       break;
     case #"apt_2":
       break;
-    case #"hash_6af30f974bc8ee0d":
+    case #"apt_exit":
       break;
     case #"warehouse_intro":
       break;
@@ -199,7 +199,7 @@ function private _trigger(player, trigger, var_ec80d14b) {
 
       break;
     case #"wall_interior":
-      level notify(#"hash_2712b72478766d1c");
+      level notify(#"emitters_started");
       break;
     case #"hash_49a0ef561b09b7f9":
       function_1fb9d5d6();
@@ -207,17 +207,17 @@ function private _trigger(player, trigger, var_ec80d14b) {
     case #"hash_3dd3f5f36d38c9c5":
       function_2794abbe();
       break;
-    case #"hash_53d96923d8b6fe97":
-      level notify(#"hash_2712b72478766d1c");
+    case #"bar_interior":
+      level notify(#"emitters_started");
       level flag::set("snd_bar_started");
       break;
     case #"hash_7b5b0ff491893e3b":
       break;
     case #"hash_729ef74d34a9dcfc":
-    case #"hash_75c761e13a5376bb":
+    case #"alley_interior":
     case #"hash_7653453e97d91868":
       break;
-    case #"hash_d4428d6d3e159a9":
+    case #"warehouse_interior":
       if(isalive(trigger)) {
         snd::set_element(trigger, trigger_name);
       }
@@ -276,7 +276,7 @@ function private function_f2a2832d(player, msg) {
       level thread amb_rain_quad();
       break;
     case #"hash_63b7485b7ad71c1":
-      level notify(#"hash_22c61e589a1f98c0");
+      level notify(#"exit_sewer");
       break;
     case #"guard_room_train_occlusion":
       thread guard_room_train_occlusion();
@@ -324,7 +324,7 @@ function private function_f2a2832d(player, msg) {
       break;
     case #"apartment_fade_out":
       addsubmix("cp_ger_stakeout_knockout_fade", 4, 1);
-      level notify(#"hash_2712b72478766d1c");
+      level notify(#"emitters_started");
       level notify(#"snd_emitter_stop");
       break;
     case #"warehouse_intro":
@@ -392,19 +392,19 @@ function function_8b3df454(player, trigger_name) {
     default:
       clearsubmix("cp_ger_stakeout_occl_ext", var_b0e9c7f5);
       addsubmix("cp_ger_stakeout_occl_int", var_8419e080);
-      player notify(#"hash_194cb194c067a625", {
+      player notify(#"occlusion_changed", {
         #state: "exterior"});
       break;
     case #"partial":
       addsubmix("cp_ger_stakeout_occl_ext", var_b0e9c7f5, 0.0625);
       addsubmix("cp_ger_stakeout_occl_int", var_8419e080, 0.9375);
-      player notify(#"hash_194cb194c067a625", {
+      player notify(#"occlusion_changed", {
         #state: "partial"});
       break;
     case #"interior":
       addsubmix("cp_ger_stakeout_occl_ext", var_b0e9c7f5);
       clearsubmix("cp_ger_stakeout_occl_int", var_8419e080);
-      player notify(#"hash_194cb194c067a625", {
+      player notify(#"occlusion_changed", {
         #state: "interior"});
       break;
   }
@@ -614,7 +614,7 @@ function function_f62c29d2(alias, locs, time_min, time_max, var_628a89ce, var_b4
 }
 
 function function_53eb8f80(alias, locs, time_min, time_max, var_628a89ce, var_b441b64b) {
-  level endon(#"hash_2712b72478766d1c");
+  level endon(#"emitters_started");
 
   if(!isarray(locs)) {
     locs = array(locs);
@@ -636,7 +636,7 @@ function function_5d1af70e(alias, loc) {
 
 function function_9f75b544(alias, loc) {
   ent = snd::play(alias, loc);
-  level waittill(#"hash_2712b72478766d1c");
+  level waittill(#"emitters_started");
   snd::stop(ent, 0.25);
 }
 
@@ -654,7 +654,7 @@ function function_74ebb152() {
   state = "exterior";
 
   while(isalive(player)) {
-    result = player waittill(#"hash_194cb194c067a625");
+    result = player waittill(#"occlusion_changed");
     new_state = result.state;
 
     if(!isDefined(new_state)) {
@@ -911,7 +911,7 @@ function function_3c2a62a3() {
 }
 
 function function_1fb9d5d6() {
-  level notify(#"hash_2712b72478766d1c");
+  level notify(#"emitters_started");
   var_83b0306c = (1189, 10490, 254);
   street_right = (-2592, 8310, 619);
   var_fed91287 = (-1689, 15907, 596);
@@ -975,7 +975,7 @@ function function_7d3ac608() {
 }
 
 function function_2794abbe() {
-  level notify(#"hash_2712b72478766d1c");
+  level notify(#"emitters_started");
   var_83b0306c = (1189, 10490, 254);
   street_right = (-2592, 8310, 619);
   var_fed91287 = (-1689, 15907, 596);
@@ -1072,7 +1072,7 @@ function function_1d10f78a() {
   var_ca1e0a0b = snd::play("amb_scr_rain_on_manhole_closed", (-5239, 11115, -78));
   var_4b169aaf = snd::play("env_scr_drips_manhole_close_lp_01", (-5225, 11114, -40));
   var_283c9ebc = snd::play("amb_scr_heavy_on_plr_splat_lp", (-5226, 11110, -93));
-  level waittill(#"hash_22c61e589a1f98c0");
+  level waittill(#"exit_sewer");
   snd::stop(var_ca1e0a0b, 2);
   snd::stop(var_4b169aaf, 2);
   snd::stop(var_283c9ebc, 2);

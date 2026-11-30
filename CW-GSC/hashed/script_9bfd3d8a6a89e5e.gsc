@@ -18,10 +18,10 @@
 #using scripts\cp_common\bb;
 #using scripts\cp_common\ui\prompts;
 
-#namespace namespace_6cecf2d8;
+#namespace action_body_shield;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7ee44bf733d7a7ac", &preinit, undefined, undefined, #"hash_7e93e9089f28804f");
+  system::register(#"action_body_shield", &preinit, undefined, undefined, #"action_takedown");
 }
 
 function private preinit() {
@@ -73,7 +73,7 @@ function function_e3e4c03c(action, body) {
   victim_scene = self actions::function_abaa32c("body_shield");
 
   if(!isDefined(victim_scene)) {
-    victim_scene = namespace_9c83b58d::function_3c43bd2a(action, body, self);
+    victim_scene = action_takedown::function_3c43bd2a(action, body, self);
   }
 
   if(!isDefined(victim_scene.scene)) {
@@ -83,7 +83,7 @@ function function_e3e4c03c(action, body) {
   self flag::set("body_shield_active");
   self flag::set("body_shield_gun_up");
   self thread player_body_shield_cleanup(action);
-  self.var_d3b4e4f4 = &function_fc288808;
+  self.var_d3b4e4f4 = &player_gun_up;
   self.var_852e84c9 = &actions::function_e972f9a5;
 
   if(!isDefined(self.takedown)) {
@@ -114,7 +114,7 @@ function function_e3e4c03c(action, body) {
   self notify(#"stop_disable_weapons_offscreen");
   self action_utility::allow_weapon(0);
   self.takedown.body = body;
-  scene_root = isDefined(victim_scene.scene_root) ? victim_scene.scene_root : self namespace_9c83b58d::function_5169db86();
+  scene_root = isDefined(victim_scene.scene_root) ? victim_scene.scene_root : self action_takedown::function_5169db86();
 
   if(!isDefined(self.takedown.body.animname)) {
     self.takedown.body.animname = "generic";
@@ -159,7 +159,7 @@ function function_ead8fde7(active) {
   self.var_108942e2 = is_true(active) ? 1 : undefined;
 }
 
-function function_fc288808(quick) {
+function player_gun_up(quick) {
   if(self flag::get("body_shield_gun_up")) {
     self action_utility::allow_weapon(1, 1, self action_utility::function_98f117ad("ges_body_shield"));
     return;
@@ -172,7 +172,7 @@ function function_a8501d78(action) {
   self endon(action.ender);
   assert(isPlayer(self));
   self flag::clear("body_shield_gun_up");
-  self action_utility::function_e2fcacb2(3);
+  self action_utility::health_regen_pause(3);
   achievements::function_533e57d6(self, 1);
   override = self actions::function_abaa32c("body_shield");
   var_df227d8a = actions::function_1028d928(action.name, "a");
@@ -208,7 +208,7 @@ function function_89295627() {
 function function_756e29bb(action, anim_name, var_c09e9b1c, var_d60fb210, var_2e7da7fb, var_7369af2b) {
   self notify("250887938b7d1675");
   self endon("250887938b7d1675");
-  self endoncallback(&function_d6fbc26, action.ender, #"hash_6e2a24679f8eca8e");
+  self endoncallback(&player_body_shield_view_anims_end, action.ender, #"player_body_shield_view_anims_end");
 
   if(isDefined(var_d60fb210)) {
     self endon(var_d60fb210);
@@ -334,7 +334,7 @@ function function_80f856a8(action, anim_name, var_7369af2b) {
   }
 }
 
-function function_d6fbc26(params) {
+function player_body_shield_view_anims_end(params) {
   self thread action_utility::function_1c2992ed(0);
 }
 
@@ -450,7 +450,7 @@ function function_9c53ef0a() {
   self function_f077863a("ges_body_shield_rifle");
   self function_f077863a("ges_body_shield_rifle_ads");
   self function_f077863a("ges_body_shield_rpg_ads");
-  self notify(#"hash_6e2a24679f8eca8e");
+  self notify(#"player_body_shield_view_anims_end");
   self action_utility::gesture_stop();
 }
 
@@ -467,7 +467,7 @@ function player_body_shield_cleanup(action, immediate) {
   self.var_a7f1f0d6 = undefined;
   self function_9c53ef0a();
   self val::reset_all(#"action");
-  self action_utility::function_e2fcacb2(3);
+  self action_utility::health_regen_pause(3);
   self flag::clear("body_shield_active");
   self.in_melee_death = undefined;
 
@@ -488,7 +488,7 @@ function function_f077863a(gesture) {
 }
 
 function function_7acc6ae7(action) {
-  self endon(action.ender, #"hash_2d036a7855e382b1");
+  self endon(action.ender, #"body_shield_drop");
   self waittill(#"death", #"hash_2b62b2990144ebf6");
 
   if(isDefined(self.takedown.body)) {
@@ -499,7 +499,7 @@ function function_7acc6ae7(action) {
 }
 
 function function_c13ab5c7(action) {
-  self endon(action.ender, #"hash_2d036a7855e382b1");
+  self endon(action.ender, #"body_shield_drop");
 
   while(true) {
     result = self waittill(#"body_shield_damage");
@@ -524,7 +524,7 @@ function function_c13ab5c7(action) {
     thread function_a74e8dd3();
 
     if(self.takedown.body_shield.health <= 0) {
-      self notify(#"hash_244459f2eb8f0a38");
+      self notify(#"body_shield_drop_death");
       return;
     }
 
@@ -533,7 +533,7 @@ function function_c13ab5c7(action) {
 }
 
 function function_e98922fb(action) {
-  self endon(action.ender, #"hash_2d036a7855e382b1");
+  self endon(action.ender, #"body_shield_drop");
   wait 5;
 
   while(true) {
@@ -546,7 +546,7 @@ function function_e98922fb(action) {
       self notify(#"hash_3cc22522d66c35f8");
 
       if(self.takedown.body_shield.health <= 0) {
-        self notify(#"hash_244459f2eb8f0a38");
+        self notify(#"body_shield_drop_death");
         return;
       }
     }
@@ -574,7 +574,7 @@ function function_9fa1a484() {
   }
 
   self.takedown.body_shield.actor delete();
-  self waittill(#"hash_2a87a221154d292");
+  self waittill(#"body_shield_finished");
 }
 
 function function_b25119b6(action) {

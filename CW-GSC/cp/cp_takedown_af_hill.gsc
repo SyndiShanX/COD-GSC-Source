@@ -119,7 +119,7 @@ function main(str_skipto, b_starting) {
   level thread util::delay("play_b3.0_iced_mus", undefined, &music::playstinger, "b3.0_iced");
   level thread util::delay("play_b3.0_iced_mus", undefined, &music::setmusicstate, "b4.0_hold_fire");
   level thread util::delay("play_b4.1_identify_mus", undefined, &music::playstinger, "b4.1_identify");
-  level waittill(#"start_sniping", #"hash_380fe6172e5e75ed");
+  level waittill(#"start_sniping", #"unload_badguy");
   level flag::set("start_sniping");
   snd::client_msg("start_sniping");
   thread function_4bc0b384(player);
@@ -229,7 +229,7 @@ function function_32398bfb(player) {
   player_org = player.origin;
   player_ang = player.angles;
   var_ca71a1c8 = "black";
-  thread scripted_widgets::function_28027c42(#"hash_4fe4ea6c5e05ffb7");
+  thread scripted_widgets::function_28027c42(#"sniperhack");
   exploder::exploder("airfield_sniper_bullet_light");
   level thread scene::play("scene_tkd_hit3_intro_overlook_bullet_cam", "fancy_bulletcam", [level.arash]);
   snd::client_msg(#"hash_1533b6e574c5cfe7");
@@ -247,7 +247,7 @@ function function_32398bfb(player) {
   waitframe(1);
   player setOrigin(player_org);
   player setplayerangles(player_ang);
-  scripted_widgets::function_4279fd02(#"hash_4fe4ea6c5e05ffb7");
+  scripted_widgets::function_4279fd02(#"sniperhack");
   waitframe(1);
 }
 
@@ -264,7 +264,7 @@ function function_b0d8b75() {
 }
 
 function function_5dd4ff85() {
-  level waittill(#"hash_59132013626fbab6");
+  level waittill(#"enemy4_start");
   level thread scene::play("scene_tkd_hit3_intro_overlook_enemy4", "overlook_shot");
 }
 

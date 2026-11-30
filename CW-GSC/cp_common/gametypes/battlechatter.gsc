@@ -110,10 +110,10 @@ function function_4a19b47a() {
   }
 
   switch (self.voiceprefix) {
-    case #"hash_6600f5c535189183":
+    case #"vox_spa":
       self.bcvoicenumber = randomintrange(1, 3);
       break;
-    case #"hash_6d6e10c538f37ef3":
+    case #"vox_rus":
       self.bcvoicenumber = randomintrange(1, 5);
       break;
     default:
@@ -354,7 +354,7 @@ function event_handler[grenade_fire] function_edd0c161(eventstruct) {
     return;
   }
 
-  if(weapon.name == #"eq_flash_grenade" || weapon.name == #"flash_grenade" || weapon.name == #"hash_ae7d40bb12f5ab6") {
+  if(weapon.name == #"eq_flash_grenade" || weapon.name == #"flash_grenade" || weapon.name == #"flash_grenade_cp") {
     self thread bc_ainotifyconvert("flashtoss");
     level thread bc_incominggrenadewatcher(self, grenade, "flashincoming");
   }

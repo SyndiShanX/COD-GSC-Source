@@ -540,7 +540,7 @@ function function_d156bb26() {
     level flag::set("cancel_ability_wheel_select_binoc_hint");
     wait 0.5;
     player util::show_hint_text(#"hash_4a6d69ecadd8052b", undefined, undefined, 8);
-    s_waitresult = player waittill(#"hash_59b80e9e535f9788", #"ability_deactivated_camera", #"stop_binoc_attack_prompt");
+    s_waitresult = player waittill(#"enter_camera_ads", #"ability_deactivated_camera", #"stop_binoc_attack_prompt");
     level flag::set("cancel_binoc_up_hint");
 
     if(s_waitresult._notify == "ability_deactivated_camera") {
@@ -551,7 +551,7 @@ function function_d156bb26() {
 
     wait 0.5;
     player util::show_hint_text(#"hash_23084045f6d25b85", undefined, undefined, 8);
-    s_waitresult = player waittilltimeout(4, #"hash_5512f0799022267", #"ability_deactivated_camera", #"stop_binoc_attack_prompt");
+    s_waitresult = player waittilltimeout(4, #"end_camera_ads_begin", #"ability_deactivated_camera", #"stop_binoc_attack_prompt");
     level flag::set("cancel_hint_binoc_use");
 
     if(s_waitresult._notify == "ability_deactivated_camera") {

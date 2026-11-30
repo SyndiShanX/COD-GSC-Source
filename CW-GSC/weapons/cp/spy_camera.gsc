@@ -70,8 +70,8 @@ function function_f785d9e9(objects, var_7eb1c6be = 0, var_354b19f1) {
 function private function_654fa552(wz_character_richtofen_wz) {
   self endon(#"death", #"hash_54e0f219fc10204a");
   self waittillmatch({
-    #var_aad36d51: 0, #fieldvalue: 1
-  }, #"hash_72a5fe161eb7a0ce");
+    #fieldenum: 0, #fieldvalue: 1
+  }, #"fieldenum");
   self notify(#"photo_taken");
 
   if(isDefined(wz_character_richtofen_wz)) {
@@ -84,8 +84,8 @@ function private function_a6928964(wz_character_richtofen_wz) {
 
   while(true) {
     self waittillmatch({
-      #var_aad36d51: 0, #fieldvalue: 2
-    }, #"hash_72a5fe161eb7a0ce");
+      #fieldenum: 0, #fieldvalue: 2
+    }, #"fieldenum");
     self notify(#"hash_54596dc066040d8c");
 
     if(isDefined(wz_character_richtofen_wz)) {
@@ -249,13 +249,13 @@ function private function_b917e313(camera, ads_gesture, var_c5c03b2) {
         self playgestureviewmodel(ads_gesture, undefined, 1);
         var_4308b3d8 = var_83cf950f + gettime();
         finished_ads = 0;
-        self notify(#"hash_19f1b179d8ebf1dd");
+        self notify(#"begin_camera_ads");
         self val::set("spy_camera", "freezecontrols_allowlook", 1);
         self val::set("spy_camera", "disable_weapon_cycling", 1);
       } else if(self isgestureplaying(ads_gesture) && gettime() > var_4308b3d8) {
         if(!var_f94537f6) {
           var_f94537f6 = 1;
-          self notify(#"hash_59b80e9e535f9788");
+          self notify(#"enter_camera_ads");
         }
 
         if(var_a05f9c5f != 1) {
@@ -271,7 +271,7 @@ function private function_b917e313(camera, ads_gesture, var_c5c03b2) {
           self thread function_376f686f();
           self hideviewmodel();
           self val::reset("spy_camera", "disable_weapon_fire");
-          namespace_c8e236da::removelist();
+          promptlist::removelist();
 
           if(!isDefined(level.var_af143f1d) || level.var_af143f1d.size == 0) {
             level.var_af143f1d = [];
@@ -314,16 +314,16 @@ function private function_b917e313(camera, ads_gesture, var_c5c03b2) {
           }
 
           foreach(item in level.var_af143f1d) {
-            namespace_c8e236da::function_ebf737f8(item);
+            promptlist::addprompt(item);
           }
         } else if(!var_c5c03b2 && self attackButtonPressed() && gettime() > var_ff17ab00) {
           var_a05f9c5f = 2;
           var_ff17ab00 = var_697c5b2b + gettime();
           self clientfield::set_to_player("spy_camera_state", 2);
-          namespace_c8e236da::function_f7362969(hash("spy_camera_photo_taken"));
+          promptlist::function_f7362969(hash("spy_camera_photo_taken"));
           self notify(#"take_picture");
           self val::set("spy_camera", "disable_weapon_fire", 1);
-          self util::delay(float(var_697c5b2b) / 1000 - 0.5, "death", &namespace_c8e236da::function_f7362969, hash("spy_camera_photo_taken"), 0);
+          self util::delay(float(var_697c5b2b) / 1000 - 0.5, "death", &promptlist::function_f7362969, hash("spy_camera_photo_taken"), 0);
           wait float(var_697c5b2b) / 1000 - 0.25;
         }
       }
@@ -332,7 +332,7 @@ function private function_b917e313(camera, ads_gesture, var_c5c03b2) {
 
       if(var_f94537f6) {
         var_f94537f6 = 0;
-        namespace_c8e236da::removelist();
+        promptlist::removelist();
       }
 
       if(var_a05f9c5f != 0) {
@@ -355,7 +355,7 @@ function private function_b917e313(camera, ads_gesture, var_c5c03b2) {
       self stopgestureviewmodel(ads_gesture);
       self notifyonplayercommandremove("toggle_stance", "+stance");
       self notifyonplayercommandremove("go_stand", "+gostand");
-      self notify(#"hash_5512f0799022267");
+      self notify(#"end_camera_ads_begin");
       self val::reset("spy_camera", "freezecontrols_allowlook");
       self val::reset("spy_camera", "disable_weapon_cycling");
 
@@ -371,7 +371,7 @@ function private function_b917e313(camera, ads_gesture, var_c5c03b2) {
 }
 
 function private function_376f686f() {
-  self endon(#"hash_5512f0799022267", #"ability_deactivated_camera", #"death");
+  self endon(#"end_camera_ads_begin", #"ability_deactivated_camera", #"death");
   self notifyonplayercommand("toggle_stance", "+stance");
   self notifyonplayercommand("go_stand", "+gostand");
 
@@ -390,7 +390,7 @@ function private function_376f686f() {
 
 function private function_d704edcd(var_c5c03b2) {
   self notify(#"ability_deactivated_camera");
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   self val::reset("spy_camera", "freezecontrols_allowlook");
   self val::reset("spy_camera", "disable_weapon_cycling");
   self clientfield::set_to_player("spy_camera_state", 0);
@@ -437,7 +437,7 @@ function private function_2d8ba5c4() {
     if(is_true(level.var_e3f5eafc.var_f91a82ef) && var_496bb3bc >= level.var_e3f5eafc.var_3a0d6cd6 && !self scene::function_c935c42() && !self flag::get(#"lockpicking")) {
       var_34487abc = isDefined(level.var_e3f5eafc.var_257480e5) ? level.var_e3f5eafc.var_257480e5 : "hide_camera_unequip_hint";
       self util::show_hint_text(level.var_e3f5eafc.var_7d598677, undefined, var_34487abc, 4000);
-      self waittill(#"hash_19f1b179d8ebf1dd");
+      self waittill(#"begin_camera_ads");
       self util::hide_hint_text(0);
     } else if(self scene::function_c935c42() || self flag::get(#"lockpicking")) {
       wait 1;

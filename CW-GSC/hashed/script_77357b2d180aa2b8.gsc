@@ -108,8 +108,8 @@ function function_49957ef3(door, ignore = 1, activator) {
   level notify(#"door_activated", {
     #door: door
   });
-  door notify(#"hash_46e32085692bcb4b");
-  door endon(#"death", #"hash_46e32085692bcb4b");
+  door notify(#"dooraction");
+  door endon(#"death", #"dooraction");
 
   if(isDefined(door.levelnote)) {
     level notify(door.levelnote, {
@@ -141,8 +141,8 @@ function function_49957ef3(door, ignore = 1, activator) {
 }
 
 function function_4c065330(door) {
-  door notify(#"hash_46e32085692bcb4b");
-  door endon(#"death", #"hash_46e32085692bcb4b");
+  door notify(#"dooraction");
+  door endon(#"death", #"dooraction");
   door endon(#"death", #"dooropening");
 
   if(door.type == 4) {

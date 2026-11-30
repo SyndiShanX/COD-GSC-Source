@@ -367,11 +367,11 @@ function function_7f2040e8() {
 function use_dynent(dynent, activator, overridestate, disablegesture = 0, var_c78a0afc = 0) {
   stateindex = function_ffdbe8c2(dynent);
   bundle = function_489009c1(dynent);
-  var_9bdcfcd8 = undefined;
+  nextstateindex = undefined;
 
   if(isDefined(bundle) && isDefined(bundle.dynentstates) && isDefined(bundle.dynentstates[stateindex])) {
     state = bundle.dynentstates[stateindex];
-    var_9bdcfcd8 = isDefined(state.state_on_interact) ? state.state_on_interact : isDefined(overridestate) ? overridestate : 0;
+    nextstateindex = isDefined(state.state_on_interact) ? state.state_on_interact : isDefined(overridestate) ? overridestate : 0;
 
     if(!isDefined(overridestate) && isDefined(activator)) {
       var_b4b3af4c = anglesToForward(dynent.angles);
@@ -380,9 +380,9 @@ function use_dynent(dynent, activator, overridestate, disablegesture = 0, var_c7
       dot = vectordot(var_b4b3af4c, playerdir);
 
       if(dot >= 0) {
-        var_9bdcfcd8 = isDefined(state.state_on_interact) ? state.state_on_interact : 0;
+        nextstateindex = isDefined(state.state_on_interact) ? state.state_on_interact : 0;
       } else {
-        var_9bdcfcd8 = isDefined(state.state_on_facing) ? state.state_on_facing : 0;
+        nextstateindex = isDefined(state.state_on_facing) ? state.state_on_facing : 0;
       }
     }
 
@@ -391,12 +391,12 @@ function use_dynent(dynent, activator, overridestate, disablegesture = 0, var_c7
     }
 
     if(isDefined(dynent.onuse)) {
-      succeeded = dynent[[dynent.onuse]](activator, stateindex, var_9bdcfcd8);
+      succeeded = dynent[[dynent.onuse]](activator, stateindex, nextstateindex);
     }
 
     if(!isDefined(succeeded) || succeeded == 1) {
       dynent.var_c78a0afc = var_c78a0afc ? 1 : undefined;
-      setdynentstate(dynent, var_9bdcfcd8);
+      setdynentstate(dynent, nextstateindex);
       dynent.var_c78a0afc = undefined;
     }
 

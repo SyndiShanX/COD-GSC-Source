@@ -21,7 +21,7 @@ function private preinit() {
     return 0;
   }
 
-  clientfield::register("vehicle", "" + #"hash_5b4b44738e08c9b9", 28000, 1, "counter", &function_86e8d9af, 0, 0);
+  clientfield::register("vehicle", "" + #"arcxd_pulse", 28000, 1, "counter", &arcxd_pulse, 0, 0);
   killstreak_detect::init_shared();
   level.var_af161ca6 = getscriptbundle("killstreak_recon_car_zm");
   killstreak_vehicle::init_killstreak(level.var_af161ca6);
@@ -32,7 +32,7 @@ function spawned(localclientnum) {
   self.killstreakbundle = level.var_af161ca6;
 }
 
-function function_86e8d9af(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function arcxd_pulse(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   str_fx = #"hash_5627dee1716af1be";
 
   if(self.model === #"veh_t9_zm_arc_xd_tungsten") {

@@ -208,9 +208,9 @@ function function_156560eb(var_cf21a49f, var_aa19ae, var_437c9d8d = 1500, var_f2
 
       v_angles = vectortoangles(v_target - v_spawn);
       v_angles = (0, v_angles[1], 0);
-      var_4bf95f4c = namespace_679a22ba::function_ca209564(var_aa19ae, var_6443acc);
+      s_spawn_info = namespace_679a22ba::function_ca209564(var_aa19ae, var_6443acc);
 
-      if(!isDefined(var_4bf95f4c)) {
+      if(!isDefined(s_spawn_info)) {
         function_1eaaceab(var_42c6e7d2);
         a_active_ai = arraycopy(var_42c6e7d2);
 
@@ -228,7 +228,7 @@ function function_156560eb(var_cf21a49f, var_aa19ae, var_437c9d8d = 1500, var_f2
         }
       }
 
-      ai_spawned = namespace_85745671::function_9d3ad056(var_4bf95f4c.aitype_name, v_spawn, v_angles, str_targetname);
+      ai_spawned = namespace_85745671::function_9d3ad056(s_spawn_info.aitype_name, v_spawn, v_angles, str_targetname);
 
       if(isDefined(ai_spawned)) {
         if(!isDefined(var_42c6e7d2)) {
@@ -240,8 +240,8 @@ function function_156560eb(var_cf21a49f, var_aa19ae, var_437c9d8d = 1500, var_f2
         var_42c6e7d2[var_42c6e7d2.size] = ai_spawned;
         ai_spawned.var_42c6e7d2 = var_42c6e7d2;
         ai_spawned.var_9602c8b2 = &function_12db74f8;
-        ai_spawned thread function_1c491c2b(var_6cd49f50, var_4bf95f4c.list_name, var_6443acc);
-        namespace_679a22ba::function_266ee075(var_4bf95f4c.list_name, var_6443acc);
+        ai_spawned thread function_1c491c2b(var_6cd49f50, s_spawn_info.list_name, var_6443acc);
+        namespace_679a22ba::function_266ee075(s_spawn_info.list_name, var_6443acc);
 
         if(str_targetname === "demented_echo_zombie") {
           playFXOnTag(#"hash_7f6d176eb7cc63dc", ai_spawned, "tag_origin");
@@ -397,15 +397,15 @@ function function_39ee3b21(eventstruct, a_spawns) {
         if(isDefined(spawn.spawn_anim_alias) && spawn.spawn_anim_alias == "anim_spawn_from_fireplace") {
           ai = spawnactor(#"hash_32f6e8de727ac61b", spawn.origin, spawn.angles, undefined, 1, 1);
         } else {
-          var_4bf95f4c = namespace_679a22ba::function_ca209564(str_bundle);
+          s_spawn_info = namespace_679a22ba::function_ca209564(str_bundle);
 
-          if(!isDefined(var_4bf95f4c)) {
+          if(!isDefined(s_spawn_info)) {
             break;
           }
 
-          var_abb82760 = namespace_85745671::function_3b941e5c(spawn.origin, var_4bf95f4c.aitype_name);
-          var_4bf95f4c.aitype_name = isDefined(var_abb82760) ? var_abb82760 : var_4bf95f4c.aitype_name;
-          ai = spawnactor(var_4bf95f4c.aitype_name, spawn.origin, spawn.angles, undefined, 1, 1);
+          var_abb82760 = namespace_85745671::function_3b941e5c(spawn.origin, s_spawn_info.aitype_name);
+          s_spawn_info.aitype_name = isDefined(var_abb82760) ? var_abb82760 : s_spawn_info.aitype_name;
+          ai = spawnactor(s_spawn_info.aitype_name, spawn.origin, spawn.angles, undefined, 1, 1);
         }
 
         if(isDefined(ai)) {

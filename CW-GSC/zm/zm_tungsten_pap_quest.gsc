@@ -56,7 +56,7 @@ function init() {
   level zm_sq::register(#"pap_quest", #"hash_233ac81ca7244a86", #"hash_441e3103e2b81f20", &function_57c1663d, &function_80f4c05c);
   level zm_sq::register(#"pap_quest", #"hash_7c6e0d3248a4bce", #"hash_64f7ea514b9629b2", &function_71d12bb, &function_8af5a955);
   level zm_sq::register(#"pap_quest", #"hash_3fed555cef7fdf94", #"hash_29fd3ce5e445ea52", &function_5dd183b3, &function_cb435598);
-  level zm_sq::register(#"pap_quest", #"hash_461178e0c41be838", #"hash_115c664a4c975e9c", &function_4710b248, &function_a5034a1);
+  level zm_sq::register(#"pap_quest", #"defeat_abomination", #"hash_115c664a4c975e9c", &function_4710b248, &function_a5034a1);
   level zm_sq::register(#"pap_quest", #"hash_79fc4b5e15a0da73", #"hash_2ee950c4c2dcc0b", &function_f4301c94, &function_32f7764e);
   level zm_sq::register(#"pap_quest", #"release_lockdown", #"hash_ae3a694c19ad474", &function_e876ecf0, &function_8ad7a0a7);
   scene::add_scene_func(#"aib_t9_zm_abom_spawning_from_portal", &function_54dd8e5d);
@@ -75,7 +75,7 @@ function function_5a72edf0() {
   level thread function_266ae0b1();
   level thread function_5ad3e281();
   level flag::wait_till("start_zombie_round_logic");
-  function_4313bea3();
+  init_pap_machine();
   exploder::exploder("lgt_env_teleporter_purple");
   function_eec40ef0();
   level zm_sq::start(#"pap_quest", 1);
@@ -322,7 +322,7 @@ function function_c754a36a(b_skipped) {
   var_b75e4db1 = array();
   array::add(var_b75e4db1, struct::get(#"hash_2144eecde83a155d", "targetname"));
   array::add(var_b75e4db1, struct::get(#"hash_2107b38a44736042", "targetname"));
-  array::add(var_b75e4db1, struct::get(#"hash_5236174303a5bff7", "targetname"));
+  array::add(var_b75e4db1, struct::get(#"cinema_door", "targetname"));
   zm_sq::objective_set(#"hash_2b57f74354f9bc29", var_b75e4db1, undefined, #"hash_6c1c6189dad114f3", undefined, 96);
   level thread zm_tungsten_fasttravel::function_a70fa155(#"hash_2b57f74354f9bc29", #"hash_62731aa273c00263", var_b75e4db1, level.var_2f941a56, [#"connect_anytown_usa_rooftops", #"connect_tv_repair", #"connect_cinema", #"hash_33c0045188845715"]);
   level flag::wait_till_any([#"connect_anytown_usa_rooftops", #"connect_tv_repair", #"connect_cinema"]);
@@ -435,7 +435,7 @@ function private function_6badca5(var_de8de22d, str_item_name) {
     point = function_4ba8fde(str_item_name);
     var_bd8c06d4 = item_drop::drop_item(0, undefined, 1, 0, point.id, var_de3fad27.origin, var_de3fad27.angles, 0);
     var_bd8c06d4.var_dd21aec2 = 1 | 16;
-    var_bd8c06d4.itementry.var_4cd830a = 1;
+    var_bd8c06d4.itementry.dontcleanup = 1;
 
     if(!isDefined(level.var_ec7a1fe8)) {
       level.var_ec7a1fe8 = [];
@@ -718,7 +718,7 @@ function function_4710b248(b_skipped) {
   level scene::init(#"hash_2db28dd555f08d92", "targetname");
   wait 0.5;
   level scene::play(#"hash_2db28dd555f08d92", "targetname");
-  playSoundAtPosition(#"hash_52aaa9a4a2e71c73", level.ai_abomination.origin + (0, 0, 40));
+  playSoundAtPosition(#"zmb_fasttravel_teleport_end_npc", level.ai_abomination.origin + (0, 0, 40));
   level flag::set(#"hash_820c83920af16b7");
   level flag::set("pause_round_timeout");
 
@@ -737,7 +737,7 @@ function function_54dd8e5d(a_ents) {
   level.ai_abomination = a_ents[#"abomination"];
   level.ai_abomination.ignore_round_spawn_failsafe = 1;
   level.ai_abomination.no_powerups = 1;
-  level.ai_abomination flag::set(#"hash_204aaf6e250ebdbc");
+  level.ai_abomination flag::set(#"pap_abom");
 }
 
 function private function_168d593a() {
@@ -915,7 +915,7 @@ function function_266ae0b1() {
   s_button.var_c36e3eb9 hide();
 }
 
-function function_4313bea3() {
+function init_pap_machine() {
   level flag::set(#"disable_weapon_machine");
   level.var_2932d13 = struct::get("pap_machine_lockdown");
   level.var_2932d13 zm_unitrigger::create(#"hash_793db3dc20917334");

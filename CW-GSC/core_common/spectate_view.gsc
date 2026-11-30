@@ -43,7 +43,7 @@ function event_handler[ui_menuresponse] codecallback_menuresponse(eventstruct) {
       return;
     }
 
-    if(response == "set_spawn_view_squad" && level.var_1ba484ad == 2 && !level.var_1c15a724) {
+    if(response == "set_spawn_view_squad" && level.deadspectatetype == 2 && !level.var_1c15a724) {
       self function_86df9236();
       return;
     }

@@ -60,7 +60,7 @@ function main(str_objective, b_starting) {
   exploder::exploder("fxexp_env_fx_set_courtyard");
   level util::create_streamer_hint((7833.92, -3391.2, 161.25), (0, 200, 0), 0.5);
 
-  if(isDefined(getDvar(#"hash_2fb8df40cf115959")) && getDvar(#"hash_2fb8df40cf115959") != 0) {
+  if(isDefined(getDvar(#"intro_iteration")) && getDvar(#"intro_iteration") != 0) {
     var_8105a86b = vehicle::simple_spawn_single("<dev string:x38>");
     var_8105a86b.origin = (-12110, 15073, 1127);
     var_8105a86b.angles = (0, -38, 0);
@@ -71,19 +71,19 @@ function main(str_objective, b_starting) {
       waitframe(1);
 
       if(level.player actionslotonebuttonPressed()) {
-        level.player.var_e5c643e6 = 1;
+        level.player.intro_iteration = 1;
       }
 
       if(level.player actionslottwobuttonPressed()) {
-        level.player.var_e5c643e6 = 2;
+        level.player.intro_iteration = 2;
       }
 
       if(level.player actionslotthreebuttonPressed()) {
-        level.player.var_e5c643e6 = 3;
+        level.player.intro_iteration = 3;
       }
 
       if(level.player actionslotfourbuttonPressed()) {
-        level.player.var_e5c643e6 = 4;
+        level.player.intro_iteration = 4;
       }
     }
   }
@@ -101,11 +101,11 @@ function main(str_objective, b_starting) {
   level.var_7b278a4f thread vehicle::lights_on();
   level.var_5d798cf2 thread vehicle::lights_on();
   level.var_82e50b77 thread vehicle::lights_on();
-  level.var_82e50b77 val::set(#"hash_8a59e6b78571c5a", "ignoreme", 1);
+  level.var_82e50b77 val::set(#"infil_vehicle", "ignoreme", 1);
   level.var_82e50b77.overridevehicledamage = &fav::damage_override;
 
-  if(isDefined(getDvar(#"hash_2fb8df40cf115959")) && getDvar(#"hash_2fb8df40cf115959") != 0) {
-    switch (level.player.var_e5c643e6) {
+  if(isDefined(getDvar(#"intro_iteration")) && getDvar(#"intro_iteration") != 0) {
+    switch (level.player.intro_iteration) {
       case 1:
         level.var_77be18d2 delete();
         break;
@@ -122,7 +122,7 @@ function main(str_objective, b_starting) {
   level thread function_53c16fe1();
   scene::function_27f5972e("p9_fxanim_cp_siege_watch_tower_destruction_bundle");
   scene::function_27f5972e("p9_fxanim_cp_siege_wood_gate_bundle");
-  level waittill(#"hash_42baa5404bc46f9c");
+  level waittill(#"sky_swap");
   namespace_1512c89a::function_ff11843e();
   level.player clientfield::set_to_player("stream_intro_assets", 0);
   wait 1;
@@ -136,7 +136,7 @@ function cleanup(str_objective, b_starting, b_direct, player) {}
 
 function intro_objectives() {
   level waittill(#"hash_34379201e08ecdef");
-  objectives::set(#"cp_scripted", undefined, undefined, #"hash_62624188ae803d4f", #"hash_4e609fa5c5db92c2");
+  objectives::set(#"cp_scripted", undefined, undefined, #"obj_approach", #"hash_4e609fa5c5db92c2");
 }
 
 function intro_dialog() {

@@ -8,10 +8,10 @@
 #using scripts\core_common\system_shared;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_791d0451;
+#namespace sr_perks;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2d064899850813e2", &preinit, &postinit, undefined, undefined);
+  system::register(#"sr_perks", &preinit, &postinit, undefined, undefined);
 }
 
 function preinit() {

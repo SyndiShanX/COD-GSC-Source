@@ -23,7 +23,7 @@ function private preinit() {
   }
 
   callback::on_connect(&on_player_connect);
-  callback::add_callback(#"hash_730d00ef91d71acf", &function_8481733a);
+  callback::add_callback(#"bot_difficulty_assigned", &function_8481733a);
 
   level thread function_3dd3f3b6();
 }
@@ -247,7 +247,7 @@ function private function_5d3cc643(loadoutclass, var_3b0cd6f4) {
   }
 }
 
-function private function_fccfb0af(loadoutclass, &weaponnames, var_38e0e278, count, var_c2575532, var_1b426c77) {
+function private function_fccfb0af(loadoutclass, &weaponnames, attachmentgroups, count, var_c2575532, var_1b426c77) {
   weaponname = function_ec884214(weaponnames);
 
   if(!isDefined(weaponname)) {
@@ -260,7 +260,7 @@ function private function_fccfb0af(loadoutclass, &weaponnames, var_38e0e278, cou
 
   groupnames = [];
 
-  foreach(groupname, attachments in var_38e0e278) {
+  foreach(groupname, attachments in attachmentgroups) {
     if(groupname != #"none") {
       groupnames[groupnames.size] = groupname;
     }
@@ -272,7 +272,7 @@ function private function_fccfb0af(loadoutclass, &weaponnames, var_38e0e278, cou
   while(var_b8a59e38 < count && groupnames.size > 0) {
     groupindex = randomint(groupnames.size);
     groupname = groupnames[groupindex];
-    attachments = var_38e0e278[groupname];
+    attachments = attachmentgroups[groupname];
     attachment = self function_ec884214(attachments);
 
     if(isattachmentrestricted(weaponname, attachment)) {

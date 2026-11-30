@@ -68,7 +68,7 @@ function function_9de162de(str_objective) {
   windows::lock("apt_bedroom_window", "script_noteworthy");
   doors::close("tgt_apt_front_door");
   doors::lock("tgt_apt_front_door");
-  getEnt("tgt_apt_front_door", "targetname").var_aff33935 = 0;
+  getEnt("tgt_apt_front_door", "targetname").script_lockpick = 0;
 }
 
 function function_b3837ddc(str_objective, b_starting) {
@@ -231,7 +231,7 @@ function function_1610ce5e() {
 }
 
 function function_a6a7797f(a_ents) {
-  level.var_7d6bf2d4 = a_ents[#"hash_475ee55621b83ca0"];
+  level.var_7d6bf2d4 = a_ents[#"jprop"];
   level.var_6a64a507 = util::spawn_model("weapon_wm_m1911_composite");
   level.var_6a64a507 hidepart("j_mag2", "weapon_wm_m1911_composite");
   level.var_6a64a507 linkTo(level.var_7d6bf2d4, "j_prop_1", (0, 0, 0), (0, 0, 270));
@@ -418,7 +418,7 @@ function function_3cbcb275() {
   level flag::set("edda_reacting");
   self notify(#"reacting");
   level notify(#"hash_205bf17f449d4088");
-  level notify(#"hash_7676a54c41c55288");
+  level notify(#"phone_picked_up");
   self val::set("apartment", "ignoreall", 1);
   self val::set("apartment", "ignoreme", 1);
   self dialogue::function_47b06180();
@@ -490,7 +490,7 @@ function function_3cbcb275() {
 }
 
 function function_63dd294e(params) {
-  level.var_3559e9e endon(#"hash_2a34667d783e7701");
+  level.var_3559e9e endon(#"stop_reaction_vo");
   level.var_3559e9e thread vo_stop();
   vo_array = array("vox_cp_stkt_11400_edda_who_56", "vox_cp_stkt_11400_edda_scream_5b");
   vo = array::random(vo_array);
@@ -503,7 +503,7 @@ function function_63dd294e(params) {
 
 function vo_stop() {
   self waittill(#"damage", #"death");
-  self notify(#"hash_2a34667d783e7701");
+  self notify(#"stop_reaction_vo");
   self dialogue::function_47b06180();
 }
 
@@ -543,7 +543,7 @@ function function_a769d1d() {
   }
 
   self.skipdeathanim = 0;
-  level notify(#"hash_21e8502431806421");
+  level notify(#"phone_exited");
 
   if(!level flag::get("flag_edda_umbrella")) {
     self thread function_d6da2ce5();
@@ -629,7 +629,7 @@ function function_a8ad2bdb() {
   self thread function_bd346448();
   self thread function_c0bfecc7();
   level notify(#"hash_205bf17f449d4088");
-  level notify(#"hash_7676a54c41c55288");
+  level notify(#"phone_picked_up");
   self notify(#"darted");
   self val::set("apartment", "ignoreall", 1);
   self val::set("apartment", "ignoreme", 1);
@@ -846,7 +846,7 @@ function function_c4139f80() {
   level callback::function_95ba5345(&function_92d5be3e);
   level flag::set("flag_wife_placed_on_couch");
   player.var_9ebbaa46.var_7e5a6cf9 = 1;
-  player waittill(#"hash_51c6ae96a7e40432");
+  player waittill(#"bodycarry_end");
   player.var_9ebbaa46.var_7e5a6cf9 = undefined;
   player namespace_5f6e61d9::function_b5b485f1();
 }
@@ -927,7 +927,7 @@ function function_4fa71d38() {
     level scene::stop("aib_vign_stakeout_safehouse_surveillance_wife");
     level scene::play("aib_vign_stakeout_safehouse_surveillance_wife", "z_stk_apt_1st_floor_watch_tv_wife_exit", self);
   } else if(level flag::get("flag_wife_on_phone")) {
-    level waittill(#"hash_21e8502431806421");
+    level waittill(#"phone_exited");
   } else {
     if(level flag::get("flag_edda_holding_kettle")) {
       level flag::wait_till_clear("flag_edda_holding_kettle");
@@ -1338,7 +1338,7 @@ function function_aa4ca19c(corpse_origin) {
 }
 
 function function_27cda4ce(params) {
-  level.var_49a292bb endon(#"hash_2a34667d783e7701");
+  level.var_49a292bb endon(#"stop_reaction_vo");
   level.var_49a292bb thread vo_stop();
   level.var_49a292bb dialogue::queue("vox_cp_stkt_11425_krus_what_bc");
   level.var_49a292bb waittill(#"react_vo");
@@ -1408,14 +1408,14 @@ function function_33e6dffe() {
 }
 
 function function_af031d54() {
-  if(!isDefined(objectives::function_285e460(#"hash_6cee2d43ad1f55e6"))) {
-    objectives::scripted(#"hash_6cee2d43ad1f55e6", undefined, #"hash_1133bb730a6dcbf0");
+  if(!isDefined(objectives::function_285e460(#"obj_locate_briefcase"))) {
+    objectives::scripted(#"obj_locate_briefcase", undefined, #"hash_1133bb730a6dcbf0");
     apt_search_area = getEnt("apt_search_area", "targetname");
     objectives::area(#"hash_7ef23308971af956", apt_search_area, undefined, undefined, 0, 0, undefined, #"cp_waypoint_area_no_compass");
   }
 
   level flag::wait_till("flag_darkroom_light_on");
-  objectives::complete(#"hash_6cee2d43ad1f55e6");
+  objectives::complete(#"obj_locate_briefcase");
   objectives::complete(#"hash_7ef23308971af956");
   var_2474602c = struct::get("obj_apt_briefcase", "targetname");
   objectives::scripted(#"hash_3393f7c11063f28f", undefined, #"hash_277d3d1d1ea0a57b");
@@ -1617,7 +1617,7 @@ function start_2(str_objective) {
   level thread function_33e6dffe();
   doors::close("tgt_apt_front_door");
   doors::lock("tgt_apt_front_door");
-  getEnt("tgt_apt_front_door", "targetname").var_aff33935 = 0;
+  getEnt("tgt_apt_front_door", "targetname").script_lockpick = 0;
 }
 
 function function_34ee80b8(str_objective, b_starting) {
@@ -1780,7 +1780,7 @@ function function_2fd06e9c(state) {
 
   level.var_2bf3ee79 = struct::get("darkroom_light_interact", "targetname");
   level.var_2bf3ee79 util::create_cursor_hint(undefined, undefined, #"hash_4c7c3b0a076e33d2", 64);
-  s_waitresult = level.var_2bf3ee79 waittill(#"trigger", #"hash_7f21624bd71e55db");
+  s_waitresult = level.var_2bf3ee79 waittill(#"trigger", #"force_interact");
   player = getPlayers()[0];
   var_51a34a03 = player.origin - level.var_2bf3ee79.origin;
   var_51a34a03 = (var_51a34a03[0], var_51a34a03[1], 0);
@@ -1803,7 +1803,7 @@ function function_2fd06e9c(state) {
 
   if(s_waitresult._notify === "trigger") {
     level thread scene::play("cin_stakeout_apt_darkroom_light", "apt_darkroom_light_" + direction);
-    player waittill(#"hash_5626dd1a7ff2dfaf");
+    player waittill(#"light_pull");
     player playRumbleOnEntity(#"anim_light");
   }
 
@@ -1843,7 +1843,7 @@ function function_d92bcbb5(a_ents) {
 }
 
 function function_c0a03fad(a_ents) {
-  level.var_4f36147a = a_ents[#"hash_230024232d90e377"];
+  level.tracking_briefcase = a_ents[#"tracking_briefcase"];
 }
 
 function function_c8ac96b3() {
@@ -1905,8 +1905,8 @@ function function_6b7988be() {
     level.child delete();
   }
 
-  if(isDefined(level.var_4f36147a)) {
-    level.var_4f36147a delete();
+  if(isDefined(level.tracking_briefcase)) {
+    level.tracking_briefcase delete();
   }
 
   if(isDefined(level.var_752c558a)) {

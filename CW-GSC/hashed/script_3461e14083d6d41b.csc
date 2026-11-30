@@ -16,7 +16,7 @@
 
 function function_f8a8ff3f() {
   clientfield::register("scriptmover", "" + #"hash_1fc683b0af884f6b", 24000, 1, "int", &function_78d34bcb, 0, 0);
-  clientfield::register("toplayer", "" + #"hash_6d58634b9c00e983", 24000, 1, "int", &function_84decde0, 0, 0);
+  clientfield::register("toplayer", "" + #"toggle_blacklight", 24000, 1, "int", &toggle_blacklight, 0, 0);
   clientfield::register("scriptmover", "" + #"highlight_dial", 24000, 4, "int", &highlight_dial, 0, 0);
 }
 
@@ -68,7 +68,7 @@ function function_78d34bcb(localclientnum, oldval, newval, bnewent, binitialsnap
   }
 }
 
-function function_84decde0(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
+function toggle_blacklight(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
   player = function_5c10bd79(fieldname);
 
   if(bwasdemojump) {

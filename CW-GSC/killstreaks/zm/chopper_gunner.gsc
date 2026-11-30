@@ -29,7 +29,7 @@ function private preinit() {
   profilestart();
   clientfield::register("vehicle", "" + #"hash_164696e86d29988d", 1, 1, "int");
   clientfield::register("toplayer", "" + #"hash_dae8b06d746fac5", 8000, 1, "int");
-  level.var_2d4792e7 = &function_5160bb1e;
+  level.var_2d4792e7 = &spawnchoppergunner;
   level.var_80f71aee = &function_425e60e5;
   level.var_399dc69a = &function_6c2b8199;
   level.var_fcad39fb = int(30 * 1000);
@@ -85,7 +85,7 @@ function function_e08f14b3() {
   return false;
 }
 
-function private function_5160bb1e(killstreaktype) {
+function private spawnchoppergunner(killstreaktype) {
   player = self;
   player endon(#"disconnect");
   level endon(#"end_game");
@@ -142,7 +142,7 @@ function private function_5160bb1e(killstreaktype) {
   if(!player isonground()) {
     var_d6940e18 = 0;
   } else {
-    var_d6940e18 = namespace_e8c18978::function_5160bb1e(killstreaktype);
+    var_d6940e18 = namespace_e8c18978::spawnchoppergunner(killstreaktype);
   }
 
   if(var_d6940e18) {
@@ -152,7 +152,7 @@ function private function_5160bb1e(killstreaktype) {
       player thread function_25d9a09f(level.chopper_gunner);
     }
   } else {
-    player notify(#"hash_44a9bac1e035f9a3");
+    player notify(#"enter_chopper_failed");
     player val::reset(#"chopper_gunner", "ignoreme");
   }
 
@@ -227,7 +227,7 @@ function function_bfba820f() {
 
 function function_48170f5e() {
   level endon(#"end_game");
-  self endon(#"disconnect", #"hash_44a9bac1e035f9a3");
+  self endon(#"disconnect", #"enter_chopper_failed");
   self waittill(#"using_remote");
   waitresult = self waittilltimeout(0, #"gunner_left");
 
@@ -271,7 +271,7 @@ function watch_for_laststand() {
 }
 
 function function_25d9a09f(vehicle) {
-  vehicle endon(#"hash_6668be249f2eab45");
+  vehicle endon(#"chopper_gunner_shutdown");
   self endon(#"disconnect");
   waitframe(1);
 

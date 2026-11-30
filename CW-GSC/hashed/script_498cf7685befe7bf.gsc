@@ -27,7 +27,7 @@
 #namespace namespace_604e2e22;
 
 function function_4a3de7f5(var_57ef78ed) {
-  if(isDefined(getDvar(#"hash_2fb8df40cf115959")) && getDvar(#"hash_2fb8df40cf115959") == 1) {
+  if(isDefined(getDvar(#"intro_iteration")) && getDvar(#"intro_iteration") == 1) {
     return;
   }
 
@@ -44,7 +44,7 @@ function function_4a3de7f5(var_57ef78ed) {
 
   level.intro_actors[#"player"] = level.player;
   level.intro_actors[#"hash_748bfe70c4a0c4b2"] = level.a_ai_passengers[0];
-  level.intro_actors[#"hash_31b597795f9f6dff"] = level.a_ai_passengers[1];
+  level.intro_actors[#"fav_left_right"] = level.a_ai_passengers[1];
   level.intro_actors[#"hash_782f409d2a0c38c1"] = level.a_ai_passengers[2];
   level.intro_actors[#"hash_706cbac6505d2d50"] = level.a_ai_passengers[4];
   level.intro_actors[#"hash_25b2d1b5b7e1bf44"] = level.a_ai_passengers[5];
@@ -55,10 +55,10 @@ function function_4a3de7f5(var_57ef78ed) {
   level.intro_actors[#"hash_4482460af363269"] = level.var_2b626b67[3];
   level.intro_actors[#"hash_22ca791ab82377ca"] = level.var_2b626b67[4];
   level.intro_actors[#"hash_20cf7811e421e8dd"] = level.var_2b626b67[5];
-  level.intro_actors[#"hash_3b8b6435841b1ffb"] = level.var_2b626b67[6];
-  level.intro_actors[#"hash_64ab7061a3602064"] = level.var_2b626b67[7];
-  level.intro_actors[#"hash_606ad42c20b03b94"] = level.var_2b626b67[8];
-  level.intro_actors[#"hash_77cd4eb342584c21"] = level.var_2b626b67[9];
+  level.intro_actors[#"red_driver"] = level.var_2b626b67[6];
+  level.intro_actors[#"red_front"] = level.var_2b626b67[7];
+  level.intro_actors[#"red_left"] = level.var_2b626b67[8];
+  level.intro_actors[#"red_right"] = level.var_2b626b67[9];
   level.intro_actors[#"hash_4e09da8eb5048ced"] = level.var_2b626b67[10];
   level.intro_actors[#"hash_56e9b99ffd6af7ce"] = level.var_2b626b67[11];
   level.intro_actors[#"hash_a83ce3ba2456ee"] = level.var_2b626b67[12];
@@ -94,7 +94,7 @@ function function_4a3de7f5(var_57ef78ed) {
   level.intro_actors[#"hash_648cdaf490d4356e"] setModel("c_t9_usa_cia_sadsoc_loadout_c");
   level.intro_actors[#"hash_4e09da8eb5048ced"] setModel("c_t9_usa_cia_sadsoc_loadout_d");
   level.intro_actors[#"hash_20cf7811e421e8dd"] setModel("c_t9_usa_cia_sadsoc_loadout_a");
-  level.intro_actors[#"hash_3b8b6435841b1ffb"] setModel("c_t9_usa_cia_sadsoc_loadout_b");
+  level.intro_actors[#"red_driver"] setModel("c_t9_usa_cia_sadsoc_loadout_b");
   level.intro_actors[#"hash_4482460af363269"] setModel("c_t9_usa_cia_sadsoc_loadout_c");
   level.intro_actors[#"hash_6da15ea1787a56c2"] setModel("c_t9_usa_cia_sadsoc_loadout_d");
 
@@ -108,7 +108,7 @@ function function_4a3de7f5(var_57ef78ed) {
   if(!isDefined(level.var_82e50b77)) {
     level.var_82e50b77 = vehicle::simple_spawn_single("redshirt_fav");
     level.var_82e50b77 thread vehicle::lights_on();
-    level.var_82e50b77 val::set(#"hash_8a59e6b78571c5a", "ignoreme", 1);
+    level.var_82e50b77 val::set(#"infil_vehicle", "ignoreme", 1);
     level.var_82e50b77.overridevehicledamage = &fav::damage_override;
   }
 
@@ -265,7 +265,7 @@ function function_794f3996() {
 }
 
 function function_e0210d09() {
-  level waittill(#"hash_6cf29f6d1d8baed3");
+  level waittill(#"take_launcher");
   level.player namespace_534279a::function_a3c3a2b0();
 }
 
@@ -300,19 +300,19 @@ function function_e62003ac(var_2b626b67) {
 function function_1b38152a(a_actors) {
   level waittill(#"flg_exit_fav");
   level thread scene::play("scene_sge_1010_apr_intro", "Truck_Exit", a_actors);
-  level waittill(#"hash_45a489d348cab436");
+  level waittill(#"unload_next");
   level thread scene::play("scene_sge_1010_apr_intro", "Truck_Exit2", a_actors);
-  level waittill(#"hash_45a489d348cab436");
+  level waittill(#"unload_next");
   level thread scene::play("scene_sge_1010_apr_intro", "Truck_Exit3", a_actors);
-  level waittill(#"hash_45a489d348cab436");
+  level waittill(#"unload_next");
   level thread scene::play("scene_sge_1010_apr_intro", "Truck_Exit4", a_actors);
-  level waittill(#"hash_45a489d348cab436");
+  level waittill(#"unload_next");
   level thread scene::play("scene_sge_1010_apr_intro", "Truck_Exit5", a_actors);
-  level waittill(#"hash_45a489d348cab436");
+  level waittill(#"unload_next");
   level thread scene::play("scene_sge_1010_apr_intro", "Truck_Exit6", a_actors);
-  level waittill(#"hash_45a489d348cab436");
+  level waittill(#"unload_next");
   level thread scene::play("scene_sge_1010_apr_intro", "Truck_Exit7", a_actors);
-  level waittill(#"hash_45a489d348cab436");
+  level waittill(#"unload_next");
   level thread scene::play("scene_sge_1010_apr_intro", "Truck_Exit8", a_actors);
 }
 
@@ -339,7 +339,7 @@ function scene_sge_4020_per_bomb_plant(s_location) {
   level thread hms_util::function_78c3826c("scene_sge_4020_per_bomb_plant");
   wait 1;
   var_27aad476 = s_scene.scene_ents[#"bomb"];
-  level waittill(#"hash_523968c9e8e5864");
+  level waittill(#"c4_exploded");
   var_27aad476 hide();
 }
 
@@ -369,8 +369,8 @@ function scene_sge_6010_int_juggernaut_intro(enemy01) {
 
 function function_f2f9526e() {
   wait 0.2;
-  level.player val::set(#"hash_389c8746cab3029f", "disable_weapons", 1);
-  level.player val::set(#"hash_389c8746cab3029f", "freezecontrols_allowlook", 1);
+  level.player val::set(#"outro_interact", "disable_weapons", 1);
+  level.player val::set(#"outro_interact", "freezecontrols_allowlook", 1);
   namespace_82bfe441::fade(1, "FadeImmediate");
   wait 0.1;
   level scene::play("scene_sge_7010_out_outro");
@@ -397,7 +397,7 @@ function function_f2f9526e() {
   level scene::init("scene_sge_8000_out_rescue");
   level waittill(#"hash_1319460fd5c7e554");
   level scene::play("scene_sge_8000_out_rescue");
-  level.player val::reset_all(#"hash_389c8746cab3029f");
+  level.player val::reset_all(#"outro_interact");
 }
 
 function aa_gun(var_59483212, var_53914167, var_fa359e06) {
@@ -444,9 +444,9 @@ function aa_gun(var_59483212, var_53914167, var_fa359e06) {
 
 function function_e969ae51(var_c31a6f62, ai_enemy, var_fa359e06) {
   level endon(#"game_ended");
-  ai_enemy endon(#"hash_4b077f7b75104dbb", #"entitydeleted");
+  ai_enemy endon(#"dismount_finished", #"entitydeleted");
   a_actors = [];
-  a_actors[#"hash_2c76c3576b102f5"] = var_c31a6f62;
+  a_actors[#"aa gun"] = var_c31a6f62;
   a_actors[#"actor 1"] = ai_enemy;
 
   while(ai_enemy.health === 100) {
@@ -468,14 +468,14 @@ function function_ab89d5ef(var_c31a6f62, ai_enemy, var_fa359e06) {
   ai_enemy endon(#"death");
   ai_enemy endon(#"deathanim");
   a_actors = [];
-  a_actors[#"hash_2c76c3576b102f5"] = var_c31a6f62;
+  a_actors[#"aa gun"] = var_c31a6f62;
   a_actors[#"actor 1"] = ai_enemy;
   level scene::play(var_fa359e06, "idle", a_actors);
 }
 
 function aa_fire(var_c31a6f62, ai_enemy, var_fa359e06) {
   a_actors = [];
-  a_actors[#"hash_2c76c3576b102f5"] = var_c31a6f62;
+  a_actors[#"aa gun"] = var_c31a6f62;
   a_actors[#"actor 1"] = ai_enemy;
   var_c31a6f62 thread function_e01fd728();
 
@@ -497,10 +497,10 @@ function function_c09d041f(var_c31a6f62, ai_enemy, var_fa359e06) {
   ai_enemy endon(#"death");
   ai_enemy endon(#"deathanim");
   a_actors = [];
-  a_actors[#"hash_2c76c3576b102f5"] = var_c31a6f62;
+  a_actors[#"aa gun"] = var_c31a6f62;
   a_actors[#"actor 1"] = ai_enemy;
   level scene::play(var_fa359e06, "exit", a_actors);
-  level notify(#"hash_4b077f7b75104dbb");
+  level notify(#"dismount_finished");
 }
 
 function function_b9170a35(var_59483212) {

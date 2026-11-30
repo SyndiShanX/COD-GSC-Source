@@ -693,27 +693,27 @@ function function_3369f0c5() {
   var_c9ed28e4 = level.player adsButtonPressed();
   var_ce3139b1 = getlocalprofileint("interact_requires_hold");
   var_eeccc49f = getlocalprofileint("transport_vehicle_alternate_control");
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
 
   if(usinggamepad) {
-    namespace_c8e236da::function_ebf737f8(#"hash_4dbc4bd4b6006eed");
-    namespace_c8e236da::function_ebf737f8(#"hash_2b76a90fe9fa674f");
+    promptlist::addprompt(#"hash_4dbc4bd4b6006eed");
+    promptlist::addprompt(#"hash_2b76a90fe9fa674f");
   } else if(var_eeccc49f) {
-    namespace_c8e236da::function_ebf737f8(#"hash_728b7bdb1313421c");
+    promptlist::addprompt(#"hash_728b7bdb1313421c");
   }
 
   if(var_c9ed28e4) {
-    namespace_c8e236da::function_ebf737f8(#"hash_70dd599464b0044");
+    promptlist::addprompt(#"hash_70dd599464b0044");
   } else {
-    namespace_c8e236da::function_ebf737f8(#"hash_1632eeb11fb9d59");
+    promptlist::addprompt(#"hash_1632eeb11fb9d59");
   }
 
   if(!usinggamepad && !var_ce3139b1) {
-    namespace_c8e236da::function_ebf737f8(#"hash_1b8b60beb626fb8a");
+    promptlist::addprompt(#"hash_1b8b60beb626fb8a");
     return;
   }
 
-  namespace_c8e236da::function_ebf737f8(#"hash_1f85b592c37f12f0");
+  promptlist::addprompt(#"hash_1f85b592c37f12f0");
 }
 
 function function_5797b2ea() {
@@ -721,7 +721,7 @@ function function_5797b2ea() {
   self.var_38b8f61c = 0;
   self thread function_1d2685a0();
   waitresult = self waittill(#"exit_vehicle");
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
 
   if(self.var_38b8f61c) {
     self val::reset("weapon_on_snowmobile", "show_weapon_hud");

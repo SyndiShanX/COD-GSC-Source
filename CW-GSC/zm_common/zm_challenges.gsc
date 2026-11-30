@@ -55,8 +55,8 @@ function private preinit() {
   callback::on_ai_killed(&death_check_for_challenge_updates);
   callback::add_callback(#"hash_7cdd5b06f3e281c6", &function_dfd4b1a0);
   callback::add_callback(#"hash_3ca80e35288a78d0", &function_1f01cc3b);
-  callback::function_74872db6(&function_74872db6);
-  callback::add_callback(#"hash_75d9baf9eed8610b", &function_74872db6);
+  callback::on_round_begin(&on_round_begin);
+  callback::add_callback(#"hash_75d9baf9eed8610b", &on_round_begin);
   callback::add_callback(#"parachute", &function_c75bd5cb);
   callback::add_callback(#"objective_ended", &function_37c1c391);
 
@@ -77,7 +77,7 @@ function private preinit() {
   level.var_faccd7d4 = [#"hash_2138b9a62ba26ce3": &function_8c48d8ff, #"hash_749cd3eb9a2fe063": &function_8c48d8ff, #"hash_1f8a926447abe886": &function_8c48d8ff, #"hash_116e94a600e48352": &function_486d4ce3];
 }
 
-function private function_74872db6() {
+function private on_round_begin() {
   if(getdvarint(#"hash_1ad35129069d0b0a", 0) && zm_utility::get_round_number() === 15) {
     foreach(player in getPlayers()) {
       player zm_stats::function_17ee4529(#"hash_4941bc4d64a8e38", 1, #"hash_5c49df97f4f82e12");
@@ -106,7 +106,7 @@ function private function_1f01cc3b() {
 }
 
 function private function_37c1c391(eventstruct) {
-  if(level.var_fdcaf3a6 === level.contentmanager.var_1d9d92ba) {
+  if(level.exfil_instance === level.contentmanager.var_1d9d92ba) {
     return;
   }
 
@@ -172,7 +172,7 @@ function on_spawned() {
     }
   }
 
-  self thread function_70fb11de(3);
+  self thread weapon_mastery_fixup(3);
   self thread function_ef2d2d4d();
   self thread function_64a04e4a();
 }
@@ -411,7 +411,7 @@ function function_f807c679(e_attacker, e_inflictor) {
   var_60a19127 = 0;
 
   if(self.archetype === #"abom") {
-    if(namespace_361e505d::function_17ae1df1(self, 0) && namespace_361e505d::function_17ae1df1(self, 1) && namespace_361e505d::function_17ae1df1(self, 2)) {
+    if(archetype_abom::function_17ae1df1(self, 0) && archetype_abom::function_17ae1df1(self, 1) && archetype_abom::function_17ae1df1(self, 2)) {
       var_60a19127 = 1;
     }
   }
@@ -429,7 +429,7 @@ function function_f807c679(e_attacker, e_inflictor) {
   }
 
   var_bbfa9bda = {
-    #weapon_item: weapon_item, #var_7c9dadeb: e_attacker zm_perks::function_9a0e9d65(), #var_611eda49: e_attacker zm_perks::function_80514167(), #instakill_active: e_attacker zm_powerups::is_insta_kill_active()
+    #weapon_item: weapon_item, #var_7c9dadeb: e_attacker zm_perks::function_9a0e9d65(), #no_perks: e_attacker zm_perks::function_80514167(), #instakill_active: e_attacker zm_powerups::is_insta_kill_active()
   };
   var_a0345f37.is_headshot = self zm_utility::is_headshot(var_a0345f37.w_damage, self.damagelocation, var_a0345f37.str_damagemod);
   var_a0345f37.var_d3ed3a9b = self zm_utility::function_4562a3ef(self.damagelocation);
@@ -674,8 +674,8 @@ function function_f807c679(e_attacker, e_inflictor) {
         e_attacker debug_print("<dev string:x160>");
 
         e_attacker zm_stats::increment_challenge_stat(#"mini_boss_kills");
-        e_attacker function_d6b32ad3(w_damage, #"hash_20806ac72acd7d15", 1);
-        e_attacker stats::inc_stat(#"item_stats", w_damage.name, #"hash_20806ac72acd7d15", #"statvalue", 1);
+        e_attacker function_d6b32ad3(w_damage, #"elitekills", 1);
+        e_attacker stats::inc_stat(#"item_stats", w_damage.name, #"elitekills", #"statvalue", 1);
         e_attacker thread activecamo::function_896ac347(w_damage, #"elite_kills", 1);
         e_attacker thread activecamo::function_896ac347(w_damage, #"take_it_personally", 1);
         e_attacker contracts::increment_zm_contract(#"hash_1bbcbc1ef268d554");
@@ -1211,7 +1211,7 @@ function function_f807c679(e_attacker, e_inflictor) {
     }
 
     if(isDefined(var_a0345f37.enemy_override) || var_a0345f37.w_damage.name === #"cymbal_monkey") {
-      e_attacker zm_stats::increment_challenge_stat(#"hash_132df2b4183bc9c8");
+      e_attacker zm_stats::increment_challenge_stat(#"distracted_kills");
       e_attacker contracts::increment_zm_contract(#"hash_4c2b485a7927aadb");
     }
 
@@ -1307,7 +1307,7 @@ function function_31de0f93() {
 }
 
 function function_575c37e0(weapon, enemy) {
-  self contracts::increment_zm_contract(#"hash_4a67f445fabbabb4");
+  self contracts::increment_zm_contract(#"contract_zm_eliminations");
 
   if(self zm_powerups::is_insta_kill_active() || self zm_powerups::function_a4e210c7()) {
     self contracts::increment_zm_contract(#"hash_28d69ecb1123398b");
@@ -1325,8 +1325,8 @@ function function_575c37e0(weapon, enemy) {
     self zm_stats::function_7ec42fbf(#"hash_4124fad6c16b36d3");
   }
 
-  if(is_true(self clientfield::is_registered("" + #"hash_63af42145e260fb5"))) {
-    var_19f4406e = self clientfield::get("" + #"hash_63af42145e260fb5");
+  if(is_true(self clientfield::is_registered("" + #"control_flashlight"))) {
+    var_19f4406e = self clientfield::get("" + #"control_flashlight");
 
     if(var_19f4406e === 1) {
       self zm_stats::increment_challenge_stat(#"hash_4184958c0a55d46f");
@@ -1623,7 +1623,7 @@ function function_575c37e0(weapon, enemy) {
       }
     }
 
-    if(is_true(self.var_b1164fd0)) {
+    if(is_true(self.aether_shroud_active)) {
       self stats::function_dad108fa(#"hash_7571a5aebc58c0df", 1);
     }
 
@@ -1656,12 +1656,12 @@ function function_d6b32ad3(weapon, challenge, amount) {
 function function_4281b2f1(params) {
   self perk_tracker();
   item1 = self.inventory.items[17 + 1];
-  var_ff082c28 = self.inventory.items[17 + 1 + 8 + 1];
+  item2 = self.inventory.items[17 + 1 + 8 + 1];
   weapon1 = item_inventory_util::function_2b83d3ff(item1);
-  weapon2 = item_inventory_util::function_2b83d3ff(var_ff082c28);
+  weapon2 = item_inventory_util::function_2b83d3ff(item2);
 
-  if(isDefined(item1) && isDefined(weapon1) && isDefined(var_ff082c28) && isDefined(weapon2)) {
-    if(item1.paplv === 3 && isDefined(item1.aat) && var_ff082c28.paplv === 3 && isDefined(var_ff082c28.aat)) {
+  if(isDefined(item1) && isDefined(weapon1) && isDefined(item2) && isDefined(weapon2)) {
+    if(item1.paplv === 3 && isDefined(item1.aat) && item2.paplv === 3 && isDefined(item2.aat)) {
       if(is_true(self.var_2121dbc7)) {
         self zm_stats::increment_challenge_stat(#"hash_6515936e245d91f6");
       }
@@ -1777,8 +1777,8 @@ function function_5bec2304() {
       case #"hash_afdc97f440fbcec":
       case #"hash_afdcb7f440fc052":
       case #"hash_afdcc7f440fc205":
-      case #"hash_47d7a8105237c88":
-        self.var_bd0352a9[#"hash_47d7a8105237c88"] = 1;
+      case #"talent_juggernog":
+        self.var_bd0352a9[#"talent_juggernog"] = 1;
         self stats::function_dad108fa("talent_juggernog_drank", 1);
         break;
       case #"hash_17ccbbee64daa20e":
@@ -1799,13 +1799,13 @@ function function_5bec2304() {
         self.var_bd0352a9[#"talent_elemental_pop"] = 1;
         self stats::function_dad108fa("talent_elemental_pop_drank", 1);
         break;
-      case #"hash_38c08136902fd553":
+      case #"talent_tombstone":
       case #"hash_59dbe7f72baaa0f0":
       case #"hash_59dbe8f72baaa2a3":
       case #"hash_59dbecf72baaa96f":
       case #"hash_59dbedf72baaab22":
       case #"hash_59dbeef72baaacd5":
-        self.var_bd0352a9[#"hash_38c08136902fd553"] = 1;
+        self.var_bd0352a9[#"talent_tombstone"] = 1;
         self stats::function_dad108fa("talent_tombstone_drank", 1);
         break;
     }
@@ -1819,7 +1819,7 @@ function function_5bec2304() {
     var_1a8aaae7 = self stats::get_stat_global("talent_speedcola_drank");
     var_169c7afa = self stats::get_stat_global("talent_tombstone_drank");
 
-    if(var_fff94a73 === 1 && self.var_bd0352a9[#"talent_elemental_pop"] === 1 || var_317c380d === 1 && self.var_bd0352a9[#"talent_staminup"] === 1 || var_a47cc4dd === 1 && self.var_bd0352a9[#"hash_47d7a8105237c88"] === 1 || var_325628d7 === 1 && self.var_bd0352a9[#"talent_doubletap"] === 1 || var_32feae61 === 1 && self.var_bd0352a9[#"talent_deadshot"] === 1 || var_6d1d99a3 === 1 && self.var_bd0352a9[#"talent_quickrevive"] === 1 || var_1a8aaae7 === 1 && self.var_bd0352a9[#"talent_speedcola"] === 1 || var_169c7afa === 1 && self.var_bd0352a9[#"hash_38c08136902fd553"] === 1) {
+    if(var_fff94a73 === 1 && self.var_bd0352a9[#"talent_elemental_pop"] === 1 || var_317c380d === 1 && self.var_bd0352a9[#"talent_staminup"] === 1 || var_a47cc4dd === 1 && self.var_bd0352a9[#"talent_juggernog"] === 1 || var_325628d7 === 1 && self.var_bd0352a9[#"talent_doubletap"] === 1 || var_32feae61 === 1 && self.var_bd0352a9[#"talent_deadshot"] === 1 || var_6d1d99a3 === 1 && self.var_bd0352a9[#"talent_quickrevive"] === 1 || var_1a8aaae7 === 1 && self.var_bd0352a9[#"talent_speedcola"] === 1 || var_169c7afa === 1 && self.var_bd0352a9[#"talent_tombstone"] === 1) {
       self zm_stats::increment_challenge_stat(#"hash_39fd6dba5e5b592f");
     }
 
@@ -1856,7 +1856,7 @@ function function_d61cb0eb() {
     self.var_152810ff[6] = 0;
 
     if(s_result.player === self) {
-      self thread function_70fb11de(3);
+      self thread weapon_mastery_fixup(3);
       weaponslotid = self item_inventory::function_d768ea30();
 
       if(!isDefined(weaponslotid)) {
@@ -1874,7 +1874,7 @@ function function_b5df0b8b() {
 
   while(true) {
     self waittill(#"hash_63344bbf1789e2c7");
-    self thread function_70fb11de(6);
+    self thread weapon_mastery_fixup(6);
 
     if(isDefined(self.var_3a289354) && self.var_3a289354.size > 33) {
       self zm_stats::increment_challenge_stat(#"hash_4cd4e442cac88468");
@@ -2117,7 +2117,7 @@ function function_c8cf642e() {
 
   if(isPlayer(player) && !is_true(player.var_b9ff264c)) {
     player.var_b9ff264c = 1;
-    player zm_stats::increment_challenge_stat(#"hash_67429a304536459");
+    player zm_stats::increment_challenge_stat(#"successful_exfils");
     player contracts::increment_zm_contract(#"hash_885ac2ac2e7c422");
     player zm_stats::function_fbce465a(#"hash_734f4d49f539ada");
 
@@ -2175,7 +2175,7 @@ function function_c8cf642e() {
 
     if(!isDefined(player.var_e7b05e99) && !is_true(player.var_18d824e4)) {
       player.var_18d824e4 = 1;
-      player zm_stats::increment_challenge_stat(#"hash_6cf6b4ae9ac877b0");
+      player zm_stats::increment_challenge_stat(#"melee_exfil");
     }
   }
 }
@@ -2331,7 +2331,7 @@ function t9_tu5_zm_hunter_mastery_fixup() {
       return;
     }
 
-    var_99d0574f = self stats::get_stat(#"playerstatslist", #"hash_1ceaeed13ab4546b", #"challengetier");
+    var_99d0574f = self stats::get_stat(#"playerstatslist", #"signature_kills", #"challengetier");
 
     if(!isDefined(var_99d0574f)) {
       return;
@@ -2343,13 +2343,13 @@ function t9_tu5_zm_hunter_mastery_fixup() {
       return;
     }
 
-    var_4d67e7b2 = self stats::get_stat(#"playerstatslist", #"hash_60594d8f8bc8764b", #"challengetier");
+    var_4d67e7b2 = self stats::get_stat(#"playerstatslist", #"equipment_multi_kills", #"challengetier");
 
     if(!isDefined(var_4d67e7b2)) {
       return;
     }
 
-    var_a391451e = self stats::get_stat(#"playerstatslist", #"hash_132df2b4183bc9c8", #"challengetier");
+    var_a391451e = self stats::get_stat(#"playerstatslist", #"distracted_kills", #"challengetier");
 
     if(!isDefined(var_a391451e)) {
       return;
@@ -2412,7 +2412,7 @@ function function_4e5de0a2() {
     var_3c362b22 += self stats::function_97f7728e(#"hash_43e322396554dac0", #"uses");
 
     if(var_3c362b22 > 0) {
-      self stats::function_622feb0d(#"hash_55569355da0f0f68", #"uses", var_3c362b22);
+      self stats::function_622feb0d(#"frenzied_guard", #"uses", var_3c362b22);
     }
 
     var_eb1fb63e = 0;
@@ -2452,7 +2452,7 @@ function function_e71942eb() {
   }
 }
 
-function function_70fb11de(wait_time) {
+function weapon_mastery_fixup(wait_time) {
   self endon(#"death", #"disconnect");
   level endon(#"end_game");
 
@@ -2500,7 +2500,7 @@ function function_eb3f0817() {
 
   while(true) {
     self waittill(#"loadout_given");
-    self thread function_70fb11de(3);
+    self thread weapon_mastery_fixup(3);
   }
 }
 

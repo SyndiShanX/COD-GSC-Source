@@ -408,16 +408,16 @@ function zombie_kill_tracker(e_attacker) {
 }
 
 function zombie_death_gib(e_attacker, weapon, var_fd90b0bb) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
-  gibserverutils::gibhead(self, var_c3317960);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  gibserverutils::gibhead(self, dismembermenttype);
 
   if(math::cointoss()) {
-    gibserverutils::gibleftarm(self, var_c3317960);
+    gibserverutils::gibleftarm(self, dismembermenttype);
   } else {
-    gibserverutils::gibrightarm(self, var_c3317960);
+    gibserverutils::gibrightarm(self, dismembermenttype);
   }
 
-  gibserverutils::giblegs(self, var_c3317960);
+  gibserverutils::giblegs(self, dismembermenttype);
   self.var_f42aed2a = 1;
 
   if(is_true(level.headshots_only) || zm_trial_headshots_only::is_active()) {

@@ -18,7 +18,7 @@
 #using scripts\mp_common\player\player_utils;
 #using scripts\mp_common\util;
 
-#namespace namespace_f2e23b4a;
+#namespace fireteam_conf;
 
 function private autoexec __init__system__() {
   system::register(#"hash_112a74f076cda31", &function_62730899, undefined, undefined, #"territory");

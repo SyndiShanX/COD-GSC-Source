@@ -25,10 +25,10 @@
 #using scripts\core_common\throttle_shared;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_361e505d;
+#namespace archetype_abom;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7776caebba9c5d5a", &preinit, undefined, undefined, undefined);
+  system::register(#"archetype_abom", &preinit, undefined, undefined, undefined);
 }
 
 function preinit() {
@@ -240,8 +240,8 @@ function registerbehaviorscriptfunctions() {
   assert(!isDefined(&function_58607a4e) || isscriptfunctionptr(&function_58607a4e));
   assert(!isDefined(&function_7b02beac) || isscriptfunctionptr(&function_7b02beac));
   behaviortreenetworkutility::registerbehaviortreeaction(#"hash_d0be211581fcc79", &function_59685ed1, &function_58607a4e, &function_7b02beac);
-  assert(isscriptfunctionptr(&function_19f30be));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_4595b7e254f5e148", &function_19f30be);
+  assert(isscriptfunctionptr(&abomshouldmove));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"abomshouldmove", &abomshouldmove);
   assert(isscriptfunctionptr(&function_69623844));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_4aac2bbead44fd09", &function_69623844);
   assert(isscriptfunctionptr(&function_edde2d40));
@@ -328,23 +328,23 @@ function private function_3ee90301() {
   self.parent endon(#"death");
 
   while(isDefined(self) && isDefined(self.parent)) {
-    self.parent flag::wait_till_any([#"hash_6e15049502d1637a", #"hash_206c17809d21c1f8"]);
+    self.parent flag::wait_till_any([#"abom_biting", #"hash_206c17809d21c1f8"]);
 
     if(!isDefined(self.parent)) {
       return;
     }
 
-    if(self.parent flag::get_any([#"hash_6e15049502d1637a", #"hash_206c17809d21c1f8"])) {
+    if(self.parent flag::get_any([#"abom_biting", #"hash_206c17809d21c1f8"])) {
       self notsolid();
     }
 
-    self.parent flag::wait_till_clear_all([#"hash_6e15049502d1637a", #"hash_206c17809d21c1f8"]);
+    self.parent flag::wait_till_clear_all([#"abom_biting", #"hash_206c17809d21c1f8"]);
 
     if(!isDefined(self.parent)) {
       return;
     }
 
-    if(!self.parent flag::get_all([#"hash_6e15049502d1637a", #"hash_206c17809d21c1f8"])) {
+    if(!self.parent flag::get_all([#"abom_biting", #"hash_206c17809d21c1f8"])) {
       var_a4b0369c = 0;
 
       while(!var_a4b0369c && isDefined(self.parent)) {
@@ -661,15 +661,15 @@ function function_4d4efd70(entity, attack, time_ms) {
 function spawn_fade_in() {
   self endon(#"death");
 
-  if(self flag::get(#"hash_78790bd238b6fdc2")) {
+  if(self flag::get(#"abom_spawning")) {
     return;
   }
 
-  self flag::set(#"hash_78790bd238b6fdc2");
+  self flag::set(#"abom_spawning");
   self clientfield::set("abomDissolveCF", 1);
   wait 2;
   self clientfield::set("abomDissolveCF", 0);
-  self flag::clear(#"hash_78790bd238b6fdc2");
+  self flag::clear(#"abom_spawning");
   wait 1;
   self clientfield::set("abomDissolveCF", 0);
 }
@@ -722,8 +722,8 @@ function function_69623844(entity) {
 
   function_2fe507a5(entity, entity.origin);
 
-  if(!entity flag::get(#"hash_42f4206825b6195")) {
-    entity flag::set(#"hash_42f4206825b6195");
+  if(!entity flag::get(#"abom_moving")) {
+    entity flag::set(#"abom_moving");
     entity clientfield::set("abomMovingCF", 1);
     entity.var_37c36f39 = gettime();
     function_68ca0622(entity, 4, 200);
@@ -747,8 +747,8 @@ function function_69623844(entity) {
   entity setphysparams(radius, 0, height);
 }
 
-function private function_19f30be(entity) {
-  if(entity flag::get(#"hash_78790bd238b6fdc2")) {
+function private abomshouldmove(entity) {
+  if(entity flag::get(#"abom_spawning")) {
     return 0;
   }
 
@@ -756,7 +756,7 @@ function private function_19f30be(entity) {
 }
 
 function private function_edde2d40(entity) {
-  entity flag::clear(#"hash_42f4206825b6195");
+  entity flag::clear(#"abom_moving");
   entity clientfield::set("abomMovingCF", 0);
 
   if(is_true(level.var_bb61089c)) {
@@ -776,7 +776,7 @@ function private function_838ac041(entity) {
     } else {
       entity flag::clear(#"hash_5c35337a4e15867");
 
-      if(getdvarint(#"hash_4e47873b8bfbca14", 0) > 0) {
+      if(getdvarint(#"abomdebugdvar", 0) > 0) {
         function_ae63c292(var_30b7a63c[#"path_prediction_enter_turn_point"], "<dev string:x121>", (0, 1, 0));
         function_ae63c292(var_30b7a63c[#"path_prediction_leave_turn_point"], "<dev string:x135>", (1, 0, 0));
       }
@@ -906,7 +906,7 @@ function function_40e1bdb2(entity) {
     return false;
   }
 
-  if(entity flag::get(#"hash_78790bd238b6fdc2")) {
+  if(entity flag::get(#"abom_spawning")) {
     return false;
   }
 
@@ -967,8 +967,8 @@ function function_209f64c3(entity, asmstatename) {
   entity.var_ccd1e8c = gettime();
   function_9de20709(entity, 0, int(20 * 1000));
   entity.var_4f5d39ac = entity getvelocity();
-  entity.var_2bd7ca9d = 0;
-  entity flag::clear(#"hash_5047ba8da693e1c5");
+  entity.abom_bull_charge_hit = 0;
+  entity flag::clear(#"abom_bull_charge_hit");
   entity.var_2976f01f = entity.origin;
   entity flag::set(#"hash_206c17809d21c1f8");
   return 5;
@@ -984,7 +984,7 @@ function function_132c087b(behaviortreeentity, asmstatename) {
   lookahead_dist = 0.2;
   lookahead_point = asmstatename.origin + velocity * lookahead_dist;
 
-  if(getdvarint(#"hash_4e47873b8bfbca14", 0) > 0) {
+  if(getdvarint(#"abomdebugdvar", 0) > 0) {
     function_ae63c292(lookahead_point, "<dev string:x17a>", (0, 0, 1));
   }
 
@@ -1004,7 +1004,7 @@ function function_132c087b(behaviortreeentity, asmstatename) {
   var_53b2da60 = zombie_utility::function_d446de65(asmstatename, lookahead_point, drop_height, 0.5);
 
   if(isDefined(var_53b2da60)) {
-    if(getdvarint(#"hash_4e47873b8bfbca14", 0) > 0) {
+    if(getdvarint(#"abomdebugdvar", 0) > 0) {
       function_ae63c292(var_53b2da60, "<dev string:x1b9>", (1, 0, 1));
     }
   }
@@ -1018,7 +1018,7 @@ function function_132c087b(behaviortreeentity, asmstatename) {
   trace = physicstraceex(asmstatename.origin + trace_z_offset, trace_point + trace_z_offset, var_b76d460e, var_d7c27d70);
   trace_hit = isDefined(trace[#"fraction"]) && trace[#"fraction"] < 1;
 
-  if(getdvarint(#"hash_4e47873b8bfbca14", 0) > 0) {
+  if(getdvarint(#"abomdebugdvar", 0) > 0) {
     box_origin = trace[#"position"];
     var_7ce15329 = trace_hit ? (1, 0, 0) : (0.75, 0.75, 0.75);
     recordbox(box_origin, var_b76d460e, var_d7c27d70, asmstatename.angles[1], var_7ce15329);
@@ -1032,15 +1032,15 @@ function function_132c087b(behaviortreeentity, asmstatename) {
   }
 
   speed_sq = lengthsquared(velocity);
-  var_875531fe = lengthsquared(asmstatename.var_4f5d39ac);
+  previous_speed_sq = lengthsquared(asmstatename.var_4f5d39ac);
 
-  if(speed_sq * 4 <= var_875531fe) {
+  if(speed_sq * 4 <= previous_speed_sq) {
     if(is_true(level.var_bb61089c)) {
       println("<dev string:x38>" + "<dev string:x1f6>" + sqrt(speed_sq));
     }
 
-    asmstatename.var_2bd7ca9d = 1;
-    asmstatename thread flag::set_for_time(2.5, #"hash_5047ba8da693e1c5");
+    asmstatename.abom_bull_charge_hit = 1;
+    asmstatename thread flag::set_for_time(2.5, #"abom_bull_charge_hit");
     return 4;
   }
 
@@ -1049,8 +1049,8 @@ function function_132c087b(behaviortreeentity, asmstatename) {
       println("<dev string:x38>" + "<dev string:x22b>" + (isDefined(trace[#"normal"]) ? trace[#"normal"] : "<dev string:xf9>"));
     }
 
-    asmstatename.var_2bd7ca9d = 1;
-    asmstatename thread flag::set_for_time(2.5, #"hash_5047ba8da693e1c5");
+    asmstatename.abom_bull_charge_hit = 1;
+    asmstatename thread flag::set_for_time(2.5, #"abom_bull_charge_hit");
     asmstatename.var_d86b94b3 = {
       #origin: trace[#"position"], #normal: trace[#"normal"]
     };
@@ -1173,7 +1173,7 @@ function function_d6971904(entity, mocompanim, mocompanimblendouttime, mocompani
 }
 
 function function_6f6a2167(entity) {
-  return is_true(entity.var_2bd7ca9d);
+  return is_true(entity.abom_bull_charge_hit);
 }
 
 function function_dd80b921(entity) {
@@ -1266,7 +1266,7 @@ function private function_2fe507a5(entity, lookahead_point, radius = 48, var_3a5
     a_filtered_zombies = array::filter(a_zombies, 0, &function_13ba4731, entity);
 
     foreach(zombie in a_filtered_zombies) {
-      zombie thread flag::set_for_time(2, #"hash_222ae70a0dc4273a");
+      zombie thread flag::set_for_time(2, #"abom_knockback");
 
       if(isDefined(level.var_81c6aa5b)) {
         [[level.var_81c6aa5b]](entity, zombie);
@@ -1297,7 +1297,7 @@ function private function_4a332962(zombie, target) {
 }
 
 function private function_13ba4731(zombie, target) {
-  if(zombie.archetype === #"zombie" || zombie flag::get(#"hash_222ae70a0dc4273a") === 1) {
+  if(zombie.archetype === #"zombie" || zombie flag::get(#"abom_knockback") === 1) {
     return false;
   }
 
@@ -1327,7 +1327,7 @@ function private function_849b329(entity, lookahead_point) {
     var_89cc0335 = function_72d3bca6(players, lookahead_point, undefined, 0, 40 * var_9ce867db);
   }
 
-  if(getdvarint(#"hash_4e47873b8bfbca14", 0) > 0) {
+  if(getdvarint(#"abomdebugdvar", 0) > 0) {
     recordcircle(lookahead_point, 40 * var_9ce867db, (0.75, 0.75, 0.75));
   }
 
@@ -1336,8 +1336,8 @@ function private function_849b329(entity, lookahead_point) {
 
   foreach(player in var_89cc0335) {
     if(isalive(player)) {
-      if(!player flag::get(#"hash_5047ba8da693e1c5")) {
-        player thread flag::set_for_time(2, #"hash_5047ba8da693e1c5");
+      if(!player flag::get(#"abom_bull_charge_hit")) {
+        player thread flag::set_for_time(2, #"abom_bull_charge_hit");
         var_7bafb710[var_7bafb710.size] = player;
 
         if(is_true(level.var_bb61089c)) {
@@ -1387,7 +1387,7 @@ function private function_bda6d3d7(entity, player) {
   player endon(#"death", #"hash_45f594b911699a4b");
   player clientfield::set_to_player("abomBullChargeHitPlayerCF", 1);
   wait_time = float(1000) / 1000;
-  self shellshock(#"hash_5047ba8da693e1c5", wait_time);
+  self shellshock(#"abom_bull_charge_hit", wait_time);
   wait wait_time;
 
   if(isDefined(player)) {
@@ -1417,8 +1417,8 @@ function private function_e3ae0cb7(entity, lookahead_point) {
 
   foreach(vehicle in var_b208e4a6) {
     if(isDefined(vehicle)) {
-      if(!vehicle flag::get(#"hash_5047ba8da693e1c5")) {
-        vehicle thread flag::set_for_time(2, #"hash_5047ba8da693e1c5");
+      if(!vehicle flag::get(#"abom_bull_charge_hit")) {
+        vehicle thread flag::set_for_time(2, #"abom_bull_charge_hit");
 
         if(is_true(level.var_bb61089c)) {
           println("<dev string:x38>" + "<dev string:x36e>" + vehicle getentitynumber() + "<dev string:x1f1>");
@@ -1578,21 +1578,21 @@ function function_fcb91a0d(entity) {
 }
 
 function function_b3bc50af(entity) {
-  entity flag::set(#"hash_33e36dd4c60798b4");
+  entity flag::set(#"abom_tail_whip");
 }
 
 function function_cbeafd0f(entity) {
-  entity flag::clear(#"hash_33e36dd4c60798b4");
+  entity flag::clear(#"abom_tail_whip");
   entity flag::clear(#"hash_49b119b42f4610ea");
   function_9de20709(entity, 3, int(3 * 1000));
 }
 
 function function_f8efbadd(entity) {
-  entity flag::set(#"hash_6e15049502d1637a");
+  entity flag::set(#"abom_biting");
 }
 
 function function_9d242adf(entity) {
-  entity flag::clear(#"hash_6e15049502d1637a");
+  entity flag::clear(#"abom_biting");
   var_b6949a60 = isDefined(entity.var_dd3458a6) ? entity.var_dd3458a6 : 0;
   var_78138687 = isDefined(self.var_d3c01fba) ? self.var_d3c01fba : 0;
   var_6e9c6b0d = gettime() - var_b6949a60 < 3000;
@@ -1652,7 +1652,7 @@ function function_a86617d() {
       continue;
     }
 
-    if(flag::get(#"hash_33e36dd4c60798b4")) {
+    if(flag::get(#"abom_tail_whip")) {
       function_240a4635(player, melee_damage, -180, -90, &hit_vehicles, 0);
       function_240a4635(player, melee_damage, 90, 180, &hit_vehicles, 0);
       continue;
@@ -1722,7 +1722,7 @@ function function_a86617d() {
       continue;
     }
 
-    if(flag::get(#"hash_33e36dd4c60798b4")) {
+    if(flag::get(#"abom_tail_whip")) {
       function_640114ff(vehicle, melee_damage, -180, -90, &hit_vehicles);
       function_640114ff(vehicle, melee_damage, 90, 180, &hit_vehicles);
       continue;
@@ -1753,7 +1753,7 @@ function function_a86617d() {
     attackable dodamage(melee_damage * 0.5, self.origin, self, self, 0, "MOD_MELEE", 0, self.weapon);
   }
 
-  if(getdvarint(#"hash_4e47873b8bfbca14", 0) > 0) {
+  if(getdvarint(#"abomdebugdvar", 0) > 0) {
     for(head_index = 2; head_index >= 0; head_index--) {
       if(!function_17ae1df1(self, head_index)) {
         continue;
@@ -1880,7 +1880,7 @@ function function_3a6d62a1(entity) {
       var_21b140fe = [1, 1, 8];
       var_8d0f7b0c = int(var_21b140fe[var_c6c7ab63] * 1000);
 
-      if(entity flag::get(#"hash_204aaf6e250ebdbc")) {
+      if(entity flag::get(#"pap_abom")) {
         var_8d0f7b0c *= 0.5;
       }
 
@@ -1894,7 +1894,7 @@ function function_3a6d62a1(entity) {
     return;
   }
 
-  if(function_b31e6110(entity, 4) && entity flag::get(#"hash_42f4206825b6195")) {
+  if(function_b31e6110(entity, 4) && entity flag::get(#"abom_moving")) {
     var_6a230f24 = [];
 
     if(function_17ae1df1(entity, 0)) {
@@ -2161,7 +2161,7 @@ function private function_e7cfd92(entity) {
     entity.var_ee2440ac dontinterpolate();
     entity.var_ee2440ac.origin = entity gettagorigin("j_head") + forward_vec * 1000;
 
-    if(!entity flag::get(#"hash_67c62575285677e4")) {
+    if(!entity flag::get(#"abom_beaming")) {
       entity flag::set(#"hash_5a61b819c92c0059");
 
       if(is_true(level.var_bb61089c)) {
@@ -2175,7 +2175,7 @@ function private function_e7cfd92(entity) {
   }
 
   if(entity flag::get(#"hash_5a61b819c92c0059")) {
-    if(flag::get(#"hash_67c62575285677e4")) {
+    if(flag::get(#"abom_beaming")) {
       entity flag::clear(#"hash_5a61b819c92c0059");
 
       if(is_true(level.var_bb61089c)) {
@@ -2196,7 +2196,7 @@ function function_4ac5ff55(entity) {
     [[level.var_5ef577c5]] - > waitinqueue(entity);
   }
 
-  if(entity flag::get(#"hash_67c62575285677e4")) {
+  if(entity flag::get(#"abom_beaming")) {
     entity thread function_e1a54e93(entity);
     entity playSound(#"zmb_ai_abom_beam_start");
     entity playLoopSound(#"zmb_ai_abom_beam_full");
@@ -2253,20 +2253,20 @@ function private function_29abbe4c(entity) {
     }
   }
 
-  if(!var_c81f5b16 !== flag::get(#"hash_67c62575285677e4")) {
+  if(!var_c81f5b16 !== flag::get(#"abom_beaming")) {
     if(is_true(level.var_bb61089c)) {
       println("<dev string:x38>" + "<dev string:x627>" + !var_c81f5b16);
     }
   }
 
-  flag::set_val(#"hash_67c62575285677e4", !var_c81f5b16);
+  flag::set_val(#"abom_beaming", !var_c81f5b16);
 }
 
 function private function_e1a54e93(entity) {
   entity endon(#"death");
 
   while(true) {
-    if(!flag::get(#"hash_67c62575285677e4")) {
+    if(!flag::get(#"abom_beaming")) {
       if(is_true(level.var_bb61089c)) {
         println("<dev string:x38>" + "<dev string:x645>");
       }
@@ -2588,7 +2588,7 @@ function function_59685ed1(entity, asmstatename) {
     return 5;
   }
 
-  if(entity flag::get(#"hash_78790bd238b6fdc2")) {
+  if(entity flag::get(#"abom_spawning")) {
     return 5;
   }
 
@@ -2605,9 +2605,9 @@ function function_59685ed1(entity, asmstatename) {
     }
   }
 
-  assert(!entity flag::get(#"hash_67c62575285677e4"), "<dev string:x708>");
+  assert(!entity flag::get(#"abom_beaming"), "<dev string:x708>");
 
-  if(!entity flag::get(#"hash_67c62575285677e4")) {
+  if(!entity flag::get(#"abom_beaming")) {
     if(is_true(level.var_bb61089c)) {
       println("<dev string:x38>" + "<dev string:x73d>");
     }
@@ -2732,7 +2732,7 @@ function function_58607a4e(behaviortreeentity, asmstatename) {
 }
 
 function function_7b02beac(entity, asmstatename) {
-  if(flag::get(#"hash_67c62575285677e4")) {
+  if(flag::get(#"abom_beaming")) {
     if(is_true(level.var_bb61089c)) {
       println("<dev string:x38>" + "<dev string:x846>");
     }
@@ -2897,7 +2897,7 @@ function private function_e1f48a38() {
   self endon(#"end_game");
 
   while(true) {
-    if(!getdvarint(#"hash_4e47873b8bfbca14", 0) > 0) {
+    if(!getdvarint(#"abomdebugdvar", 0) > 0) {
       level.var_bb61089c = 0;
       waitframe(1);
       continue;
@@ -2924,8 +2924,8 @@ function private function_e1f48a38() {
       }
     }
 
-    if(isDefined(level.zm_loc_types[#"hash_b7c88561b5e9b2c"])) {
-      foreach(loc_struct in level.zm_loc_types[#"hash_b7c88561b5e9b2c"]) {
+    if(isDefined(level.zm_loc_types[#"abom_location"])) {
+      foreach(loc_struct in level.zm_loc_types[#"abom_location"]) {
         function_ae63c292(loc_struct.origin, "<dev string:xaa8>", (1, 0, 0));
       }
     }

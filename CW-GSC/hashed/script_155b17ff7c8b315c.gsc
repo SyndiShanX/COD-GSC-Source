@@ -2141,11 +2141,11 @@ function function_ea681b17() {
   level function_fe3ae815("vox_cp_amrk_02800_rms2_theyreheresealt_99");
 }
 
-function function_fe3ae815(var_8a9a3456) {
+function function_fe3ae815(str_dialogue) {
   self notify("1b67f014cd0bfe54");
   self endon("1b67f014cd0bfe54");
   assert(isDefined(level.var_cf584ebf));
-  assert(isDefined(var_8a9a3456));
+  assert(isDefined(str_dialogue));
   assert(isarray(level.var_cf584ebf.locations));
   v_player_pos = level.player getplayercamerapos();
   var_b3c855f9 = arraysortclosest(level.var_cf584ebf.locations, v_player_pos, 3, 0, 2500);
@@ -2165,11 +2165,11 @@ function function_fe3ae815(var_8a9a3456) {
     var_3eb1acf5[index] = spawn("script_model", location);
     var_3eb1acf5[index].team = level.var_cf584ebf.team;
     var_3eb1acf5[index].name = level.var_cf584ebf.name;
-    var_3eb1acf5[index] thread function_32e2276(var_8a9a3456);
+    var_3eb1acf5[index] thread function_32e2276(str_dialogue);
   }
 
   level.var_cf584ebf.speaking = 1;
-  n_wait_time = soundgetplaybacktime(var_8a9a3456) * 0.001;
+  n_wait_time = soundgetplaybacktime(str_dialogue) * 0.001;
 
   if(n_wait_time > 0) {
     wait n_wait_time;

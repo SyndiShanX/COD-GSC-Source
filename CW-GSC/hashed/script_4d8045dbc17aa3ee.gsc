@@ -131,22 +131,22 @@ function devguithink() {
     namespace_1e25ad94::debugmsg("Devgui Cmd-->" + cmd);
 
     switch (cmd) {
-      case #"hash_5ed1696f28fe5666":
-        if(!isDefined(level.doa.var_ade3e372)) {
-          level.doa.var_ade3e372 = 0;
+      case #"playerkillsoak":
+        if(!isDefined(level.doa.playerkillsoak)) {
+          level.doa.playerkillsoak = 0;
         }
 
-        level.doa.var_ade3e372 = !level.doa.var_ade3e372;
-        level thread function_ade3e372();
+        level.doa.playerkillsoak = !level.doa.playerkillsoak;
+        level thread playerkillsoak();
         break;
-      case #"hash_5e0fc049ab86a8c0":
+      case #"spawnteleporter":
         level notify(#"round_over");
         level flag::set("arena_zero_rounds");
         level flag::clear("doa_round_spawning");
         level thread function_de70888a();
         level namespace_ec06fe4a::function_b6b79fd1();
         break;
-      case #"hash_e172fdc803f50b":
+      case #"dungeonmaster":
         if(is_true(level.doa.var_c93506fb)) {
           level.doa.var_c93506fb = undefined;
           level notify(#"hash_39ebcccef3aa05c6");
@@ -209,7 +209,7 @@ function devguithink() {
         }
 
         break;
-      case #"hash_596169604e05dd60":
+      case #"rofnow":
         if(!isDefined(level.doa.var_39e3fa99)) {
           break;
         }
@@ -280,7 +280,7 @@ function devguithink() {
         ai = doa_enemy::function_4e8ae191(doa_enemy::function_d7c5adee(getdvarstring(#"scr_spawn_enemy")), 1, spot);
 
         if(isDefined(ai)) {
-          ai notify(#"hash_737e3431bf19a6aa");
+          ai notify(#"dropshields");
         }
 
         break;
@@ -434,7 +434,7 @@ function devguithink() {
         }
 
         break;
-      case #"hash_6e7ee6e6afe7033c":
+      case #"wildstats":
         if(is_true(level.doa.var_c8add526)) {
           level notify(#"hash_58f1eda6545e88e3");
           level.doa.var_c8add526 = 0;
@@ -467,10 +467,10 @@ function devguithink() {
       case #"flip":
         doa_arena::function_a70ff03e(!level.doa.var_ecff3871);
         break;
-      case #"hash_4ce30f9f2b25ddae":
+      case #"clearcrit":
         namespace_1e25ad94::function_8225da57();
         break;
-      case #"hash_2a09add45a0410e7":
+      case #"dumpcrit":
         namespace_1e25ad94::function_d88064ec();
         break;
       case #"weaponcharger":
@@ -628,8 +628,8 @@ function devguithink() {
       case #"hash_5f8b768219110179":
         setDvar(#"scr_doa_soak_think", 3);
         break;
-      case #"hash_7d4010bf3a19e3a9":
-        level thread function_c019882();
+      case #"nukestorm":
+        level thread nukestorm();
         break;
       case #"hash_157b8f006d6b5973":
         setDvar(#"scr_doa_soak_think", 4);
@@ -637,7 +637,7 @@ function devguithink() {
       case #"hash_ea8a4f8c1fc16b7":
         setDvar(#"scr_doa_soak_think", 5);
         break;
-      case #"hash_5701d70855a0ab97":
+      case #"worldtoggle":
         namespace_4dae815d::function_21cd3890(level.doa.world_state == 4 ? 0 : 4);
         break;
       case #"hash_733328256697a260":
@@ -651,13 +651,13 @@ function devguithink() {
         }
 
         break;
-      case #"hash_74c80147d91d653e":
+      case #"toggledps":
         level.doa.var_598305fe = !level.doa.var_598305fe;
         level thread function_598305fe();
         break;
       case #"hash_6f957c9ffba3bfe1":
         level.doa.roundnumber += 10;
-        level.doa.var_f4cf4e3 = doa_arena::function_f15b9f04(level.doa.roundnumber);
+        level.doa.zombie_base_speed = doa_arena::function_f15b9f04(level.doa.roundnumber);
         level.doa.zombie_health = doa_arena::function_962e9d92(level.doa.roundnumber);
         namespace_4dae815d::function_e22d3978(level.doa.roundnumber);
         namespace_1e25ad94::debugmsg("Round set to: " + level.doa.roundnumber);
@@ -669,7 +669,7 @@ function devguithink() {
           level.doa.roundnumber = 1;
         }
 
-        level.doa.var_f4cf4e3 = doa_arena::function_f15b9f04(level.doa.roundnumber);
+        level.doa.zombie_base_speed = doa_arena::function_f15b9f04(level.doa.roundnumber);
         level.doa.zombie_health = doa_arena::function_962e9d92(level.doa.roundnumber);
         namespace_4dae815d::function_e22d3978(level.doa.roundnumber);
         namespace_1e25ad94::debugmsg("Round set to: " + level.doa.roundnumber);
@@ -688,7 +688,7 @@ function devguithink() {
   }
 }
 
-function function_c019882() {
+function nukestorm() {
   if(!isDefined(level.doa.var_c2bb00bb)) {
     level.doa.var_c2bb00bb = 0;
   }
@@ -1218,7 +1218,7 @@ function function_8f024d05() {
 
     namespace_1e25ad94::function_70e370a(x, y, text, (1, 1, 1), 1, 1, 0.05);
     y += 20;
-    text = "BASE AI HEALTH: " + level.doa.zombie_health + " BASE AI SPEED: " + level.doa.var_f4cf4e3;
+    text = "BASE AI HEALTH: " + level.doa.zombie_health + " BASE AI SPEED: " + level.doa.zombie_base_speed;
     namespace_1e25ad94::function_70e370a(x, y, text, (1, 1, 1), 1, 1, 0.05);
     y += 20;
 
@@ -1395,7 +1395,7 @@ function function_c93506fb() {
 
     wait 1;
     level notify(#"ladder_up");
-    level waittilltimeout(30, #"hash_df3bb53ea54541f");
+    level waittilltimeout(30, #"dungeon_exited");
     wait 2;
     namespace_1e25ad94::function_4e3cfad("\tDungeon Evolution: " + level.doa.var_f33bb10 + " completed at:" + gettime(), undefined, undefined, undefined, 60);
 
@@ -1548,7 +1548,7 @@ function function_1552e594() {
 
     if(isDefined(level.doa.var_9ae7e5e6)) {
       guys[0] setOrigin(level.doa.var_9ae7e5e6.origin + (0, 0, 32));
-      result = level waittill(#"hash_5c97c4241ba01be4");
+      result = level waittill(#"wildready");
       name = [[level.doa.var_a77e6349]] - > getname();
       section = [[level.doa.var_a77e6349]] - > function_7c246362();
       estimate = function_6d6477c9(name, section.id);
@@ -1563,7 +1563,7 @@ function function_1552e594() {
         }
 
         level thread namespace_6e90e490::function_c937e51f(estimate.time);
-        result = level waittilltimeout(estimate.time, #"hash_7626a6770055d63c");
+        result = level waittilltimeout(estimate.time, #"wildexited");
         level thread namespace_6e90e490::function_fa6f7ba7();
 
         if(result._notify == #"timeout") {
@@ -2225,11 +2225,11 @@ function function_598305fe() {
   }
 }
 
-function function_ade3e372() {
+function playerkillsoak() {
   self notify("668176ab924f7ebb");
   self endon("668176ab924f7ebb");
 
-  if(!level.doa.var_ade3e372) {
+  if(!level.doa.playerkillsoak) {
     level notify(#"hash_6b0c389ef8ac36b4");
     return;
   }

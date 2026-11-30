@@ -78,7 +78,7 @@ function function_167dbbfe(var_c79d614f) {
   level thread function_6a625b9d(var_c79d614f);
   level thread savegame::checkpoint_save();
   level thread function_2f7a35e0();
-  level thread function_cc015041(var_c79d614f);
+  level thread creek_reset(var_c79d614f);
 
   if(!level flag::get("exit_ready")) {
     if(level.var_731c10af.paths[var_c79d614f].count == 0) {
@@ -98,9 +98,9 @@ function function_167dbbfe(var_c79d614f) {
   bb::logplayermapnotification(str, level.player);
 }
 
-function function_cc015041(var_c79d614f) {
-  level notify(#"hash_6495833ca8600c9f");
-  level endon(#"hash_6495833ca8600c9f");
+function creek_reset(var_c79d614f) {
+  level notify(#"creek_reset");
+  level endon(#"creek_reset");
   level endon(#"visit_restart");
   level endon(#"start_outro");
   level endon(var_c79d614f + "_completed");

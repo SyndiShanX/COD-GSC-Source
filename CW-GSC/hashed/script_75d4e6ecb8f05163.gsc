@@ -57,9 +57,9 @@ function function_8e536d77() {
   }, {
     #key: #"hash_6be8efea7e9a9b0f", #threshold: 5.5, #trace: 12, #keytype: 4
   }, {
-    #key: #"hash_31b5b9e273560fa9", #threshold: 5.5, #trace: 13, #keytype: 4
+    #key: #"matchbonusscalar", #threshold: 5.5, #trace: 13, #keytype: 4
   }, {
-    #key: #"hash_4cbba40de74aa531", #threshold: 5.5, #trace: 14, #keytype: 4
+    #key: #"weaponxpscalar", #threshold: 5.5, #trace: 14, #keytype: 4
   }, {
     #key: #"hash_59e3029d696683fa", #threshold: 5.5, #trace: 15, #keytype: 4
   }, {
@@ -69,7 +69,7 @@ function function_8e536d77() {
   }, {
     #key: #"hash_71fab2192fa2537d", #threshold: 5.5, #trace: 18, #keytype: 4
   }, {
-    #key: #"hash_2873049796893c2", #threshold: 5.5, #trace: 19, #keytype: 4
+    #key: #"battlepassxpscalar", #threshold: 5.5, #trace: 19, #keytype: 4
   }, {
     #key: #"hash_5873106a43bbf0a9", #threshold: 5.5, #trace: 20, #keytype: 4
   }, {

@@ -92,7 +92,7 @@ function function_32bed98f() {
   }
 
   array::thread_all(var_44ff9e2, &function_8dc68d9c);
-  level flag::wait_till(#"hash_720384d338d58cf4");
+  level flag::wait_till(#"klaus_spawned");
 
   if(isDefined(level.klaus)) {
     level.klaus zodcompanionutility::function_fc67b7ed(&function_954b2553);
@@ -204,7 +204,7 @@ function function_b546cde6(b_skipped) {
   array::thread_all(var_8a29121f, &function_47a1b8);
   level thread function_f23e8f24();
   level thread function_4675ef4e();
-  level flag::wait_till(#"hash_720384d338d58cf4");
+  level flag::wait_till(#"klaus_spawned");
 
   if(isDefined(level.klaus)) {
     level.klaus zodcompanionutility::function_fc67b7ed(&function_f0be2da6);
@@ -392,13 +392,13 @@ function function_a38008d1(b_skipped) {
   }
 
   level flag::wait_till(#"hash_30bd3fb769cba5e7");
-  level flag::set(#"hash_75f07aed08b6bb5e");
+  level flag::set(#"klaus_upgraded");
   level thread function_fe052ae();
 }
 
 function function_54e9a43b(b_skipped, var_19e802fa) {
   if(b_skipped || var_19e802fa) {
-    if(level flag::get(#"hash_720384d338d58cf4") && isDefined(level.klaus)) {
+    if(level flag::get(#"klaus_spawned") && isDefined(level.klaus)) {
       spawn_loc = level.klaus.origin;
       spawn_angles = level.klaus.angles;
       var_55033b92 = spawnactor("spawner_zm_mannequin_ally_upgraded", spawn_loc, spawn_angles);
@@ -414,11 +414,11 @@ function function_54e9a43b(b_skipped, var_19e802fa) {
   }
 
   level flag::clear(#"hash_7541a4f6c1968c49");
-  level flag::set(#"hash_75f07aed08b6bb5e");
+  level flag::set(#"klaus_upgraded");
 }
 
 function function_f0be2da6() {
-  level endon(#"hash_5eb0053f75fee299", #"hash_2304a1d24bb8597f");
+  level endon(#"klaus_gone", #"hash_2304a1d24bb8597f");
   self notify("14e5d3019feff44f");
   self endon("14e5d3019feff44f");
   var_9039575a = getEnt("klaus_upgrade_station", "targetname");
@@ -456,7 +456,7 @@ function function_f0be2da6() {
       level.klaus.var_fc6edf64 = 1;
       level.klaus waittill(#"goal");
 
-      if(!level flag::get(#"hash_279a97271de2b7e1")) {
+      if(!level flag::get(#"klaus_activated")) {
         return;
       }
 
@@ -569,11 +569,11 @@ function function_4ffd09e4() {
 
       if(var_f15d2e26 <= 0) {
         self notify(#"defend_failed");
-        level notify(#"hash_5eb0053f75fee299");
+        level notify(#"klaus_gone");
         level notify(#"cleanup_objective_bar");
         level thread objective_manager::stop_timer();
         namespace_85745671::cleanup_attackable(self);
-        level flag::clear(#"hash_279a97271de2b7e1");
+        level flag::clear(#"klaus_activated");
         level flag::clear(#"hash_6d16c284cbb301d1");
         level flag::clear(#"hash_7541a4f6c1968c49");
         level flag::clear(#"hash_66eb1b5632f46da8");
@@ -904,11 +904,11 @@ function function_954b2553() {
     dis = distance(self.origin, var_fa962a4a.origin);
 
     if(dis <= 64 && is_true(var_fa962a4a.is_active)) {
-      if(!level flag::get(#"hash_75f07aed08b6bb5e") && is_true(level.var_fca351b8) && isDefined(level.klaus)) {
+      if(!level flag::get(#"klaus_upgraded") && is_true(level.var_fca351b8) && isDefined(level.klaus)) {
         level.klaus thread namespace_33c196c8::function_dec85954("zber_kvo_cmdint", 1);
       }
 
-      if(level flag::get(#"hash_75f07aed08b6bb5e") && is_true(level.var_527966ee) && isDefined(level.klaus)) {
+      if(level flag::get(#"klaus_upgraded") && is_true(level.var_527966ee) && isDefined(level.klaus)) {
         level.klaus thread namespace_33c196c8::function_dec85954("zber_kvo_cmdint", 1);
       }
 
@@ -935,7 +935,7 @@ function function_52da09c5() {
         namespace_85745671::function_2b925fa5(level.klaus);
         self.var_67fbb89d clientfield::increment("" + #"hash_47839169ce0224b7", 1);
 
-        if(!level flag::get(#"hash_75f07aed08b6bb5e")) {
+        if(!level flag::get(#"klaus_upgraded")) {
           iprintlnbold("<dev string:x145>");
 
           if(!is_true(level.var_fca351b8)) {
@@ -1238,7 +1238,7 @@ function function_cd7a3de4() {
 function cmd(cmd) {
   switch (cmd) {
     case #"hash_52e9bd6ba5bfab34":
-      level flag::set(#"hash_75f07aed08b6bb5e");
+      level flag::set(#"klaus_upgraded");
       level.var_3d8c252b = 3;
       level flag::set(#"hash_4c498c40805ec092");
       level flag::set(#"hash_11d54d2ecf05cb2");

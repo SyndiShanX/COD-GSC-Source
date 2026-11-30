@@ -98,12 +98,12 @@ function event_handler[gametype_init] main(eventstruct) {
   level.check_end_game_override = &function_aa5777b3;
   level.var_a4e9271b = &function_26cf03ff;
   level.musicsystemoverride = 1;
-  zm_vo::function_2cf4b07f(#"hash_33e242de9ff79fce", #"hash_566a2e8557ec05e");
+  zm_vo::function_2cf4b07f(#"cranked_start", #"hash_566a2e8557ec05e");
   spawner::add_ai_spawn_function(&function_a143f9d1);
   namespace_58949729::function_5a12541e();
   level thread intro_cinematic();
   level thread function_8e58680e();
-  callback::function_74872db6(&function_74872db6);
+  callback::on_round_begin(&on_round_begin);
   callback::on_round_end(&on_round_end);
   callback::add_callback(#"hash_3b7d3ed9e484ef72", &give_match_bonus);
   callback::on_spawned(&on_player_spawn);
@@ -160,7 +160,7 @@ function function_acafdd66() {
 }
 
 function function_38499d79() {
-  return !is_true(self.cached_zone_volume.var_8e4005b6);
+  return !is_true(self.cached_zone_volume.is_unreachable_area);
 }
 
 function onprecachegametype() {
@@ -244,12 +244,12 @@ function private intro_cinematic() {
       player.var_f4e33249 = 1;
     }
 
-    namespace_66d6aa44::function_bb17da18();
+    intro_cinematics::function_bb17da18();
     level.var_3dfa8db4 = 1;
     util::wait_network_frame(2);
     level scene::play(level.var_dfee7fc2);
     callback::callback(#"hash_41e282f5ec98e877");
-    namespace_66d6aa44::function_db62d086();
+    intro_cinematics::function_db62d086();
     level.var_dfee7fc2 = undefined;
 
     foreach(player in getPlayers()) {
@@ -263,7 +263,7 @@ function private intro_cinematic() {
   level flag::set(#"intro_scene_done");
   gamestate::set_state(#"playing");
   level flag::wait_till("start_zombie_round_logic");
-  level thread zm_vo::function_8abe0568(#"hash_33e242de9ff79fce", 1);
+  level thread zm_vo::function_8abe0568(#"cranked_start", 1);
 }
 
 function function_ef580a0c(round) {
@@ -334,7 +334,7 @@ function on_round_end() {
   }
 }
 
-function function_74872db6() {
+function on_round_begin() {
   if(!isDefined(level.var_d041f60d)) {
     level.var_d041f60d = 30;
   }
@@ -607,7 +607,7 @@ function private function_bbdbb1b6() {
       self.revivetrigger delete();
     }
 
-    self namespace_791d0451::function_a173ab53();
+    self sr_perks::function_a173ab53();
     self zm_laststand::laststand_enable_player_weapons(1);
     self.laststand = undefined;
     self.var_67ec7eb0 = 1;
@@ -703,7 +703,7 @@ function private function_62dd8e0c(einflictor, attacker, idamage, smeansofdeath,
   globallogic::updateteamstatus(1);
 
   foreach(talent in self.var_7341f980) {
-    namespace_791d0451::function_4c1d0e25(talent);
+    sr_perks::function_4c1d0e25(talent);
   }
 
   if(!isDefined(self.var_3b511a7c)) {

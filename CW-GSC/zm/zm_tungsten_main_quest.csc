@@ -20,16 +20,16 @@ function init() {
   clientfield::register("actor", "" + #"abom_swallow", 1, 1, "counter", &abom_swallow, 0, 0);
   clientfield::register("actor", "" + #"zombie_marker", 1, 1, "counter", &function_651b7e42, 0, 0);
   clientfield::register("actor", "" + #"electric_arc", 1, 1, "int", &function_18f73941, 0, 0);
-  clientfield::register("actor", "" + #"hash_6f2c45f149dc1e5d", 1, 1, "counter", &function_87208d06, 0, 0);
+  clientfield::register("actor", "" + #"crystal_swallow", 1, 1, "counter", &function_87208d06, 0, 0);
   clientfield::register("missile", "" + #"crystal_grenade", 1, 1, "int", &function_e095cbef, 0, 0);
   clientfield::register("toplayer", "fogofwareffects", 1, 1, "int", undefined, 0, 1);
   clientfield::register("toplayer", "" + #"hash_1509a2aa5d40a44c", 1, 1, "int", &function_b0f10fd9, 0, 0);
   clientfield::register("scriptmover", "" + #"phase_barrier", 1, 1, "int", &function_9b05e2c0, 0, 0);
   clientfield::register("scriptmover", "" + #"player_barrier", 1, 1, "int", &function_e495fd3e, 0, 0);
   clientfield::register("scriptmover", "" + #"energy_sphere", 1, 1, "int", &function_f621928c, 0, 0);
-  clientfield::register("scriptmover", "" + #"hash_4b03e692ae3dfa64", 1, 1, "counter", &function_a84c11f7, 0, 0);
+  clientfield::register("scriptmover", "" + #"device_assemble", 1, 1, "counter", &device_assemble, 0, 0);
   clientfield::register("scriptmover", "" + #"device_shield", 1, 2, "int", &function_5c05a55e, 0, 0);
-  clientfield::register("scriptmover", "" + #"hash_2ad0f9c6cbc5eed", 1, 1, "counter", &function_204364c2, 0, 0);
+  clientfield::register("scriptmover", "" + #"device_refuel", 1, 1, "counter", &function_204364c2, 0, 0);
   clientfield::register("scriptmover", "" + #"device_rotate", 1, 1, "int", &device_rotate, 0, 0);
   clientfield::register("scriptmover", "" + #"device_fuel", 1, 1, "counter", &function_2117533c, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_54a76d632c7c51", 1, 1, "int", &crystal_fx, 0, 0);
@@ -278,7 +278,7 @@ function function_651b7e42(localclientnum, oldval, newval, bnewent, binitialsnap
   util::playFXOnTag(bwastimejump, "maps/zm_tungsten/fx9_zm_zombie_dark_black_ambients", self, "tag_origin");
 }
 
-function function_a84c11f7(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function device_assemble(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   self endon(#"death");
   self.str_rob = "rob_zm_fuel_tank_script";
   var_1105889c = 0;

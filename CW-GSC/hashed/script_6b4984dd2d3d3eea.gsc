@@ -38,7 +38,7 @@
 
 function init() {
   init_clientfields();
-  level.var_a08e14c4 = [];
+  level.waypointobjectiveid = [];
   level.var_56a47a6d = [];
   level.var_28f7b75b = 0;
   level.var_1424a0f7 = isDefined(getgametypesetting(#"hash_78ef73321456f43")) ? getgametypesetting(#"hash_78ef73321456f43") : 6;
@@ -150,7 +150,7 @@ function init_clientfields() {
   clientfield::register("world", "bomb_id", 28000, 2, "int");
   clientfield::register("world", "wanted_client_num", 28000, 5, "int");
   clientfield::register("scriptmover", "" + #"hash_732102339886b628", 28000, 1, "int");
-  clientfield::register("missile", "" + #"hash_7850e541b1606b4a", 28000, 1, "int");
+  clientfield::register("missile", "" + #"outline_listening_device", 28000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_3b8f220452f1fe4c", 28000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_3cb0242230f3f716", 28000, 2, "int");
   clientfield::register("vehicle", "" + #"hash_508b8b3b9ba62e53", 28000, 1, "int");
@@ -647,7 +647,7 @@ function private function_78a857df(offsets, trigger_length, trigger_height) {
     return;
   }
 
-  self.e_device clientfield::set("" + #"hash_7850e541b1606b4a", 1);
+  self.e_device clientfield::set("" + #"outline_listening_device", 1);
   self.e_device.trigger = spawn("trigger_radius_use", self.origin + offsets, 0, trigger_length, trigger_height);
   self.e_device.trigger triggerenable(1);
   self.e_device.trigger triggerIgnoreTeam();
@@ -766,7 +766,7 @@ function private function_4d118352(attacker, callback_data) {
     return;
   }
 
-  self notify(#"hash_666be90931a4b0e8");
+  self notify(#"deviceenabled");
   self.state = 1;
 
   if(isDefined(self)) {
@@ -825,7 +825,7 @@ function function_7ddae2fa(listeningdevice) {
   level endon(#"game_ended");
   self endon(#"death");
   listeningdevice endon(#"death");
-  listeningdevice.e_device waittill(#"hash_666be90931a4b0e8");
+  listeningdevice.e_device waittill(#"deviceenabled");
 
   if(isDefined(self)) {
     self clientfield::set("isJammed", 0);
@@ -923,14 +923,14 @@ function private function_f37d284() {
   if(isDefined(objective)) {
     objective_add(self.objective_id, "active", self.model.origin + (0, 0, 50), objective);
 
-    if(!isDefined(level.var_a08e14c4)) {
-      level.var_a08e14c4 = [];
-    } else if(!isarray(level.var_a08e14c4)) {
-      level.var_a08e14c4 = array(level.var_a08e14c4);
+    if(!isDefined(level.waypointobjectiveid)) {
+      level.waypointobjectiveid = [];
+    } else if(!isarray(level.waypointobjectiveid)) {
+      level.waypointobjectiveid = array(level.waypointobjectiveid);
     }
 
-    if(!isinarray(level.var_a08e14c4, self.objective_id)) {
-      level.var_a08e14c4[level.var_a08e14c4.size] = self.objective_id;
+    if(!isinarray(level.waypointobjectiveid, self.objective_id)) {
+      level.waypointobjectiveid[level.waypointobjectiveid.size] = self.objective_id;
     }
 
     objective_setgamemodeflags(self.objective_id, 1);
@@ -1241,7 +1241,7 @@ function function_5c0f763b(player) {
     scoreevents::processscoreevent(#"hash_71a6ffb15c50cf1c", player);
   }
 
-  self notify(#"hash_51134d620e14f47b");
+  self notify(#"manually_detonated");
   self.var_1afb163d thread function_21507e81();
   player function_80d6d39b();
   player.var_9dc65a85 = 0;
@@ -1912,14 +1912,14 @@ function function_70b57ee6() {
   air_drop.objectiveid = gameobjects::get_next_obj_id();
   objective_add(air_drop.objectiveid, "active", air_drop, #"hash_840cc34cfa7f52b");
 
-  if(!isDefined(level.var_a08e14c4)) {
-    level.var_a08e14c4 = [];
-  } else if(!isarray(level.var_a08e14c4)) {
-    level.var_a08e14c4 = array(level.var_a08e14c4);
+  if(!isDefined(level.waypointobjectiveid)) {
+    level.waypointobjectiveid = [];
+  } else if(!isarray(level.waypointobjectiveid)) {
+    level.waypointobjectiveid = array(level.waypointobjectiveid);
   }
 
-  if(!isinarray(level.var_a08e14c4, air_drop.objectiveid)) {
-    level.var_a08e14c4[level.var_a08e14c4.size] = air_drop.objectiveid;
+  if(!isinarray(level.waypointobjectiveid, air_drop.objectiveid)) {
+    level.waypointobjectiveid[level.waypointobjectiveid.size] = air_drop.objectiveid;
   }
 
   air_drop thread function_c72e273f(stash);
@@ -1998,14 +1998,14 @@ function function_fabc8042() {
     encodedradio.objectiveid = gameobjects::get_next_obj_id();
     encodedradio thread function_94dd997d(encodedradio.objectiveid, encodedradio.ent.origin - offsets, #"hash_3c511372ef417c1e");
 
-    if(!isDefined(level.var_a08e14c4)) {
-      level.var_a08e14c4 = [];
-    } else if(!isarray(level.var_a08e14c4)) {
-      level.var_a08e14c4 = array(level.var_a08e14c4);
+    if(!isDefined(level.waypointobjectiveid)) {
+      level.waypointobjectiveid = [];
+    } else if(!isarray(level.waypointobjectiveid)) {
+      level.waypointobjectiveid = array(level.waypointobjectiveid);
     }
 
-    if(!isinarray(level.var_a08e14c4, encodedradio.objectiveid)) {
-      level.var_a08e14c4[level.var_a08e14c4.size] = encodedradio.objectiveid;
+    if(!isinarray(level.waypointobjectiveid, encodedradio.objectiveid)) {
+      level.waypointobjectiveid[level.waypointobjectiveid.size] = encodedradio.objectiveid;
     }
 
     encodedradio thread function_945ccf34();
@@ -2052,7 +2052,7 @@ function function_1a976b61() {
 }
 
 function private function_945ccf34() {
-  level endon(#"game_ended", #"hash_969b770cce81997");
+  level endon(#"game_ended", #"suspect_death");
   self endon(#"hash_6701ed9cbfbea517");
   level endon(#"hash_340451ac4fe07812");
   objective_setgamemodeflags(self.objectiveid, 1);
@@ -2126,7 +2126,7 @@ function private function_ce60e248(triggerstruct) {
 }
 
 function private function_e440f785(radio) {
-  self endon(#"hash_712d59da0c093568");
+  self endon(#"disconnet");
   radio.trigger setinvisibletoall();
   radio.trigger setvisibletoplayer(self);
   self.var_184d8de5 = 1;
@@ -2135,7 +2135,7 @@ function private function_e440f785(radio) {
 }
 
 function function_96b85abd(state, player) {
-  self endon(#"hash_712d59da0c093568");
+  self endon(#"disconnet");
 
   if(state == 2) {
     if(isDefined(self.ent)) {
@@ -2356,7 +2356,7 @@ function function_7386e1e6(radio) {
 
 function function_61a3a6a0() {
   self endon(#"msg_fade", #"death");
-  level endon(#"hash_969b770cce81997", #"game_ended");
+  level endon(#"suspect_death", #"game_ended");
 
   if(isDefined(level.var_83b6f354)) {
     level.var_83b6f354 endon(#"disconnect");
@@ -2491,7 +2491,7 @@ function function_cd002276() {
     if(isDefined(level.var_83b6f354)) {
       suspect = level.var_83b6f354;
       suspect waittill(#"death", #"disconnect");
-      level notify(#"hash_969b770cce81997");
+      level notify(#"suspect_death");
       level.var_83b6f354 = undefined;
 
       if(!is_true(level.var_2179a6bf) && isPlayer(suspect)) {
@@ -2551,9 +2551,9 @@ function function_cd002276() {
 }
 
 function private function_384c172d() {
-  level endon(#"game_ended", #"hash_969b770cce81997");
+  level endon(#"game_ended", #"suspect_death");
   self waittill(#"disconnect");
-  level notify(#"hash_969b770cce81997");
+  level notify(#"suspect_death");
 }
 
 function function_82c977e3() {

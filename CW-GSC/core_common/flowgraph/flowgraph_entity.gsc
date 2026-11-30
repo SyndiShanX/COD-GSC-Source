@@ -37,7 +37,7 @@ function function_fd19ef53(e_entity, str_field) {
   return e_entity.(str_field);
 }
 
-function function_7e40ae2d(x, e_entity, str_field, var_value) {
+function setentityfield(x, e_entity, str_field, var_value) {
   e_entity.(str_field) = var_value;
   return true;
 }

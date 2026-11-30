@@ -44,7 +44,7 @@ function start_chain(kvp) {
 function function_e261021e(kvp) {
   if(isDefined(mission.var_650ffa70)) {
     for(var_6638ee82 = function_a307948d(kvp); isDefined(var_6638ee82); var_6638ee82 = struct::get(var_6638ee82.target, "targetname")) {
-      var_6638ee82 notify(#"hash_2b42060dbd562d3b");
+      var_6638ee82 notify(#"stop_breadcrumb");
       var_6638ee82.b_active = undefined;
     }
 
@@ -110,7 +110,7 @@ function private watch_trigger() {
 
   assert(isDefined(trigger), "<dev string:x65>" + self.origin[0] + "<dev string:x94>" + self.origin[1] + "<dev string:x94>" + self.origin[2] + "<dev string:x9a>");
   trigger endon(#"death");
-  self endon(#"hash_2b42060dbd562d3b");
+  self endon(#"stop_breadcrumb");
 
   while(true) {
     s_notify = trigger waittill(#"trigger");
@@ -136,7 +136,7 @@ function private watch_trigger() {
       continue;
     }
 
-    e_player notify(#"hash_4c28ed1cd7ef3917");
+    e_player notify(#"new_breadcrumb");
 
     if(isDefined(e_player.var_aee65e1f)) {
       e_player.var_aee65e1f setvisibletoplayer(e_player);
@@ -154,7 +154,7 @@ function private watch_trigger() {
 }
 
 function private function_edc0f84c(e_player) {
-  e_player endon(#"hash_4c28ed1cd7ef3917");
+  e_player endon(#"new_breadcrumb");
 
   if(is_true(self.var_5531165b)) {
     self.var_5531165b = undefined;

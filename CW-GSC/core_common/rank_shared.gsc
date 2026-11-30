@@ -412,8 +412,8 @@ function on_player_connect() {
     self.pers[#"controllerparticipationsuccessafterinactivitywarning"] = 0;
   }
 
-  if(!isDefined(self.pers[#"hash_2013e34fb3c104e9"])) {
-    self.pers[#"hash_2013e34fb3c104e9"] = 0;
+  if(!isDefined(self.pers[#"controllerparticipationboost"])) {
+    self.pers[#"controllerparticipationboost"] = 0;
   }
 
   self.pers[#"rankxp"] = self getrankxp();

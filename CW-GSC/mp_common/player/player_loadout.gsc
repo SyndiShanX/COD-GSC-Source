@@ -1161,7 +1161,7 @@ function function_c3448ab0(slot, previous_weapon, force_give_gadget_health_regen
     secondaryoffhandcount = 0;
   }
 
-  if(getdvarint(#"hash_5cf1725e36a7104", 0) > 0) {
+  if(getdvarint(#"nosecondaryoffhand", 0) > 0) {
     secondaryoffhand = level.weaponnone;
     secondaryoffhandcount = 0;
   }

@@ -158,7 +158,7 @@ function private function_b31aaef9() {
           now = gettime();
           guy.poi.poi_starttime = now;
           guy.poi.currentpoi = poi;
-          doaim = isDefined(poi.var_1eabcced) ? poi.var_1eabcced : self.poi.doaim;
+          doaim = isDefined(poi.script_aim) ? poi.script_aim : self.poi.doaim;
           var_9ced4e21 = poi util::function_4b93f9c2();
 
           if((isDefined(var_9ced4e21) ? var_9ced4e21 : 0) == 0) {
@@ -214,7 +214,7 @@ function private function_f3a2a643() {
   var_dea63fff = 1048576;
 
   foreach(var_a9af01c3 in level.poi.var_1ee388be) {
-    var_970aced0 = float(isDefined(var_a9af01c3.var_715fc83d) ? var_a9af01c3.var_715fc83d : 0) * 1000;
+    var_970aced0 = float(isDefined(var_a9af01c3.script_debounce) ? var_a9af01c3.script_debounce : 0) * 1000;
 
     if(var_970aced0 <= 0) {
       var_970aced0 = 5000;
@@ -584,7 +584,7 @@ function private function_9c52ce45(poi) {
     auto = 0;
   }
 
-  var_711c17c1 = float(isDefined(poi.var_715fc83d) ? poi.var_715fc83d : 0) * 1000;
+  var_711c17c1 = float(isDefined(poi.script_debounce) ? poi.script_debounce : 0) * 1000;
 
   if(var_711c17c1 <= 0) {
     var_711c17c1 = 2000;
@@ -632,7 +632,7 @@ function private function_9c52ce45(poi) {
     }
 
     if(auto) {
-      time = time + "<dev string:xfe>" + (float(isDefined(poi.var_715fc83d) ? poi.var_715fc83d : 0) < 0 ? float(5000) / 1000 : float(poi.var_715fc83d));
+      time = time + "<dev string:xfe>" + (float(isDefined(poi.script_debounce) ? poi.script_debounce : 0) < 0 ? float(5000) / 1000 : float(poi.script_debounce));
     }
 
     print3d(poi.origin + (0, 0, 5), text, color, 1, 0.25, 1, 1);

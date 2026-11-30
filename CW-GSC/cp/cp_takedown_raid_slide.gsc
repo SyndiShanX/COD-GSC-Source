@@ -204,9 +204,9 @@ function function_85757fc8() {
 }
 
 function give_player_max_ammo() {
-  var_fd5bc72c = self getweaponslistprimaries();
+  allweaps = self getweaponslistprimaries();
 
-  foreach(weap in var_fd5bc72c) {
+  foreach(weap in allweaps) {
     self givemaxammo(weap);
     self setweaponammoclip(weap, weap.maxammo);
     self setweaponammostock(weap, weap.maxammo);
@@ -300,7 +300,7 @@ function function_4b1afed9() {
 function function_d6825a2e() {
   self endon(#"death");
   self thread function_edf70272();
-  level waittill(#"hash_34053632d960caf2");
+  level waittill(#"interact_guard3");
   self thread scene::play("scene_tkd_hit2_rooftop_slide_enemy3", "interact");
   level waittill(#"hash_6fec65520df29efc");
   self thread scene::stop("scene_tkd_hit2_rooftop_slide_enemy3");

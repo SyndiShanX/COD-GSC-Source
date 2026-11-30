@@ -20,7 +20,7 @@
 #using scripts\core_common\util_shared;
 #using scripts\core_common\values_shared;
 
-#namespace namespace_66d6aa44;
+#namespace intro_cinematics;
 
 function event_handler[level_init] function_9347830c(eventstruct) {
   lui::add_luimenu("full_screen_movie", &full_screen_movie::register);
@@ -503,9 +503,9 @@ function function_e94b8e1a(var_66cbfaf2, var_2a832857) {
   }
 
   if(spawning::function_daa5852f()) {
-    player_insertion::function_63977a98(0);
+    player_insertion::setfadeouttime(0);
     player_insertion::function_d28162a2(isDefined(level.var_2efdea7.blackscreentime) ? level.var_2efdea7.blackscreentime : 0);
-    player_insertion::function_1a50e8a5(isDefined(level.var_2efdea7.var_73a4076) ? level.var_2efdea7.var_73a4076 : 0);
+    player_insertion::setfadeintime(isDefined(level.var_2efdea7.var_73a4076) ? level.var_2efdea7.var_73a4076 : 0);
   }
 
   function_bb17da18();
@@ -597,14 +597,14 @@ function function_2aaeab97(var_66cbfaf2) {
     return;
   }
 
-  player_insertion::function_63977a98(0);
+  player_insertion::setfadeouttime(0);
 
   if(!isDefined(level.var_2efdea7.var_d74b6b9c)) {
     return;
   }
 
   player_insertion::function_d28162a2(isDefined(level.var_2efdea7.blackscreentime) ? level.var_2efdea7.blackscreentime : 0);
-  player_insertion::function_1a50e8a5(isDefined(level.var_2efdea7.var_73a4076) ? level.var_2efdea7.var_73a4076 : 0);
+  player_insertion::setfadeintime(isDefined(level.var_2efdea7.var_73a4076) ? level.var_2efdea7.var_73a4076 : 0);
   players = getPlayers();
   util::function_21678f2c(players);
   level util::delay(float(function_60d95f53()) / 1000 * 4, undefined, &function_c403d032, players);
@@ -639,13 +639,13 @@ function function_a03c3a00(time, timeout) {
 
 function function_8ec328e1(enable) {
   if(enable) {
-    self val::reset(#"hash_549cbea73f5b2a54", "show_hud");
-    self val::reset(#"hash_549cbea73f5b2a54", "show_weapon_hud");
+    self val::reset(#"intro_cinematics", "show_hud");
+    self val::reset(#"intro_cinematics", "show_weapon_hud");
     return;
   }
 
-  self val::set(#"hash_549cbea73f5b2a54", "show_hud", 0);
-  self val::set(#"hash_549cbea73f5b2a54", "show_weapon_hud", 0);
+  self val::set(#"intro_cinematics", "show_hud", 0);
+  self val::set(#"intro_cinematics", "show_weapon_hud", 0);
 }
 
 function function_c1ec451() {

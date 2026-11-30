@@ -23,10 +23,10 @@
 #using scripts\zm_common\ai\zm_ai_utility;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_e292b080;
+#namespace sr_behavior;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_1f8830cd01b39f8f", &preinit, undefined, undefined, undefined);
+  system::register(#"sr_behavior", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {
@@ -74,10 +74,10 @@ function private function_7ff2a0fc() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_570afe82cdfa6969", &function_e1b85c34);
   assert(isscriptfunctionptr(&function_e9e6482));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_7d363abffd05f58a", &function_e9e6482);
-  assert(isscriptfunctionptr(&function_10b38c5a));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1d366f17af8db750", &function_10b38c5a);
-  assert(isscriptfunctionptr(&function_10b38c5a));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_1d366f17af8db750", &function_10b38c5a);
+  assert(isscriptfunctionptr(&awarenessshouldreact));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"awarenessshouldreact", &awarenessshouldreact);
+  assert(isscriptfunctionptr(&awarenessshouldreact));
+  behaviorstatemachine::registerbsmscriptapiinternal(#"awarenessshouldreact", &awarenessshouldreact);
   assert(isscriptfunctionptr(&function_573545a));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_35721134610efe59", &function_573545a);
   assert(isscriptfunctionptr(&function_573545a));
@@ -282,12 +282,12 @@ function function_1ca9d31b(entity) {
     }
 
     should_break = 0;
-    var_144ce0a0 = dynent.script_noteworthy == #"hash_4d1fb8524fdfd254";
+    is_interactable = dynent.script_noteworthy == #"interactable_door";
 
-    if(var_144ce0a0 || dynent.destructible) {
+    if(is_interactable || dynent.destructible) {
       bundle = isDefined(dynent.bundle) ? dynent.bundle : zm_utility::function_b42da08a(dynent);
       state = function_ffdbe8c2(dynent);
-      should_break = namespace_85745671::function_5ba8b9d4(entity, var_21bdf069, dynent, bundle, state, var_144ce0a0);
+      should_break = namespace_85745671::function_5ba8b9d4(entity, var_21bdf069, dynent, bundle, state, is_interactable);
     }
 
     if(should_break && isDefined(bundle)) {
@@ -535,7 +535,7 @@ function function_62fb515e(entity) {
   entity.var_62b4721 = gettime();
 }
 
-function function_10b38c5a(entity) {
+function awarenessshouldreact(entity) {
   enemy = zm_ai_utility::function_825317c(entity);
 
   if(isPlayer(enemy)) {
@@ -564,7 +564,7 @@ function function_837931eb(entity) {
     return false;
   }
 
-  return function_10b38c5a(entity);
+  return awarenessshouldreact(entity);
 }
 
 function function_5ac985fe(entity) {

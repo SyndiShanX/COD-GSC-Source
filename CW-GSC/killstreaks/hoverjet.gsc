@@ -444,10 +444,10 @@ function function_7725894b() {
   lastframetime = gettime();
 
   for(;;) {
-    var_e2c617ce = gettime();
-    deltatime = float(var_e2c617ce - lastframetime) / 1000;
+    curframetime = gettime();
+    deltatime = float(curframetime - lastframetime) / 1000;
     forward = anglesToForward(mover.angles);
-    var_471b7e06 = (var_e2c617ce - exitstarttime) / var_6221de3;
+    var_471b7e06 = (curframetime - exitstarttime) / var_6221de3;
 
     if(var_471b7e06 < 0) {
       var_471b7e06 = 0;
@@ -469,11 +469,11 @@ function function_7725894b() {
 
     mover.angles = (newpitch, mover.angles[1], mover.angles[2]);
 
-    if(var_e2c617ce - exitstarttime > exittime) {
+    if(curframetime - exitstarttime > exittime) {
       break;
     }
 
-    lastframetime = var_e2c617ce;
+    lastframetime = curframetime;
     waitframe(1);
 
     if(!isDefined(self) || !isalive(self)) {

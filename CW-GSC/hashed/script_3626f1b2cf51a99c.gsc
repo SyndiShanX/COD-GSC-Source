@@ -371,7 +371,7 @@ function private function_303a7a74() {
   }
 }
 
-function function_fc288808(quick) {
+function player_gun_up(quick) {
   if(isPlayer(self)) {
     self action_utility::allow_weapon(1, 1);
   }

@@ -435,7 +435,7 @@ function menuclass(response, forcedclass, updatecharacterindex, var_632376a3) {
 
 function function_4538a730(playerclass) {
   loadoutindex = self loadout::get_class_num(playerclass);
-  self luinotifyevent(#"hash_6b67aa04e378d681", 2, 6, loadoutindex);
+  self luinotifyevent(#"game_update_notification", 2, 6, loadoutindex);
 }
 
 function menuautocontrolplayer() {
@@ -494,9 +494,9 @@ function removespawnmessageshortly(delay) {
 }
 
 function function_bc2eb1b8() {
-  self luinotifyevent(#"hash_3ab41287e432bf6c");
+  self luinotifyevent(#"show_class_select");
 }
 
 function function_f8f38932() {
-  self luinotifyevent(#"hash_6994832352c6262b");
+  self luinotifyevent(#"hide_class_select");
 }

@@ -40,7 +40,7 @@ function private preinit() {
 }
 
 function function_7d5553ac() {
-  return isDefined(getgametypesetting(#"hash_1cc3f98086d6f5dd")) ? getgametypesetting(#"hash_1cc3f98086d6f5dd") : 0;
+  return isDefined(getgametypesetting(#"disableinventory")) ? getgametypesetting(#"disableinventory") : 0;
 }
 
 function private _on_localplayer_spawned(localclientnum) {
@@ -67,10 +67,10 @@ function private function_6636af5c(localclientnum) {
     data = item_world::function_a7e98a1a(localclientnum);
 
     if(isDefined(weapon) && isDefined(data)) {
-      var_16f12c31 = data.inventory.items[17];
+      scorestreakitem = data.inventory.items[17];
 
-      if(isDefined(var_16f12c31) && weapon.rootweapon === var_16f12c31.itementry.weapon) {
-        item = var_16f12c31;
+      if(isDefined(scorestreakitem) && weapon.rootweapon === scorestreakitem.itementry.weapon) {
+        item = scorestreakitem;
       }
     }
 
@@ -606,7 +606,7 @@ function private function_96ce9058(localclientnum, var_6c2b2289, inventoryitem, 
   self endon("50c7fcd42d6fe4c7");
 
   if(isDefined(item.itementry.unlockableitemref)) {
-    var_1ce96a13 = array(0, 0, 0, 0, 0);
+    cachedvalues = array(0, 0, 0, 0, 0);
 
     while(true) {
       waitframe(1);
@@ -615,8 +615,8 @@ function private function_96ce9058(localclientnum, var_6c2b2289, inventoryitem, 
         if(isDefined(item.itementry.objectives[i]) && isDefined(item.itementry.objectives[i].objectivestatname)) {
           value = stats::get_stat_global(localclientnum, item.itementry.objectives[i].objectivestatname);
 
-          if(isDefined(value) && value != var_1ce96a13[i]) {
-            var_1ce96a13[i] = value;
+          if(isDefined(value) && value != cachedvalues[i]) {
+            cachedvalues[i] = value;
             function_39b663b7(localclientnum, inventoryitem, item);
           }
         }
@@ -1337,7 +1337,7 @@ function private function_442857e2(localclientnum, itementry) {
     return;
   }
 
-  var_6962e967 = 0;
+  isequipped = 0;
 
   if(itementry.itemtype == #"attachment") {
     player = function_27673a7(localclientnum);
@@ -1352,7 +1352,7 @@ function private function_442857e2(localclientnum, itementry) {
         inventoryitem = data.inventory.items[var_f9f8c0b5];
 
         if(inventoryitem.networkid != 32767 && item_inventory_util::function_73593286(itementry, inventoryitem.itementry)) {
-          var_6962e967 = 1;
+          isequipped = 1;
           break;
         }
       }
@@ -1364,7 +1364,7 @@ function private function_442857e2(localclientnum, itementry) {
       inventoryitem = data.inventory.items[slot];
 
       if(inventoryitem.networkid != 32767 && item_inventory_util::function_73593286(itementry, inventoryitem.itementry)) {
-        var_6962e967 = 1;
+        isequipped = 1;
         break;
       }
     }
@@ -1384,7 +1384,7 @@ function private function_442857e2(localclientnum, itementry) {
         continue;
       }
 
-      if(var_6962e967 || var_6d4bb070 || isDefined(inventoryitem.endtime)) {
+      if(isequipped || var_6d4bb070 || isDefined(inventoryitem.endtime)) {
         setuimodelvalue(createuimodel(inventoryitem.itemuimodel, "quickEquip"), 0);
         inventoryitem.quickequip = 0;
       } else if(!var_6d4bb070) {

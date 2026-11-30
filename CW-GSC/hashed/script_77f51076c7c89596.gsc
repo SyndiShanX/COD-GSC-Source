@@ -327,7 +327,7 @@ function function_2a8ee50f(s_location) {
     level.player thread play_concussion_sound();
   }
 
-  level notify(#"hash_523968c9e8e5864");
+  level notify(#"c4_exploded");
   var_353319da hide();
   self function_86201bb7();
 }
@@ -465,7 +465,7 @@ function function_d8bbc9ee(str_targetname, var_1f74a2ae) {
   var_79ad0302 show();
   var_79ad0302 util::create_cursor_hint(undefined, 0 * anglestoright(var_79ad0302.angles) + 0 * anglesToForward(var_79ad0302.angles) + 10 * anglestoup(var_79ad0302.angles), #"hash_7f71a2eef1f4de80");
   var_79ad0302 waittill(#"trigger");
-  w_minigun = getweapon(#"hash_6fb61bc95fdf307c");
+  w_minigun = getweapon(#"minigun_siege");
   w_minigun.var_4d97c40b = 1;
   w_minigun.var_a2e7031d = 1;
   level.player giveweapon(w_minigun);

@@ -931,7 +931,7 @@ function function_ad255265(params) {
   if(self.stash_type === 0) {
     drop_type = #"opened_stash";
   } else if(self.stash_type === 1) {
-    drop_type = #"hash_4fbb9339305f16f2";
+    drop_type = #"opened_supply_drop";
   } else if(self.stash_type === 2) {
     drop_type = #"hash_5a5b9e642747c4ab";
   }

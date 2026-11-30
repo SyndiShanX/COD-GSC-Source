@@ -13,10 +13,10 @@
 #using scripts\core_common\system_shared;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_77bd50da;
+#namespace sr_utils;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7b30b3878fc15536", &preinit, &postinit, undefined, undefined);
+  system::register(#"sr_utils", &preinit, &postinit, undefined, undefined);
 }
 
 function preinit() {

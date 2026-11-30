@@ -521,7 +521,7 @@ function alert_delay_distance_time(other) {
     maxwait = min(1, maxwait);
   }
 
-  var_fc45584 = 0.1;
+  absminwait = 0.1;
   minwait = 0.4;
   mindist = 64;
   maxdist = 1024;
@@ -529,7 +529,7 @@ function alert_delay_distance_time(other) {
 
   if(dist2d < mindist) {
     timefactor = mapfloat(0, mindist, 0, mindist, dist2d);
-    waittime = lerpfloat(var_fc45584, minwait, timefactor);
+    waittime = lerpfloat(absminwait, minwait, timefactor);
   } else {
     timefactor = mapfloat(mindist, maxdist, mindist, maxdist, dist2d);
     waittime = lerpfloat(minwait, maxwait, timefactor);

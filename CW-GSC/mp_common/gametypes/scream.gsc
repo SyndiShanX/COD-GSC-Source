@@ -158,8 +158,8 @@ function ongameplaying() {
 }
 
 function onconnect() {
-  if(!isDefined(self.pers[#"hash_6942b8fcd2d53275"])) {
-    self.pers[#"hash_6942b8fcd2d53275"] = 0;
+  if(!isDefined(self.pers[#"slasher_count"])) {
+    self.pers[#"slasher_count"] = 0;
   }
 
   if(!isDefined(self.pers[#"objtime"])) {
@@ -284,9 +284,9 @@ function onendround(var_c1e98979) {
 
 function onendgame(var_c1e98979) {
   placement = level.placement[#"all"];
-  var_96974d12 = min(globallogic_score::function_d68cdc5d(), placement.size);
+  topplacements = min(globallogic_score::function_d68cdc5d(), placement.size);
 
-  for(i = 0; i < var_96974d12; i++) {
+  for(i = 0; i < topplacements; i++) {
     player = placement[i];
     match::function_af2e264f(player);
   }
@@ -418,7 +418,7 @@ function private function_92a8deeb(survivors) {
 
   foreach(player in getPlayers()) {
     player.var_295c2193 = 0;
-    player val::reset(#"hash_32ffc9e998f81c49", "disable_weapon_cycling");
+    player val::reset(#"screamweapons", "disable_weapon_cycling");
     player enableexecutionattack();
     player enableexecutionvictim();
 
@@ -429,7 +429,7 @@ function private function_92a8deeb(survivors) {
         player takeweapon(var_642eb038);
       }
 
-      player val::set(#"hash_473344e2f663f35c", "disable_offhand_weapons", 1);
+      player val::set(#"screamoffhand", "disable_offhand_weapons", 1);
 
       if(isDefined(player.var_7cedc725)) {
         player.var_7cedc725 = [];
@@ -603,14 +603,14 @@ function private function_292de865() {
     self thread function_dc32021(#"hash_2de35adf3ecb4c48", 1);
   }
 
-  self val::set(#"hash_49a0e5e1f4613b81", "freezecontrols_allowlook", 1);
+  self val::set(#"screamfreezecontrols", "freezecontrols_allowlook", 1);
   wait 1.5;
 
   if(!isPlayer(self)) {
     return;
   }
 
-  self val::reset(#"hash_49a0e5e1f4613b81", "freezecontrols_allowlook");
+  self val::reset(#"screamfreezecontrols", "freezecontrols_allowlook");
 }
 
 function private function_6ebe14e9() {
@@ -637,15 +637,15 @@ function private function_6ebe14e9() {
     var_1bba912a = 2147483647;
 
     foreach(player in validplayers) {
-      if(player.pers[#"hash_6942b8fcd2d53275"] < var_1bba912a) {
-        var_1bba912a = player.pers[#"hash_6942b8fcd2d53275"];
+      if(player.pers[#"slasher_count"] < var_1bba912a) {
+        var_1bba912a = player.pers[#"slasher_count"];
       }
     }
 
     var_7066482d = [];
 
     foreach(player in validplayers) {
-      if(player.pers[#"hash_6942b8fcd2d53275"] === var_1bba912a) {
+      if(player.pers[#"slasher_count"] === var_1bba912a) {
         var_7066482d[var_7066482d.size] = player;
       }
     }
@@ -678,7 +678,7 @@ function private function_6ebe14e9() {
 
     foreach(slasher in slashers) {
       if(isDefined(slasher)) {
-        slasher.pers[#"hash_6942b8fcd2d53275"]++;
+        slasher.pers[#"slasher_count"]++;
         slasher.var_4adf3a85 = 1;
         var_58365861++;
         continue;
@@ -841,8 +841,8 @@ function give_player_weapons(primary, primaryattachments, secondary, secondaryat
     self loadout::function_442539("specialgrenade", var_ad731691);
   }
 
-  self val::set(#"hash_32ffc9e998f81c49", "disable_weapon_pickup", 1);
-  self val::set(#"hash_32ffc9e998f81c49", "disable_weapon_cycling", 1);
+  self val::set(#"screamweapons", "disable_weapon_pickup", 1);
+  self val::set(#"screamweapons", "disable_weapon_cycling", 1);
 }
 
 function private function_af7d16ac(weaponname, attachments) {
@@ -903,7 +903,7 @@ function function_6e23a6f9() {
   }
 
   var_66a6e71 = 500;
-  var_99b741b6 = 5000;
+  endgamegraceperiod = 5000;
   var_b08d72f2 = (0, 0, 0);
   minimapcorners = getEntArray("minimap_corner", "targetname");
 
@@ -946,7 +946,7 @@ function function_6e23a6f9() {
       var_8478b202 = gettime();
       var_d25df60e = var_76b419c6 + function_eb6cbb5(level.var_826250a4).size * 2000;
 
-      if(level.timelimit > 0 && var_d25df60e >= globallogic_utils::gettimeremaining() - var_99b741b6) {
+      if(level.timelimit > 0 && var_d25df60e >= globallogic_utils::gettimeremaining() - endgamegraceperiod) {
         return;
       }
 

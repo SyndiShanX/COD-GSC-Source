@@ -39,7 +39,7 @@ function private preinit() {
   }
 
   callback::on_disconnect(&function_1fd398d8);
-  callback::add_callback(#"on_vehicle_enter", &function_8307577f);
+  callback::add_callback(#"on_vehicle_enter", &on_player_vehicle_enter);
 
   level thread debug_rappel();
 }
@@ -148,7 +148,7 @@ function function_7e99ed03() {
   self function_1fd398d8();
 }
 
-function function_8307577f() {
+function on_player_vehicle_enter() {
   if(sessionmodeiszombiesgame()) {
     self val::reset(#"rappel_protect", "takedamage");
     self val::reset(#"rappel_protect", "ignoreme");
@@ -333,10 +333,10 @@ function function_4945d10b(trigger_info) {
   }
 
   ascendend = ascendstart.ascendstructend;
-  var_81d2b10b = distance(ascendend.origin, ascendstart.origin);
+  ascenderdistance = distance(ascendend.origin, ascendstart.origin);
 
   if(ascendstart.origin[2] > ascendend.origin[2]) {
-    var_81d2b10b *= -1;
+    ascenderdistance *= -1;
   }
 
   if(sessionmodeiszombiesgame()) {
@@ -363,7 +363,7 @@ function function_4945d10b(trigger_info) {
     ascendend.inuse = 1;
   }
 
-  player function_256406a6(ascendstart.origin, ascendstart.angles[1], var_81d2b10b);
+  player function_256406a6(ascendstart.origin, ascendstart.angles[1], ascenderdistance);
 }
 
 function function_8c46de17(ascendstart, ascendend) {

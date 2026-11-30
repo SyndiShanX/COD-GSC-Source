@@ -219,8 +219,8 @@ function registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1a882594c3f18ac5", &function_77b7ec2d);
   assert(isscriptfunctionptr(&function_77b7ec2d));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_1a882594c3f18ac5", &function_77b7ec2d);
-  assert(isscriptfunctionptr(&function_1a2ec6cf));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_302c63f6e1cadacc", &function_1a2ec6cf);
+  assert(isscriptfunctionptr(&zombiedogjukeinitialize));
+  behaviorstatemachine::registerbsmscriptapiinternal(#"zombiedogjukeinitialize", &zombiedogjukeinitialize);
   assert(isscriptfunctionptr(&function_731939c2));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_6f309052a6def471", &function_731939c2);
   assert(isscriptfunctionptr(&function_82f55309));
@@ -611,7 +611,7 @@ function zombiedogshouldmelee(behaviortreeentity) {
   }
 
   if(is_true(behaviortreeentity.ai.rex_mp_swamp_concrete_debris)) {
-    shouldmelee = namespace_e292b080::zombieshouldmelee(behaviortreeentity);
+    shouldmelee = sr_behavior::zombieshouldmelee(behaviortreeentity);
 
     if(!shouldmelee) {
       if(behaviortreeentity.subarchetype === #"hash_28e36e7b7d5421f") {
@@ -892,7 +892,7 @@ function private function_84460929(entity) {
   entity.var_3f59be70 = gettime() + randomintrange(4500, 6000);
 }
 
-function private function_1a2ec6cf(entity) {
+function private zombiedogjukeinitialize(entity) {
   return true;
 }
 
@@ -1274,7 +1274,7 @@ function function_90da9686(entity) {
   }
 
   if(isDefined(entity.var_b238ef38) && isDefined(entity.var_b238ef38.position) && is_true(entity.var_b238ef38.slot.on_navmesh)) {
-    entity namespace_e292b080::zombieupdategoal(entity.var_b238ef38.position);
+    entity sr_behavior::zombieupdategoal(entity.var_b238ef38.position);
     return;
   }
 
@@ -1282,7 +1282,7 @@ function function_90da9686(entity) {
     goal = getclosestpointonnavmesh(entity.enemy_override.origin, 200, entity getpathfindingradius() * 1.2);
 
     if(isDefined(goal)) {
-      entity namespace_e292b080::zombieupdategoal(goal);
+      entity sr_behavior::zombieupdategoal(goal);
       return;
     }
   }
@@ -1450,7 +1450,7 @@ function private function_40bf36ef(entity) {
     entity function_d4c687c9();
   }
 
-  entity namespace_e292b080::zombieupdategoal(goalpos);
+  entity sr_behavior::zombieupdategoal(goalpos);
 }
 
 function private function_5212a796(entity) {
@@ -2122,7 +2122,7 @@ function function_5b561e92(player) {
   player clientfield::increment_to_player("" + #"hash_10eff6a8464fb235", 1);
 }
 
-function function_f7d44ebf() {
+function pet_watcher() {
   self endon(#"death");
   wait 1;
 
@@ -2174,10 +2174,10 @@ function function_9454fb2d() {
       }
 
       self animcustom(&function_82cc0356);
-      self waittill(#"hash_18c50031a3a3c6cd");
+      self waittill(#"pet_finished");
 
       if(isalive(self)) {
-        self thread function_f7d44ebf();
+        self thread pet_watcher();
       }
     }
   }
@@ -2214,7 +2214,7 @@ function function_82cc0356() {
     #notetrack: "end"}, #"ai_t9_zm_zombie_dog_com_pet_end");
   self clientfield::set("ZombieDogVocals", 2);
   self.petting = undefined;
-  self notify(#"hash_18c50031a3a3c6cd");
+  self notify(#"pet_finished");
 }
 
 function function_d442eca6() {
@@ -2269,7 +2269,7 @@ function function_eee6f04(eventstruct) {
 
 function on_brainrot() {
   if(is_true(getgametypesetting(#"hash_72c534ee96e553ba"))) {
-    self thread function_f7d44ebf();
+    self thread pet_watcher();
   }
 }
 
@@ -2280,7 +2280,7 @@ function function_10083d9f() {
     }
 
     self animcustom(&function_82cc0356);
-    self waittill(#"hash_18c50031a3a3c6cd");
+    self waittill(#"pet_finished");
   }
 }
 

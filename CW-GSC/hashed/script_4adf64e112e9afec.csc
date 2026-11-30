@@ -203,20 +203,20 @@ function function_b935ba2b(localclientnum, entitynum) {
 
 function function_f5b1f2e0(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   if(bwastimejump) {
-    if(!isDefined(self.var_e4f0114d)) {
+    if(!isDefined(self.health_bar)) {
       namespace_1e25ad94::debugmsg("Entity requesting a healthBar");
-      self.var_e4f0114d = function_deb84496(fieldname, self getentitynumber());
+      self.health_bar = function_deb84496(fieldname, self getentitynumber());
 
-      if(!isDefined(self.var_e4f0114d)) {
+      if(!isDefined(self.health_bar)) {
         namespace_1e25ad94::debugmsg("---> Request FAILED!!!");
         return;
       }
 
       self thread function_b935ba2b(fieldname, self getentitynumber());
 
-      if(self.var_e4f0114d luielem_entity_bar::is_open(fieldname)) {
-        self.var_e4f0114d luielem_entity_bar::set_offset(fieldname, 0, 0, 90);
-        self.var_e4f0114d luielem_entity_bar::function_a9793a65(fieldname, 0.5);
+      if(self.health_bar luielem_entity_bar::is_open(fieldname)) {
+        self.health_bar luielem_entity_bar::set_offset(fieldname, 0, 0, 90);
+        self.health_bar luielem_entity_bar::function_a9793a65(fieldname, 0.5);
         self function_c53f825c(fieldname);
       }
     }
@@ -225,11 +225,11 @@ function function_f5b1f2e0(localclientnum, oldval, newval, bnewent, binitialsnap
   }
 
   function_60e526c9(fieldname, self getentitynumber());
-  self.var_e4f0114d = undefined;
+  self.health_bar = undefined;
 }
 
 function function_c53f825c(localclientnum) {
-  if(!self.var_e4f0114d luielem_entity_bar::is_open(localclientnum)) {
+  if(!self.health_bar luielem_entity_bar::is_open(localclientnum)) {
     return;
   }
 
@@ -248,20 +248,20 @@ function function_c53f825c(localclientnum) {
   }
 
   namespace_1e25ad94::debugmsg("Setting healthBar to progress: " + self.health_percent + " State is: " + state);
-  self.var_e4f0114d luielem_entity_bar::function_ecacbaa5(localclientnum, self.health_percent);
-  self.var_e4f0114d luielem_entity_bar::set_state(localclientnum, hash(state));
+  self.health_bar luielem_entity_bar::function_ecacbaa5(localclientnum, self.health_percent);
+  self.health_bar luielem_entity_bar::set_state(localclientnum, hash(state));
 }
 
 function function_36e44202(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   self.health_percent = bwastimejump / ((1 << 8) - 1);
 
-  if(!isDefined(self.var_e4f0114d)) {
+  if(!isDefined(self.health_bar)) {
     return;
   }
 
   if(self.health_percent == 0) {
     function_60e526c9(fieldname, self getentitynumber());
-    self.var_e4f0114d = undefined;
+    self.health_bar = undefined;
     return;
   }
 

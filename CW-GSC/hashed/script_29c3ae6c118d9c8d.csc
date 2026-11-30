@@ -7,7 +7,7 @@
 #using scripts\core_common\dogtags;
 #using scripts\core_common\player\player_insertion;
 
-#namespace namespace_f2e23b4a;
+#namespace fireteam_conf;
 
 function event_handler[gametype_init] main(eventstruct) {
   namespace_17baa64d::init();

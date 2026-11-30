@@ -184,12 +184,12 @@ function do_cleanup_check(n_override_cleanup_dist) {
     }
 
     if(n_dist_sq_min >= n_cleanup_dist_sq || isDefined(level.var_751675ab) && isDefined(self) && self[[level.var_751675ab]]()) {
-      self thread function_96f7787d();
+      self thread delete_zombie_noone_looking_wrapper();
     }
   }
 }
 
-function private function_96f7787d() {
+function private delete_zombie_noone_looking_wrapper() {
   self.var_61c270 = 1;
   self delete_zombie_noone_looking();
 

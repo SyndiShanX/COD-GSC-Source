@@ -183,7 +183,7 @@ function perk_death_perception_hud_warning(localclientnum, oldval, newval, bnewe
     return;
   }
 
-  self notify(#"hash_45ed6efeef67b773");
+  self notify(#"stop_zombie_indicators");
 }
 
 function perk_death_perception_visuals_items(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
@@ -292,7 +292,7 @@ function function_731d83de(localclientnum) {
 }
 
 function function_fff5377e(localclientnum) {
-  self endon(#"death", #"hash_45ed6efeef67b773");
+  self endon(#"death", #"stop_zombie_indicators");
 
   while(true) {
     if(!is_true(level.var_dc60105c) && !isigcactive(localclientnum)) {

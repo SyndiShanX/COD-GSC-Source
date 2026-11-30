@@ -146,18 +146,18 @@ function eboard_review_handle_viewmodel(localclientnum, oldval, newval, bnewent,
   if(bwastimejump == 1) {
     var_4ce74bd9 = (15, -3, 0);
     var_40779d0d = (0, 0, 0);
-    namespace_a9076ee3::function_98095ab5(fieldname, var_4ce74bd9, var_40779d0d, 1, 1);
+    collectible_inspect::function_98095ab5(fieldname, var_4ce74bd9, var_40779d0d, 1, 1);
     return;
   }
 
   if(bwastimejump == 2) {
     var_4ce74bd9 = (15, -3, 0.5);
     var_40779d0d = (0, 0, 0);
-    namespace_a9076ee3::function_98095ab5(fieldname, var_4ce74bd9, var_40779d0d, 1, 1);
+    collectible_inspect::function_98095ab5(fieldname, var_4ce74bd9, var_40779d0d, 1, 1);
     return;
   }
 
-  namespace_a9076ee3::function_fdff8886();
+  collectible_inspect::function_fdff8886();
 }
 
 function function_75789681(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {

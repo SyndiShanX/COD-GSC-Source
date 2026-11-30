@@ -45,7 +45,7 @@ function starting(str_skipto) {
 
 function main(str_skipto, b_starting) {
   level thread function_22755a86();
-  level notify(#"hash_4f6dc93101e62ff5");
+  level notify(#"at_gas_station");
   level.last_player_damage = 0;
   level.last_player_attacker = level;
   callback::on_player_damage(&namespace_42da7c51::function_aa3c5fab);
@@ -97,7 +97,7 @@ function function_22755a86() {
 }
 
 function function_bf9c2634() {
-  level endon(#"hash_adfed45de5ed16d");
+  level endon(#"at_hotel");
 
   while(true) {
     level.woods dialogue::queue("vox_cp_chao_03100_wood_keepmovingaldri_62");

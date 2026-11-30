@@ -268,10 +268,10 @@ function private function_38401b6f(localclientnum) {
       if(isDefined(self.var_1523fda0)) {
         var_a44cc3b9 = abs(zoom_frac);
         var_28bd232a = abs(zoom_frac);
-        var_2647836e = snd::scalerp(var_cbcfc238, 15, 30, 0.3, 1);
-        var_6c14cbba = snd::scalerp(var_cbcfc238, 150, 200, 1, 0.2);
-        var_a44cc3b9 *= min(var_2647836e, var_6c14cbba);
-        var_28bd232a *= min(var_2647836e, var_6c14cbba);
+        zoom_min = snd::scalerp(var_cbcfc238, 15, 30, 0.3, 1);
+        zoom_max = snd::scalerp(var_cbcfc238, 150, 200, 1, 0.2);
+        var_a44cc3b9 *= min(zoom_min, zoom_max);
+        var_28bd232a *= min(zoom_min, zoom_max);
 
         if(var_a44cc3b9 < 0) {
           var_a44cc3b9 = 0;

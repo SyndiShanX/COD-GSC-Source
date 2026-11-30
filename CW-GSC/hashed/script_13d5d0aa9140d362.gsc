@@ -22,10 +22,10 @@
 #using scripts\zm_common\zm_stats;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_e51c1e80;
+#namespace sr_vehicles;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_4713d315c3e40cdc", &preinit, undefined, &finalize, #"content_manager");
+  system::register(#"sr_vehicles", &preinit, undefined, &finalize, #"content_manager");
 }
 
 function private preinit() {
@@ -138,7 +138,7 @@ function function_139ba789(zombie, eattacker) {
     }
 
     eattacker zm_stats::increment_challenge_stat(#"hash_1a9d6b83204c7c28");
-    eattacker notify(#"hash_72ca0304c836da88", {
+    eattacker notify(#"vehicle_explosion_kill", {
       #zombie: zombie
     });
   }
@@ -187,7 +187,7 @@ function vehicle_spawn(s_instance) {
   var_f6b6b97e = isDefined(s_instance.contentgroups[#"hash_402487319cc06a4c"]) ? s_instance.contentgroups[#"hash_402487319cc06a4c"] : [];
 
   foreach(var_50b7449f in var_f6b6b97e) {
-    if(!getdvarint(#"hash_26ddff5fa2581ab4", 0) && var_50b7449f.vehicletype === "vehicle_motorcycle_mil_us_offroad") {
+    if(!getdvarint(#"sr_motorcycle", 0) && var_50b7449f.vehicletype === "vehicle_motorcycle_mil_us_offroad") {
       arrayremovevalue(var_f6b6b97e, var_50b7449f);
     }
 
@@ -195,11 +195,11 @@ function vehicle_spawn(s_instance) {
       arrayremovevalue(var_f6b6b97e, var_50b7449f);
     }
 
-    if(!getdvarint(#"hash_1282883dae550662", 0) && var_50b7449f.vehicletype === "vehicle_t9_mil_fav_light") {
+    if(!getdvarint(#"sr_fav", 0) && var_50b7449f.vehicletype === "vehicle_t9_mil_fav_light") {
       arrayremovevalue(var_f6b6b97e, var_50b7449f);
     }
 
-    if(!getdvarint(#"hash_34cadd3a65bb5361", 0) && var_50b7449f.vehicletype === "vehicle_t9_mil_ru_tank_t72_sr") {
+    if(!getdvarint(#"sr_tank", 0) && var_50b7449f.vehicletype === "vehicle_t9_mil_ru_tank_t72_sr") {
       arrayremovevalue(var_f6b6b97e, var_50b7449f);
     }
 
@@ -513,13 +513,13 @@ function function_724dafb1(destination) {
 function function_6465d1fa(destination) {
   triggers = [];
 
-  if(!isDefined(destination.contentgroups[#"hash_3460aae6bb799a99"])) {
+  if(!isDefined(destination.contentgroups[#"content_fow"])) {
     return [];
   }
 
   var_a91694c7 = function_de75fe06();
 
-  foreach(struct in destination.contentgroups[#"hash_3460aae6bb799a99"]) {
+  foreach(struct in destination.contentgroups[#"content_fow"]) {
     triggers[triggers.size] = getEnt(struct.targetname, "target");
   }
 

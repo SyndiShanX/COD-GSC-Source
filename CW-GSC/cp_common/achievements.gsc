@@ -104,7 +104,7 @@ function function_cc2216e2(eplayer) {
   }
 }
 
-function function_f854bc50(eplayer, levelname, difficulty) {
+function on_mission_complete(eplayer, levelname, difficulty) {
   function_20254235(eplayer, levelname, difficulty);
   function_cc2216e2(eplayer);
 }

@@ -25,11 +25,11 @@ function function_a01726dd() {
   self.rotor_radius = 380;
   self.var_f3652bd = "tag_main_rotor";
   self setheliheightcap(1);
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_1435d6c2);
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_6ad9ed56);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_1435d6c2);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_6ad9ed56);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &function_6ad9ed56);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &function_b515cb89);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &function_6258a76c);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &function_6258a76c);
   self callback::on_vehicle_collision(&function_adbcb48d);
   self.overridevehiclekilled = &function_f7f4dbf0;
   self thread function_97305c79();
@@ -898,7 +898,7 @@ function private function_479389f3() {
 
   var_d643c4fc = 0;
   var_e10b67f7 = [];
-  var_b0e8278f = (0, 0, 0);
+  avgorigin = (0, 0, 0);
   avgnormal = (0, 0, 0);
   var_4c962569 = 0;
 
@@ -909,7 +909,7 @@ function private function_479389f3() {
     }
 
     if(trace[#"fraction"] < 1) {
-      var_b0e8278f += var_33a206d0[tag];
+      avgorigin += var_33a206d0[tag];
       var_4c962569 += trace[#"position"][2] - var_33a206d0[tag][2];
       avgnormal += trace[#"normal"];
       var_e10b67f7[tag] = trace;
@@ -925,7 +925,7 @@ function private function_479389f3() {
     }
 
     if(trace[#"fraction"] < 1) {
-      var_b0e8278f += var_8fc02d3b[tag];
+      avgorigin += var_8fc02d3b[tag];
       var_4c962569 += trace[#"position"][2] - var_8fc02d3b[tag][2];
       avgnormal += trace[#"normal"];
       var_d3532cfe[tag] = trace;
@@ -955,8 +955,8 @@ function private function_479389f3() {
     return false;
   }
 
-  var_b0e8278f /= var_d3532cfe.size + var_e10b67f7.size;
-  self.helilandingorigin = var_b0e8278f;
+  avgorigin /= var_d3532cfe.size + var_e10b67f7.size;
+  self.helilandingorigin = avgorigin;
   self.var_6fac6f50 = var_4c962569;
   self.var_67136cb0 = avgnormal;
   return true;

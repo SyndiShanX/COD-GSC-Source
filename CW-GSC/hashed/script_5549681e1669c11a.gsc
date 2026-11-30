@@ -469,7 +469,7 @@ function function_8dd06da3() {
 
     if(isDefined(level.doa.var_9f48249a)) {
       level.doa.var_9f48249a clientfield::set("set_icon", 9);
-      level.doa.var_9f48249a notify(#"hash_2a866f50cc161ca8");
+      level.doa.var_9f48249a notify(#"stoptimeout");
       objective_onentity(13, level.doa.var_9f48249a);
       objective_setstate(13, "active");
       objective_setstate(12, "invisible");
@@ -518,7 +518,7 @@ function function_898ca25f(room) {
       player.doa.var_2fb8ffeb = undefined;
 
       if(isDefined(player.doa.var_e46a9e57)) {
-        player.doa.var_e46a9e57.var_9a5b8400 = hash(room.name);
+        player.doa.var_e46a9e57.bonus_room = hash(room.name);
       }
     }
   }
@@ -954,7 +954,7 @@ function function_6f63004b(var_74606c86, var_7d320f40) {
   level endon(#"hash_52ca1213084f29fa", #"hash_7dd47c99b7707b1c", #"game_over");
 
   while(true) {
-    result = level waittill(#"hash_6b1b7f8f320c0d3b");
+    result = level waittill(#"pickupcreated");
 
     if(isDefined(result.pickup)) {
       if(result.type != 32 && result.type != 33) {
@@ -963,7 +963,7 @@ function function_6f63004b(var_74606c86, var_7d320f40) {
         }
 
         if(is_true(var_7d320f40)) {
-          result.pickup notify(#"hash_2a866f50cc161ca8");
+          result.pickup notify(#"stoptimeout");
         }
       }
     }
@@ -1426,7 +1426,7 @@ function function_19dbef9a(room) {
   self endon(#"disconnect");
 
   while(level.doa.var_6f3d327 === room) {
-    self waittill(#"hash_5a8ee2526fb3775b");
+    self waittill(#"exitedfps");
     self allowjump(1);
     self allowcrouch(1);
     self allowslide(1);
@@ -1775,7 +1775,7 @@ function function_1dfe9126(room) {
   while(true) {
     self namespace_e32bb68::function_ae271c0b("evt_doa_stonedoor_close");
     self waittill(#"plate_activated");
-    level notify(#"hash_62d02129547fa94a");
+    level notify(#"doombanner");
     deltaz = abs(self.origin[2] - desiredpos[2]);
     timedelta = math::clamp(deltaz / 158 * 5, 0.05, 5);
     self namespace_e32bb68::function_3a59ec34("evt_doa_stonedoor_open");
@@ -1820,7 +1820,7 @@ function function_c0dff79(room) {
       org = namespace_ec06fe4a::spawnmodel(target.origin + (0, 0, 1000), undefined, target.angles, "doom door org");
 
       if(isDefined(org)) {
-        org thread namespace_ec06fe4a::function_52afe5df(1.2);
+        org thread namespace_ec06fe4a::deletemedelay(1.2);
         org enablelinkTo();
         result.activator linkTo(org);
         org moveTo(target.origin, 1);
@@ -1828,7 +1828,7 @@ function function_c0dff79(room) {
         result.activator unlink();
         result.activator doa_fx::function_3ecfde67("turret_impact");
         result.activator namespace_e32bb68::function_3a59ec34("evt_doa_pickup_sentry_land");
-        result.activator notify(#"hash_25e83871b7d15b33");
+        result.activator notify(#"warplanded");
         org delete();
         continue;
       }
@@ -1874,7 +1874,7 @@ function function_27cb8f5b(room) {
   level endon(#"hash_7dd47c99b7707b1c");
   self notify("2511dc5663ba09f2");
   self endon("2511dc5663ba09f2");
-  level waittill(#"hash_62d02129547fa94a");
+  level waittill(#"doombanner");
   level doa_banner::function_7a0e5387(25);
 }
 
@@ -1885,7 +1885,7 @@ function function_af1f8cd5(color) {
 
   self endon(#"disconnect");
   level endon(#"game_over");
-  self waittill(#"hash_25e83871b7d15b33");
+  self waittill(#"warplanded");
 
   if(color == level.doa.var_1da3c49e) {
     self namespace_e32bb68::function_3a59ec34("zmb_doom_door_good");
@@ -1932,7 +1932,7 @@ function function_af1f8cd5(color) {
       if(isDefined(model)) {
         self.doa.score.bombs--;
         model moveTo(model.origin + (0, 0, 2000), 3);
-        model thread namespace_ec06fe4a::function_52afe5df(3);
+        model thread namespace_ec06fe4a::deletemedelay(3);
         wait 0.25;
       }
     }
@@ -1946,7 +1946,7 @@ function function_af1f8cd5(color) {
         model setscale(1.5);
         self.doa.score.boosts--;
         model moveTo(model.origin + (0, 0, 2000), 3);
-        model thread namespace_ec06fe4a::function_52afe5df(3);
+        model thread namespace_ec06fe4a::deletemedelay(3);
         wait 0.25;
       }
     }
@@ -1959,7 +1959,7 @@ function function_af1f8cd5(color) {
       model setscale(3);
       self.doa.score.keys--;
       model moveTo(model.origin + (0, 0, 2000), 3);
-      model thread namespace_ec06fe4a::function_52afe5df(3);
+      model thread namespace_ec06fe4a::deletemedelay(3);
       wait 0.25;
     }
   }

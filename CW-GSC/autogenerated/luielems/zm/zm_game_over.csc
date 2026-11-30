@@ -31,12 +31,12 @@ class czm_game_over: cluielem {
       return;
     }
 
-    if(#"hash_4677c7e6d02d1a65" == state_name) {
+    if(#"successfulexfil" == state_name) {
       set_data(localclientnum, "_state", 1);
       return;
     }
 
-    if(#"hash_5f1b73095bbb3a7a" == state_name) {
+    if(#"exfilfailed" == state_name) {
       set_data(localclientnum, "_state", 2);
       return;
     }

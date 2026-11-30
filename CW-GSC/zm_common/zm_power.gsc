@@ -110,7 +110,7 @@ function electric_switch() {
           break;
         case #"artifact_mind":
           level waittill(#"player_spawned");
-          self setHintString(#"hash_60e4802baafefe56");
+          self setHintString(#"zm_zodt8/artifact_mind");
           break;
       }
     } else if(!is_true(self.var_1d2fecd6)) {

@@ -132,7 +132,7 @@ function function_ea5dfa17() {
   streamermodelhint("c_t8_zmb_dlc0_elephant_husk_body1", 999);
   streamermodelhint("c_t8_zmb_dlc0_elephant_body1_evil", 999);
   streamermodelhint("c_t8_zmb_dlc0_elephant_husk_body1_evil", 999);
-  level waittill(#"game_over", #"hash_77e4bcc14697c018");
+  level waittill(#"game_over", #"wild_deactivated");
   streamermodelhint("c_t8_zmb_dlc0_elephant_body1", 0);
   streamermodelhint("c_t8_zmb_dlc0_elephant_husk_body1", 0);
   streamermodelhint("c_t8_zmb_dlc0_elephant_body1_evil", 0);
@@ -162,7 +162,7 @@ function function_295c9975() {
   self.ai.var_a5dabb8b = 1;
   self bloodimpact("none");
   namespace_81245006::initweakpoints(self);
-  self.ai.var_112ec817 = #"hash_8e170ae91588f20";
+  self.ai.var_112ec817 = #"elephant_stage_2";
   self setblackboardattribute("_locomotion_speed", "locomotion_speed_run");
   self thread function_4ccdadc3();
   self namespace_e32bb68::function_3a59ec34("zmb_doa_ai_hellephant_spawn");
@@ -270,7 +270,7 @@ function elephantstartdeath(elephant) {
   elephant.skipdeath = 1;
   elephant.diedinscriptedanim = 1;
   elephant.entrailsmodel = namespace_ec06fe4a::spawnmodel(elephant.origin);
-  elephant.entrailsmodel thread namespace_ec06fe4a::function_52afe5df(10);
+  elephant.entrailsmodel thread namespace_ec06fe4a::deletemedelay(10);
   elephant.entrailsmodel setModel(model);
   elephant.entrailsmodel useanimtree("generic");
   elephant.entrailsmodel thread animation::play(animname, elephant.origin, elephant.angles, 1, 0.2, 0.1, undefined, undefined, undefined, 0);
@@ -293,14 +293,14 @@ function function_106b6b29() {
   wait 4.5;
 
   if(namespace_ec06fe4a::function_a8975c67()) {
-    playSoundAtPosition(#"hash_4cf49c7c9533b539", (0, 0, 0));
+    playSoundAtPosition(#"zmb_ai_hellephant_death_stinger", (0, 0, 0));
   }
 }
 
 function function_4b28fc8c(entity) {
   assert(isDefined(entity.ai.var_a05929e4));
   launchpos = entity gettagorigin("j_head");
-  var_d82e1fd1 = entity gettagangles("j_head");
+  launchangle = entity gettagangles("j_head");
 
   recordsphere(launchpos, 3, (0, 0, 1), "<dev string:x38>");
 
@@ -559,7 +559,7 @@ function function_ce8fe2b0(entity, splitorigin) {
     recordsphere(newpos, 15, (1, 0.5, 0), "<dev string:x38>");
 
     dustball = spawnVehicle(#"hash_6be593a62b8b87a5", newpos, entity.angles, "dynamic_spawn_ai");
-    dustball thread namespace_ec06fe4a::function_52afe5df(15);
+    dustball thread namespace_ec06fe4a::deletemedelay(15);
 
     if(isDefined(dustball)) {
       dustball.var_6353e3f1 = 1;

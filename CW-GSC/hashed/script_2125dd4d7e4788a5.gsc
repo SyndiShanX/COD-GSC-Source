@@ -56,8 +56,8 @@ function init(instance) {
     s_instance.mdl_rocket.var_809a5ab9[0] = s_instance.contentgroups[#"component_a"];
     s_instance.mdl_rocket.var_809a5ab9[1] = s_instance.contentgroups[#"component_b"];
 
-    if(isDefined(s_instance.contentgroups[#"hash_7e2234980528a279"])) {
-      s_instance.mdl_truck = content_manager::spawn_script_model(s_instance.contentgroups[#"hash_7e2234980528a279"][0], #"veh_t9_sv_truck_hemtt_payload_extraction", 1);
+    if(isDefined(s_instance.contentgroups[#"truck_flatbed"])) {
+      s_instance.mdl_truck = content_manager::spawn_script_model(s_instance.contentgroups[#"truck_flatbed"][0], #"veh_t9_sv_truck_hemtt_payload_extraction", 1);
     }
 
     if(isDefined(s_instance.contentgroups[#"pump"])) {
@@ -203,7 +203,7 @@ function function_94e78240(params) {
     level.zm_hint_text zm_hint_text::close(self);
   }
 
-  self namespace_1b527536::function_460882e2(0);
+  self zm_field_upgrades::function_460882e2(0);
 
   if(isDefined(self.var_67aa3392)) {
     self.var_67aa3392.var_5b5d9768 = 0;
@@ -218,7 +218,7 @@ function function_1a58f438() {
     level.zm_hint_text zm_hint_text::close(self);
   }
 
-  self thread namespace_1b527536::function_69303ed3();
+  self thread zm_field_upgrades::function_69303ed3();
 }
 
 function field_upgrade_charge(instance) {
@@ -237,18 +237,18 @@ function field_upgrade_charge(instance) {
   if(isDefined(self.var_67aa3392) && !is_true(self.var_67aa3392.var_a325551c)) {
     self.var_67aa3392.var_a325551c = 1;
     self.var_67aa3392.var_5b5d9768 = 6;
-    namespace_1b527536::function_7281de4d(str_item, &function_94e78240, str_weapon, str_icon, 1, 6, 1);
+    zm_field_upgrades::function_7281de4d(str_item, &function_94e78240, str_weapon, str_icon, 1, 6, 1);
     return;
   }
 
   var_5b5d9768 = isDefined(self.var_67aa3392.var_5b5d9768) ? self.var_67aa3392.var_5b5d9768 : 0;
 
   if(var_5b5d9768 >= 6) {
-    namespace_1b527536::function_7281de4d(str_item, &function_94e78240, str_weapon, str_icon, 1, 6, 1);
+    zm_field_upgrades::function_7281de4d(str_item, &function_94e78240, str_weapon, str_icon, 1, 6, 1);
     return;
   }
 
-  namespace_1b527536::function_7281de4d(str_item, &function_94e78240, str_weapon, str_icon, 1, 6, 0);
+  zm_field_upgrades::function_7281de4d(str_item, &function_94e78240, str_weapon, str_icon, 1, 6, 0);
   self.var_8da24ed0 = var_5b5d9768;
   progress = self.var_8da24ed0 / self.var_fc8023b4;
   self clientfield::set_player_uimodel("hud_items.ammoCooldowns.fieldUpgrade", progress);
@@ -423,9 +423,9 @@ function function_b61cfe16(player) {
   }
 }
 
-function function_98139c38(player, var_8de6cf73) {
+function function_98139c38(player, n_max_health_percent) {
   self.var_320199e9 = &function_320199e9;
-  self.var_15bd646a = var_8de6cf73;
+  self.var_15bd646a = n_max_health_percent;
   self.e_attacker = player;
 }
 
@@ -457,7 +457,7 @@ function function_320199e9() {
 }
 
 function private function_7fb7c83c(weaponname) {
-  inarray = isinarray(level.var_1b527536, weaponname);
+  inarray = isinarray(level.zm_field_upgrades, weaponname);
   return inarray;
 }
 
@@ -1257,7 +1257,7 @@ function function_9d2e5887(instance) {
 }
 
 function function_6d863da0(instance) {
-  self endon(#"death", #"hash_2376553f8598c3f8");
+  self endon(#"death", #"guards_done");
   instance endon(#"objective_ended", #"done");
   self.var_c948271a = 0;
   self.var_d7272180 = 0;
@@ -1316,7 +1316,7 @@ function function_6d863da0(instance) {
           self.var_d7272180++;
 
           if(self.var_d7272180 >= n_spawns) {
-            self notify(#"hash_2376553f8598c3f8");
+            self notify(#"guards_done");
           }
 
           if(is_true(instance.var_5ff65676)) {
@@ -2017,7 +2017,7 @@ function retrieval_start(instance, activator) {
     }
 
     if(instance.targetname === #"hash_17f3ee07ca053ac8" || instance.targetname === #"hash_3b93357ae8f9a4e5" || instance.targetname === #"hash_c03d28393d74ee5" || instance.targetname === #"hash_1f8de1a22943c599" || instance.targetname === #"hash_20b26d60b0dab3a5" || instance.targetname === #"objective_zoo_retrieval" || instance.targetname === #"hash_b422045138dab00") {
-      var_cdce8e6f = instance.contentgroups[#"hash_5819d8571ea7c838"][0];
+      var_cdce8e6f = instance.contentgroups[#"chopper_gunner_path"][0];
 
       if(isDefined(var_cdce8e6f.script_noteworthy)) {
         instance flag::set(#"hash_12988a5a3e6a65d6");

@@ -45,7 +45,7 @@ function preinit() {
   level.weapon_position[#"secondarygrenade"] = struct::get("cac_weapon_position_tactical_grenade");
   level.weapon_position[#"hash_777a08527f2da4e1"] = struct::get("cac_weapon_position_tactical_grenade_2");
   level.weapon_position[#"primarygrenade"] = struct::get("cac_weapon_position_lethal_grenade");
-  level.weapon_position[#"hash_6148898d5ac59179"] = struct::get("cac_weapon_position_lethal_grenade_2");
+  level.weapon_position[#"primarygrenade2"] = struct::get("cac_weapon_position_lethal_grenade_2");
   level.weapon_position[#"specialgrenade"] = struct::get("cac_weapon_position_field_upgrade");
   level.weapon_position[#"specialgrenade_zm"] = struct::get(#"zm_cac_weapon_position_wand_weapon");
   level.weapon_position[#"perks_zm"] = struct::get("zm_cac_weapon_position_perk_a_cola");
@@ -111,7 +111,7 @@ function function_875dd2fe() {
 }
 
 function private function_531d4c52() {
-  var_eb8df6e7 = array(#"primary", #"secondary", #"secondary_oversized", #"primarygrenade", #"hash_6148898d5ac59179", #"secondarygrenade", #"hash_777a08527f2da4e1", #"specialgrenade", #"perk1", #"hash_75a53afe5fb30f2c", #"hash_1e3b6d1c50127b6d", #"perk4", #"perk2", #"hash_27460ccf4582b502", #"hash_551e597e4fcfe0e4", #"perk5", #"perk3", #"hash_344ad3ebce2569", #"hash_3c0f3d3aa7135e86", #"perk6", #"bonuscard1", #"gunsmith");
+  var_eb8df6e7 = array(#"primary", #"secondary", #"secondary_oversized", #"primarygrenade", #"primarygrenade2", #"secondarygrenade", #"hash_777a08527f2da4e1", #"specialgrenade", #"perk1", #"hash_75a53afe5fb30f2c", #"hash_1e3b6d1c50127b6d", #"perk4", #"perk2", #"hash_27460ccf4582b502", #"hash_551e597e4fcfe0e4", #"perk5", #"perk3", #"hash_344ad3ebce2569", #"hash_3c0f3d3aa7135e86", #"perk6", #"bonuscard1", #"gunsmith");
   var_ce681ff1 = array(#"primary", #"specialgrenade_zm", #"perks_zm", #"ammo_zm", #"canister_zm", #"weapon_categories_zm");
 
   while(getdvarint(#"hash_690dc40b39cafbfc", 0)) {
@@ -163,7 +163,7 @@ function function_ddce43b3(var_5f654ba8) {
 function function_bf9f3492(var_d4c489c0) {
   switch (var_d4c489c0) {
     case #"primarygrenade":
-      return #"hash_6148898d5ac59179";
+      return #"primarygrenade2";
     case #"secondarygrenade":
       return #"hash_777a08527f2da4e1";
   }
@@ -226,8 +226,8 @@ function function_1cd1374d(var_1d35315f, var_d4c489c0 = #"primary", var_e81ceea 
     case #"primarygrenade":
       s_location = level.weapon_position[#"primarygrenade"];
       break;
-    case #"hash_6148898d5ac59179":
-      s_location = level.weapon_position[#"hash_6148898d5ac59179"];
+    case #"primarygrenade2":
+      s_location = level.weapon_position[#"primarygrenade2"];
       break;
     case #"secondarygrenade":
       s_location = level.weapon_position[#"secondarygrenade"];
@@ -410,7 +410,7 @@ function function_3de4843(localclientnum, var_8a4ba442, b_show = 0, weapon, s_in
       }
 
       break;
-    case #"hash_6148898d5ac59179":
+    case #"primarygrenade2":
       break;
     case #"hash_777a08527f2da4e1":
       break;
@@ -2119,9 +2119,9 @@ function get_weapon_options(localclientnum, var_ccf52c44) {
   return 0;
 }
 
-function preload_weapon_model(localclientnum, newweaponstring, var_f020955, var_8a4ba442 = #"primary") {
+function preload_weapon_model(localclientnum, newweaponstring, newweaponattachments, var_8a4ba442 = #"primary") {
   level notify("preload_weapon_changing_" + localclientnum);
-  current_weapon = getweapon(newweaponstring, strtok(var_f020955, "+"));
+  current_weapon = getweapon(newweaponstring, strtok(newweaponattachments, "+"));
 
   if(current_weapon == level.weaponnone) {
     return;
@@ -2212,11 +2212,11 @@ function function_1f5168a3(localclientnum, weapon, var_4d32a086, var_9d7ee952, v
   setuimodelvalue(var_d47ad84a, #"");
 }
 
-function update_weapon_script_model(localclientnum, newweaponstring, var_f020955, should_update_weapon_options, is_item_unlocked = 1, xmodel_scale = 1, xmodel_name = #"", var_8a4ba442 = #"primary", var_e81ceea) {
-  assert(isDefined(var_f020955), "<dev string:x72>");
+function update_weapon_script_model(localclientnum, newweaponstring, newweaponattachments, should_update_weapon_options, is_item_unlocked = 1, xmodel_scale = 1, xmodel_name = #"", var_8a4ba442 = #"primary", var_e81ceea) {
+  assert(isDefined(newweaponattachments), "<dev string:x72>");
   assert(isDefined(should_update_weapon_options), "<dev string:xc1>");
 
-  level.last_weapon_name[newweaponstring] = isDefined(var_f020955) ? var_f020955 : #"ar_accurate_t9";
+  level.last_weapon_name[newweaponstring] = isDefined(newweaponattachments) ? newweaponattachments : #"ar_accurate_t9";
   level.var_8ad413c[newweaponstring] = isDefined(should_update_weapon_options) ? should_update_weapon_options : "";
   var_571f2574 = function_52145a0d(newweaponstring, var_8a4ba442);
   attachment_array = strtok(level.var_8ad413c[newweaponstring], "+");
@@ -2305,7 +2305,7 @@ function update_weapon_script_model(localclientnum, newweaponstring, var_f020955
   level.weapon_script_model[newweaponstring][var_8a4ba442] function_8bf05e82(newweaponstring);
 
   if(var_8a4ba442 === #"specialgrenade_canister") {
-    level.weapon_script_model[newweaponstring][var_8a4ba442] thread function_75af31e2(newweaponstring, var_f020955);
+    level.weapon_script_model[newweaponstring][var_8a4ba442] thread function_75af31e2(newweaponstring, newweaponattachments);
   }
 }
 
@@ -2451,7 +2451,7 @@ function function_75af31e2(localclientnum, var_addf3c2f) {
     case #"hash_43e326396554e18c":
     case #"hash_43e328396554e4f2":
     case #"hash_43e329396554e6a5":
-    case #"hash_55569355da0f0f68":
+    case #"frenzied_guard":
     case #"hash_43e322396554dac0":
       self setModel(#"wpn_t9_zm_wand_cannister_frenzied_guard_view");
       self.var_125d962d = util::playFXOnTag(localclientnum, #"hash_ee6b19d96021cce", self, "tag_origin");
@@ -2533,15 +2533,15 @@ function function_ccfcedeb(localclientnum) {
   }
 }
 
-function change_weapon(localclientnum, var_8a4ba442, newweaponstring, var_f020955, should_update_weapon_options = 0) {
+function change_weapon(localclientnum, var_8a4ba442, newweaponstring, newweaponattachments, should_update_weapon_options = 0) {
   self notify("310fda479d61d9f");
   self endon("310fda479d61d9f");
   self endon(#"death");
   level endon(#"cam_customization_closed");
 
   if(isDefined(newweaponstring)) {
-    preload_weapon_model(localclientnum, newweaponstring, var_f020955, var_8a4ba442);
-    update_weapon_script_model(localclientnum, newweaponstring, var_f020955, should_update_weapon_options, undefined, undefined, undefined, var_8a4ba442);
+    preload_weapon_model(localclientnum, newweaponstring, newweaponattachments, var_8a4ba442);
+    update_weapon_script_model(localclientnum, newweaponstring, newweaponattachments, should_update_weapon_options, undefined, undefined, undefined, var_8a4ba442);
   }
 }
 

@@ -21,7 +21,7 @@
 #namespace zm_perk_juggernaut;
 
 function private autoexec __init__system__() {
-  system::register(#"zm_perk_juggernaut", &preinit, undefined, undefined, #"hash_2d064899850813e2");
+  system::register(#"zm_perk_juggernaut", &preinit, undefined, undefined, #"sr_perks");
 }
 
 function private preinit() {
@@ -66,12 +66,12 @@ function function_366a682a(einflictor, eattacker, idamage, idflags, smeansofdeat
 }
 
 function enable_juggernaut_perk_for_level() {
-  zm_perks::register_perk_basic_info(#"hash_47d7a8105237c88", #"perk_juggernog", 2500, #"hash_27b60f868a13cc91", getweapon("zombie_perk_bottle_jugg"), undefined, #"zmperksjuggernaut");
-  zm_perks::register_perk_precache_func(#"hash_47d7a8105237c88", &juggernaut_precache);
-  zm_perks::register_perk_clientfields(#"hash_47d7a8105237c88", &juggernaut_register_clientfield, &juggernaut_set_clientfield);
-  zm_perks::register_perk_machine(#"hash_47d7a8105237c88", &juggernaut_perk_machine_setup, &init_juggernaut);
-  zm_perks::register_perk_threads(#"hash_47d7a8105237c88", &give_juggernaut_perk, &take_juggernaut_perk);
-  zm_perks::register_perk_host_migration_params(#"hash_47d7a8105237c88", "vending_jugg", "jugger_light");
+  zm_perks::register_perk_basic_info(#"talent_juggernog", #"perk_juggernog", 2500, #"hash_27b60f868a13cc91", getweapon("zombie_perk_bottle_jugg"), undefined, #"zmperksjuggernaut");
+  zm_perks::register_perk_precache_func(#"talent_juggernog", &juggernaut_precache);
+  zm_perks::register_perk_clientfields(#"talent_juggernog", &juggernaut_register_clientfield, &juggernaut_set_clientfield);
+  zm_perks::register_perk_machine(#"talent_juggernog", &juggernaut_perk_machine_setup, &init_juggernaut);
+  zm_perks::register_perk_threads(#"talent_juggernog", &give_juggernaut_perk, &take_juggernaut_perk);
+  zm_perks::register_perk_host_migration_params(#"talent_juggernog", "vending_jugg", "jugger_light");
   zm_perks::register_perk_damage_override_func(&function_366a682a);
 }
 
@@ -84,10 +84,10 @@ function juggernaut_precache() {
   }
 
   level._effect[#"jugger_light"] = "zombie/fx_perk_juggernaut_ndu";
-  level.machine_assets[#"hash_47d7a8105237c88"] = spawnStruct();
-  level.machine_assets[#"hash_47d7a8105237c88"].weapon = getweapon("zombie_perk_bottle_jugg");
-  level.machine_assets[#"hash_47d7a8105237c88"].off_model = "p9_sur_machine_juggernog_off";
-  level.machine_assets[#"hash_47d7a8105237c88"].on_model = "p9_sur_machine_juggernog";
+  level.machine_assets[#"talent_juggernog"] = spawnStruct();
+  level.machine_assets[#"talent_juggernog"].weapon = getweapon("zombie_perk_bottle_jugg");
+  level.machine_assets[#"talent_juggernog"].off_model = "p9_sur_machine_juggernog_off";
+  level.machine_assets[#"talent_juggernog"].on_model = "p9_sur_machine_juggernog";
 }
 
 function juggernaut_register_clientfield() {}

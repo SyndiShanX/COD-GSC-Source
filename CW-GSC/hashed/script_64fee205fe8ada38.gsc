@@ -43,9 +43,9 @@ function function_4b462025(enemy, b_ignore_cleanup) {
   target_pos = enemy.origin;
 
   if(isPlayer(enemy)) {
-    var_11b59192 = abs(math::random_normal_distribution(0, getdvarfloat(#"hash_24c8c69455c84258", 750) * 0.25, undefined, getdvarfloat(#"hash_24c8c69455c84258", 750)));
+    dist_offset = abs(math::random_normal_distribution(0, getdvarfloat(#"hash_24c8c69455c84258", 750) * 0.25, undefined, getdvarfloat(#"hash_24c8c69455c84258", 750)));
     var_389d01c3 = vectorNormalize(target_pos - self gettagorigin("j_pocket5_le"));
-    target_pos -= var_389d01c3 * (getdvarfloat(#"hash_24c8c69455c84258", 750) - var_11b59192);
+    target_pos -= var_389d01c3 * (getdvarfloat(#"hash_24c8c69455c84258", 750) - dist_offset);
     var_18ee0f33 = (randomfloat(1) - 0.5) * 100;
     target_pos += rotatepoint(var_389d01c3, (0, 90, 0)) * var_18ee0f33;
   }
@@ -123,7 +123,7 @@ function private function_b38c1846(e_projectile, target, b_ignore_cleanup, orda)
   self endon(#"entitydeleted");
   waitframe(1);
   e_projectile thread function_cf57c2cb(self);
-  s_waitresult = self waittill(#"death", #"projectile_impact_explode", #"explode", #"hash_38b24dfa52842786");
+  s_waitresult = self waittill(#"death", #"projectile_impact_explode", #"explode", #"grenade_dissipate");
 
   if(getdvarint(#"hash_23c79bd6109328a", 0)) {
     sphere(self.origin, 8, (1, 0, 0), 1, 1, 8, 300);
@@ -131,7 +131,7 @@ function private function_b38c1846(e_projectile, target, b_ignore_cleanup, orda)
 
   if(s_waitresult._notify == "death") {
     self deletedelay();
-    s_waitresult = self waittilltimeout(float(function_60d95f53()) / 1000, #"projectile_impact_explode", #"explode", #"hash_38b24dfa52842786");
+    s_waitresult = self waittilltimeout(float(function_60d95f53()) / 1000, #"projectile_impact_explode", #"explode", #"grenade_dissipate");
 
     if(s_waitresult._notify == "timeout") {
       return;
@@ -343,20 +343,20 @@ function private function_187bcbe() {
 
   while(true) {
     clockwise = 1;
-    var_2f769fb1 = (0, 0, 0);
+    final_target_pos = (0, 0, 0);
     var_2d0b175 = 0;
     var_f6107d1 = self.origin;
     self.var_88b20e7f = min(self.var_88b20e7f, 60);
 
     while(true) {
       if(isDefined(self.var_66a3d186)) {
-        var_2f769fb1 = self.var_66a3d186 gettagorigin("j_head");
+        final_target_pos = self.var_66a3d186 gettagorigin("j_head");
       }
 
-      var_f6107d1 = (self.origin[0], self.origin[1], var_2f769fb1[2] + sin(var_2d0b175) * 100);
+      var_f6107d1 = (self.origin[0], self.origin[1], final_target_pos[2] + sin(var_2d0b175) * 100);
       var_2d0b175 += 0.02;
-      dir_to_target = vectorNormalize(var_2f769fb1 - var_f6107d1);
-      circle_pos = -1 * dir_to_target * 200 + var_2f769fb1;
+      dir_to_target = vectorNormalize(final_target_pos - var_f6107d1);
+      circle_pos = -1 * dir_to_target * 200 + final_target_pos;
 
       if(getdvarint(#"hash_7b1300b093008e51", 0) > 0) {
         debugstar(circle_pos, 20, (0, 1, 0));
@@ -388,16 +388,16 @@ function private function_187bcbe() {
 
     while(true) {
       if(isDefined(self.target_ent)) {
-        var_2f769fb1 = self.target_ent.origin + (0, 0, 70);
-        to_target = vectorNormalize(var_2f769fb1 - self.origin);
+        final_target_pos = self.target_ent.origin + (0, 0, 70);
+        to_target = vectorNormalize(final_target_pos - self.origin);
         target_pos = to_target * self.var_88b20e7f + self.origin;
         self.var_88b20e7f = min(self.var_88b20e7f + 0.1, 100);
         target_pos += function_d321dcc8(1, to_target);
         target_pos += function_d321dcc8(-1, to_target);
-        target_pos += function_4e15ba87(var_2f769fb1);
+        target_pos += function_4e15ba87(final_target_pos);
         target_pos += function_3a260c9e(var_c0500b76, to_target, var_584124bc, var_1f2ee4ae);
 
-        if(self function_c9bcf1cb(var_2f769fb1, 60, target_pos)) {
+        if(self function_c9bcf1cb(final_target_pos, 60, target_pos)) {
           break;
         }
 
@@ -429,22 +429,22 @@ function private function_187bcbe() {
     }
 
     self.var_88b20e7f = 60;
-    var_2f769fb1 = (0, 0, 0);
+    final_target_pos = (0, 0, 0);
     var_584124bc = self.origin;
 
     while(true) {
       if(isDefined(self.var_66a3d186)) {
-        var_2f769fb1 = self.var_66a3d186 gettagorigin("j_head");
+        final_target_pos = self.var_66a3d186 gettagorigin("j_head");
       }
 
       self.var_88b20e7f = min(self.var_88b20e7f + 0.1, 100);
-      to_target = vectorNormalize(var_2f769fb1 - (self.origin[0], self.origin[1], var_2f769fb1[2]));
-      circle_pos = var_2f769fb1 - to_target * 200;
+      to_target = vectorNormalize(final_target_pos - (self.origin[0], self.origin[1], final_target_pos[2]));
+      circle_pos = final_target_pos - to_target * 200;
       target_pos = vectorNormalize(circle_pos - self.origin) * self.var_88b20e7f + self.origin;
-      target_pos += function_4e15ba87(var_2f769fb1);
+      target_pos += function_4e15ba87(final_target_pos);
       target_pos += function_3a260c9e(var_c0500b76, to_target, var_584124bc, var_1f2ee4ae);
 
-      if(self function_c9bcf1cb(var_2f769fb1, 200, target_pos)) {
+      if(self function_c9bcf1cb(final_target_pos, 200, target_pos)) {
         break;
       }
     }
@@ -453,11 +453,11 @@ function private function_187bcbe() {
   }
 }
 
-function private function_c9bcf1cb(var_2f769fb1, var_1f14bda8, var_4717cb50) {
+function private function_c9bcf1cb(final_target_pos, var_1f14bda8, var_4717cb50) {
   self endon(#"death");
 
   if(!isDefined(var_4717cb50)) {
-    var_4717cb50 = var_2f769fb1;
+    var_4717cb50 = final_target_pos;
   }
 
   target_pos = vectorNormalize(var_4717cb50 - self.origin) * self.var_88b20e7f + self.origin;
@@ -468,7 +468,7 @@ function private function_c9bcf1cb(var_2f769fb1, var_1f14bda8, var_4717cb50) {
     return true;
   }
 
-  if(isDefined(var_1f14bda8) && distancesquared(var_2f769fb1, self.origin) < sqr(var_1f14bda8)) {
+  if(isDefined(var_1f14bda8) && distancesquared(final_target_pos, self.origin) < sqr(var_1f14bda8)) {
     return true;
   }
 
@@ -548,8 +548,8 @@ function private function_d321dcc8(var_af0000ca, to_target) {
   return result;
 }
 
-function private function_4e15ba87(var_2f769fb1) {
-  delta_z = var_2f769fb1[2] - self.origin[2];
+function private function_4e15ba87(final_target_pos) {
+  delta_z = final_target_pos[2] - self.origin[2];
   multiplier = 0.05;
   push_vector = (0, 0, delta_z * multiplier);
 

@@ -10,7 +10,7 @@
 function function_e75318e9(var_c1c9cf07) {
   switch (var_c1c9cf07) {
     case #"talent_phdslider":
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
     case #"talent_quickrevive":
     case #"talent_speedcola":
     case #"talent_doubletap":
@@ -18,7 +18,7 @@ function function_e75318e9(var_c1c9cf07) {
     case #"talent_mulekick":
     case #"talent_deathperception":
     case #"talent_staminup":
-    case #"hash_38c08136902fd553":
+    case #"talent_tombstone":
     case #"talent_deadshot":
       return 0;
     case #"hash_59dbecf72baaa96f":
@@ -86,13 +86,13 @@ function function_e75318e9(var_c1c9cf07) {
 
 function function_cde018a9(var_c1c9cf07) {
   switch (var_c1c9cf07) {
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
     case #"hash_afdc57f440fb620":
     case #"hash_afdc67f440fb7d3":
     case #"hash_afdc97f440fbcec":
     case #"hash_afdcb7f440fc052":
     case #"hash_afdcc7f440fc205":
-      return #"hash_47d7a8105237c88";
+      return #"talent_juggernog";
     case #"hash_504b41f717f8931a":
     case #"talent_quickrevive":
     case #"hash_504b40f717f89167":
@@ -133,8 +133,8 @@ function function_cde018a9(var_c1c9cf07) {
     case #"hash_59dbe8f72baaa2a3":
     case #"hash_59dbedf72baaab22":
     case #"hash_59dbeef72baaacd5":
-    case #"hash_38c08136902fd553":
-      return #"hash_38c08136902fd553";
+    case #"talent_tombstone":
+      return #"talent_tombstone";
     case #"talent_mulekick":
     case #"talent_mulekick_5":
     case #"talent_mulekick_4":

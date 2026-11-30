@@ -70,7 +70,7 @@ function function_b8e86206() {
   self.var_b3c613a7 = [1, 1.5, 1.5, 2, 2];
   self.var_414bc881 = 0.5;
   self.var_97ca51c7 = 2;
-  self.var_5e55975f = &namespace_e292b080::zombieshouldmelee;
+  self.var_5e55975f = &sr_behavior::zombieshouldmelee;
 }
 
 function function_3f369eaa() {
@@ -230,10 +230,10 @@ function function_3a6dfa8b(entity) {
     target_angle = absangleclamp360(var_1f1d655 + angle);
     target_vec = anglesToForward((0, target_angle, 0));
     target_pos = enemy.origin + target_vec * var_8daf3ac3;
-    var_c38ec8b1 = getclosestpointonnavmesh(target_pos, 64, entity getpathfindingradius());
+    target_pos_navmesh = getclosestpointonnavmesh(target_pos, 64, entity getpathfindingradius());
 
-    if(isDefined(var_c38ec8b1)) {
-      var_5c85bc30[var_5c85bc30.size] = var_c38ec8b1;
+    if(isDefined(target_pos_navmesh)) {
+      var_5c85bc30[var_5c85bc30.size] = target_pos_navmesh;
     }
   }
 

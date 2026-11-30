@@ -300,7 +300,7 @@ function stealthhints_eventmonitor() {
         continue;
       }
 
-      var_f2013641 = 0;
+      combat_in_progress = 0;
 
       foreach(guy in getactorteamarray(receiver.team)) {
         if(guy == receiver) {
@@ -308,12 +308,12 @@ function stealthhints_eventmonitor() {
         }
 
         if(!isDefined(guy.fnisinstealthcombat) || guy[[guy.fnisinstealthcombat]]()) {
-          var_f2013641 = 1;
+          combat_in_progress = 1;
           break;
         }
       }
 
-      if(var_f2013641) {
+      if(combat_in_progress) {
         continue;
       }
     }

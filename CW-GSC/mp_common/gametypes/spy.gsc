@@ -77,9 +77,9 @@ function event_handler[gametype_init] main(eventstruct) {
   level.ononeleftevent = &globallogic::blank;
   level.endgameonscorelimit = 0;
   level.trackweaponstats = 0;
-  level.var_f002a5c1 = int(isDefined(getgametypesetting(#"investigatormaxhealth")) ? getgametypesetting(#"investigatormaxhealth") : 301);
-  level.var_3cb33d52 = int(isDefined(getgametypesetting(#"operativemaxhealth")) ? getgametypesetting(#"operativemaxhealth") : 175);
-  level.var_d07164a6 = int(isDefined(getgametypesetting(#"doubleagentmaxhealth")) ? getgametypesetting(#"doubleagentmaxhealth") : 175);
+  level.investigatorhealth = int(isDefined(getgametypesetting(#"investigatormaxhealth")) ? getgametypesetting(#"investigatormaxhealth") : 301);
+  level.operativehealth = int(isDefined(getgametypesetting(#"operativemaxhealth")) ? getgametypesetting(#"operativemaxhealth") : 175);
+  level.spyhealth = int(isDefined(getgametypesetting(#"doubleagentmaxhealth")) ? getgametypesetting(#"doubleagentmaxhealth") : 175);
   level.var_f16bfc14 = isDefined(getgametypesetting(#"spymodestartingweaponoption")) ? getgametypesetting(#"spymodestartingweaponoption") : 1;
   level.var_a1f33484 = isDefined(getgametypesetting(#"spymodelootweaponsoption")) ? getgametypesetting(#"spymodelootweaponsoption") : 0;
   level.var_d815e50d = isDefined(getgametypesetting(#"spymodewinrules")) ? getgametypesetting(#"spymodewinrules") : 0;
@@ -306,7 +306,7 @@ function function_9e23f471() {
     level.var_e4688422 = array(level.var_e4688422);
   }
 
-  level.var_e4688422[level.var_e4688422.size] = #"hash_729bc010900de6e1";
+  level.var_e4688422[level.var_e4688422.size] = #"counter_uav_kill";
 
   if(!isDefined(level.var_e4688422)) {
     level.var_e4688422 = [];
@@ -314,7 +314,7 @@ function function_9e23f471() {
     level.var_e4688422 = array(level.var_e4688422);
   }
 
-  level.var_e4688422[level.var_e4688422.size] = #"hash_18522e88ad05a3b2";
+  level.var_e4688422[level.var_e4688422.size] = #"listening_device_kill";
 
   if(!isDefined(level.var_e4688422)) {
     level.var_e4688422 = [];
@@ -322,7 +322,7 @@ function function_9e23f471() {
     level.var_e4688422 = array(level.var_e4688422);
   }
 
-  level.var_e4688422[level.var_e4688422.size] = #"hash_5a02ff4e546b68f1";
+  level.var_e4688422[level.var_e4688422.size] = #"gas_trap_kill";
 
   if(!isDefined(level.var_e4688422)) {
     level.var_e4688422 = [];
@@ -330,7 +330,7 @@ function function_9e23f471() {
     level.var_e4688422 = array(level.var_e4688422);
   }
 
-  level.var_e4688422[level.var_e4688422.size] = #"hash_7b589b3c0bd1a913";
+  level.var_e4688422[level.var_e4688422.size] = #"concussion_grenade_concussed_enemy";
 
   if(!isDefined(level.var_e4688422)) {
     level.var_e4688422 = [];
@@ -474,7 +474,7 @@ function onendround(var_c1e98979) {
     }
   }
 
-  foreach(objectiveid in level.var_a08e14c4) {
+  foreach(objectiveid in level.waypointobjectiveid) {
     objective_delete(objectiveid);
   }
 
@@ -768,9 +768,9 @@ function function_f0e34() {
 
   if(isDefined(level.var_ffca3315) && (level.var_ffca3315 >= 1 || level.var_ffca3315 < 4)) {
     for(var_9044c8bb = 1; var_9044c8bb <= level.var_8ecd8fc; var_9044c8bb++) {
-      var_1edcbdd3 = (level.var_5fd149b8 >> var_9044c8bb - 1) % 2;
+      isrevealed = (level.var_5fd149b8 >> var_9044c8bb - 1) % 2;
 
-      if(var_1edcbdd3) {
+      if(isrevealed) {
         level.spyhud hud_spy::function_adf24ba3(self, var_9044c8bb);
         util::wait_network_frame(5);
       }
@@ -883,7 +883,7 @@ function on_player_spawned() {
 }
 
 function on_start_gametype() {
-  level.var_5b544215 = -1;
+  level.killstreakearn = -1;
   level.scoreresetondeath = 0;
 }
 
@@ -1169,8 +1169,8 @@ function function_7ef70910() {
 
   namespace_e51f0bc1::function_80d6d39b();
 
-  if(isDefined(self.var_a08e14c4)) {
-    objective_delete(self.var_a08e14c4);
+  if(isDefined(self.waypointobjectiveid)) {
+    objective_delete(self.waypointobjectiveid);
   }
 
   if(self.spyRole === 3) {
@@ -1385,25 +1385,25 @@ function function_61b78a16(role) {
       self function_f4c28f63();
     }
 
-    if(isDefined(self.var_a08e14c4)) {
-      objective_delete(self.var_a08e14c4);
-      self.var_a08e14c4 = undefined;
+    if(isDefined(self.waypointobjectiveid)) {
+      objective_delete(self.waypointobjectiveid);
+      self.waypointobjectiveid = undefined;
     }
 
-    self.var_a08e14c4 = gameobjects::get_next_obj_id();
-    objective_add(self.var_a08e14c4, "active", self, #"hash_272c63781ae23021", self);
+    self.waypointobjectiveid = gameobjects::get_next_obj_id();
+    objective_add(self.waypointobjectiveid, "active", self, #"hash_272c63781ae23021", self);
 
-    if(!isDefined(level.var_a08e14c4)) {
-      level.var_a08e14c4 = [];
-    } else if(!isarray(level.var_a08e14c4)) {
-      level.var_a08e14c4 = array(level.var_a08e14c4);
+    if(!isDefined(level.waypointobjectiveid)) {
+      level.waypointobjectiveid = [];
+    } else if(!isarray(level.waypointobjectiveid)) {
+      level.waypointobjectiveid = array(level.waypointobjectiveid);
     }
 
-    if(!isinarray(level.var_a08e14c4, self.var_a08e14c4)) {
-      level.var_a08e14c4[level.var_a08e14c4.size] = self.var_a08e14c4;
+    if(!isinarray(level.waypointobjectiveid, self.waypointobjectiveid)) {
+      level.waypointobjectiveid[level.waypointobjectiveid.size] = self.waypointobjectiveid;
     }
 
-    objective_setinvisibletoplayer(self.var_a08e14c4, self);
+    objective_setinvisibletoplayer(self.waypointobjectiveid, self);
     self thread function_ac945cba();
     self thread globallogic_audio::leader_dialog_on_player("spyRoleAssignedDoubleAgent");
     self.pers[#"telemetry"].spyRole = #"hash_7c4041b358f9cfe";
@@ -1421,24 +1421,24 @@ function function_61b78a16(role) {
       objective_add(level.var_5b5f82c2, "active", self, #"hash_7b5fe70cfd892f00", self);
       objective_setinvisibletoplayer(level.var_5b5f82c2, self);
 
-      if(!isDefined(level.var_a08e14c4)) {
-        level.var_a08e14c4 = [];
-      } else if(!isarray(level.var_a08e14c4)) {
-        level.var_a08e14c4 = array(level.var_a08e14c4);
+      if(!isDefined(level.waypointobjectiveid)) {
+        level.waypointobjectiveid = [];
+      } else if(!isarray(level.waypointobjectiveid)) {
+        level.waypointobjectiveid = array(level.waypointobjectiveid);
       }
 
-      if(!isinarray(level.var_a08e14c4, level.var_5c1616a8)) {
-        level.var_a08e14c4[level.var_a08e14c4.size] = level.var_5c1616a8;
+      if(!isinarray(level.waypointobjectiveid, level.var_5c1616a8)) {
+        level.waypointobjectiveid[level.waypointobjectiveid.size] = level.var_5c1616a8;
       }
 
-      if(!isDefined(level.var_a08e14c4)) {
-        level.var_a08e14c4 = [];
-      } else if(!isarray(level.var_a08e14c4)) {
-        level.var_a08e14c4 = array(level.var_a08e14c4);
+      if(!isDefined(level.waypointobjectiveid)) {
+        level.waypointobjectiveid = [];
+      } else if(!isarray(level.waypointobjectiveid)) {
+        level.waypointobjectiveid = array(level.waypointobjectiveid);
       }
 
-      if(!isinarray(level.var_a08e14c4, level.var_5b5f82c2)) {
-        level.var_a08e14c4[level.var_a08e14c4.size] = level.var_5b5f82c2;
+      if(!isinarray(level.waypointobjectiveid, level.var_5b5f82c2)) {
+        level.waypointobjectiveid[level.waypointobjectiveid.size] = level.var_5b5f82c2;
       }
 
       playerroletemplatecount = getplayerroletemplatecount(currentsessionmode());
@@ -1552,21 +1552,21 @@ function function_5536bd9e() {
   assert(self.spyRole);
 
   if(self.spyRole == 3) {
-    var_6a9f86b9 = level.var_f002a5c1 - self.maxhealth;
-    self.maxhealth = level.var_f002a5c1;
-    self.health = level.var_f002a5c1;
+    var_6a9f86b9 = level.investigatorhealth - self.maxhealth;
+    self.maxhealth = level.investigatorhealth;
+    self.health = level.investigatorhealth;
     self.var_894f7879[#"spy"] = var_6a9f86b9;
     self player::function_9080887a();
   } else if(self.spyRole == 2) {
-    var_6a9f86b9 = level.var_3cb33d52 - self.maxhealth;
-    self.maxhealth = level.var_3cb33d52;
-    self.health = level.var_3cb33d52;
+    var_6a9f86b9 = level.operativehealth - self.maxhealth;
+    self.maxhealth = level.operativehealth;
+    self.health = level.operativehealth;
     self.var_894f7879[#"spy"] = var_6a9f86b9;
     self player::function_9080887a();
   } else if(self.spyRole == 1) {
-    var_6a9f86b9 = level.var_d07164a6 - self.maxhealth;
-    self.maxhealth = level.var_d07164a6;
-    self.health = level.var_d07164a6;
+    var_6a9f86b9 = level.spyhealth - self.maxhealth;
+    self.maxhealth = level.spyhealth;
+    self.health = level.spyhealth;
     self.var_894f7879[#"spy"] = var_6a9f86b9;
     self player::function_9080887a();
   }
@@ -1891,7 +1891,7 @@ function function_88be810f() {
 
     if(player.spyRole != 1) {
       foreach(spy in function_3919b452(1)) {
-        objective_setinvisibletoplayer(spy.var_a08e14c4, player);
+        objective_setinvisibletoplayer(spy.waypointobjectiveid, player);
       }
 
       if(isDefined(level.var_5b5f82c2)) {
@@ -2108,7 +2108,7 @@ function function_dc7dadee() {
     waitframe(1);
   }
 
-  self namespace_66d6aa44::function_684bad0f();
+  self intro_cinematics::function_684bad0f();
 }
 
 function function_56626d08() {
@@ -2126,7 +2126,7 @@ function function_56626d08() {
         level.spyhud hud_spy::open(self);
       }
 
-      self namespace_66d6aa44::function_8ec328e1(1);
+      self intro_cinematics::function_8ec328e1(1);
       level.spyhud hud_spy::function_c060174(self, function_a1ef346b().size);
       function_4d60151c(self);
     }

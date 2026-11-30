@@ -273,7 +273,7 @@ function private travel_dist() {
     profilestop();
 
     if(is_alive && isDefined(self.usingremote)) {
-      self waittill(#"stopped_using_remote", #"death", #"disconnect", #"hash_44f09afc8f27cf23");
+      self waittill(#"stopped_using_remote", #"death", #"disconnect", #"monitor_game_ended");
 
       if(isDefined(self)) {
         prevpos = self.origin;
@@ -293,7 +293,7 @@ function private travel_dist() {
       return;
     }
 
-    self waittilltimeout(1, #"death", #"disconnect", #"hash_44f09afc8f27cf23");
+    self waittilltimeout(1, #"death", #"disconnect", #"monitor_game_ended");
   }
 }
 
@@ -302,7 +302,7 @@ function on_end_game() {
     return;
   }
 
-  self notify(#"hash_44f09afc8f27cf23");
+  self notify(#"monitor_game_ended");
 }
 
 function event_handler[wallrun_begin] function_f69038ac(eventstruct) {

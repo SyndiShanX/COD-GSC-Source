@@ -19,7 +19,7 @@
 #using scripts\wz_common\hud;
 #using scripts\wz_common\wz_loadouts;
 
-#namespace namespace_bc2b656d;
+#namespace fireteam_firefight;
 
 function event_handler[gametype_init] main(eventstruct) {
   namespace_17baa64d::init();
@@ -334,7 +334,7 @@ function function_b74c009d(groundpoint, var_6b4313e9) {
   r = randomintrange(150, 200);
   xoffset = r * cos(angle);
   yoffset = r * sin(angle);
-  zoffset = getdvarint(#"hash_1e5142ed6dd5c6a0", randomintrange(15000, 15100));
+  zoffset = getdvarint(#"respawnheight", randomintrange(15000, 15100));
   origin = groundpoint + (xoffset, yoffset, zoffset);
   self thread function_2613549d(origin, var_6b4313e9);
 }

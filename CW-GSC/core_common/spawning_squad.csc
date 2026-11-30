@@ -51,7 +51,7 @@ function function_21b773d5(localclientnum) {
 
 function function_cc03b772(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   if(bwastimejump) {
-    level thread function_58710bd2(fieldname);
+    level thread update_squad_spawn(fieldname);
     level thread function_cbcbd56d(fieldname);
     setsoundcontext("spawn_select_screen", "true");
     addsubmix("uin_overhead_map", 0.1, 1);
@@ -170,8 +170,8 @@ function private function_bebd8395(localclientnum, array) {
   }
 }
 
-function private function_58710bd2(localclientnum) {
-  self endon(#"game_ended", #"disconnect", #"hash_6843c6f6d0e53fd");
+function private update_squad_spawn(localclientnum) {
+  self endon(#"game_ended", #"disconnect", #"update_squad_spawn");
 
   while(true) {
     players = getPlayers(localclientnum);
@@ -223,7 +223,7 @@ function private function_58710bd2(localclientnum) {
 }
 
 function private function_c97b609d(localclientnum) {
-  level notify(#"hash_6843c6f6d0e53fd");
+  level notify(#"update_squad_spawn");
   players = getPlayers(localclientnum);
 
   foreach(player in players) {

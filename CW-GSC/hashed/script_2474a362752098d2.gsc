@@ -92,7 +92,7 @@ function function_df55eb9d(context = 0, loottype, var_d1b6de15) {
     }
 
     if(!isstruct(item)) {
-      item namespace_ec06fe4a::function_52afe5df();
+      item namespace_ec06fe4a::deletemedelay();
     }
   }
 
@@ -248,7 +248,7 @@ function function_ebbc302() {
 function function_3bfccb4() {
   mytrigger = self.doa.var_a594a0d0;
   mytrigger.origin = self.origin + (0, 0, -30000);
-  mytrigger.var_806ce8f = undefined;
+  mytrigger.targetitem = undefined;
   mytrigger setHintString(#"");
   mytrigger triggerenable(0);
   self.doa.var_96175d8a = undefined;
@@ -256,7 +256,7 @@ function function_3bfccb4() {
 
 function function_8f5419f1() {
   mytrigger = level.doa.var_f4a69294[self.doa.color];
-  return self istouching(mytrigger) && mytrigger.var_806ce8f == self.doa.var_96175d8a;
+  return self istouching(mytrigger) && mytrigger.targetitem == self.doa.var_96175d8a;
 }
 
 function function_dd626f96(item) {
@@ -302,8 +302,8 @@ function function_8328d4bc(item) {
     item.var_950bcf12 = item.var_cbff4088;
   }
 
-  self.lastitem = self.var_806ce8f;
-  self.var_806ce8f = item;
+  self.lastitem = self.targetitem;
+  self.targetitem = item;
   self setHintString(#"hash_bf1faaf9f4ab783");
 
   switch (item.var_d6118311) {
@@ -379,7 +379,7 @@ function function_8328d4bc(item) {
           self setHintString(#"hash_39ebdbb0226b329f");
 
           if(namespace_ec06fe4a::function_a8975c67()) {
-            if(isDefined(self.lastitem) && self.lastitem != self.var_806ce8f) {
+            if(isDefined(self.lastitem) && self.lastitem != self.targetitem) {
               self.player playsoundtoplayer(#"vox_zdwv_doa_rock_whsp_no_currency", self.player);
             }
           }
@@ -454,7 +454,7 @@ function function_f143eef7() {
 function onusecallback(trigger_struct) {
   profilestart();
   player = trigger_struct.activator;
-  targ = self.var_806ce8f;
+  targ = self.targetitem;
 
   if(!isDefined(targ)) {
     profilestop();

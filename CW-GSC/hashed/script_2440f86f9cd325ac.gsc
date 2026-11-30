@@ -112,7 +112,7 @@ function function_b968c4a9() {
   self notify("e69adfe87a2f27d");
   self endon("e69adfe87a2f27d");
   self endon(#"death");
-  result = level waittill(#"hash_c1cceae4479f2e5");
+  result = level waittill(#"nukedetonation");
   var_831e477b = vectorscale(vectorNormalize(self.origin - result.origin + (0, 0, 1000)), 80);
   self physicslaunch(self.origin, var_831e477b);
   self thread function_b968c4a9();

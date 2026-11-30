@@ -35,7 +35,7 @@ function private preinit() {
   clientfield::register("toplayer", "dt_set_hide_reticle_dot", 1, 1, "int");
   level.var_fb0a6829 = [];
   level.var_fb0a6829[#"default"] = 1;
-  level.var_fb0a6829[#"hash_2e64a3fb2ff83fc4"] = 2;
+  level.var_fb0a6829[#"slight_zoom"] = 2;
   level.var_fb0a6829[#"zoom"] = 3;
   level.var_fb0a6829[#"more_zoom"] = 4;
   level.var_fb0a6829[#"extreme_zoom"] = 5;
@@ -211,7 +211,7 @@ function private function_decf2123(cur_idx, num_choices, cycle_option) {
     cur_idx = 0;
 
     switch (cycle_option) {
-      case #"hash_c8920743575bcda":
+      case #"loop_skip_first":
         cur_idx = 1;
         break;
       case #"repeat_last":
@@ -617,7 +617,7 @@ function run(ai_actor, anim_struct, timer, activator, var_5bab29d8 = 0, var_cf6d
       }
     }
 
-    anim_struct notify(#"hash_302d410c6a09c48e");
+    anim_struct notify(#"end_dialog_loop_anim");
 
     if(isDefined(chosen_option.anim_npc) || isDefined(chosen_option.var_59ae859c)) {
       ai_actor flag::set("_dialog_anim_playing");
@@ -641,7 +641,7 @@ function run(ai_actor, anim_struct, timer, activator, var_5bab29d8 = 0, var_cf6d
       ai_actor flag::wait_till_clear("_dialog_ui_animating");
     }
 
-    ai_actor notify(#"hash_3d888301ef5802aa");
+    ai_actor notify(#"dialog_tree_response_complete");
 
     if(!isDefined(chosen_option.var_a16c9b3f) || chosen_option.var_a16c9b3f != "forever" && level flag::get(chosen_option.var_a16c9b3f)) {
       if(isDefined(self.options[chosen_id])) {
@@ -668,7 +668,7 @@ function run(ai_actor, anim_struct, timer, activator, var_5bab29d8 = 0, var_cf6d
     }
 
     if(scripted_widgets::exists(#"dialog_tree")) {
-      scripted_widgets::function_73c9a490(#"dialog_tree", 0);
+      scripted_widgets::set_focus(#"dialog_tree", 0);
       scripted_widgets::remove(#"dialog_tree");
     }
 
@@ -746,7 +746,7 @@ function function_bfcc8f29() {
     namespace_82bfe441::fade(0, "FadeFast");
   }
 
-  scripted_widgets::function_73c9a490(#"dialog_tree", 0);
+  scripted_widgets::set_focus(#"dialog_tree", 0);
   scripted_widgets::remove(#"dialog_tree");
   scripted_widgets::function_4279fd02(#"dialog_tree");
   objectives::function_4279fd02();
@@ -913,7 +913,7 @@ function private function_62d48ab(ai_actor, vo_lines) {
     self.activator waittilltimeout(1.5, #"dialog_tree_cancel_response");
   }
 
-  ai_actor notify(#"hash_48ace2900075b6e8");
+  ai_actor notify(#"dialog_tree_vo_response_complete");
   ai_actor.var_e744d1aa = undefined;
   ai_actor flag::clear("_dialog_vo_playing");
 }
@@ -989,13 +989,13 @@ function private function_a7575efe(func, param, skip_func) {
     self[[func]](param);
   }
 
-  self notify(#"hash_4501fed1970295ab");
+  self notify(#"dtree_cancel_skip_func");
   self flag::clear("_dialog_func_running");
 }
 
 function private function_49048365(skip_func) {
   self endon(#"dialog_tree_end");
-  self endon(#"hash_4501fed1970295ab");
+  self endon(#"dtree_cancel_skip_func");
   self waittill(#"dialog_tree_cancel_response");
   self childthread[[skip_func]]();
 }
@@ -1013,11 +1013,11 @@ function private function_c331410b(ai_actor, anims, anim_loop, struct, scriptbun
 
     for(i = 0; i < anims.size; i++) {
       self thread function_c4ae7ee0(ai_actor, anims[i], struct, scriptbundle);
-      self waittill(#"hash_222d1d96d3da9edb", #"hash_711653fb95598c66");
+      self waittill(#"dialog_tree_anim_done", #"dialog_tree_anim_continue");
     }
   }
 
-  ai_actor notify(#"hash_12324459eb2bc76d");
+  ai_actor notify(#"dialog_tree_scene_response_complete");
   self.var_ebacf97b = undefined;
   ai_actor flag::clear("_dialog_anim_playing");
 
@@ -1030,15 +1030,15 @@ function private function_c4ae7ee0(ai_actor, shot_name, struct, scriptbundle) {
   self endon(#"dialog_tree_end");
   self.var_ebacf97b = shot_name;
   struct scene::play(scriptbundle, shot_name, [ai_actor]);
-  self notify(#"hash_222d1d96d3da9edb");
+  self notify(#"dialog_tree_anim_done");
 }
 
 function private function_a5ba53f8(ai_actor) {
   self.activator endon(#"death");
-  ai_actor endon(#"hash_12324459eb2bc76d");
-  level waittill(#"hash_3d5358602caccf41");
+  ai_actor endon(#"dialog_tree_scene_response_complete");
+  level waittill(#"dialog_tree_show_choices");
   ai_actor flag::clear("_dialog_anim_playing");
-  ai_actor notify(#"hash_12324459eb2bc76d");
+  ai_actor notify(#"dialog_tree_scene_response_complete");
 }
 
 function private function_a5440f84(flagname) {
@@ -1238,7 +1238,7 @@ function private function_43bca3cb(position, state_index) {
   scripted_widgets::function_9ade1d9b(#"dialog_tree", "optionSelected", 0);
   scripted_widgets::function_9ade1d9b(#"dialog_tree", "kbmIndexSelected", -1);
   scripted_widgets::function_9ade1d9b(#"dialog_tree", "isActive", 0);
-  scripted_widgets::function_73c9a490(#"dialog_tree", 1);
+  scripted_widgets::set_focus(#"dialog_tree", 1);
   scripted_widgets::function_24e5fa63(#"dialog_tree", [#"ui_confirm", #"ui_cancel"], 1);
   self.activator clientfield::set_to_player("dt_set_hide_reticle_dot", 1);
 }

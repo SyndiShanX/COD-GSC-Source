@@ -191,9 +191,9 @@ function function_953d6fd0() {
 }
 
 function function_aad87078(guard, guy1, guy2, var_f430b579) {
-  guard endon(#"death", #"hash_81580761b9ce6a5");
-  guy1 endon(#"death", #"hash_81580761b9ce6a5");
-  guy2 endon(#"death", #"hash_81580761b9ce6a5");
+  guard endon(#"death", #"stop_conversation");
+  guy1 endon(#"death", #"stop_conversation");
+  guy2 endon(#"death", #"stop_conversation");
 
   foreach(var_1b73eecc in var_f430b579) {
     if(!isDefined(var_1b73eecc.ent)) {
@@ -228,7 +228,7 @@ function function_a1c3157d(node) {
     level scene::stop("scene_z_stk_bar_alley");
   }
 
-  self notify(#"hash_81580761b9ce6a5");
+  self notify(#"stop_conversation");
   self dialogue::function_47b06180();
   self namespace_979752dc::enable_stealth_for_ai(0);
   goal = getnode(node, "targetname");
@@ -448,7 +448,7 @@ function function_34ee80b8(str_objective, b_starting) {
   level thread function_b73565a9();
   level thread function_deb70deb();
   level flag::wait_till("alley_2_done");
-  player namespace_6cecf2d8::function_9fa1a484();
+  player action_body_shield::function_9fa1a484();
   player thread spy_camera::function_c11bdcc0();
   level thread function_d7595334();
   skipto::objective_completed(str_objective);
@@ -1114,7 +1114,7 @@ function function_c3335c5(var_85dcce9, animation) {
     self thread function_78f01844(animation);
   }
 
-  self waittill(#"hash_45e4d42f90c914c9");
+  self waittill(#"full_stop");
   new_origin = self.origin;
   new_angles = self.angles;
   self flag::wait_till_clear(#"scriptedanim");
@@ -1299,7 +1299,7 @@ function function_1b5a6cdf() {
   player = getPlayers()[0];
   player thread spy_camera::function_69190c4e();
   player util::show_hint_text(#"hash_781598921bc9b69e", undefined, undefined, 4);
-  player waittill(#"hash_59b80e9e535f9788");
+  player waittill(#"enter_camera_ads");
   player util::hide_hint_text();
   wait 2;
   player util::show_hint_text(#"hash_15f6e99dbddd12f3", undefined, undefined, 4);

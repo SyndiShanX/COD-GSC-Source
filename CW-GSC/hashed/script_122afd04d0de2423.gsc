@@ -62,7 +62,7 @@ function function_b474f6be(str_skipto, b_starting) {
   level.woods endon(#"death");
   level.last_player_damage = 0;
   level.last_player_attacker = level;
-  level notify(#"hash_adfed45de5ed16d");
+  level notify(#"at_hotel");
   level thread objectives::function_67f87f80("woods_hit1", level.woods, #"hash_7591cd9ae96ac00c");
   callback::on_player_damage(&namespace_42da7c51::function_aa3c5fab);
   level.var_9a3944f4 thread namespace_42da7c51::function_cbe25a41(level.woods, "tag_glass_front_left_lower_d0", 1);
@@ -271,9 +271,9 @@ function function_6f9e6949() {
   namespace_82bfe441::fade(1, "FadeFast");
   e_player showcrosshair(0);
   var_fe68a829 = e_player getweaponslist();
-  e_player val::set(#"hash_29302a13c9b142f3", "allow_melee_victim", 0);
-  e_player val::set(#"hash_29302a13c9b142f3", "disable_offhand_special", 1);
-  e_player val::set(#"hash_29302a13c9b142f3", "disable_offhand_weapons", 1);
+  e_player val::set(#"breach_scene", "allow_melee_victim", 0);
+  e_player val::set(#"breach_scene", "disable_offhand_special", 1);
+  e_player val::set(#"breach_scene", "disable_offhand_weapons", 1);
   var_6d32463a = getEnt("hotel_breach_chair", "targetname");
   e_door = getEnt("hotel_breach_door", "targetname");
   var_6d32463a.animname = "hotel_breach_chair";
@@ -304,7 +304,7 @@ function function_6f9e6949() {
   e_player setmovespeedscale(var_78b3d4a1);
   setslowmotion(var_b89fe77a, var_78b3d4a1, var_af6c8808);
   level waittilltimeout(var_970d5e06, #"flag_breach_enemies_dead");
-  e_player val::reset_all(#"hash_29302a13c9b142f3");
+  e_player val::reset_all(#"breach_scene");
   setslowmotion(var_78b3d4a1, var_b89fe77a, var_af6c8808);
   e_player setmovespeedscale(var_b89fe77a);
 }
@@ -420,7 +420,7 @@ function function_73a5b42a() {
     level flag::set("cancel_ability_wheel_select_camera_hint");
     wait 0.5;
     player util::show_hint_text(#"hash_2e082b24b46890d6", undefined, undefined, 8);
-    s_waitresult = player waittill(#"hash_59b80e9e535f9788", #"ability_deactivated_camera");
+    s_waitresult = player waittill(#"enter_camera_ads", #"ability_deactivated_camera");
     level flag::set("cancel_camera_up_hint");
     wait 0.5;
 
@@ -429,7 +429,7 @@ function function_73a5b42a() {
     }
 
     player util::show_hint_text(#"hash_414b34beaee0f892", undefined, "aldrich_kill_confirmed", 8);
-    s_waitresult = player waittilltimeout(4, #"hash_5512f0799022267", #"ability_deactivated_camera", #"take_picture");
+    s_waitresult = player waittilltimeout(4, #"end_camera_ads_begin", #"ability_deactivated_camera", #"take_picture");
     level flag::set("cancel_hint_camera_use");
     return;
   }

@@ -909,7 +909,7 @@ function emitter(soundalias, target, spawntime, distancerange, rotation, elevati
   return function_31bcd153(emitters);
 }
 
-function private function_e94a63b7(alias, tag, ends_on_death, var_50bba55f, radio_dialog) {
+function private function_e94a63b7(alias, tag, ends_on_death, op_notify_string, radio_dialog) {
   if(!isalive(self)) {
     return;
   }
@@ -921,8 +921,8 @@ function private function_e94a63b7(alias, tag, ends_on_death, var_50bba55f, radi
     println("<dev string:x2fe>" + tag);
   }
 
-  if(isDefined(var_50bba55f)) {
-    assert(var_50bba55f, "<dev string:x320>");
+  if(isDefined(op_notify_string)) {
+    assert(op_notify_string, "<dev string:x320>");
     stop_on_ent_death(snd, self);
   }
 
@@ -933,8 +933,8 @@ function private function_e94a63b7(alias, tag, ends_on_death, var_50bba55f, radi
   }
 }
 
-function private function_b7609ab(alias, var_50bba55f) {
-  self function_e94a63b7(alias, undefined, undefined, var_50bba55f);
+function private function_b7609ab(alias, op_notify_string) {
+  self function_e94a63b7(alias, undefined, undefined, op_notify_string);
 }
 
 function private function_e9b666c7(soundalias, notifystring, var_741da363) {

@@ -75,7 +75,7 @@ function music_handler(str_msg, n_delay, var_37a6c96) {
 
       music::setmusicstate(str_msg, undefined, n_delay);
       break;
-    case #"hash_581c2b78798ae4fb":
+    case #"empty_stinger":
       music::playstinger(str_msg, n_delay);
       break;
     case #"hash_2193c42e21ea2e63":

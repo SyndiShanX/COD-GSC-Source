@@ -223,7 +223,7 @@ class class_38f05ef0 {
     var_6b7b10c2 = round;
   }
 
-  function function_a0da66ec() {
+  function getvariant() {
     return m_variant;
   }
 
@@ -380,7 +380,7 @@ class class_a08a1bec {
       var_a116600e setModel(model);
     } else {
       var_a116600e setModel("tag_origin");
-      var_a116600e clientfield::set("pickupsettype", var_a116600e.type + ([[var_a116600e.def]] - > function_a0da66ec() << 6));
+      var_a116600e clientfield::set("pickupsettype", var_a116600e.type + ([[var_a116600e.def]] - > getvariant() << 6));
       var_a116600e notsolid();
       var_a116600e.var_9ca559f5 = 1;
     }
@@ -888,7 +888,7 @@ function itemspawn(pickupdef, origin, angles, data, forced = 0, glow, width, hei
     model clientfield::set("set_icon", 9);
   }
 
-  level notify(#"hash_6b1b7f8f320c0d3b", {
+  level notify(#"pickupcreated", {
     #pickup: model, #type: type
   });
   return model;
@@ -1265,12 +1265,12 @@ function function_f759a457() {
 function function_2ebebd0c() {
   self notify("41411da9073792ea");
   self endon("41411da9073792ea");
-  self endon(#"death", #"hash_6749c13ce29143f7");
+  self endon(#"death", #"killthink");
   self thread namespace_7da86f3c::function_77af9e81();
   wait 0.4;
 
   while(true) {
-    waitresult = self waittill(#"hash_221d94db078860dd");
+    waitresult = self waittill(#"item_picked_up");
     player = waitresult.activator;
     type = [[self.def]] - > gettype();
 
@@ -1603,7 +1603,7 @@ function function_d936944a() {
     return;
   }
 
-  if(!is_true(self.doa.var_c026f7c9)) {
+  if(!is_true(self.doa.isboosting)) {
     self.doa.var_6b4163f1 = time + 250;
   } else {
     self.doa.var_6b4163f1 = time;
@@ -1672,7 +1672,7 @@ function function_cbae9ca3() {
       continue;
     }
 
-    pickup notify(#"hash_221d94db078860dd", {
+    pickup notify(#"item_picked_up", {
       #activator: self
     });
   }
@@ -1683,7 +1683,7 @@ function function_594c2e4e() {
   self.origin += (0, 0, 12);
   self thread namespace_ec06fe4a::rotateme();
   self thread namespace_ec06fe4a::function_8b1ae345(undefined, 12, "stopIdle");
-  self waittill(#"hash_221d94db078860dd");
+  self waittill(#"item_picked_up");
   self notify(#"stopidle");
 }
 
@@ -1867,7 +1867,7 @@ function function_469baf4a() {
 
 function function_c2b49bb2() {
   self endon(#"death");
-  self waittill(#"hash_2a866f50cc161ca8");
+  self waittill(#"stoptimeout");
 
   if(is_true(self.var_9ca559f5)) {
     self clientfield::set("pickuptimeout", 0);
@@ -1879,7 +1879,7 @@ function pickuptimeout(timetowait) {
     return;
   }
 
-  self endon(#"death", #"hash_2a866f50cc161ca8");
+  self endon(#"death", #"stoptimeout");
   wait randomint(5);
 
   if(is_true(level.doa.var_dcb11150)) {
@@ -2002,7 +2002,7 @@ function function_2735024b() {
   if(isDefined(ent)) {
     ent namespace_e32bb68::function_ae271c0b("evt_doa_pickup_umbrella_storm_2d_lp");
     ent namespace_e32bb68::function_3a59ec34("evt_doa_pickup_umbrella_storm_2d_end");
-    ent thread namespace_ec06fe4a::function_52afe5df(1);
+    ent thread namespace_ec06fe4a::deletemedelay(1);
   }
 }
 

@@ -129,7 +129,7 @@ function function_f62d4e38() {
 }
 
 function function_a74dcd0a(player) {
-  if(!isDefined(level.var_fdcaf3a6)) {
+  if(!isDefined(level.exfil_instance)) {
     return player zm_zonemgr::get_player_zone();
   }
 
@@ -141,7 +141,7 @@ function function_a74dcd0a(player) {
 }
 
 function function_64c67df3(zone_path) {
-  if(isDefined(level.var_fdcaf3a6) && isDefined(zone_path)) {
+  if(isDefined(level.exfil_instance) && isDefined(zone_path)) {
     if(zone_path.cost == 2) {
       if(self.cached_zone.name === #"zone_tunnel_interior") {
         if(self.favoriteenemy.cached_zone.name === #"zone_proto_exterior_rear2") {

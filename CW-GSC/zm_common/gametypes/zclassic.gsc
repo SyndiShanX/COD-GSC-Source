@@ -63,7 +63,7 @@ function event_handler[gametype_init] main(eventstruct) {
   namespace_58949729::function_5a12541e();
   level thread intro_cinematic();
   callback::on_round_end(&on_round_end);
-  callback::add_callback(#"hash_594217387367ebb4", &function_d81240c3);
+  callback::add_callback(#"on_exfil_start", &on_exfil_start);
   callback::add_callback(#"hash_3b7d3ed9e484ef72", &function_809241a9);
   callback::on_spawned(&on_player_spawn);
   callback::on_ai_killed(&on_ai_killed);
@@ -116,7 +116,7 @@ function function_acafdd66() {
 }
 
 function function_38499d79() {
-  if(is_true(self.cached_zone_volume.var_8e4005b6)) {
+  if(is_true(self.cached_zone_volume.is_unreachable_area)) {
     result = function_9cc082d2(self.origin, 16);
 
     if(isDefined(result) && isDefined(result[#"region"])) {
@@ -133,7 +133,7 @@ function function_38499d79() {
   return 1;
 }
 
-function function_d81240c3(params) {
+function on_exfil_start(params) {
   spawner::add_archetype_spawn_function(#"zombie", &function_7a3ebb8a);
   level flag::set("rbz_exfil_started");
 }
@@ -214,12 +214,12 @@ function private intro_cinematic() {
       player.var_f4e33249 = 1;
     }
 
-    namespace_66d6aa44::function_bb17da18();
+    intro_cinematics::function_bb17da18();
     level.var_3dfa8db4 = 1;
     util::wait_network_frame(2);
     level scene::play(level.var_dfee7fc2);
     callback::callback(#"hash_41e282f5ec98e877");
-    namespace_66d6aa44::function_db62d086();
+    intro_cinematics::function_db62d086();
     level.var_dfee7fc2 = undefined;
 
     foreach(player in getPlayers()) {

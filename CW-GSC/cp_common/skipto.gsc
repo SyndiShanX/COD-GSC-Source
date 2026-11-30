@@ -546,7 +546,7 @@ function get_next_skiptos(skipto_name) {
     return function_f3c37963(skipto_name);
   }
 
-  if(getgametypesetting(#"hash_72a2919d2ac65850")) {
+  if(getgametypesetting(#"nonarrative")) {
     return function_694aaea7(skipto_name);
   }
 
@@ -1632,7 +1632,7 @@ function function_6914f647() {
     var_4d75d53a = getmapscriptbundle(currentmission);
 
     if(isDefined(var_4d75d53a) && is_true(var_4d75d53a.isSideMission)) {
-      missionindex = player stats::get_stat(#"hash_1e7fdd28f2a28f78", currentmission, #"missionindex");
+      missionindex = player stats::get_stat(#"sidemissiondata", currentmission, #"missionindex");
     }
 
     if(!isDefined(missionindex) || missionindex == 0) {
@@ -1779,7 +1779,7 @@ function level_completed(var_83104433 = function_60ca00f5(), var_585e39fb = func
         var_8d9ef424 = 1;
       }
     } else if(var_5e7454e && !is_safehouse && !var_510f193a && savegame::function_ac15668a(currentmission)) {
-      if(player globallogic_ui::function_4e49c51d(#"hash_40bb7b88b33df484", undefined, 0, undefined, undefined, undefined, #"hash_30d957f8369ca911", #"hash_1bcb1daaa79d6c2e")) {
+      if(player globallogic_ui::function_4e49c51d(#"coop/smui_mission_complete", undefined, 0, undefined, undefined, undefined, #"hash_30d957f8369ca911", #"hash_1bcb1daaa79d6c2e")) {
         var_83104433 = function_6914f647();
         var_585e39fb = function_547ca7d2(var_83104433);
       }
@@ -1848,7 +1848,7 @@ function level_completed(var_83104433 = function_60ca00f5(), var_585e39fb = func
   world.checkpoint_used = undefined;
 
   foreach(player in getPlayers()) {
-    player thread achievements::function_f854bc50(player, level.map_name, level.gameskill);
+    player thread achievements::on_mission_complete(player, level.map_name, level.gameskill);
   }
 
   if(isDefined(outromovie)) {
@@ -2030,7 +2030,7 @@ function watch_completion(name) {
   objective_triggers = trigger::get_all();
 
   foreach(trigger in objective_triggers) {
-    if(trigger.var_4c81bb34 === name) {
+    if(trigger.script_skipto_complete === name) {
       if(!isDefined(first_trigger)) {
         first_trigger = trigger;
       }

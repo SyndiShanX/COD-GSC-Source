@@ -821,7 +821,7 @@ function function_5af2c5ef() {
 
   self.meleedistsq = 1764 * 2;
   self.health = self.maxhealth;
-  self.var_f979e699 = 250;
+  self.pointvalue = 250;
   self.no_gib = 1;
   self.no_ragdoll = 1;
   self.goalradius = 60;
@@ -935,7 +935,7 @@ function private function_75f32da6(inflictor, attacker, damage, idflags, meansof
 
           if(namespace_ec06fe4a::function_a8975c67()) {
             if(validateorigin(self.origin)) {
-              playSoundAtPosition(#"hash_10711c56d7aa52d5", self.origin + (0, 0, 30));
+              playSoundAtPosition(#"zmb_ai_gladiator_damage_armor", self.origin + (0, 0, 30));
             }
           }
         }
@@ -1046,7 +1046,7 @@ function private function_3b8907b9(s_params) {
     axel = namespace_ec06fe4a::spawnmodel(var_ae295f0, "c_t8_zmb_dlc0_zombie_destroyer_axe1");
 
     if(isDefined(axel)) {
-      axel thread namespace_ec06fe4a::function_52afe5df(8);
+      axel thread namespace_ec06fe4a::deletemedelay(8);
       axel.angles = var_5ad95b22;
       axel physicslaunch(self.origin, impulse);
     }
@@ -1058,7 +1058,7 @@ function private function_3b8907b9(s_params) {
     axer = namespace_ec06fe4a::spawnmodel(var_9d073a3b, "c_t8_zmb_dlc0_zombie_destroyer_axe1");
 
     if(isDefined(axer)) {
-      axer thread namespace_ec06fe4a::function_52afe5df(8);
+      axer thread namespace_ec06fe4a::deletemedelay(8);
       axer.angles = var_9219c99e;
       axer physicslaunch(self.origin, impulse);
     }
@@ -1079,7 +1079,7 @@ function private function_33247080(owner) {
   axel = namespace_ec06fe4a::spawnmodel(self.origin, "c_t8_zmb_dlc0_zombie_destroyer_axe1", self.angles, "gladiator axe");
 
   if(isDefined(axel)) {
-    axel thread namespace_ec06fe4a::function_52afe5df(12);
+    axel thread namespace_ec06fe4a::deletemedelay(12);
     axel physicslaunch(axel.origin, impulse);
   }
 

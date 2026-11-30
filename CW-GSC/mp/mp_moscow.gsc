@@ -17,7 +17,7 @@
 #namespace mp_moscow;
 
 function event_handler[level_init] main(eventstruct) {
-  namespace_66d6aa44::function_3f3466c9();
+  intro_cinematics::function_3f3466c9();
   killstreaks::function_257a5f13("straferun", 40);
   killstreaks::function_257a5f13("helicopter_comlink", 75);
   load::main();

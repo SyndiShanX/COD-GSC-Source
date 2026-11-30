@@ -69,7 +69,7 @@ function init_clientfields() {
   clientfield::register("scriptmover", "" + #"hash_5fca7cdab0e93f71", 24000, 1, "int");
   clientfield::register("world", "" + #"hash_866e71344110f38", 24000, getminbitcountfornum(2), "int");
   clientfield::register("actor", "" + #"hash_54e2a4e02a26cc62", 24000, 1, "counter");
-  clientfield::register("toplayer", "" + #"hash_721d42a28d7461ea", 24000, 1, "int");
+  clientfield::register("toplayer", "" + #"scramble_minimap", 24000, 1, "int");
   clientfield::register("world", "" + #"hash_27f831b48c21166f", 24000, 1, "int");
   clientfield::register("world", "" + #"hash_28f70ef210665b53", 24000, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_e4552abd8fb5506", 24000, 1, "int");
@@ -273,7 +273,7 @@ function function_ae62fd54(var_a276c861) {
   }
 
   foreach(player in function_a1ef346b()) {
-    player clientfield::set_to_player("" + #"hash_721d42a28d7461ea", 1);
+    player clientfield::set_to_player("" + #"scramble_minimap", 1);
     n_index = zm_fasttravel::get_player_index(player);
     var_8828e30f = var_39aa2909[n_index];
     player thread function_59ebeee9(var_8828e30f);
@@ -304,7 +304,7 @@ function function_6b4c16f8() {
   level endon(#"hash_6d16c284cbb301d1");
 
   if(level flag::get(#"hash_6d16c284cbb301d1")) {
-    level flag::wait_till(#"hash_279a97271de2b7e1");
+    level flag::wait_till(#"klaus_activated");
     level notify(#"hash_2394f251215a8fae");
     thread namespace_6fb22263::function_55bd650c();
   }
@@ -1009,7 +1009,7 @@ function function_280f5788() {
   }
 
   foreach(player in function_a1ef346b()) {
-    player clientfield::set_to_player("" + #"hash_721d42a28d7461ea", 0);
+    player clientfield::set_to_player("" + #"scramble_minimap", 0);
     n_index = zm_fasttravel::get_player_index(player);
     var_bb57932b = var_fe91f83b[n_index];
     player thread function_59ebeee9(var_bb57932b);
@@ -1294,7 +1294,7 @@ function function_7fb7c83c(weaponname) {
     return 1;
   }
 
-  inarray = isinarray(level.var_1b527536, weaponname);
+  inarray = isinarray(level.zm_field_upgrades, weaponname);
   return inarray;
 }
 

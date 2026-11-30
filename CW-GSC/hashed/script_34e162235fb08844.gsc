@@ -103,13 +103,13 @@ function private function_301f229d(team) {
       if(tracepassedonnavmesh(bot.origin, navmeshpoint, 15)) {
         distance = distance2d(bot.origin, navmeshpoint);
       } else {
-        var_65c8979b = bot_position::function_13796beb(bot.origin);
+        botorigin = bot_position::function_13796beb(bot.origin);
 
-        if(!isDefined(var_65c8979b)) {
+        if(!isDefined(botorigin)) {
           continue;
         }
 
-        path = generatenavmeshpath(var_65c8979b, navmeshpoint, bot);
+        path = generatenavmeshpath(botorigin, navmeshpoint, bot);
 
         if(!isDefined(path) || !isDefined(path.pathpoints) || path.pathpoints.size == 0) {
           continue;

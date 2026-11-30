@@ -55,7 +55,7 @@ function function_602f1c7e(instance) {
   level flag::wait_till(#"gameplay_started");
   instance flag::clear("cleanup");
   instance callback::function_d8abfc3d(#"portal_activated", &function_a3780cd3);
-  level callback::add_callback(#"hash_594217387367ebb4", &function_a3780cd3, instance);
+  level callback::add_callback(#"on_exfil_start", &function_a3780cd3, instance);
   s_radio = instance.contentgroups[#"radio"][0];
   var_364b8f56 = isDefined(instance.contentgroups[#"amplifiers"]) ? instance.contentgroups[#"amplifiers"] : [];
 

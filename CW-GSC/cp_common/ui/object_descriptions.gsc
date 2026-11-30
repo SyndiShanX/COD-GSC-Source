@@ -139,7 +139,7 @@ function remove(uid) {
 }
 
 function remove_all() {
-  level notify(#"hash_54c689354421dd79");
+  level notify(#"remove_object_descriptions");
   level.object_descriptions.objects = [];
   level.object_descriptions.ents = [];
   level.object_descriptions.triggers = [];
@@ -178,7 +178,7 @@ function private function_e8419844() {
 }
 
 function private function_50676d1(uid) {
-  level endon(#"hash_54c689354421dd79", "remove_object_description_" + uid);
+  level endon(#"remove_object_descriptions", "remove_object_description_" + uid);
   self waittill(#"death");
   thread remove(uid);
 }

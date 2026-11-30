@@ -350,7 +350,7 @@ function function_7fc18ad5(var_2c229170, drops = 1, var_e72444ee = 30, minwaitti
   }
 }
 
-function function_add63876(vehicletypes, var_4b43f3d = 1, var_e72444ee = 30, minwaittime = 30, maxwaittime = 60, var_6b662968 = 1, var_aeb310db = 0, var_a1f975d8 = undefined, var_69cea650 = undefined) {
+function function_add63876(vehicletypes, var_4b43f3d = 1, var_e72444ee = 30, minwaittime = 30, maxwaittime = 60, var_6b662968 = 1, var_aeb310db = 0, droppoints = undefined, var_69cea650 = undefined) {
   if(!isDefined(vehicletypes)) {
     return;
   }
@@ -366,8 +366,8 @@ function function_add63876(vehicletypes, var_4b43f3d = 1, var_e72444ee = 30, min
   var_b77770ba = 0;
   wait var_e72444ee;
 
-  if(isDefined(var_a1f975d8)) {
-    var_9fb224d1 = array::randomize(var_a1f975d8);
+  if(isDefined(droppoints)) {
+    var_9fb224d1 = array::randomize(droppoints);
     var_d9c4a78c = 0;
   }
 

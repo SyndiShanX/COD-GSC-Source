@@ -68,7 +68,7 @@ function loop_on_tag(alias, tag, bstopsoundondeath) {
   org delete();
 }
 
-function play_on_tag(alias, tag, ends_on_death, var_50bba55f, radio_dialog) {
+function play_on_tag(alias, tag, ends_on_death, op_notify_string, radio_dialog) {
   if(self ai::is_dead_sentient()) {
     return;
   }
@@ -91,8 +91,8 @@ function play_on_tag(alias, tag, ends_on_death, var_50bba55f, radio_dialog) {
 
   org playsoundwithnotify(tag, "sounddone");
 
-  if(isDefined(var_50bba55f)) {
-    assert(var_50bba55f, "<dev string:x5a>");
+  if(isDefined(op_notify_string)) {
+    assert(op_notify_string, "<dev string:x5a>");
 
     if(!isDefined(wait_for_sounddone_or_death(org))) {
       org stopsounds();

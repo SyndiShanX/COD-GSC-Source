@@ -141,7 +141,7 @@ function function_ca842288() {
 
     level.var_107cca82 setModel(#"p9_fxanim_zm_gp_dac_xmodel");
     zm_utility::function_ca960904(level.var_107cca82);
-    callback::function_74872db6(&function_5c5d14f2);
+    callback::on_round_begin(&function_5c5d14f2);
     level.var_f654fb0f = getEntArray("reward_terminal", "targetname");
     var_c6d25878 = &zm_utility::function_4a4cf79a;
   }
@@ -973,7 +973,7 @@ function function_34b03961(var_851cec80 = 0) {
   }
 
   if(level.var_2dffd020 === 4 && isDefined(self.var_207f01b0) && self.var_207f01b0 >= 0.2 && self.var_c8413949 < 3) {
-    var_d5fa8477 = zm_intel::function_2bcfd899(#"hash_71c51f24f7f3037d", self);
+    var_d5fa8477 = zm_intel::function_2bcfd899(#"dark_aether_computer", self);
 
     if(isDefined(var_d5fa8477)) {
       var_19a3087c = getscriptbundle(var_d5fa8477);
@@ -1006,7 +1006,7 @@ function function_34b03961(var_851cec80 = 0) {
         var_3e22312c = 6;
         var_2a2ba09f = 7;
         break;
-      case #"hash_20ea75a25d912949":
+      case #"radio_transmission":
         var_3e22312c = 8;
         var_2a2ba09f = 9;
         break;
@@ -1189,7 +1189,7 @@ function function_8dbbbce8() {
 
 function function_9f1cd9be() {
   foreach(player in getPlayers()) {
-    player thread function_9ffc76ea(#"hash_72ca0304c836da88");
+    player thread function_9ffc76ea(#"vehicle_explosion_kill");
   }
 }
 

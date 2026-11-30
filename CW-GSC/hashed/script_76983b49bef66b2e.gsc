@@ -74,7 +74,7 @@ function function_6ec0595a() {
     self.doa.tesla_org notify(#"tesla_cleanup");
   }
 
-  self notify(#"hash_5c369acbb01ea11");
+  self notify(#"tesla_all_done");
 }
 
 function function_9b8a196a() {
@@ -176,7 +176,7 @@ function watchforcleanup(owner) {
   self notify("9a8fea8ce1c3c75");
   self endon("9a8fea8ce1c3c75");
   self endon(#"death");
-  self endon(#"hash_5c369acbb01ea11");
+  self endon(#"tesla_all_done");
   self waittill(#"tesla_cleanup");
 
   foreach(obj in self.objects) {
@@ -197,7 +197,7 @@ function watchforcleanup(owner) {
 function function_8efc825c(org) {
   self notify("7e89a0539e6e1ba2");
   self endon("7e89a0539e6e1ba2");
-  self endon(#"hash_5c369acbb01ea11");
+  self endon(#"tesla_all_done");
   self waittill(#"disconnect", #"entering_last_stand", #"death", #"player_died", #"clone_shutdown");
 
   if(isDefined(org)) {

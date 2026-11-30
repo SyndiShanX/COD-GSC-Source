@@ -13,14 +13,14 @@
 #using scripts\core_common\util_shared;
 #using scripts\core_common\values_shared;
 
-#namespace namespace_8eb9bc0a;
+#namespace zm_bot_soak_test;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_6d3c5317001d4fc6", &preinit, undefined, undefined, undefined);
+  system::register(#"zm_bot_soak_test", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {
-  setDvar(#"hash_6d3c5317001d4fc6", 0);
+  setDvar(#"zm_bot_soak_test", 0);
 
   adddebugcommand("<dev string:x38>");
   adddebugcommand("<dev string:x7e>");
@@ -95,10 +95,10 @@ function zombie_open_sesame() {
 }
 
 function function_97346595() {
-  var_2e0b8925 = getdvarint(#"hash_6d3c5317001d4fc6", 0);
+  var_2e0b8925 = getdvarint(#"zm_bot_soak_test", 0);
 
   while(true) {
-    new_value = getdvarint(#"hash_6d3c5317001d4fc6", 0);
+    new_value = getdvarint(#"zm_bot_soak_test", 0);
     players = getPlayers();
 
     if(new_value != var_2e0b8925) {

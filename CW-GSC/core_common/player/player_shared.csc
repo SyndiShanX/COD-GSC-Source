@@ -60,7 +60,7 @@ function local_player_spawn(localclientnum) {
 function on_player_spawned(localclientnum) {
   self thread function_8f03c3d0(localclientnum);
 
-  if(self function_47493647()) {
+  if(self ischaracterfemale()) {
     self setsoundentcontext("npc_gender", "female");
   } else {
     self setsoundentcontext("npc_gender", "male");

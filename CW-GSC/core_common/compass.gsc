@@ -24,8 +24,8 @@ function setupminimap(material, zone = "") {
   function_d6cba2e9(zone, corners[0].origin[0], corners[0].origin[1], corners[1].origin[0], corners[1].origin[1]);
 }
 
-function function_d6cba2e9(material = "", var_56a8cb79, var_47612cea, var_49fcbf2c, var_9815db69) {
-  corner0 = (var_56a8cb79, var_47612cea, 0);
+function function_d6cba2e9(material = "", var_56a8cb79, upperlefty, var_49fcbf2c, var_9815db69) {
+  corner0 = (var_56a8cb79, upperlefty, 0);
   corner1 = (var_49fcbf2c, var_9815db69, 0);
 
   if(!isPlayer(self)) {

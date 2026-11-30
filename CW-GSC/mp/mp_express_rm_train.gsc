@@ -228,7 +228,7 @@ function watch_end() {
 }
 
 function function_70406b5f() {
-  level endon(#"hash_6c99392ab346446");
+  level endon(#"train_exiting");
   self endon(#"death");
   kill_trigger = self.kill_trigger;
 

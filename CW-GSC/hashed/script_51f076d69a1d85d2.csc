@@ -8,10 +8,10 @@
 #using scripts\core_common\system_shared;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_8af9269b;
+#namespace cp_zipline;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2261850aec98f6f8", &preload, &postload, undefined, undefined);
+  system::register(#"cp_zipline", &preload, &postload, undefined, undefined);
 }
 
 function preload() {

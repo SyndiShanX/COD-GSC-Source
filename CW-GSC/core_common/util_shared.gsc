@@ -53,16 +53,16 @@ function function_d0ca1d49() {
   foo = #"hash_2cbf19b375ce697b";
   foo = #"hash_181d101310c5b7d8";
   foo = #"hash_7d7aa223a009b278";
-  foo = #"hash_20418753afb5fa52";
+  foo = #"double_jump_root";
   foo = #"jump_root";
   foo = #"hash_3436ce80f0d5c5d0";
   foo = #"grapple_root";
   foo = #"walk_root";
-  foo = #"hash_2623a8dc653f53c4";
+  foo = #"jog_root";
   foo = #"transition_root";
   foo = #"fall_root";
-  foo = #"hash_2090be0c418abec4";
-  foo = #"hash_253100c3583a80f1";
+  foo = #"fingers_left_root";
+  foo = #"fingers_right_root";
   foo = #"hash_544c94c5fbac431c";
   foo = #"hash_6d1d6fcd128ab7b4";
   foo = #"ads_root";
@@ -1089,7 +1089,7 @@ function _single_thread(entity, func, arg1, arg2, &a_vars) {
   }
 }
 
-function private event_handler[security_watcher] function_9a464797(eventstruct) {
+function private event_handler[security_watcher] security_watcher_thread(eventstruct) {
   level endon(eventstruct.var_e81ce538);
   wait randomintrange(10, 30);
   println("<dev string:x1be>" + eventstruct.var_e81ce538);
@@ -4694,16 +4694,16 @@ function function_256dd160(player) {
     player switchtoweaponimmediate(player.lastnonkillstreakweapon, 1);
   }
 
-  player val::set(#"hash_27ff38a58fcfc46e", "freezecontrols", 1);
-  player val::set(#"hash_27ff38a58fcfc46e", "takedamage", 0);
+  player val::set(#"cdl_player", "freezecontrols", 1);
+  player val::set(#"cdl_player", "takedamage", 0);
 }
 
 function function_49be6dce(player) {
   player enableweaponreload();
   player enableoffhandweapons();
   player enableoffhandspecial();
-  player val::reset(#"hash_27ff38a58fcfc46e", "freezecontrols");
-  player val::reset(#"hash_27ff38a58fcfc46e", "takedamage");
+  player val::reset(#"cdl_player", "freezecontrols");
+  player val::reset(#"cdl_player", "takedamage");
 }
 
 function function_1c8873f6(pause) {

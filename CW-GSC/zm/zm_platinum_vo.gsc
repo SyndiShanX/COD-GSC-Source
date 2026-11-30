@@ -38,11 +38,11 @@ function init() {
   level thread function_9b61eb65();
   level thread function_838bf43a();
   level thread function_689f8691();
-  level thread function_3d7931b9();
+  level thread ui_icon_blueprint_side_sat_sh_husky_brie();
   level thread function_aa08591f();
   level thread function_db70569d();
   level thread function_5cdffd1d();
-  level callback::function_74872db6(&function_33d554e1);
+  level callback::on_round_begin(&function_33d554e1);
   callback::on_item_pickup(&function_60ef20d8);
   level thread function_7d38bcc1();
   level.var_9f4fcdec = "none";
@@ -986,7 +986,7 @@ function private function_bf502b25() {
 }
 
 function private function_7608148() {
-  level endon(#"end_game", #"hash_1a6711afd0c82794", #"klaus_helm_crafted");
+  level endon(#"end_game", #"antenna_destroyed", #"klaus_helm_crafted");
   level flag::wait_till(#"hash_6cbfffe3a19f4f23");
 
   while(true) {
@@ -997,7 +997,7 @@ function private function_7608148() {
       break;
     }
 
-    if(isDefined(e_player) && level flag::get(#"hash_279a97271de2b7e1") && distance2dsquared(e_player.origin, level.klaus.origin) <= 65536) {
+    if(isDefined(e_player) && level flag::get(#"klaus_activated") && distance2dsquared(e_player.origin, level.klaus.origin) <= 65536) {
       level.klaus zm_vo::function_d6f8bbd9("vox_zber_mq5_ant_hint_klau_0", 0, undefined, 1);
       break;
     }
@@ -1032,7 +1032,7 @@ function private function_a1c4a0a3() {
       break;
     }
 
-    if(isDefined(e_player) && level flag::get(#"hash_279a97271de2b7e1") && distance2dsquared(e_player.origin, level.klaus.origin) <= 65536) {
+    if(isDefined(e_player) && level flag::get(#"klaus_activated") && distance2dsquared(e_player.origin, level.klaus.origin) <= 65536) {
       level.klaus zm_vo::function_d6f8bbd9("vox_zber_mq5_wrebrd_hint_klau_0", 0, undefined, 1);
       break;
     }
@@ -1068,7 +1068,7 @@ function private function_c6e4a904() {
       break;
     }
 
-    if(isDefined(e_player) && level flag::get(#"hash_279a97271de2b7e1") && distance2dsquared(e_player.origin, level.klaus.origin) <= 65536) {
+    if(isDefined(e_player) && level flag::get(#"klaus_activated") && distance2dsquared(e_player.origin, level.klaus.origin) <= 65536) {
       level.klaus zm_vo::function_d6f8bbd9("vox_zber_mq5_trns_hint_klau_0", 0, undefined, 1);
       break;
     }
@@ -1091,7 +1091,7 @@ function function_20f55498() {
   }
 }
 
-function private function_3d7931b9() {
+function private ui_icon_blueprint_side_sat_sh_husky_brie() {
   level endon(#"end_game");
   level waittill(#"klaus_helm_crafted");
 

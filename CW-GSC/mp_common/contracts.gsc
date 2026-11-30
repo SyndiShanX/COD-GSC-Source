@@ -50,7 +50,7 @@ function private finalize_init() {
     register_player_contract_event(#"offender_kill", &on_offender_kill);
     register_player_contract_event(#"defender_kill", &on_defender_kill);
     register_player_contract_event(#"hash_2f3b5cfd90466f60", &function_fb608f0a, 1);
-    register_player_contract_event(#"hash_32ed5d2b274397c1", &function_4b024d04);
+    register_player_contract_event(#"place_top3", &function_4b024d04);
     register_player_contract_event(#"killstreak_activated", &function_2065738f, 1);
     level.var_79a93566 = &function_902ef0de;
     level.var_d9ae19f0 = &function_d9ae19f0;
@@ -579,7 +579,7 @@ function private function_902ef0de(var_38280f2f, delta) {
 }
 
 function function_90a854d2(slot) {
-  if(getdvarint(#"hash_657185da33fd5f8", 0) > 0) {
+  if(getdvarint(#"contract_testdata", 0) > 0) {
     var_38280f2f = #"undefined_contract_name";
 
     switch (slot) {

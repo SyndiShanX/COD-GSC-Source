@@ -22,7 +22,7 @@
 #namespace zm_perk_deadshot;
 
 function private autoexec __init__system__() {
-  system::register(#"zm_perk_deadshot", &preinit, undefined, undefined, #"hash_2d064899850813e2");
+  system::register(#"zm_perk_deadshot", &preinit, undefined, undefined, #"sr_perks");
 }
 
 function private preinit() {
@@ -101,7 +101,7 @@ function function_4d088c19(inflictor, attacker, damage, flags, meansofdeath, wea
       }
     }
 
-    if(vpoint namespace_791d0451::function_56cedda7(#"hash_1f95b08e4a49d87e")) {
+    if(vpoint sr_perks::function_56cedda7(#"hash_1f95b08e4a49d87e")) {
       if(!isDefined(vpoint.var_39f18bc3)) {
         vpoint.var_39f18bc3 = 0;
       }

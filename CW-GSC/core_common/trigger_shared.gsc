@@ -280,7 +280,7 @@ function script_flag_set_touching(trigger) {
       waittillframeend();
     }
 
-    if(var_b26d1711 !== trigger.script_touched && (trigger istriggerenabled() || !is_true(trigger.var_949253fc))) {
+    if(var_b26d1711 !== trigger.script_touched && (trigger istriggerenabled() || !is_true(trigger.script_hold_on_disable))) {
       if(trigger.script_touched) {
         if(isDefined(trigger.script_flag_set_on_touching)) {
           level flag::set(trigger.script_flag_set_on_touching);

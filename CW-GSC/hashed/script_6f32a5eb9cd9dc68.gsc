@@ -462,7 +462,7 @@ function function_2f1fcaac() {
 
 function function_cd0539f4() {
   self endon(#"death");
-  level endon(#"hash_ef37a73be834016");
+  level endon(#"satcom_completed");
   self val::set(#"woods", "ignoreall", 1);
   self val::set(#"woods", "ignoreme", 1);
   self ai::set_behavior_attribute("demeanor", "combat");

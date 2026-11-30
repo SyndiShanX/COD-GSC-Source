@@ -31,11 +31,11 @@ function preinit() {
   clientfield::register("allplayers", "outsidetile", 1, 1, "int");
   clientfield::register("world", "tile_id", 1, 6, "int");
 
-  if(!is_true(getgametypesetting(#"hash_59854c1f30538261"))) {
+  if(!is_true(getgametypesetting(#"srfogofwar"))) {
     return;
   }
 
-  level.var_ac22a760 = struct::get_array(#"hash_3460aae6bb799a99", "content_key");
+  level.var_ac22a760 = struct::get_array(#"content_fow", "content_key");
 
   for(index = 1; index <= level.var_ac22a760.size; index++) {
     level.var_ac22a760[index - 1].id = index;
@@ -43,7 +43,7 @@ function preinit() {
 }
 
 function init() {
-  if(!is_true(getgametypesetting(#"hash_59854c1f30538261"))) {
+  if(!is_true(getgametypesetting(#"srfogofwar"))) {
     return;
   }
 
@@ -76,15 +76,15 @@ function start() {
 function function_e568ca74() {
   level endon(#"hash_1c6770a6f6ea06b6");
   level flag::wait_till_clear(#"hash_4930756571725d11");
-  var_123dc898 = getEnt("fow_border_all", "targetname");
+  border_model = getEnt("fow_border_all", "targetname");
 
-  if(isDefined(var_123dc898)) {
-    var_123dc898 clientfield::set("fogofwarflag", 1);
+  if(isDefined(border_model)) {
+    border_model clientfield::set("fogofwarflag", 1);
   }
 }
 
-function function_1c5219e4(var_6874207, var_d001b56c) {
-  var_df0c0b31 = getEnt(var_6874207, "targetname");
+function function_1c5219e4(tilename, var_d001b56c) {
+  var_df0c0b31 = getEnt(tilename, "targetname");
   var_9bdd487c = getEnt(var_d001b56c, "targetname");
 
   if(isDefined(var_df0c0b31) && isDefined(var_9bdd487c)) {
@@ -95,82 +95,82 @@ function function_1c5219e4(var_6874207, var_d001b56c) {
 function function_d4dec4e8(destination, str_targetname) {
   level.var_973f0101 = 1;
 
-  if(isDefined(destination.contentgroups[#"hash_3460aae6bb799a99"])) {
+  if(isDefined(destination.contentgroups[#"content_fow"])) {
     if(isDefined(str_targetname)) {
-      foreach(var_87e97a7a in destination.contentgroups[#"hash_3460aae6bb799a99"]) {
+      foreach(var_87e97a7a in destination.contentgroups[#"content_fow"]) {
         if(var_87e97a7a.targetname === str_targetname) {
-          var_6c486d1a = var_87e97a7a;
+          content_fow = var_87e97a7a;
           break;
         }
       }
     } else {
-      var_6c486d1a = destination.contentgroups[#"hash_3460aae6bb799a99"][0];
+      content_fow = destination.contentgroups[#"content_fow"][0];
     }
 
-    if(isDefined(var_6c486d1a)) {
-      var_6c486d1a.activated = 1;
-      var_f6b2bc6f = getEnt(var_6c486d1a.targetname, "target");
+    if(isDefined(content_fow)) {
+      content_fow.activated = 1;
+      var_f6b2bc6f = getEnt(content_fow.targetname, "target");
 
       if(isDefined(var_f6b2bc6f)) {
         var_f6b2bc6f.activated = 1;
       }
 
-      level clientfield::set("tile_id", var_6c486d1a.id);
+      level clientfield::set("tile_id", content_fow.id);
 
-      if(!isDefined(var_6c486d1a.spawned_model)) {
-        var_6c486d1a.spawned_model = util::spawn_model(var_6c486d1a.model, var_6c486d1a.origin, var_6c486d1a.angles);
+      if(!isDefined(content_fow.spawned_model)) {
+        content_fow.spawned_model = util::spawn_model(content_fow.model, content_fow.origin, content_fow.angles);
       } else {
-        var_6c486d1a.spawned_model show();
+        content_fow.spawned_model show();
       }
 
-      if(isDefined(var_6c486d1a.script_noteworthy)) {
-        if(!isDefined(var_6c486d1a.var_47f0063b)) {
-          var_6c486d1a.var_47f0063b = util::spawn_model(var_6c486d1a.script_noteworthy, var_6c486d1a.origin, var_6c486d1a.angles);
+      if(isDefined(content_fow.script_noteworthy)) {
+        if(!isDefined(content_fow.var_47f0063b)) {
+          content_fow.var_47f0063b = util::spawn_model(content_fow.script_noteworthy, content_fow.origin, content_fow.angles);
         } else {
-          var_6c486d1a.var_47f0063b show();
+          content_fow.var_47f0063b show();
         }
 
-        var_6c486d1a.var_47f0063b clientfield::set("fogofwarflag", 1);
+        content_fow.var_47f0063b clientfield::set("fogofwarflag", 1);
       }
 
-      var_6c486d1a.spawned_model clientfield::set("fogofwarflag", 1);
+      content_fow.spawned_model clientfield::set("fogofwarflag", 1);
     }
   }
 }
 
 function function_f1ad7968(destination, str_targetname) {
-  if(isDefined(destination.contentgroups[#"hash_3460aae6bb799a99"])) {
+  if(isDefined(destination.contentgroups[#"content_fow"])) {
     if(isDefined(str_targetname)) {
-      foreach(var_87e97a7a in destination.contentgroups[#"hash_3460aae6bb799a99"]) {
+      foreach(var_87e97a7a in destination.contentgroups[#"content_fow"]) {
         if(var_87e97a7a.targetname === str_targetname) {
-          var_6c486d1a = var_87e97a7a;
+          content_fow = var_87e97a7a;
           break;
         }
       }
     } else {
-      var_6c486d1a = destination.contentgroups[#"hash_3460aae6bb799a99"][0];
+      content_fow = destination.contentgroups[#"content_fow"][0];
     }
 
-    if(isDefined(var_6c486d1a)) {
-      var_6c486d1a.activated = 0;
-      var_f6b2bc6f = getEnt(var_6c486d1a.targetname, "target");
+    if(isDefined(content_fow)) {
+      content_fow.activated = 0;
+      var_f6b2bc6f = getEnt(content_fow.targetname, "target");
 
       if(isDefined(var_f6b2bc6f)) {
         var_f6b2bc6f.activated = 0;
       }
 
-      if(isDefined(var_6c486d1a.spawned_model)) {
-        var_6c486d1a.spawned_model hide();
+      if(isDefined(content_fow.spawned_model)) {
+        content_fow.spawned_model hide();
       }
 
-      if(isDefined(var_6c486d1a.var_47f0063b)) {
-        var_6c486d1a.var_47f0063b hide();
+      if(isDefined(content_fow.var_47f0063b)) {
+        content_fow.var_47f0063b hide();
       }
     }
   }
 }
 
-function function_ac8a88de(var_6874207, var_d0c31a32) {
+function function_ac8a88de(tilename, var_d0c31a32) {
   level.var_973f0101 = 1;
   var_df0c0b31 = getEnt(var_d0c31a32, "targetname");
 

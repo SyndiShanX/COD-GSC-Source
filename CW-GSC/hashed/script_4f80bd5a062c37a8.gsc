@@ -59,7 +59,7 @@ function function_86bd7962(player, spot = player.origin, mg = 1) {
   sentry.weapon = sentry seatgetweapon(0);
   sentry turretsetontargettolerance(0, 10);
   sentry doa_fx::function_3ecfde67("player_trail_" + player.doa.color);
-  sentry thread namespace_ec06fe4a::function_1a117d29(spot, 0.5);
+  sentry thread namespace_ec06fe4a::fakemoveto(spot, 0.5);
   sentry waittill(#"movedone");
   sentry.angles = (sentry.angles[0], sentry.angles[1], 0);
   sentry.owner = player;
@@ -79,7 +79,7 @@ function function_86bd7962(player, spot = player.origin, mg = 1) {
   sentry notify(#"all_done");
   sentry namespace_e32bb68::function_3a59ec34("evt_doa_pickup_sentry_takeoff");
   sentry doa_fx::function_3ecfde67("turret_impact");
-  sentry thread namespace_ec06fe4a::function_1a117d29(sentry.origin + (0, 0, 2200), 0.5);
+  sentry thread namespace_ec06fe4a::fakemoveto(sentry.origin + (0, 0, 2200), 0.5);
   sentry waittill(#"movedone");
   sentry delete();
 }

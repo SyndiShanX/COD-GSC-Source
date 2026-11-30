@@ -21,7 +21,7 @@ function private preinit() {
   mission.var_ac8e2ff9 = [];
 }
 
-function set(str_objective, a_targets, var_8c7ec5ce, var_4cfa0710 = str_objective, var_690561dc, show_splash = 1, show_waypoint = 1, var_bfcac307) {
+function set(str_objective, a_targets, var_8c7ec5ce, var_4cfa0710 = str_objective, menu_description, show_splash = 1, show_waypoint = 1, var_bfcac307) {
   level flag::wait_till(#"gameplay_started");
 
   if(isDefined(a_targets)) {
@@ -32,7 +32,7 @@ function set(str_objective, a_targets, var_8c7ec5ce, var_4cfa0710 = str_objectiv
     }
 
     if(a_targets.size > 1) {
-      scripted(var_4cfa0710, undefined, var_690561dc, show_splash, var_bfcac307);
+      scripted(var_4cfa0710, undefined, menu_description, show_splash, var_bfcac307);
       set_counter(var_4cfa0710, undefined, 0, a_targets.size);
     }
 
@@ -62,8 +62,8 @@ function set(str_objective, a_targets, var_8c7ec5ce, var_4cfa0710 = str_objectiv
       function_6da98133(n_obj_id);
 
       if(a_targets.size == 1) {
-        if(isDefined(var_690561dc)) {
-          objectives_ui::function_bfdab223(n_obj_id, var_690561dc);
+        if(isDefined(menu_description)) {
+          objectives_ui::function_bfdab223(n_obj_id, menu_description);
           objectives_ui::set_state(n_obj_id, 0);
         }
 
@@ -85,8 +85,8 @@ function set(str_objective, a_targets, var_8c7ec5ce, var_4cfa0710 = str_objectiv
     objective_add(n_obj_id, "active", (0, 0, 0), str_objective);
     function_6da98133(n_obj_id);
 
-    if(isDefined(var_690561dc)) {
-      objectives_ui::function_bfdab223(n_obj_id, var_690561dc);
+    if(isDefined(menu_description)) {
+      objectives_ui::function_bfdab223(n_obj_id, menu_description);
       objectives_ui::set_state(n_obj_id, 0);
     }
 
@@ -102,7 +102,7 @@ function set(str_objective, a_targets, var_8c7ec5ce, var_4cfa0710 = str_objectiv
     objectives_ui::function_6a43edf3(n_obj_id, 0);
   }
 
-  if(show_splash && isDefined(var_690561dc)) {
+  if(show_splash && isDefined(menu_description)) {
     thread objectives_ui::function_8d9f9a22(n_obj_id);
     thread objectives_ui::function_1c6b4aeb();
   }
@@ -114,16 +114,16 @@ function set(str_objective, a_targets, var_8c7ec5ce, var_4cfa0710 = str_objectiv
   }
 }
 
-function follow(var_4cfa0710, var_b3177bd9, var_690561dc, show_splash, show_waypoint = 0, var_c3056ba3 = #"hash_f71affaf9c403ac") {
-  set(var_c3056ba3, var_b3177bd9, 1, var_4cfa0710, var_690561dc, show_splash, show_waypoint);
+function follow(var_4cfa0710, var_b3177bd9, menu_description, show_splash, show_waypoint = 0, var_c3056ba3 = #"hash_f71affaf9c403ac") {
+  set(var_c3056ba3, var_b3177bd9, 1, var_4cfa0710, menu_description, show_splash, show_waypoint);
 }
 
-function kill(var_4cfa0710, var_3829dccf, var_690561dc, show_splash, show_waypoint, var_bfcac307, var_c3056ba3 = #"hash_5c90265e62b1f975") {
-  set(var_c3056ba3, var_3829dccf, 1, var_4cfa0710, var_690561dc, show_splash, show_waypoint, var_bfcac307);
+function kill(var_4cfa0710, var_3829dccf, menu_description, show_splash, show_waypoint, var_bfcac307, var_c3056ba3 = #"hash_5c90265e62b1f975") {
+  set(var_c3056ba3, var_3829dccf, 1, var_4cfa0710, menu_description, show_splash, show_waypoint, var_bfcac307);
 }
 
-function area(var_4cfa0710, var_8343acf6, radius, var_690561dc, show_splash, show_waypoint, var_bfcac307, var_c3056ba3 = #"hash_4a026a0a4473d478") {
-  set(var_c3056ba3, undefined, 0, var_4cfa0710, var_690561dc, show_splash, show_waypoint, var_bfcac307);
+function area(var_4cfa0710, var_8343acf6, radius, menu_description, show_splash, show_waypoint, var_bfcac307, var_c3056ba3 = #"hash_4a026a0a4473d478") {
+  set(var_c3056ba3, undefined, 0, var_4cfa0710, menu_description, show_splash, show_waypoint, var_bfcac307);
 
   if(isentity(var_8343acf6)) {
     update_position(var_4cfa0710, var_8343acf6.origin);
@@ -134,21 +134,21 @@ function area(var_4cfa0710, var_8343acf6, radius, var_690561dc, show_splash, sho
   function_64eaa790(var_4cfa0710, var_8343acf6, radius);
 }
 
-function goto(var_4cfa0710, position, var_690561dc, show_splash, show_waypoint, var_c3056ba3 = #"cp_waypoint_breadcrumb") {
+function goto(var_4cfa0710, position, menu_description, show_splash, show_waypoint, var_c3056ba3 = #"cp_waypoint_breadcrumb") {
   if(isDefined(mission.var_c68f10d0[var_4cfa0710])) {
     update_position(var_4cfa0710, position);
     return;
   }
 
-  set(var_c3056ba3, position, 0, var_4cfa0710, var_690561dc, show_splash, show_waypoint);
+  set(var_c3056ba3, position, 0, var_4cfa0710, menu_description, show_splash, show_waypoint);
 }
 
-function function_4eb5c04a(var_4cfa0710, position, var_690561dc, show_splash, show_waypoint, var_c3056ba3 = #"hash_6d05b1cec06f98c") {
-  goto(var_4cfa0710, position, var_690561dc, show_splash, show_waypoint, var_c3056ba3);
+function function_4eb5c04a(var_4cfa0710, position, menu_description, show_splash, show_waypoint, var_c3056ba3 = #"hash_6d05b1cec06f98c") {
+  goto(var_4cfa0710, position, menu_description, show_splash, show_waypoint, var_c3056ba3);
 }
 
-function scripted(var_4cfa0710, a_ents, var_690561dc, show_splash, var_bfcac307) {
-  set(#"cp_scripted", a_ents, 1, var_4cfa0710, var_690561dc, show_splash, 0, var_bfcac307);
+function scripted(var_4cfa0710, a_ents, menu_description, show_splash, var_bfcac307) {
+  set(#"cp_scripted", a_ents, 1, var_4cfa0710, menu_description, show_splash, 0, var_bfcac307);
 }
 
 function convert(var_4cfa0710, var_c3056ba3) {

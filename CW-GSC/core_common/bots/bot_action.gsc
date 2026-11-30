@@ -52,7 +52,7 @@ function clear() {
   self.bot.var_2d563ebf = undefined;
   self.bot.var_f50fa466 = undefined;
   self.bot.var_32d8dabe = undefined;
-  self.bot.var_d70788cb = undefined;
+  self.bot.shootdelay = undefined;
   self.bot.shoottime = undefined;
   self.bot.var_6bea1d82 = undefined;
   self.bot.var_9cf66413 = undefined;
@@ -83,7 +83,7 @@ function function_2c3ea0c6(actionparams) {
 
 function in_vehicle(actionparams) {
   if(self isinvehicle()) {
-    actionparams.debug[actionparams.debug.size] = #"hash_74dd6cdecdd53e96";
+    actionparams.debug[actionparams.debug.size] = #"in vehicle";
 
     return true;
   }
@@ -113,7 +113,7 @@ function function_a43bc7e2(actionparams) {
 
 function in_combat(actionparams) {
   if(self.combatstate == #"combat_state_in_combat" || self.combatstate == #"combat_state_has_visible_enemy") {
-    actionparams.debug[actionparams.debug.size] = #"hash_6c8a68a6b0ba3e46";
+    actionparams.debug[actionparams.debug.size] = #"in combat";
 
     return true;
   }

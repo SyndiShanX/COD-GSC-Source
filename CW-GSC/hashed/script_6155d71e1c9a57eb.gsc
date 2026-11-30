@@ -13,10 +13,10 @@
 #using scripts\core_common\system_shared;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_9b972177;
+#namespace sr_music;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_946f5279d6cd83c", undefined, &init_postload, undefined, undefined);
+  system::register(#"sr_music", undefined, &init_postload, undefined, undefined);
 }
 
 function private init_postload() {

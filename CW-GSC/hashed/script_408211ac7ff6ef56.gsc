@@ -69,13 +69,13 @@ function function_9345a4f7(var_98c867cd, index, baseorigin, baseangles, ignoreen
   assert(!isDefined(ignoreent) || isentity(ignoreent));
   trace_active = traces;
   var_ad49c795 = getdvarint(#"hash_730e73fdf6a44e00", 0);
-  var_5b5e9cdb = 13;
+  ring_item_count = 13;
   var_a9c62ebc = 50;
   var_7e266d2a = 40;
   var_b5b1872d = -5;
   var_c2fd0740 = 5;
   ring_yaw = 10;
-  slot_yaw = 360 / var_5b5e9cdb;
+  slot_yaw = 360 / ring_item_count;
   var_45875de2 = -5;
   var_af26a7db = 5;
   var_d0a44618 = 20;
@@ -91,8 +91,8 @@ function function_9345a4f7(var_98c867cd, index, baseorigin, baseangles, ignoreen
   }
 
   noground = 0;
-  ring = int(index / var_5b5e9cdb);
-  slot = index - ring * var_5b5e9cdb;
+  ring = int(index / ring_item_count);
+  slot = index - ring * ring_item_count;
   yaw = baseangles[1] + slot * slot_yaw + ring * ring_yaw + randomfloatrange(var_45875de2, var_af26a7db);
   dist = var_a9c62ebc + ring * var_7e266d2a + randomfloatrange(var_b5b1872d, var_c2fd0740);
 

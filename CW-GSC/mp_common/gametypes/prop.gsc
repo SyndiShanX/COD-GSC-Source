@@ -245,8 +245,8 @@ function function_c676c423() {
   }
 }
 
-function onroundendgame(var_ea2932d6) {
-  gamewinner = var_ea2932d6;
+function onroundendgame(finalroundwinner) {
+  gamewinner = finalroundwinner;
 
   if(level.gameended) {
     gamewinner = function_cdcbe19(gamewinner, 1);
@@ -265,10 +265,10 @@ function determinewinner(roundwinner) {
 
 function function_cdcbe19(roundwinner, var_2cd61e6c) {
   gamewinner = roundwinner;
-  var_41886d38 = "roundswon";
+  winevent = "roundswon";
   level.proptiebreaker = "none";
 
-  if(game.stat[var_41886d38][#"allies"] == game.stat[var_41886d38][#"axis"]) {
+  if(game.stat[winevent][#"allies"] == game.stat[winevent][#"axis"]) {
     level.proptiebreaker = "kills";
 
     if(game.propscore[#"axis"] == game.propscore[#"allies"]) {
@@ -291,7 +291,7 @@ function function_cdcbe19(roundwinner, var_2cd61e6c) {
     if(gamewinner != "tie" && var_2cd61e6c) {
       globallogic_score::giveteamscoreforobjective_delaypostprocessing(gamewinner, 1);
     }
-  } else if(game.stat[var_41886d38][#"axis"] > game.stat[var_41886d38][#"allies"]) {
+  } else if(game.stat[winevent][#"axis"] > game.stat[winevent][#"allies"]) {
     gamewinner = "axis";
   } else {
     gamewinner = "allies";
@@ -727,17 +727,17 @@ function function_71a55567() {
   if(isDefined(self)) {
     changecount = int(level.phsettings.propchangecount);
     abilitycount = undefined;
-    var_3a346a8 = undefined;
+    clonecount = undefined;
 
     if(isDefined(self.spawnedonce) && isDefined(self.changesleft)) {
       changecount = self.changesleft;
       abilitycount = self.abilityleft;
-      var_3a346a8 = self.clonesleft;
+      clonecount = self.clonesleft;
     }
 
     self prop_controls::propsetchangesleft(changecount);
     self prop_controls::setnewabilitycount(self.currentability, abilitycount);
-    self prop_controls::setnewabilitycount("CLONE", var_3a346a8);
+    self prop_controls::setnewabilitycount("CLONE", clonecount);
     self clientfield::set_to_player("realtime_multiplay", 1);
   }
 }
@@ -1007,8 +1007,8 @@ function propwhistle() {
   var_cc98cae0 = 30000;
   var_2baed43 = var_cc98cae0;
   var_2d0854a2 = 500;
-  var_99b741b6 = 5000;
-  var_ec943162 = 0;
+  endgamegraceperiod = 5000;
+  whistlecount = 0;
   var_b87d1ed = (0, 0, 0);
   minimapcorners = getEntArray("minimap_corner", "targetname");
 
@@ -1023,7 +1023,7 @@ function propwhistle() {
 
   while(true) {
     if(var_e9aeaa85 + whistletime - var_2d0854a2 < gettime()) {
-      var_ec943162++;
+      whistlecount++;
       setmatchflag("bomb_timer_a", 0);
 
       if(useprophudserver()) {
@@ -1047,14 +1047,14 @@ function propwhistle() {
 
       var_e9aeaa85 = gettime();
 
-      if(var_2baed43 >= globallogic_utils::gettimeremaining() - var_99b741b6) {
+      if(var_2baed43 >= globallogic_utils::gettimeremaining() - endgamegraceperiod) {
         if(useprophudserver()) {
           level.whistling.alpha = 0;
         }
 
         return;
       } else {
-        if(var_2baed43 * 2 + getteamplayersalive(game.defenders) * 2500 >= globallogic_utils::gettimeremaining() - var_99b741b6) {
+        if(var_2baed43 * 2 + getteamplayersalive(game.defenders) * 2500 >= globallogic_utils::gettimeremaining() - endgamegraceperiod) {
           if(useprophudserver()) {
             level.phwhistletimer.label = #"mp_ph_final_whistle";
           }
@@ -1283,18 +1283,18 @@ function getnextprop(inplayer) {
   var_f220f2d1 = randgetpropsizetoallocate();
   var_d4cb730b = getarraykeys(level.proplist);
   var_d4cb730b = array::randomize(var_d4cb730b);
-  var_698ec5ba = array(var_f220f2d1);
+  propsizes = array(var_f220f2d1);
 
   foreach(size in var_d4cb730b) {
     if(size != var_f220f2d1) {
-      var_698ec5ba[var_698ec5ba.size] = size;
+      propsizes[propsizes.size] = size;
     }
   }
 
   prop = undefined;
 
-  for(i = 0; i < var_698ec5ba.size; i++) {
-    size = var_698ec5ba[i];
+  for(i = 0; i < propsizes.size; i++) {
+    size = propsizes[i];
 
     if(!isDefined(level.proplist[size]) || !level.proplist[size].size) {
       continue;
@@ -1304,18 +1304,18 @@ function getnextprop(inplayer) {
 
     for(j = 0; j < _tomb_zmb_ee_monitor_button.size; j++) {
       prop = _tomb_zmb_ee_monitor_button[j];
-      var_72595382 = 0;
+      propused = 0;
 
       if(isDefined(inplayer.usedprops) && inplayer.usedprops.size) {
         for(index = 0; index < inplayer.usedprops.size; index++) {
           if(prop.modelname == inplayer.usedprops[index].modelname) {
-            var_72595382 = 1;
+            propused = 1;
             break;
           }
         }
       }
 
-      if(!var_72595382) {
+      if(!propused) {
         return prop;
       }
     }
@@ -1445,7 +1445,7 @@ function setupprop() {
   self.health = getprophealth(propinfo);
   self function_239d2233(int(self.health));
 
-  while(self namespace_66d6aa44::function_c1ec451()) {
+  while(self intro_cinematics::function_c1ec451()) {
     waitframe(1);
   }
 
@@ -1785,8 +1785,8 @@ function givelastonteamwarning() {
   thread globallogic_audio::leader_dialog_for_other_teams("propNoLives", self.team, undefined, undefined);
 }
 
-function function_c4aeb146(var_efb758a8, calloutplayer) {
-  luinotifyevent(#"player_callout", 2, var_efb758a8, calloutplayer.entnum);
+function function_c4aeb146(calloutmessage, calloutplayer) {
+  luinotifyevent(#"player_callout", 2, calloutmessage, calloutplayer.entnum);
 }
 
 function ontimelimit() {
@@ -1824,66 +1824,66 @@ function function_12388dcc() {
 }
 
 function choosefinalkillcam() {
-  var_545f0775 = getlivingplayersonteam(game.defenders);
+  livingprops = getlivingplayersonteam(game.defenders);
 
-  if(var_545f0775.size < 1) {
+  if(livingprops.size < 1) {
     return;
   }
 
-  var_57713248 = getlivingplayersonteam(game.attackers);
+  livinghunters = getlivingplayersonteam(game.attackers);
 
-  if(var_57713248.size < 1) {
+  if(livinghunters.size < 1) {
     return;
   }
 
-  var_c0cc60e6 = choosebestpropforkillcam(var_545f0775, var_57713248);
+  killcamprop = choosebestpropforkillcam(livingprops, livinghunters);
 
-  if(isPlayer(var_c0cc60e6)) {
-    attackernum = var_c0cc60e6 getentitynumber();
+  if(isPlayer(killcamprop)) {
+    attackernum = killcamprop getentitynumber();
   } else {
     attackernum = -1;
   }
 
-  victim = var_57713248[0];
+  victim = livinghunters[0];
   victim.deathtime = gettime() - 1000;
   weap = getweapon("none");
-  killcam_entity_info = var_c0cc60e6 killcam::get_killcam_entity_info(var_c0cc60e6, var_c0cc60e6, weap);
-  level thread killcam::record_settings(attackernum, victim getentitynumber(), weap, "MOD_UNKNOWN", victim.deathtime, 0, 0, killcam_entity_info, [], [], var_c0cc60e6);
+  killcam_entity_info = killcamprop killcam::get_killcam_entity_info(killcamprop, killcamprop, weap);
+  level thread killcam::record_settings(attackernum, victim getentitynumber(), weap, "MOD_UNKNOWN", victim.deathtime, 0, 0, killcam_entity_info, [], [], killcamprop);
 }
 
-function choosebestpropforkillcam(var_545f0775, var_57713248) {
-  var_66c9ce36 = undefined;
+function choosebestpropforkillcam(livingprops, livinghunters) {
+  bestprop = undefined;
   var_910c4a2e = 1073741824;
 
-  foreach(prop in var_545f0775) {
+  foreach(prop in livingprops) {
     assert(isalive(prop));
-    var_e2abfc9e = undefined;
-    var_9916cef = 1073741824;
+    closesthunter = undefined;
+    shortestpathdist = 1073741824;
 
-    foreach(hunter in var_57713248) {
+    foreach(hunter in livinghunters) {
       pathdist = pathdistance(prop.origin, hunter.origin);
 
       if(!isDefined(pathdist)) {
         pathdist = distance(prop.origin, hunter.origin);
       }
 
-      if(pathdist < var_9916cef) {
-        var_9916cef = pathdist;
-        var_e2abfc9e = hunter;
+      if(pathdist < shortestpathdist) {
+        shortestpathdist = pathdist;
+        closesthunter = hunter;
       }
     }
 
-    if(var_9916cef < var_910c4a2e) {
-      var_910c4a2e = var_9916cef;
-      var_66c9ce36 = prop;
+    if(shortestpathdist < var_910c4a2e) {
+      var_910c4a2e = shortestpathdist;
+      bestprop = prop;
     }
   }
 
-  if(!isDefined(var_66c9ce36)) {
-    var_66c9ce36 = array::random(var_545f0775);
+  if(!isDefined(bestprop)) {
+    bestprop = array::random(livingprops);
   }
 
-  return var_66c9ce36;
+  return bestprop;
 }
 
 function function_d25cfae3(setclientfield) {
@@ -2495,9 +2495,9 @@ function function_4b2f60ed() {
 }
 
 function function_1e0cc068(numlives) {
-  var_f11febcf = game.defenders;
+  propteam = game.defenders;
 
-  if(level.lastalivecount[var_f11febcf] > numlives && function_a1ef346b(var_f11febcf).size == numlives && level.playerlives[var_f11febcf] == numlives) {
+  if(level.lastalivecount[propteam] > numlives && function_a1ef346b(propteam).size == numlives && level.playerlives[propteam] == numlives) {
     globallogic_audio::leader_dialog("propLowLives", game.attackers);
     globallogic_audio::leader_dialog("propLowLivesEnemy", game.defenders);
   }
@@ -2584,14 +2584,14 @@ function function_ef516d85(winner, endtype, endreasontext, outcometext, team, wi
       self luinotifyevent(#"show_outcome", 6, outcometext, #"mp_ph_tiebreaker_kill", int(matchbonus), winnerenum, notifyroundendtoui, var_28d2c341);
       return true;
     } else if(level.proptiebreaker == "time") {
-      var_2d0f00cc = game.stat[#"hunterkilltime"][team] / 1000;
+      teamseconds = game.stat[#"hunterkilltime"][team] / 1000;
       otherteam = util::getotherteam(team);
-      var_68c24bdc = game.stat[#"hunterkilltime"][otherteam] / 1000;
-      var_4d33707d = round(var_2d0f00cc);
-      var_b33664c9 = round(var_68c24bdc);
+      otherteamseconds = game.stat[#"hunterkilltime"][otherteam] / 1000;
+      var_4d33707d = round(teamseconds);
+      var_b33664c9 = round(otherteamseconds);
 
       if(var_4d33707d == var_b33664c9) {
-        if(var_2d0f00cc > var_68c24bdc) {
+        if(teamseconds > otherteamseconds) {
           var_4d33707d++;
         } else {
           var_b33664c9++;

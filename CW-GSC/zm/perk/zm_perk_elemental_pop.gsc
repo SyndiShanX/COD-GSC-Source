@@ -24,7 +24,7 @@
 #namespace zm_perk_elemental_pop;
 
 function private autoexec __init__system__() {
-  system::register(#"zm_perk_elemental_pop", &preinit, undefined, undefined, #"hash_2d064899850813e2");
+  system::register(#"zm_perk_elemental_pop", &preinit, undefined, undefined, #"sr_perks");
 }
 
 function private preinit() {

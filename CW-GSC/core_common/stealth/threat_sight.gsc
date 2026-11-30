@@ -399,9 +399,9 @@ function threat_sight_sighted(player) {
 }
 
 function threat_sight_sighted_wait_lost(player) {
-  var_4897dbc7 = player getentitynumber();
-  self notify("threat_sight_sighted_wait_lost_" + var_4897dbc7);
-  self endon("threat_sight_sighted_wait_lost_" + var_4897dbc7, #"death");
+  playerentid = player getentitynumber();
+  self notify("threat_sight_sighted_wait_lost_" + playerentid);
+  self endon("threat_sight_sighted_wait_lost_" + playerentid, #"death");
   player endon(#"death");
   entid = self getentitynumber();
   player.stealth.threat_sighted[entid] = undefined;

@@ -200,11 +200,11 @@ function function_4e2b941a() {
 }
 
 function function_a23963d2(a_ents) {
-  namespace_3aaa42f7::function_d1bc79a0("adler_alley_door", a_ents[#"hash_475ee55621b83ca0"]);
+  namespace_3aaa42f7::function_d1bc79a0("adler_alley_door", a_ents[#"jprop"]);
 }
 
 function function_ba702467(a_ents) {
-  namespace_3aaa42f7::function_d1bc79a0("adler_roof_door1", a_ents[#"hash_475ee55621b83ca0"]);
+  namespace_3aaa42f7::function_d1bc79a0("adler_roof_door1", a_ents[#"jprop"]);
 }
 
 function wall_adler() {
@@ -797,7 +797,7 @@ function checkpoint_scene(skipto) {
     level flag::wait_till("checkpoint_trunk_closed");
     var_cbd9930a = getEntArray("checkpoint_trunk_props", "targetname");
     array::run_all(var_cbd9930a, &delete);
-    level.var_1bacfdea flag::wait_till_clear(#"scriptedanim");
+    level.cp_guard1 flag::wait_till_clear(#"scriptedanim");
   } else {
     level thread scene::init("aib_vign_stakeout_wall_checkpoint_scene", actors);
     waitframe(1);
@@ -810,7 +810,7 @@ function checkpoint_scene(skipto) {
 }
 
 function function_3f30a6be(a_ents) {
-  level.var_1bacfdea = a_ents[#"hash_6f5c91c5822ca56b"];
+  level.cp_guard1 = a_ents[#"cp_guard1"];
 }
 
 function identify_kraus(skipto) {
@@ -1050,7 +1050,7 @@ function function_7d7b4491() {
 
 function function_274a9831() {
   level spy_camera::function_f91a82ef(1, #"hash_4f0d57b7fae34a99");
-  self waittill(#"hash_59b80e9e535f9788");
+  self waittill(#"enter_camera_ads");
   level spy_camera::function_f91a82ef(0);
 }
 

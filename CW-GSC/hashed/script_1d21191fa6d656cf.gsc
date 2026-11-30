@@ -198,7 +198,7 @@ function function_99fed945() {
 }
 
 function nuke_explosion() {
-  level waittill(#"hash_42baa5404bc46f9c");
+  level waittill(#"sky_swap");
   wait 1;
   setlightingstate(1);
   exploder::exploder("lgt_exp_pre_nuke_ext_lights");
@@ -206,7 +206,7 @@ function nuke_explosion() {
 }
 
 function function_dabce745() {
-  level waittill(#"hash_42baa5404bc46f9c");
+  level waittill(#"sky_swap");
   wait 2.5;
 }
 

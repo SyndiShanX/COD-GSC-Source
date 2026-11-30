@@ -27,7 +27,7 @@ function gather_sb() {
 
   if(is_true(level.smart_bundle.setup_debug)) {
     self.var_d4a6710d = [];
-    self.var_d4a6710d[#"hash_4bb619fee6f7679e"] = [];
+    self.var_d4a6710d[#"undefined_targetname"] = [];
 
     for(i = 0; i < self.var_84410238.size; i++) {
       if(isDefined(self.var_84410238[i].targetname)) {
@@ -39,7 +39,7 @@ function gather_sb() {
         continue;
       }
 
-      self.var_d4a6710d[#"hash_4bb619fee6f7679e"][self.var_d4a6710d[#"hash_4bb619fee6f7679e"].size] = self.var_84410238[i];
+      self.var_d4a6710d[#"undefined_targetname"][self.var_d4a6710d[#"undefined_targetname"].size] = self.var_84410238[i];
     }
   }
 
@@ -638,7 +638,7 @@ function function_c8d0e6e() {
 }
 
 function sb_tick() {
-  level endon(#"hash_6c615e84f3905f49");
+  level endon(#"stop_all_side_missions");
 
   while(true) {
     level flag::wait_till("sb_reset_all");
@@ -785,7 +785,7 @@ function function_74620370(obj_struct) {
       level flag::wait_till_clear(level.var_ebad26ee);
     }
 
-    obj_struct notify(#"hash_9c87e8499427b2e");
+    obj_struct notify(#"stop_search_area_handling");
     obj_struct.var_691af0d0 = undefined;
   }
 }
@@ -846,7 +846,7 @@ function function_d48a3aef(obj_struct) {
 }
 
 function search_area_handling(obj_struct) {
-  obj_struct endon(#"hash_9c87e8499427b2e");
+  obj_struct endon(#"stop_search_area_handling");
   wait 0.25;
 
   if(!isDefined(obj_struct.radius)) {
@@ -902,7 +902,7 @@ function function_389d0cb3() {
 }
 
 function function_b2e08f9(obj_struct) {
-  obj_struct notify(#"hash_9c87e8499427b2e");
+  obj_struct notify(#"stop_search_area_handling");
 
   if(isDefined(level.var_ebad26ee)) {
     level flag::wait_till_clear(level.var_ebad26ee);
@@ -1030,7 +1030,7 @@ function function_879a654e(var_5e752bb5) {
   }
 
   while(ent.wait_array_match_count > 0) {
-    ent waittill(#"hash_600eff9ce29513a0");
+    ent waittill(#"wait_array_match_count_updated");
     waittillframeend();
   }
 
@@ -1040,7 +1040,7 @@ function function_879a654e(var_5e752bb5) {
 function function_212661b4(wait_on, ent) {
   level waittill(wait_on);
   ent.wait_array_match_count--;
-  ent notify(#"hash_600eff9ce29513a0");
+  ent notify(#"wait_array_match_count_updated");
 }
 
 function function_7022dcf2(array, state) {
@@ -1367,7 +1367,7 @@ function function_1589ded() {
 }
 
 function function_e646a263(weapon_index) {
-  self endon(#"hash_55722f50e357be3d");
+  self endon(#"stop_watching_for_weapon_pickup");
   org = self.var_435fd319[weapon_index].origin;
 
   while(isDefined(self.var_435fd319[weapon_index])) {

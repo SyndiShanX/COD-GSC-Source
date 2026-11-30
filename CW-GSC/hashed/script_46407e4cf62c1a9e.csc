@@ -56,13 +56,13 @@ function private _trigger(player, trigger, var_ec80d14b) {
     case #"trailer_park":
       break;
     case #"gas_station":
-    case #"hash_2f729a7b8a49915c":
-    case #"hash_349b30c47da883f7":
+    case #"gas_station_overhang":
+    case #"gas_station_garage":
       break;
     case #"motel_room":
-    case #"hash_de86bed30711149":
-    case #"hash_31e3a6f7cf5f48ed":
-    case #"hash_58c23e8563e35e75":
+    case #"motel_overhang":
+    case #"motel_lobby":
+    case #"motel_bathroom":
       break;
     default:
 

@@ -103,7 +103,7 @@ function private function_5bb13b48(player) {
         self thread function_7a80944d(player);
       }
     } else {
-      player iprintlnbold(#"hash_5a11b7ef0cd7e33b");
+      player iprintlnbold(#"mpui/health_full");
       player playsoundtoplayer(#"uin_default_action_denied", player);
     }
   }

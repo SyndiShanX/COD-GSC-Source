@@ -29,7 +29,7 @@ function init_dog_fx() {
   level._effect[#"dog_head_glow"] = #"zm_ai/fx8_dog_head_glow";
   level._effect[#"hash_5e4d4083a69396b8"] = #"zm_ai/fx8_dog_tail_glow";
   level._effect[#"hash_33fd6545401e3622"] = #"zm_ai/fx8_dog_belly_glow";
-  level._effect[#"hash_63f497890003547"] = #"zm_ai/fx8_dog_torso_glow";
+  level._effect[#"dog_torso_glow"] = #"zm_ai/fx8_dog_torso_glow";
   level._effect[#"dog_gib"] = #"zm_ai/fx8_dog_death_exp";
   level._effect[#"lightning_dog_spawn"] = #"zm_ai/fx8_dog_lightning_spawn";
 }
@@ -61,7 +61,7 @@ function dog_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname
       array::add(self.var_93471229, util::playFXOnTag(fieldname, level._effect[#"hash_5e4d4083a69396b8"], self, "j_tail0"));
       array::add(self.var_93471229, util::playFXOnTag(fieldname, level._effect[#"hash_5e4d4083a69396b8"], self, "j_tail1"));
       array::add(self.var_93471229, util::playFXOnTag(fieldname, level._effect[#"hash_33fd6545401e3622"], self, "j_spine2"));
-      array::add(self.var_93471229, util::playFXOnTag(fieldname, level._effect[#"hash_63f497890003547"], self, "j_neck"));
+      array::add(self.var_93471229, util::playFXOnTag(fieldname, level._effect[#"dog_torso_glow"], self, "j_neck"));
       array::add(self.var_93471229, util::playFXOnTag(fieldname, level._effect[#"hash_55d6ab2c7eecbad4"], self, "tag_eye"));
     }
 

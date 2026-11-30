@@ -32,7 +32,7 @@ function function_e116df6c(localclientnum, oldval, newval, bnewent, binitialsnap
     if(bwastimejump != -1) {
       level.var_e4935474[entitynumber] = {};
       level.var_e4935474[entitynumber].var_eec7f99d = bwastimejump;
-      level.var_e4935474[entitynumber].var_7c69bb09 = self.team;
+      level.var_e4935474[entitynumber].objectiveteam = self.team;
     }
 
     codcaster::function_12acfa84();

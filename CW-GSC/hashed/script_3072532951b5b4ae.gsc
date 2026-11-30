@@ -296,7 +296,7 @@ function stealth_neutral_updateeveryframe(behaviortreeentity) {
   return stealth_reacter_updateeveryframe(behaviortreeentity);
 }
 
-function function_55c47950(var_7a44d7c, event) {
+function function_55c47950(stealthstate, event) {
   if(self ai::has_behavior_attribute("stealth")) {
     switch (event) {
       case 0:
@@ -319,17 +319,17 @@ function function_55c47950(var_7a44d7c, event) {
   }
 }
 
-function enterstealthstate(var_7a44d7c, event) {
+function enterstealthstate(stealthstate, event) {
   exitstealthstate(self.stealth.bsmstate);
 
-  if(self.stealth.bsmstate !== var_7a44d7c) {
+  if(self.stealth.bsmstate !== stealthstate) {
     self.stealth.var_9b6cd53f = gettime();
   }
 
-  self.stealth.bsmstate = var_7a44d7c;
-  self function_55c47950(var_7a44d7c, event);
+  self.stealth.bsmstate = stealthstate;
+  self function_55c47950(stealthstate, event);
 
-  switch (var_7a44d7c) {
+  switch (stealthstate) {
     case 0:
       idle_init(self);
       break;
@@ -345,8 +345,8 @@ function enterstealthstate(var_7a44d7c, event) {
   }
 }
 
-function exitstealthstate(var_7a44d7c) {
-  switch (var_7a44d7c) {
+function exitstealthstate(stealthstate) {
+  switch (stealthstate) {
     case 0:
       idle_terminate(self);
       break;
@@ -1068,19 +1068,19 @@ function investigate_init() {
 }
 
 function investigate_setreaction(event) {
-  var_7137846d = "small";
+  rxnsize = "small";
 
   if(event.typeorig == "bulletwhizby" || event.typeorig == "grenade danger") {
-    var_7137846d = "medium";
+    rxnsize = "medium";
   } else if(event.typeorig == "footstep_sprint") {
     if(isDefined(event.entity) && isPlayer(event.entity) && event.entity stealth_threat_sight::player_is_sprinting_at_me(self)) {
-      var_7137846d = "medium";
+      rxnsize = "medium";
     }
   } else if(event.typeorig == "sight" && self.alertlevel == "high_alert" && self namespace_979752dc::function_d58e1c1c()) {
-    var_7137846d = "small_medium";
+    rxnsize = "small_medium";
   }
 
-  self namespace_979752dc::set_patrol_react(event.investigate_pos, var_7137846d);
+  self namespace_979752dc::set_patrol_react(event.investigate_pos, rxnsize);
 }
 
 function function_2640a26c(forced) {
@@ -2131,13 +2131,13 @@ function hunt_hunker(behaviortreeentity) {
     node = self findcovernodeatlocation(pod.origin, 512, 80);
 
     if(isDefined(node)) {
-      var_1aeebe30 = 0;
+      bfastcheck = 0;
 
       if(!isDefined(self.node) || self.node != node) {
-        var_1aeebe30 = !self namespace_979752dc::set_goal(node);
+        bfastcheck = !self namespace_979752dc::set_goal(node);
       }
 
-      if(var_1aeebe30) {
+      if(bfastcheck) {
         self.bt.instancedata[taskid].nextcoverchecktime = curtime + 500;
       } else {
         self.bt.instancedata[taskid].nextcoverchecktime = curtime + randomintrange(4000, 6000);
@@ -2160,10 +2160,10 @@ function hunt_hunker_terminate(behaviortreeentity) {
 }
 
 function hunt_hunker_shouldexpose(behaviortreeentity) {
-  var_f877c541 = 5000;
+  exposeinterval = 5000;
   assert(isDefined(self.stealth.hunthunkerlastexposetime));
 
-  if(gettime() > self.stealth.hunthunkerlastexposetime + var_f877c541) {
+  if(gettime() > self.stealth.hunthunkerlastexposetime + exposeinterval) {
     return true;
   }
 

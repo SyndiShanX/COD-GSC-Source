@@ -1669,7 +1669,7 @@ function player_killstreak_threat_tracking(killstreaktype, var_bdb26ff0) {
 }
 
 function function_ece736e7(player, killstreak) {
-  if(!battlechatter::function_e1983f22() || function_c0c60634(killstreak)) {
+  if(!battlechatter::isbattlechatterenabled() || function_c0c60634(killstreak)) {
     return;
   }
 
@@ -3246,7 +3246,7 @@ function function_fc82c544(killstreaktype) {
     player enableoffhandweapons();
   }
 
-  var_36f4a15 = 0;
+  successfully_used = 0;
   var_64df9ac6 = gettime();
 
   if(!sessionmodeiscampaigngame()) {
@@ -3262,7 +3262,7 @@ function function_fc82c544(killstreaktype) {
       function_ece736e7(player, result.weapon);
     }
 
-    var_36f4a15 = 1;
+    successfully_used = 1;
     var_66970d93 = 1;
     killstreak_weapon = result.weapon;
 
@@ -3271,7 +3271,7 @@ function function_fc82c544(killstreaktype) {
     }
 
     while(var_66970d93) {
-      result = player waittill(#"weapon_change", #"death", #"disconnect", #"joined_team", #"emp_jammed", #"emp_grenaded", #"hash_44f09afc8f27cf23");
+      result = player waittill(#"weapon_change", #"death", #"disconnect", #"joined_team", #"emp_jammed", #"emp_grenaded", #"monitor_game_ended");
       var_66970d93 = result._notify != "death" && isDefined(result.weapon) && result.weapon == killstreak_weapon;
     }
   }
@@ -3316,7 +3316,7 @@ function function_fc82c544(killstreaktype) {
     }
   }
 
-  return var_36f4a15;
+  return successfully_used;
 }
 
 function function_47492133() {

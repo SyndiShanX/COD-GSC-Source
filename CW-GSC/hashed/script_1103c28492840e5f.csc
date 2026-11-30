@@ -16,10 +16,10 @@
 #using scripts\core_common\util_shared;
 #using scripts\zm_common\objective_manager;
 
-#namespace namespace_73df937d;
+#namespace sr_safehouse;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_5ff56dba9074b0b4", &preinit, undefined, undefined, undefined);
+  system::register(#"sr_safehouse", &preinit, undefined, undefined, undefined);
 }
 
 function preinit() {

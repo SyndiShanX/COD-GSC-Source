@@ -139,13 +139,13 @@ function function_df36a02d(attacker, weapon, mod) {
         if(attacker stats::function_1bb1c57c(#"globalchallenges", #"hash_7f0ce2a2e0a76e67", #"challengetier") > 0) {
           var_89ea0a9f = 2;
         }
-      } else if(attacker stats::function_1bb1c57c(#"hash_78666913f57209e4", weaponclass, #"challenges_completed", #"challengetier") > 0) {
+      } else if(attacker stats::function_1bb1c57c(#"weapon_group_challenges", weaponclass, #"challenges_completed", #"challengetier") > 0) {
         var_89ea0a9f = 2;
       }
     }
 
     if(var_89ea0a9f == 0) {
-      if(attacker stats::function_1bb1c57c(#"hash_78666913f57209e4", weaponclass, var_22938e87, #"challengetier") >= 5) {
+      if(attacker stats::function_1bb1c57c(#"weapon_group_challenges", weaponclass, var_22938e87, #"challengetier") >= 5) {
         var_89ea0a9f = 1;
       }
     }
@@ -1729,7 +1729,7 @@ function function_f632c17e(weapon) {
 
   switch (weapon.name) {
     case #"ar_accurate_t8_swat":
-    case #"hash_17df39d53492b0bf":
+    case #"ac130_main_cannon":
     case #"tank_robot_launcher_turret":
     case #"ac130_chaingun":
     case #"ac130_autocannon":
@@ -1814,7 +1814,7 @@ function private function_4e3e8bee(einflictor, attacker, smeansofdeath, weapon, 
 
   damage = self function_40c6c42d(attacker);
 
-  if(var_7414b854 && is_true(getgametypesetting(#"hash_1d4b880b345fe1ac"))) {
+  if(var_7414b854 && is_true(getgametypesetting(#"wzshowsquadwipeui"))) {
     function_f887b191(self, attacker, damage, 4);
   } else {
     function_f887b191(self, attacker, damage);
@@ -1922,7 +1922,7 @@ function private function_395ef176() {
       teammates = function_a1ef346b(self.team);
 
       foreach(player in teammates) {
-        player luinotifyevent(#"hash_6b67aa04e378d681", 1, 7);
+        player luinotifyevent(#"game_update_notification", 1, 7);
       }
 
       util::function_a3f7de13(24, self.team);
@@ -1939,7 +1939,7 @@ function private function_395ef176() {
         teammates = function_a1ef346b(self.team);
 
         foreach(player in teammates) {
-          player luinotifyevent(#"hash_6b67aa04e378d681", 2, 1, level.var_9161927e[self.team]);
+          player luinotifyevent(#"game_update_notification", 2, 1, level.var_9161927e[self.team]);
         }
       }
 
@@ -1971,7 +1971,7 @@ function private function_395ef176() {
           continue;
         }
 
-        player luinotifyevent(#"hash_6b67aa04e378d681", 3, 2, var_e6caaa48, var_5724b72f);
+        player luinotifyevent(#"game_update_notification", 3, 2, var_e6caaa48, var_5724b72f);
       }
     }
   }
@@ -2487,7 +2487,7 @@ function updatekillstreak(einflictor, attacker, weapon) {
           attacker.pers[#"hash_763287bc117e302f"] = attacker.pers[#"cur_kill_streak"];
 
           if(level.onlinegame) {
-            var_49174772 = (attacker.pers[#"hash_6f1b3f108570635b"] * attacker.pers[#"hash_20893916fb58d59f"] + attacker.pers[#"hash_763287bc117e302f"]) / (attacker.pers[#"hash_20893916fb58d59f"] + 1);
+            var_49174772 = (attacker.pers[#"hash_6f1b3f108570635b"] * attacker.pers[#"gametype_games_played"] + attacker.pers[#"hash_763287bc117e302f"]) / (attacker.pers[#"gametype_games_played"] + 1);
             attacker stats::function_baa25a23(#"average_kill_streak", int(var_49174772 + 0.5));
             attacker.pers[#"hash_222259801297f7c3"] = var_49174772;
           }
@@ -2531,13 +2531,13 @@ function updatekillstreak(einflictor, attacker, weapon) {
             attacker contracts::increment_contract(#"contract_mp_merciless");
           }
 
-          var_dbaa74e2 = {
+          notificationparams = {
             #notificationtype: #"streak", #var_c874a8ab: var_c874a8ab
           };
 
           if(var_6456e8ec <= 30) {
             var_f952d0b8 = #"killstreak_" + attacker.pers[#"cur_kill_streak"];
-            scoreevents::processscoreevent(var_f952d0b8, attacker, self, weapon, undefined, var_dbaa74e2);
+            scoreevents::processscoreevent(var_f952d0b8, attacker, self, weapon, undefined, notificationparams);
 
             if(var_6456e8ec == 30) {
               attacker challenges::killstreak_30_noscorestreaks();
@@ -2548,7 +2548,7 @@ function updatekillstreak(einflictor, attacker, weapon) {
               attacker stats::function_cc215323(var_f952d0b8 + "_for_medal_spotlight", 1);
             }
           } else {
-            scoreevents::processscoreevent(#"killstreak_more_than_30", attacker, self, weapon, undefined, var_dbaa74e2);
+            scoreevents::processscoreevent(#"killstreak_more_than_30", attacker, self, weapon, undefined, notificationparams);
           }
 
           if(isDefined(attacker.var_ea1458aa)) {

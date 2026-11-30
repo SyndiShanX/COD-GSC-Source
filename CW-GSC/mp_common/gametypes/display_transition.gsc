@@ -57,7 +57,7 @@ function using_new_transitions() {
   return true;
 }
 
-function private function_b8e20f5f(transition, outcome, feature_enabled, feature_time, func) {
+function private execute_transition_feature(transition, outcome, feature_enabled, feature_time, func) {
   if(is_true(feature_enabled)) {
     if((isDefined(feature_time) ? feature_time : 0) != 0) {
       wait float(feature_time) / 1000;
@@ -309,15 +309,15 @@ function private function_a3c90acf(transition, outcome) {
 }
 
 function private function_26bbb839(transition, outcome) {
-  thread function_b8e20f5f(transition, outcome, transition.slowdown, transition.slowdowntimestart, &function_9185f489);
-  thread function_b8e20f5f(transition, outcome, transition.freezeplayers, transition.freezetime, &function_a3b4d41d);
-  thread function_b8e20f5f(transition, outcome, transition.announcehalftime, transition.var_8d7c57a2, &function_8feabee3);
-  thread function_b8e20f5f(transition, outcome, transition.announcestreak, transition.var_8dc11094, &function_a3c90acf);
-  thread function_b8e20f5f(transition, outcome, transition.announceencouragement, transition.var_73f860db, &function_b7fec738);
-  thread function_b8e20f5f(transition, outcome, transition.announceroundswitchsides, transition.var_a803fe51, &function_66713ac);
-  thread function_b8e20f5f(transition, outcome, transition.announceendgame, transition.var_de820e2d, &function_654c0030);
-  thread function_b8e20f5f(transition, outcome, transition.var_f9995c63, transition.var_41fc87a8, &function_d9d842b2);
-  thread function_b8e20f5f(transition, outcome, transition.pickup_message, transition.playerintermissiontime, &function_e22f5208);
+  thread execute_transition_feature(transition, outcome, transition.slowdown, transition.slowdowntimestart, &function_9185f489);
+  thread execute_transition_feature(transition, outcome, transition.freezeplayers, transition.freezetime, &function_a3b4d41d);
+  thread execute_transition_feature(transition, outcome, transition.announcehalftime, transition.var_8d7c57a2, &function_8feabee3);
+  thread execute_transition_feature(transition, outcome, transition.announcestreak, transition.var_8dc11094, &function_a3c90acf);
+  thread execute_transition_feature(transition, outcome, transition.announceencouragement, transition.var_73f860db, &function_b7fec738);
+  thread execute_transition_feature(transition, outcome, transition.announceroundswitchsides, transition.var_a803fe51, &function_66713ac);
+  thread execute_transition_feature(transition, outcome, transition.announceendgame, transition.var_de820e2d, &function_654c0030);
+  thread execute_transition_feature(transition, outcome, transition.var_f9995c63, transition.var_41fc87a8, &function_d9d842b2);
+  thread execute_transition_feature(transition, outcome, transition.pickup_message, transition.playerintermissiontime, &function_e22f5208);
 }
 
 function checkroundswitch() {
@@ -439,18 +439,18 @@ function private function_e794b637(transition, outcome) {
 }
 
 function function_7e74281() {
-  level.var_3a309902[#"blank"] = &function_26bbb839;
-  level.var_3a309902[#"outcome"] = &function_87a832a5;
-  level.var_3a309902[#"outcome_with_score"] = &function_26bbb839;
-  level.var_3a309902[#"outcome_with_time"] = &function_26bbb839;
-  level.var_3a309902[#"switch_sides"] = &function_e3855f6d;
-  level.var_3a309902[#"final_killcam"] = &function_a2d39e40;
-  level.var_3a309902[#"play_of_the_match"] = &function_e3442abc;
-  level.var_3a309902[#"hash_7367d8ab0bb7068b"] = &function_4029edc0;
-  level.var_3a309902[#"high_value_operatives"] = &function_26bbb839;
-  level.var_3a309902[#"top_squad"] = &function_721d8d6e;
-  level.var_3a309902[#"hero_pose"] = &function_e794b637;
-  level.var_3a309902[#"exit_cinematic"] = &function_51bb7ed5;
+  level.display_transition_callbacks[#"blank"] = &function_26bbb839;
+  level.display_transition_callbacks[#"outcome"] = &function_87a832a5;
+  level.display_transition_callbacks[#"outcome_with_score"] = &function_26bbb839;
+  level.display_transition_callbacks[#"outcome_with_time"] = &function_26bbb839;
+  level.display_transition_callbacks[#"switch_sides"] = &function_e3855f6d;
+  level.display_transition_callbacks[#"final_killcam"] = &function_a2d39e40;
+  level.display_transition_callbacks[#"play_of_the_match"] = &function_e3442abc;
+  level.display_transition_callbacks[#"hash_7367d8ab0bb7068b"] = &function_4029edc0;
+  level.display_transition_callbacks[#"high_value_operatives"] = &function_26bbb839;
+  level.display_transition_callbacks[#"top_squad"] = &function_721d8d6e;
+  level.display_transition_callbacks[#"hero_pose"] = &function_e794b637;
+  level.display_transition_callbacks[#"exit_cinematic"] = &function_51bb7ed5;
   level.var_7e74281[#"exit_cinematic"] = &function_8d0112e9;
 }
 
@@ -470,7 +470,7 @@ function function_d7b5082e() {
 
 function display_transition(transition, transition_index, outcome, lui_event) {
   player::function_e7f18b20(&function_b797319e, lui_event, transition_index + 1);
-  [[level.var_3a309902[transition.type]]](transition, outcome);
+  [[level.display_transition_callbacks[transition.type]]](transition, outcome);
 }
 
 function init_transition(transition, transition_index, outcome) {

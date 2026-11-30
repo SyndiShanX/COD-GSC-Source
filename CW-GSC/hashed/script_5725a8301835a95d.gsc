@@ -29,7 +29,7 @@ function private finalize() {
 }
 
 function function_a4cec352(instance) {
-  function_871649b9(instance, #"hash_797f22647c9675c5", #"sr_harvesting_zombie_essence", 5);
+  function_871649b9(instance, #"essence_spawn", #"sr_harvesting_zombie_essence", 5);
 }
 
 function function_225965a4(instance) {
@@ -37,10 +37,10 @@ function function_225965a4(instance) {
 }
 
 function function_7a918a3f(instance) {
-  function_871649b9(instance, #"hash_773e201984b53b32", #"sr_harvesting_scrap", 5);
+  function_871649b9(instance, #"scrap_spawn", #"sr_harvesting_scrap", 5);
 }
 
-function private function_871649b9(instance, var_eece1f6a, var_f8dfa2cf, n_spawns, v_offset = (0, 0, 0)) {
+function private function_871649b9(instance, var_eece1f6a, str_item_list, n_spawns, v_offset = (0, 0, 0)) {
   level flag::wait_till(#"gameplay_started");
   instance flag::wait_till_clear(#"harvest_cleanup");
   a_spawns = array::randomize(isDefined(instance.contentgroups[var_eece1f6a]) ? instance.contentgroups[var_eece1f6a] : []);
@@ -57,7 +57,7 @@ function private function_871649b9(instance, var_eece1f6a, var_f8dfa2cf, n_spawn
 
   for(i = 0; i < n_spawns; i++) {
     if(isDefined(a_spawns[i])) {
-      var_7acb5180 = a_spawns[i] item_spawn_groups_util::function_fd87c780(var_f8dfa2cf, 1);
+      var_7acb5180 = a_spawns[i] item_spawn_groups_util::function_fd87c780(str_item_list, 1);
 
       if(isDefined(var_7acb5180[0])) {
         var_1a517f12 = getscriptbundle(var_7acb5180[0].itementry.name);
@@ -105,7 +105,7 @@ function private function_871649b9(instance, var_eece1f6a, var_f8dfa2cf, n_spawn
   instance.a_items = a_items;
   instance callback::function_d8abfc3d(#"portal_activated", &function_149da5dd);
 
-  level util::delay(1, undefined, &function_95da1d88, instance, hashtostring(var_eece1f6a), var_f8dfa2cf);
+  level util::delay(1, undefined, &function_95da1d88, instance, hashtostring(var_eece1f6a), str_item_list);
 }
 
 function private function_149da5dd() {
@@ -147,7 +147,7 @@ function private init_devgui() {
   util::add_devgui("<dev string:x2e3>", "<dev string:x31c>");
 }
 
-function private function_95da1d88(instance, var_eece1f6a, var_f8dfa2cf) {
+function private function_95da1d88(instance, var_eece1f6a, str_item_list) {
   instance notify(#"hash_554bb5d130031f06");
   instance endon(#"hash_554bb5d130031f06");
   a_spawns = isDefined(instance.contentgroups[var_eece1f6a]) ? instance.contentgroups[var_eece1f6a] : [];
@@ -174,7 +174,7 @@ function private function_95da1d88(instance, var_eece1f6a, var_f8dfa2cf) {
         }
 
         instance function_149da5dd();
-        function_871649b9(instance, var_eece1f6a, var_f8dfa2cf, -1, v_offset);
+        function_871649b9(instance, var_eece1f6a, str_item_list, -1, v_offset);
         iprintlnbold("<dev string:x38b>");
       }
 

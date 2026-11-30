@@ -28,11 +28,11 @@ function findnextpointofinterest(curpos, region, var_5a990e80, bforward = 1) {
   checkpos = curpos;
   dist = min(region.bfs_distance, 3);
   var_9da4df29 = 48 * (1 + dist);
-  var_aea7aa5b = 84 * (1 + dist);
+  preferreddistdownline = 84 * (1 + dist);
 
   while(bforward && var_9a135fe4 < region.route_points.size || !bforward && var_9a135fe4 >= 0) {
     var_84ee6edd = region.route_points[var_9a135fe4].origin;
-    smartobj = self smart_object::function_a49ba261(checkpos, var_84ee6edd, region, undefined, var_9da4df29, var_aea7aa5b, 0);
+    smartobj = self smart_object::function_a49ba261(checkpos, var_84ee6edd, region, undefined, var_9da4df29, preferreddistdownline, 0);
 
     if(isDefined(smartobj)) {
       var_640dd14c = checkpos;
@@ -44,14 +44,14 @@ function findnextpointofinterest(curpos, region, var_5a990e80, bforward = 1) {
       }
 
       starttoend = var_84ee6edd - var_640dd14c;
-      var_e15dea17 = length(starttoend);
-      starttoend /= var_e15dea17;
+      starttoenddist = length(starttoend);
+      starttoend /= starttoenddist;
       var_acb91842 = var_9a135fe4 == var_5a990e80 && (var_5a990e80 == 0 && bforward || var_5a990e80 == region.route_points.size && !bforward);
       result = [];
       result[0] = smartobj;
       result[1] = var_9a135fe4;
 
-      if(var_acb91842 || vectordot(starttoend, smartobj.origin - var_640dd14c) > var_e15dea17 - 24) {
+      if(var_acb91842 || vectordot(starttoend, smartobj.origin - var_640dd14c) > starttoenddist - 24) {
         if(bforward) {
           result[1] = var_9a135fe4 + 1;
         } else {
@@ -64,7 +64,7 @@ function findnextpointofinterest(curpos, region, var_5a990e80, bforward = 1) {
 
     var_c22264c1 = distance2d(checkpos, var_84ee6edd);
     var_9da4df29 = max(var_9da4df29 - var_c22264c1, 0);
-    var_aea7aa5b = max(var_aea7aa5b - var_c22264c1, 0);
+    preferreddistdownline = max(preferreddistdownline - var_c22264c1, 0);
     checkpos = var_84ee6edd;
 
     if(bforward) {

@@ -283,7 +283,7 @@ function function_aa317cfe() {
     }
 
     var_41c6d68b.mdl_intel.var_32edbef9 = var_32edbef9;
-    var_41c6d68b.mdl_intel.inteltype = #"hash_20ea75a25d912949";
+    var_41c6d68b.mdl_intel.inteltype = #"radio_transmission";
     var_41c6d68b.mdl_intel.faction = var_41c6d68b.faction;
     var_41c6d68b.mdl_intel.var_71396476 = 1;
     var_41c6d68b.mdl_intel pingable();
@@ -639,7 +639,7 @@ function private function_8176b2c7(e_player) {
     mdl_intel solid();
   }
 
-  if(mdl_intel.inteltype === #"hash_20ea75a25d912949" && level flag::get(#"dark_aether_active")) {
+  if(mdl_intel.inteltype === #"radio_transmission" && level flag::get(#"dark_aether_active")) {
     return false;
   }
 
@@ -657,10 +657,10 @@ function private function_8176b2c7(e_player) {
     var_d5fa8477 = mdl_intel.var_d5fa8477;
   }
 
-  if(!isDefined(var_d5fa8477) || e_player function_f0f36d47(var_d5fa8477) || mdl_intel.inteltype === #"hash_20ea75a25d912949" && e_player.var_b21b857[mdl_intel.faction] >= 1) {
+  if(!isDefined(var_d5fa8477) || e_player function_f0f36d47(var_d5fa8477) || mdl_intel.inteltype === #"radio_transmission" && e_player.var_b21b857[mdl_intel.faction] >= 1) {
     if(isDefined(var_d5fa8477) && is_true(level.var_eb704e15[var_d5fa8477][e_player.name])) {
       return false;
-    } else if(mdl_intel.inteltype === #"hash_20ea75a25d912949") {
+    } else if(mdl_intel.inteltype === #"radio_transmission") {
       if(e_player function_a3e4f9a1(mdl_intel.var_32edbef9)) {
         self sethintstringforplayer(e_player, #"hash_4c0799e45640f98c");
       } else {
@@ -717,7 +717,7 @@ function collect_intel(var_d5fa8477, mdl_intel, var_eac6151d, var_54c59ebe = 0) 
   if(!self function_f0f36d47(var_d5fa8477)) {
     var_f83e960b = 1;
 
-    if(mdl_intel.inteltype === #"hash_20ea75a25d912949") {
+    if(mdl_intel.inteltype === #"radio_transmission") {
       self.var_b21b857[mdl_intel.faction]++;
     }
   }
@@ -798,7 +798,7 @@ function function_7e211a10(var_d5fa8477) {
 
     if(isarray(var_6c41667f.var_572513bb) && var_6c41667f.var_572513bb.size) {
       foreach(var_ea06eccb in var_6c41667f.var_572513bb) {
-        if(var_ea06eccb.season === #"hash_3c8cc59cdaa4bb29") {
+        if(var_ea06eccb.season === #"futuretu") {
           continue;
         }
 
@@ -833,7 +833,7 @@ function function_7e211a10(var_d5fa8477) {
 
     if(isarray(var_bd7c92ca.var_572513bb) && var_bd7c92ca.var_572513bb.size) {
       foreach(var_71fdaa63 in var_bd7c92ca.var_572513bb) {
-        if(var_71fdaa63.season === #"hash_3c8cc59cdaa4bb29") {
+        if(var_71fdaa63.season === #"futuretu") {
           continue;
         }
 
@@ -863,7 +863,7 @@ function function_7e211a10(var_d5fa8477) {
 
     if(isarray(var_24cb44c7.var_572513bb) && var_24cb44c7.var_572513bb.size) {
       foreach(var_edc4bdb7 in var_24cb44c7.var_572513bb) {
-        if(var_edc4bdb7.season === #"hash_3c8cc59cdaa4bb29") {
+        if(var_edc4bdb7.season === #"futuretu") {
           continue;
         }
 
@@ -898,7 +898,7 @@ function function_7e211a10(var_d5fa8477) {
 
     if(isarray(var_16642490.var_572513bb) && var_16642490.var_572513bb.size) {
       foreach(var_32d7f225 in var_16642490.var_572513bb) {
-        if(var_32d7f225.season === #"hash_3c8cc59cdaa4bb29") {
+        if(var_32d7f225.season === #"futuretu") {
           continue;
         }
 
@@ -974,7 +974,7 @@ function function_6f647eeb(var_318b924a) {
 
     if(isarray(matamoro.var_572513bb) && matamoro.var_572513bb.size) {
       foreach(s_intel in matamoro.var_572513bb) {
-        if(s_intel.season === #"hash_3c8cc59cdaa4bb29") {
+        if(s_intel.season === #"futuretu") {
           continue;
         }
 
@@ -1015,7 +1015,7 @@ function function_f0f36d47(var_d5fa8477) {
 
 function function_3a2dd570(e_player) {
   if(isPlayer(e_player)) {
-    if(!isPlayer(self) && isDefined(self.inteltype) && self.inteltype != #"hash_20ea75a25d912949") {
+    if(!isPlayer(self) && isDefined(self.inteltype) && self.inteltype != #"radio_transmission") {
       self hidefromplayer(e_player);
     }
 
@@ -1227,10 +1227,10 @@ function function_2bcfd899(var_f84ece9f, player) {
   }
 
   switch (var_f84ece9f) {
-    case #"hash_76270a10851f51d8":
+    case #"document_drop":
       var_bf0df48d = level.var_9ff51719;
       break;
-    case #"hash_71c51f24f7f3037d":
+    case #"dark_aether_computer":
       var_bf0df48d = level.var_64d3d5c4;
       break;
     case #"hash_405e81feb85c5162":
@@ -1259,13 +1259,13 @@ function function_2bcfd899(var_f84ece9f, player) {
   }
 
   foreach(n_index, var_a36fa2c6 in matamoro.var_572513bb) {
-    if(var_a36fa2c6.season === #"hash_3c8cc59cdaa4bb29") {
+    if(var_a36fa2c6.season === #"futuretu") {
       continue;
     }
 
     if(isDefined(player)) {
       if(!player function_f0f36d47(var_a36fa2c6.var_cb9cd317) && function_43abed5a(var_a36fa2c6.var_cb9cd317)) {
-        if(var_f84ece9f === #"hash_71c51f24f7f3037d") {
+        if(var_f84ece9f === #"dark_aether_computer") {
           player clientfield::set_to_player("" + #"hash_711c8fee28432b7", n_index);
         }
 
@@ -1284,10 +1284,10 @@ function function_2bcfd899(var_f84ece9f, player) {
 function function_a3e4f9a1(var_f84ece9f) {
   if(isDefined(var_f84ece9f)) {
     switch (var_f84ece9f) {
-      case #"hash_76270a10851f51d8":
+      case #"document_drop":
         var_bf0df48d = level.var_9ff51719;
         break;
-      case #"hash_71c51f24f7f3037d":
+      case #"dark_aether_computer":
         var_bf0df48d = level.var_64d3d5c4;
         break;
       case #"hash_405e81feb85c5162":
@@ -1317,7 +1317,7 @@ function function_a3e4f9a1(var_f84ece9f) {
   }
 
   foreach(var_a36fa2c6 in matamoro.var_572513bb) {
-    if(var_a36fa2c6.season === #"hash_3c8cc59cdaa4bb29") {
+    if(var_a36fa2c6.season === #"futuretu") {
       continue;
     }
 
@@ -1371,7 +1371,7 @@ function function_20c3dbfd(a_players, var_44a24b57, var_85225c01 = 0, var_7e1bf7
       continue;
     }
 
-    var_d5fa8477 = function_2bcfd899(#"hash_76270a10851f51d8", player);
+    var_d5fa8477 = function_2bcfd899(#"document_drop", player);
     var_e041507a = player getentitynumber();
 
     if(isDefined(var_d5fa8477)) {
@@ -1380,7 +1380,7 @@ function function_20c3dbfd(a_players, var_44a24b57, var_85225c01 = 0, var_7e1bf7
       player.var_e2d764da++;
 
       if(isDefined(mdl_intel.itementry)) {
-        mdl_intel.itementry.var_4cd830a = 1;
+        mdl_intel.itementry.dontcleanup = 1;
       }
 
       if(zm_utility::is_survival()) {
@@ -1521,7 +1521,7 @@ function function_2ced1cf7(params) {
         s_intel = getscriptbundle(params.value);
 
         foreach(s_radio in a_s_radios) {
-          if(s_intel.inteltype === #"hash_20ea75a25d912949" && s_radio.faction === s_intel.var_ad4ad686) {
+          if(s_intel.inteltype === #"radio_transmission" && s_radio.faction === s_intel.var_ad4ad686) {
             v_pos = s_radio.origin;
             break;
           }

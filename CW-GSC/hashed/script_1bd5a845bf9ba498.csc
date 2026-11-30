@@ -6,10 +6,10 @@
 #using scripts\core_common\callbacks_shared;
 #using scripts\core_common\system_shared;
 
-#namespace namespace_14c21b91;
+#namespace nvidia_highlights;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_e77f876300a38be", &preinit, undefined, undefined, undefined);
+  system::register(#"nvidia_highlights", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {

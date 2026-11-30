@@ -183,9 +183,9 @@ function private function_350f0d(localclientnum, weapon, tagname, stagenum, var_
     activecamo.var_fe56592[localclientnum].var_dd54a13b[baseweapon] = {};
   }
 
-  var_58bac2d = function_16d7447b(localclientnum, tagname, 1);
+  activecamostate = function_16d7447b(localclientnum, tagname, 1);
 
-  if(isDefined(var_58bac2d.crob) && var_58bac2d.crob !== stage.rob) {
+  if(isDefined(activecamostate.crob) && activecamostate.crob !== stage.rob) {
     function_3e27a7cb(localclientnum, tagname);
   }
 
@@ -193,10 +193,10 @@ function private function_350f0d(localclientnum, weapon, tagname, stagenum, var_
   var_5e38d32e = 1;
 
   if(!var_d1460f46 && self function_21c0fa55()) {
-    var_5bdd03ea = isswitchingweapons(localclientnum);
-    var_5e38d32e = var_5bdd03ea || var_d71e8c6e;
+    switchingweapons = isswitchingweapons(localclientnum);
+    var_5e38d32e = switchingweapons || var_d71e8c6e;
 
-    if(!var_5bdd03ea) {
+    if(!switchingweapons) {
       var_9a7e487a = activecamo.var_fe56592[localclientnum].var_dd54a13b[baseweapon].stagenum;
 
       if(isDefined(var_9a7e487a)) {
@@ -210,7 +210,7 @@ function private function_350f0d(localclientnum, weapon, tagname, stagenum, var_
   }
 
   activecamo.var_fe56592[localclientnum].var_dd54a13b[baseweapon].stagenum = stagenum;
-  var_58bac2d.crob = stage.rob;
+  activecamostate.crob = stage.rob;
 
   if(isDefined(stage.rob) && tagname == "tag_weapon_right") {
     if(!self function_d2503806(stage.rob, tagname)) {
@@ -264,11 +264,11 @@ function private player_on_death(params) {
 }
 
 function private function_3e27a7cb(localclientnum, tagname) {
-  var_58bac2d = function_16d7447b(localclientnum, tagname, 0);
+  activecamostate = function_16d7447b(localclientnum, tagname, 0);
 
-  if(isDefined(var_58bac2d.crob)) {
-    self stoprenderoverridebundle(var_58bac2d.crob, tagname);
-    var_58bac2d.crob = undefined;
+  if(isDefined(activecamostate.crob)) {
+    self stoprenderoverridebundle(activecamostate.crob, tagname);
+    activecamostate.crob = undefined;
   }
 }
 

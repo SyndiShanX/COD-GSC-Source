@@ -237,7 +237,7 @@ function perk_machine_think(str_key, s_custom_perk) {
           case #"talent_elemental_pop":
             machine[i].n_obj_id = zm_utility::function_4a4cf79a(#"hash_7b42c6913ace5b92", machine[i]);
             break;
-          case #"hash_47d7a8105237c88":
+          case #"talent_juggernog":
             machine[i].n_obj_id = zm_utility::function_4a4cf79a(#"hash_1beb3b600b93acae", machine[i]);
             break;
           case #"talent_quickrevive":
@@ -249,7 +249,7 @@ function perk_machine_think(str_key, s_custom_perk) {
           case #"talent_staminup":
             machine[i].n_obj_id = zm_utility::function_4a4cf79a(#"hash_4461e8f7ec3c9836", machine[i]);
             break;
-          case #"hash_38c08136902fd553":
+          case #"talent_tombstone":
             machine[i].n_obj_id = zm_utility::function_4a4cf79a(#"hash_5a1f67cc9ebe8f78", machine[i]);
             break;
           case #"talent_mulekick":
@@ -270,9 +270,9 @@ function perk_machine_think(str_key, s_custom_perk) {
 
     level thread do_initial_power_off_callback(machine, str_key);
     array::thread_all(machine, &set_power_on, 0);
-    var_7d94aac5 = get_perk_machine_start_state(str_key);
+    b_start_on = get_perk_machine_start_state(str_key);
 
-    if(!var_a1247076 && var_7d94aac5) {
+    if(!var_a1247076 && b_start_on) {
       waitframe(1);
     } else {
       level waittill(str_on);
@@ -339,7 +339,7 @@ function set_power_on(state) {
   self.power_on = state;
 
   if(is_true(state)) {
-    self thread namespace_791d0451::function_c5fb4741();
+    self thread sr_perks::function_c5fb4741();
 
     if(isDefined(level._custom_perks[self.script_notify].var_4a48be24)) {
       self scene::play(level._custom_perks[self.script_notify].var_4a48be24);
@@ -637,7 +637,7 @@ function vending_trigger_think() {
       }
     }
 
-    cost = player namespace_791d0451::function_4c5d2b62();
+    cost = player sr_perks::function_4c5d2b62();
     current_cost = cost;
 
     if(n_slot === 0 && is_true(player.talisman_perk_reducecost_1)) {
@@ -676,7 +676,7 @@ function vending_trigger_think() {
     });
     player playsoundtoplayer(#"hash_70f9bc3fce59c959", player);
     player playRumbleOnEntity(#"zm_interact_rumble");
-    machine thread namespace_791d0451::function_3e9d8a8e(perk);
+    machine thread sr_perks::function_3e9d8a8e(perk);
 
     if(isDefined(machine.use_func)) {
       machine thread[[machine.use_func]](player);
@@ -692,7 +692,7 @@ function vending_trigger_post_think(player, perk) {
   evt = player waittilltimeout(3.5, #"fake_death", #"death", #"player_downed", #"offhand_end", #"perk_abort_drinking", #"disconnect");
 
   if(evt._notify == "offhand_end" || evt._notify == #"timeout") {
-    var_11868f5d = player namespace_791d0451::function_b852953c(perk);
+    var_11868f5d = player sr_perks::function_b852953c(perk);
     player thread wait_give_perk(var_11868f5d);
   }
 
@@ -720,8 +720,8 @@ function vending_trigger_post_think(player, perk) {
 function wait_give_perk(perk) {
   self endon(#"player_downed", #"disconnect", #"end_game", #"perk_abort_drinking");
   self waittilltimeout(0.5, #"burp", #"player_downed", #"disconnect", #"end_game", #"perk_abort_drinking");
-  talent = namespace_791d0451::function_b852953c(perk);
-  self namespace_791d0451::function_3fecad82(talent, 0);
+  talent = sr_perks::function_b852953c(perk);
+  self sr_perks::function_3fecad82(talent, 0);
   self thread give_perk_presentation(talent);
   self notify(#"perk_bought", {
     #var_16c042b8: talent
@@ -745,16 +745,16 @@ function function_305131b1(perk) {
 }
 
 function function_a7ae070c(var_16c042b8, var_b169f6df = 0) {
-  self namespace_791d0451::function_3fecad82(var_16c042b8);
+  self sr_perks::function_3fecad82(var_16c042b8);
   var_32b5a32f = namespace_e86ffa8::function_cde018a9(var_16c042b8);
 
   if(isDefined(level._custom_perks[var_32b5a32f].var_658e2856)) {
     if(isarray(level._custom_perks[var_32b5a32f].var_658e2856)) {
       foreach(specialty in level._custom_perks[var_32b5a32f].var_658e2856) {
-        self namespace_791d0451::function_3fecad82(specialty);
+        self sr_perks::function_3fecad82(specialty);
       }
     } else {
-      self namespace_791d0451::function_3fecad82(level._custom_perks[var_32b5a32f].var_658e2856);
+      self sr_perks::function_3fecad82(level._custom_perks[var_32b5a32f].var_658e2856);
     }
   }
 
@@ -1227,7 +1227,7 @@ function perk_machine_spawn_init() {
   foreach(s_spawn_pos in a_s_spawn_pos) {
     perk = s_spawn_pos.script_noteworthy;
 
-    if(!namespace_791d0451::function_cc0055e9(perk)) {
+    if(!sr_perks::function_cc0055e9(perk)) {
       continue;
     }
 
@@ -1373,7 +1373,7 @@ function function_5296af32(player) {
         }
       }
 
-      cost = player namespace_791d0451::function_4c5d2b62();
+      cost = player sr_perks::function_4c5d2b62();
 
       if(player zm_score::can_player_purchase(cost)) {
         player globallogic::function_d96c031e();
@@ -1963,7 +1963,7 @@ function perk_vapor_altar_init() {
       }
 
       unitrigger_stub.s_vapor_altar = s_spawn_pos;
-      unitrigger_stub.s_vapor_altar.var_2977c27 = "off";
+      unitrigger_stub.s_vapor_altar.str_current_state = "off";
       unitrigger_stub thread function_b2ac6ee7();
       unitrigger_stub thread function_8b413937(s_spawn_pos);
       level.var_76a7ad28[level.var_76a7ad28.size] = unitrigger_stub;
@@ -2076,7 +2076,7 @@ function function_b7f2c635(player) {
 
   var_99442276 = 0;
 
-  if(self.stub.s_vapor_altar.var_2977c27 == "off") {
+  if(self.stub.s_vapor_altar.str_current_state == "off") {
     self sethintstringforplayer(player, #"zombie/need_power");
     return true;
   }
@@ -2091,7 +2091,7 @@ function function_b7f2c635(player) {
     return true;
   }
 
-  if(self.stub.s_vapor_altar.var_2977c27 == "on" && isDefined(perk) && !player hasperk(perk) && self vending_trigger_can_player_use(player, 1) && !player has_perk_paused(perk) && !player zm_utility::in_revive_trigger() && !zm_equipment::is_equipment_that_blocks_purchase(player getcurrentweapon()) && !player zm_equipment::hacker_active()) {
+  if(self.stub.s_vapor_altar.str_current_state == "on" && isDefined(perk) && !player hasperk(perk) && self vending_trigger_can_player_use(player, 1) && !player has_perk_paused(perk) && !player zm_utility::in_revive_trigger() && !zm_equipment::is_equipment_that_blocks_purchase(player getcurrentweapon()) && !player zm_equipment::hacker_active()) {
     var_99442276 = 1;
   }
 
@@ -2148,7 +2148,7 @@ function function_f5da744e() {
     waitresult = self waittill(#"trigger");
     player = waitresult.activator;
 
-    if(self.stub.s_vapor_altar.var_2977c27 != "on") {
+    if(self.stub.s_vapor_altar.str_current_state != "on") {
       continue;
     }
 
@@ -2772,7 +2772,7 @@ function function_5ea0c6cf(var_9bf8fb5c) {
   var_560e464f = array::random(var_cc1db3c1);
 
   if(isDefined(var_560e464f)) {
-    var_f1764cbb = self namespace_791d0451::function_b852953c(var_560e464f);
+    var_f1764cbb = self sr_perks::function_b852953c(var_560e464f);
   }
 
   return var_f1764cbb;
@@ -2843,7 +2843,7 @@ function function_8b413937(s_vapor_altar) {
     }
   }
 
-  s_vapor_altar.var_2977c27 = "on";
+  s_vapor_altar.str_current_state = "on";
 
   if(isDefined(var_b6b0d4b0)) {
     level scene::add_scene_func(var_b6b0d4b0.scriptbundlename, &function_72c30be7, "on", s_vapor_altar);
@@ -2956,7 +2956,7 @@ function function_e9df56d1() {
   }
 
   self.mdl_altar scene::play(self.var_2839b015, self.var_31cb501c[self.var_2a08e958], self.mdl_altar);
-  self.mdl_altar thread scene::play(self.var_2839b015, self.var_2977c27, self.mdl_altar);
+  self.mdl_altar thread scene::play(self.var_2839b015, self.str_current_state, self.mdl_altar);
   self.var_2a08e958++;
 
   if(self.var_2a08e958 == self.var_31cb501c.size) {
@@ -2979,7 +2979,7 @@ function function_efd2c9e6() {
     e_player function_fb633f9d(n_slot, 7);
   }
 
-  self.var_2977c27 = "disable";
+  self.str_current_state = "disable";
 }
 
 function function_1e721859() {
@@ -2991,7 +2991,7 @@ function function_1e721859() {
     self.mdl_altar thread scene::play(self.var_2839b015, "on", self.mdl_altar);
   }
 
-  self.var_2977c27 = "on";
+  self.str_current_state = "on";
   n_slot = self.script_int;
   a_players = function_a1ef346b();
 
@@ -3011,7 +3011,7 @@ function function_adc671f5(n_slot) {
 
   foreach(s_altar in a_s_altars) {
     if(s_altar.script_int == n_slot) {
-      if(s_altar.var_2977c27 == "on") {
+      if(s_altar.str_current_state == "on") {
         return 1;
       }
 
@@ -3155,10 +3155,10 @@ function function_b4c0e0ee(n_bleedout_time) {
 
   if(var_feb53452 > 3) {
     for(i = var_feb53452 - 1; i >= 3; i--) {
-      self namespace_791d0451::function_4c1d0e25(self.var_7341f980[i], 1);
+      self sr_perks::function_4c1d0e25(self.var_7341f980[i], 1);
     }
   } else if(!var_2e8e1da1 && !var_b2a524a5) {
-    self namespace_791d0451::function_4c1d0e25(self.var_7341f980[var_feb53452 - 1], 1);
+    self sr_perks::function_4c1d0e25(self.var_7341f980[var_feb53452 - 1], 1);
   }
 
   if(var_2e8e1da1) {
@@ -3183,7 +3183,7 @@ function function_28ac0614(var_bbb2c705, var_613b7621) {
       wait var_613b7621;
 
       if(isDefined(self.var_7341f980[i])) {
-        self namespace_791d0451::function_4c1d0e25(self.var_7341f980[i], 1, 1);
+        self sr_perks::function_4c1d0e25(self.var_7341f980[i], 1, 1);
       }
     }
 
@@ -3192,13 +3192,13 @@ function function_28ac0614(var_bbb2c705, var_613b7621) {
 
   if(level.enable_magic && is_true(zm_custom::function_901b751c(#"zmperksactive"))) {
     foreach(talent in self.var_7341f980) {
-      namespace_791d0451::function_4c1d0e25(talent);
+      sr_perks::function_4c1d0e25(talent);
     }
   }
 }
 
 function function_50691178() {
-  var_750eac69 = [#"hash_38c08136902fd553", #"hash_59dbecf72baaa96f", #"hash_59dbedf72baaab22", #"hash_59dbeef72baaacd5", #"hash_59dbe7f72baaa0f0", #"hash_59dbe8f72baaa2a3"];
+  var_750eac69 = [#"talent_tombstone", #"hash_59dbecf72baaa96f", #"hash_59dbedf72baaab22", #"hash_59dbeef72baaacd5", #"hash_59dbe7f72baaa0f0", #"hash_59dbe8f72baaa2a3"];
 
   foreach(talent in self.var_7341f980) {
     if(isinarray(var_750eac69, talent)) {
@@ -3214,7 +3214,7 @@ function function_50691178() {
         self.var_7341f980[self.var_7341f980.size] = talent;
       }
 
-      self namespace_791d0451::function_4c1d0e25(talent, 1);
+      self sr_perks::function_4c1d0e25(talent, 1);
       return true;
     }
   }
@@ -3283,8 +3283,8 @@ function lost_perk_override(perk) {
     return false;
   }
 
-  foreach(var_a4dddafc in level.var_91ac8112) {
-    if(self[[var_a4dddafc]](perk)) {
+  foreach(func_lost_perk_override in level.var_91ac8112) {
+    if(self[[func_lost_perk_override]](perk)) {
       return true;
     }
   }

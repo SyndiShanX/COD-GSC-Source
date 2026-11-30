@@ -136,7 +136,7 @@ function function_bb36c113() {
 }
 
 function function_78a49053(a_ents) {
-  level.var_7f69cef1 = a_ents[#"hash_475ee55621b83ca0"];
+  level.var_7f69cef1 = a_ents[#"jprop"];
   ghost_station_exit_sewer_cover = getEnt("ghost_station_exit_sewer_cover", "targetname");
   ghost_station_exit_sewer_cover linkTo(level.var_7f69cef1, "j_prop_1", (0, 0, 0), (0, 0, 0));
   level.var_7f69cef1 ghost();
@@ -145,13 +145,13 @@ function function_78a49053(a_ents) {
 function function_ffe1ec0d(a_ents) {
   level.var_85b94361 = util::spawn_model(#"weapon_wm_m1911_composite", level.adler.origin);
   level.var_85b94361 hidepart("j_mag2", "weapon_wm_m1911_composite");
-  level.var_85b94361 linkTo(a_ents[#"hash_7e7c435b4c0eec16"], "j_prop_2", (0, 0, 0), (0, 0, 0));
-  level.var_657b5876 = a_ents[#"hash_7e7c435b4c0eec16"];
+  level.var_85b94361 linkTo(a_ents[#"jprop2"], "j_prop_2", (0, 0, 0), (0, 0, 0));
+  level.var_657b5876 = a_ents[#"jprop2"];
   level.var_4c0e9fb8 = util::spawn_model(#"com_flashlight_on_xforward", level.adler.origin);
-  level.var_4c0e9fb8 linkTo(a_ents[#"hash_7e7c435b4c0eec16"], "j_prop_1", (0, 0, 0), (0, 0, 0));
-  level.var_4c0e9fb8 thread function_c439c1a(a_ents[#"hash_7e7c435b4c0eec16"]);
+  level.var_4c0e9fb8 linkTo(a_ents[#"jprop2"], "j_prop_1", (0, 0, 0), (0, 0, 0));
+  level.var_4c0e9fb8 thread function_c439c1a(a_ents[#"jprop2"]);
   level.var_527ee575 = util::spawn_model(#"weapon_vm_ar_akilo47_brprop", level.adler.origin);
-  level.var_527ee575 linkTo(a_ents[#"hash_7e7c435b4c0eec16"], "j_prop_3", (0, 0, 0), (0, 0, 0));
+  level.var_527ee575 linkTo(a_ents[#"jprop2"], "j_prop_3", (0, 0, 0), (0, 0, 0));
   level.var_8d300d6a = a_ents[#"enemy1"];
   level.var_aff752f8 = a_ents[#"enemy2"];
   level.var_8d300d6a battlechatter::bc_allow(0);
@@ -183,13 +183,13 @@ function function_d438a0a5() {
 function function_5010c6ad(a_ents) {
   waitframe(1);
 
-  if(isDefined(a_ents[#"hash_7e7c435b4c0eec16"])) {
+  if(isDefined(a_ents[#"jprop2"])) {
     if(isDefined(level.var_85b94361)) {
-      level.var_85b94361 linkTo(a_ents[#"hash_7e7c435b4c0eec16"], "j_prop_2", (0, 0, 0), (0, 0, 0));
+      level.var_85b94361 linkTo(a_ents[#"jprop2"], "j_prop_2", (0, 0, 0), (0, 0, 0));
     }
 
-    level.var_4c0e9fb8 linkTo(a_ents[#"hash_7e7c435b4c0eec16"], "j_prop_1", (0, 0, 0), (0, 0, 0));
-    level.var_527ee575 linkTo(a_ents[#"hash_7e7c435b4c0eec16"], "j_prop_3", (0, 0, 0), (0, 0, 0));
+    level.var_4c0e9fb8 linkTo(a_ents[#"jprop2"], "j_prop_1", (0, 0, 0), (0, 0, 0));
+    level.var_527ee575 linkTo(a_ents[#"jprop2"], "j_prop_3", (0, 0, 0), (0, 0, 0));
   }
 }
 
@@ -212,16 +212,16 @@ function function_1ac3c612(e_linked, str_tag) {
   }
 }
 
-function function_c439c1a(var_b3ea46c) {
+function function_c439c1a(jprop) {
   self endon(#"death");
   self.flashlightfxoverridetag = "tag_light";
   self setModel(#"com_flashlight_on_xforward_off");
   self clientfield::set("sewer_exit_flashlight_fx", 1);
-  var_b3ea46c waittill(#"hash_747ad1efcb8b89d9");
+  jprop waittill(#"flashlight_hit");
   self clientfield::set("sewer_exit_flashlight_fx", 0);
   wait 0.1;
   self clientfield::set("sewer_exit_flashlight_fx", 1);
-  var_b3ea46c waittill(#"single anim", #"hash_bafe4ef8ff3636a");
+  jprop waittill(#"single anim", #"flashlight_die");
   self clientfield::set("sewer_exit_flashlight_fx", 0);
   wait 0.1;
   self clientfield::set("sewer_exit_flashlight_fx", 1);
@@ -421,7 +421,7 @@ function function_a1bbfb0d() {
 
 function function_89cc1ce9() {
   level endon(#"alley_shootout");
-  level waittill(#"hash_7ab609d3ca8d2321");
+  level waittill(#"start_shootout");
   level flag::set("alley_shootout");
 }
 

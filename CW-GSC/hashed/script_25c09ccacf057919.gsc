@@ -84,10 +84,10 @@ function function_51acf127() {
     adddebugcommand("<dev string:x1d3>" + hashtostring(str_name) + "<dev string:x208>" + hashtostring(str_name) + "<dev string:x22c>");
   }
 
-  foreach(var_80b4780d, s_instance in level.var_2fb0636f) {
-    adddebugcommand("<dev string:x232>" + hashtostring(var_80b4780d) + "<dev string:x260>" + hashtostring(var_80b4780d) + "<dev string:x22c>");
-    adddebugcommand("<dev string:x284>" + hashtostring(var_80b4780d) + "<dev string:x2b5>" + hashtostring(var_80b4780d) + "<dev string:x22c>");
-    adddebugcommand("<dev string:x2dc>" + hashtostring(var_80b4780d) + "<dev string:x313>" + hashtostring(var_80b4780d) + "<dev string:x22c>");
+  foreach(str_instance_name, s_instance in level.var_2fb0636f) {
+    adddebugcommand("<dev string:x232>" + hashtostring(str_instance_name) + "<dev string:x260>" + hashtostring(str_instance_name) + "<dev string:x22c>");
+    adddebugcommand("<dev string:x284>" + hashtostring(str_instance_name) + "<dev string:x2b5>" + hashtostring(str_instance_name) + "<dev string:x22c>");
+    adddebugcommand("<dev string:x2dc>" + hashtostring(str_instance_name) + "<dev string:x313>" + hashtostring(str_instance_name) + "<dev string:x22c>");
     util::waittill_can_add_debug_command();
   }
 
@@ -181,10 +181,10 @@ function function_f29b39b1() {
         #str_name: str_asset, #str_label: s_asset.assetlabel, #str_type: s_asset.assettype
       };
 
-      if(isarray(s_asset.var_7970f5e5)) {
-        foreach(s_anim in s_asset.var_7970f5e5) {
+      if(isarray(s_asset.assetanimations)) {
+        foreach(s_anim in s_asset.assetanimations) {
           var_480e1f7d = {
-            #animation: s_anim.animation, #str_attach_model: s_anim.attachmodel, #var_31e8d962: s_anim.var_e7723a7f
+            #animation: s_anim.animation, #str_attach_model: s_anim.attachmodel, #var_31e8d962: s_anim.attachmodeltag
           };
           var_480e1f7d.var_4ec51611 = (isDefined(s_anim.var_16da66bb) ? s_anim.var_16da66bb : 0, isDefined(s_anim.var_a8938a2f) ? s_anim.var_a8938a2f : 0, isDefined(s_anim.var_bb462f94) ? s_anim.var_bb462f94 : 0);
           var_480e1f7d.var_4224ff2d = (isDefined(s_anim.var_45ebfe9b) ? s_anim.var_45ebfe9b : 0, isDefined(s_anim.var_e28537cb) ? s_anim.var_e28537cb : 0, isDefined(s_anim.var_b437db31) ? s_anim.var_b437db31 : 0);
@@ -237,7 +237,7 @@ function function_f29b39b1() {
       s_asset_info.var_d3c21d73 = (isDefined(s_asset.var_cb839fdc) ? s_asset.var_cb839fdc : 0, isDefined(s_asset.var_d7e738a3) ? s_asset.var_d7e738a3 : 0, isDefined(s_asset.var_e5a95427) ? s_asset.var_e5a95427 : 0);
       s_asset_info.v_ang_offset = (isDefined(s_asset.var_5b038738) ? s_asset.var_5b038738 : 0, isDefined(s_asset.var_db060743) ? s_asset.var_db060743 : 0, isDefined(s_asset.var_ed4c2bcf) ? s_asset.var_ed4c2bcf : 0);
       s_asset_info.str_attach_model = s_asset.attachmodel;
-      s_asset_info.var_31e8d962 = s_asset.var_e7723a7f;
+      s_asset_info.var_31e8d962 = s_asset.attachmodeltag;
       s_asset_info.var_4ec51611 = (isDefined(s_asset.var_16da66bb) ? s_asset.var_16da66bb : 0, isDefined(s_asset.var_a8938a2f) ? s_asset.var_a8938a2f : 0, isDefined(s_asset.var_bb462f94) ? s_asset.var_bb462f94 : 0);
       s_asset_info.var_4224ff2d = (isDefined(s_asset.var_45ebfe9b) ? s_asset.var_45ebfe9b : 0, isDefined(s_asset.var_e28537cb) ? s_asset.var_e28537cb : 0, isDefined(s_asset.var_b437db31) ? s_asset.var_b437db31 : 0);
 
@@ -286,21 +286,21 @@ function function_1c40531e() {
     host val::set("<dev string:x480>", "<dev string:x4bc>", 0);
 
     if(host fragButtonPressed()) {
-      var_334c38a9 = 1;
+      b_anim_controls = 1;
       var_e0acd843 = 0;
       host val::set("<dev string:x480>", "<dev string:x493>", 0);
     } else if(host adsButtonPressed()) {
       var_e0acd843 = 1;
-      var_334c38a9 = 0;
+      b_anim_controls = 0;
       host val::reset("<dev string:x480>", "<dev string:x493>");
     } else {
       var_e0acd843 = 0;
-      var_334c38a9 = 0;
+      b_anim_controls = 0;
       host val::reset("<dev string:x480>", "<dev string:x493>");
     }
 
     if(host actionslotonebuttonPressed() && !host sprintbuttonPressed()) {
-      if(var_334c38a9) {
+      if(b_anim_controls) {
         host function_801766d7("<dev string:x4ca>");
       } else if(var_e0acd843) {
         function_b9ad688b();
@@ -318,7 +318,7 @@ function function_1c40531e() {
     }
 
     if(host actionslotthreebuttonPressed() && !host sprintbuttonPressed()) {
-      if(var_334c38a9) {
+      if(b_anim_controls) {
         host function_801766d7("<dev string:x4d2>");
       } else if(var_e0acd843) {
         endcamanimScripted(host);
@@ -332,7 +332,7 @@ function function_1c40531e() {
     }
 
     if(host actionslotfourbuttonPressed() && !host sprintbuttonPressed()) {
-      if(var_334c38a9) {
+      if(b_anim_controls) {
         host function_801766d7("<dev string:x4da>");
       } else if(var_e0acd843) {
         level flag::toggle("<dev string:x4e3>");
@@ -346,7 +346,7 @@ function function_1c40531e() {
     }
 
     if(host actionslottwobuttonPressed() && !host sprintbuttonPressed()) {
-      if(var_334c38a9) {
+      if(b_anim_controls) {
         function_2ccbc3d6();
         host function_801766d7("<dev string:x501>");
       } else if(var_e0acd843) {
@@ -362,7 +362,7 @@ function function_1c40531e() {
       }
 
       while(host actionslottwobuttonPressed()) {
-        if(var_334c38a9) {
+        if(b_anim_controls) {
           function_c7030deb();
         }
 
@@ -445,12 +445,12 @@ function function_e742c352() {
   self endon(#"death");
 
   while(true) {
-    var_74aaeccd = host getnormalizedmovement();
-    var_3e6ac197 = host getnormalizedcameramovement();
+    v_left_stick = host getnormalizedmovement();
+    v_right_stick = host getnormalizedcameramovement();
 
-    if(level.var_acfca739 && host adsButtonPressed() && var_3e6ac197 != (0, 0, 0)) {
+    if(level.var_acfca739 && host adsButtonPressed() && v_right_stick != (0, 0, 0)) {
       self unlink();
-      self.origin = (self.origin[0], self.origin[1], self.origin[2] + var_3e6ac197[0] * 3);
+      self.origin = (self.origin[0], self.origin[1], self.origin[2] + v_right_stick[0] * 3);
       self linkTo(host);
     }
 
@@ -553,7 +553,7 @@ function function_801766d7(str_option) {
         s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98 = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_ab3948d3.size - 1;
       }
 
-      s_instance.var_906f7138.var_734e9da0 = undefined;
+      s_instance.var_906f7138.b_anim_playing = undefined;
     } else if(str_option == "<dev string:x4da>") {
       if(!isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98)) {
         s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98 = -1;
@@ -565,7 +565,7 @@ function function_801766d7(str_option) {
         s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98 = 0;
       }
 
-      s_instance.var_906f7138.var_734e9da0 = undefined;
+      s_instance.var_906f7138.b_anim_playing = undefined;
     }
 
     str_anim = function_9e86911f(s_instance);
@@ -587,7 +587,7 @@ function function_801766d7(str_option) {
     if(isDefined(s_instance.var_906f7138) && !is_true(s_instance.var_906f7138.var_769f97fc)) {
       s_instance.var_906f7138 animation::stop();
       s_instance.var_906f7138 linkTo(s_instance.e_rotator);
-      s_instance.var_906f7138.var_734e9da0 = undefined;
+      s_instance.var_906f7138.b_anim_playing = undefined;
     }
   }
 }
@@ -600,7 +600,7 @@ function function_77a3cb81(str_anim, var_2cc700ad) {
   function_637cc13b(self);
 
   if(var_2cc700ad) {
-    if(is_true(self.var_906f7138.var_734e9da0)) {
+    if(is_true(self.var_906f7138.b_anim_playing)) {
       n_start_time = self.var_906f7138 getanimtime(str_anim);
       self.var_906f7138 thread animation::play(str_anim, self.e_rotator, undefined, level.var_5a4e0f2e, 0.5, undefined, undefined, n_start_time, undefined, 0, undefined, undefined, "<dev string:x556>");
     }
@@ -608,14 +608,14 @@ function function_77a3cb81(str_anim, var_2cc700ad) {
     return;
   }
 
-  if(is_true(self.var_906f7138.var_734e9da0)) {
+  if(is_true(self.var_906f7138.b_anim_playing)) {
     n_start_time = self.var_906f7138 getanimtime(str_anim);
     b_paused = 1;
-    self.var_906f7138.var_734e9da0 = undefined;
+    self.var_906f7138.b_anim_playing = undefined;
   } else {
     n_start_time = self.var_906f7138 getanimtime(str_anim);
     b_paused = 0;
-    self.var_906f7138.var_734e9da0 = 1;
+    self.var_906f7138.b_anim_playing = 1;
   }
 
   self.var_906f7138 thread animation::play(str_anim, self.e_rotator, undefined, level.var_5a4e0f2e, 0.5, undefined, undefined, n_start_time, undefined, 0, undefined, b_paused, "<dev string:x556>");
@@ -664,10 +664,10 @@ function function_86086836(s_instance) {
     s_instance.e_rotator = util::spawn_model("<dev string:x548>", s_instance.origin, s_instance.angles);
   }
 
-  if(!isDefined(s_instance.var_bfd82e27) && isDefined(s_instance.linkname)) {
-    s_instance.var_bfd82e27 = util::spawn_model("<dev string:x548>", s_instance.origin, s_instance.angles);
+  if(!isDefined(s_instance.e_rotator_linked_ents) && isDefined(s_instance.linkname)) {
+    s_instance.e_rotator_linked_ents = util::spawn_model("<dev string:x548>", s_instance.origin, s_instance.angles);
     s_instance.var_af075c72 = getEntArray(s_instance.linkname, "<dev string:x567>");
-    array::run_all(s_instance.var_af075c72, &linkto, s_instance.var_bfd82e27);
+    array::run_all(s_instance.var_af075c72, &linkto, s_instance.e_rotator_linked_ents);
   }
 }
 
@@ -685,43 +685,43 @@ function spawn_asset(s_instance, var_b9701a73, var_2ceba174) {
     s_instance.var_906f7138 delete();
   }
 
-  var_9eb2d2aa = function_37ee741(s_instance);
+  str_asset_name = function_37ee741(s_instance);
   str_type = function_fb7f89f1(s_instance);
   v_pos = s_instance.e_rotator.origin + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_d3c21d73;
   v_ang = s_instance.e_rotator.angles + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].v_ang_offset;
 
   switch (str_type) {
     case #"playeroutfit":
-      s_instance.var_906f7138 = function_ff217e96(isDefined(var_b9701a73) ? var_b9701a73 : var_9eb2d2aa, v_pos, v_ang, s_instance, var_2ceba174);
+      s_instance.var_906f7138 = function_ff217e96(isDefined(var_b9701a73) ? var_b9701a73 : str_asset_name, v_pos, v_ang, s_instance, var_2ceba174);
 
       if(!isDefined(s_instance.var_906f7138)) {
-        iprintlnbold("<dev string:x58a>" + hashtostring(isDefined(var_b9701a73) ? var_b9701a73 : var_9eb2d2aa) + "<dev string:x59c>");
+        iprintlnbold("<dev string:x58a>" + hashtostring(isDefined(var_b9701a73) ? var_b9701a73 : str_asset_name) + "<dev string:x59c>");
         s_instance.var_906f7138 = util::spawn_anim_player_model("<dev string:x548>", v_pos, v_ang);
       }
 
       break;
     case #"vehicle":
-      s_instance.var_906f7138 = spawnVehicle(var_9eb2d2aa, v_pos, v_ang);
+      s_instance.var_906f7138 = spawnVehicle(str_asset_name, v_pos, v_ang);
       s_instance.var_906f7138 val::set("<dev string:x5db>", "<dev string:x5e7>", 1);
       s_instance.var_906f7138 val::set("<dev string:x5db>", "<dev string:x5f4>", 1);
       break;
     case #"aitype":
-      s_instance.var_906f7138 = spawnactor(var_9eb2d2aa, v_pos, v_ang, undefined, 1);
+      s_instance.var_906f7138 = spawnactor(str_asset_name, v_pos, v_ang, undefined, 1);
       s_instance.var_906f7138 val::set("<dev string:x5db>", "<dev string:x5e7>", 1);
       s_instance.var_906f7138 val::set("<dev string:x5db>", "<dev string:x5f4>", 1);
       break;
     case #"character":
     case #"xmodel":
       if(is_true(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_417ff571)) {
-        s_instance.var_906f7138 = util::spawn_anim_player_model(var_9eb2d2aa, v_pos, v_ang);
+        s_instance.var_906f7138 = util::spawn_anim_player_model(str_asset_name, v_pos, v_ang);
       } else {
-        s_instance.var_906f7138 = util::spawn_anim_model(var_9eb2d2aa, v_pos, v_ang);
+        s_instance.var_906f7138 = util::spawn_anim_model(str_asset_name, v_pos, v_ang);
       }
 
       break;
     case #"fx":
       s_instance.var_906f7138 = util::spawn_model(isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_e33b5953) ? s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_e33b5953 : "<dev string:x548>", v_pos, v_ang);
-      s_instance.var_906f7138 fx::play(var_9eb2d2aa, v_pos, v_ang, undefined, 1, isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_fx_tag) ? s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_fx_tag : "<dev string:x548>", 1);
+      s_instance.var_906f7138 fx::play(str_asset_name, v_pos, v_ang, undefined, 1, isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_fx_tag) ? s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_fx_tag : "<dev string:x548>", 1);
       s_instance.var_906f7138.var_769f97fc = 1;
       break;
     default:
@@ -875,14 +875,14 @@ function function_e5720d25() {
 
       if(!isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_50f3b70e)) {
         s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_50f3b70e = 0;
-        s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_67bb5365 = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_cfa4576[s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_50f3b70e];
-        var_67bb5365 = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_67bb5365;
+        s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_model_variant = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_cfa4576[s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_50f3b70e];
+        str_model_variant = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_model_variant;
 
         if(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_type === "<dev string:x459>") {
           s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174 = function_d1ac4601(s_instance);
-          spawn_asset(s_instance, var_67bb5365, s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174);
+          spawn_asset(s_instance, str_model_variant, s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174);
         } else {
-          s_instance.var_906f7138 setModel(var_67bb5365);
+          s_instance.var_906f7138 setModel(str_model_variant);
         }
 
         continue;
@@ -900,21 +900,21 @@ function function_e5720d25() {
           s_instance.var_906f7138 setModel(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_name);
         }
 
-        s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_67bb5365 = undefined;
+        s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_model_variant = undefined;
         continue;
       }
 
-      s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_67bb5365 = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_cfa4576[s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_50f3b70e];
-      var_67bb5365 = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_67bb5365;
+      s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_model_variant = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_cfa4576[s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_50f3b70e];
+      str_model_variant = s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_model_variant;
 
-      if(isDefined(var_67bb5365)) {
+      if(isDefined(str_model_variant)) {
         if(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_type === "<dev string:x459>") {
           s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174 = function_d1ac4601(s_instance);
-          spawn_asset(s_instance, var_67bb5365, s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174);
+          spawn_asset(s_instance, str_model_variant, s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174);
           continue;
         }
 
-        s_instance.var_906f7138 setModel(var_67bb5365);
+        s_instance.var_906f7138 setModel(str_model_variant);
       }
     }
   }
@@ -949,22 +949,22 @@ function function_e01777dc(s_instance) {
     if(level flag::get("<dev string:x50a>") || level flag::get("<dev string:x4e3>")) {
       foreach(s_instance in level.var_2fb0636f) {
         function_86086836(s_instance);
-        var_5a15da23 = (s_instance.e_rotator.angles[0], s_instance.e_rotator.angles[1], s_instance.e_rotator.angles[2]);
+        v_new_angles = (s_instance.e_rotator.angles[0], s_instance.e_rotator.angles[1], s_instance.e_rotator.angles[2]);
 
         if(level flag::get("<dev string:x8d8>")) {
-          var_5a15da23 = (var_5a15da23[0] + 3, var_5a15da23[1], var_5a15da23[2]);
+          v_new_angles = (v_new_angles[0] + 3, v_new_angles[1], v_new_angles[2]);
         }
 
         if(level flag::get("<dev string:x50a>")) {
-          var_5a15da23 = (s_instance.e_rotator.angles[0], s_instance.e_rotator.angles[1] + 3, s_instance.e_rotator.angles[2]);
+          v_new_angles = (s_instance.e_rotator.angles[0], s_instance.e_rotator.angles[1] + 3, s_instance.e_rotator.angles[2]);
         }
 
         if(level flag::get("<dev string:x4e3>")) {
-          var_5a15da23 = (var_5a15da23[0], var_5a15da23[1], var_5a15da23[2] + 3);
+          v_new_angles = (v_new_angles[0], v_new_angles[1], v_new_angles[2] + 3);
         }
 
-        var_5a15da23 = absangleclamp360(var_5a15da23);
-        s_instance.e_rotator rotateTo(var_5a15da23, float(function_60d95f53()) / 1000);
+        v_new_angles = absangleclamp360(v_new_angles);
+        s_instance.e_rotator rotateTo(v_new_angles, float(function_60d95f53()) / 1000);
       }
     }
 
@@ -976,8 +976,8 @@ function function_fcde0f45(s_instance) {
   while(true) {
     if(level flag::get("<dev string:x527>")) {
       foreach(s_instance in level.var_2fb0636f) {
-        if(isDefined(s_instance.var_bfd82e27)) {
-          s_instance.var_bfd82e27 rotateYaw(3, float(function_60d95f53()) / 1000);
+        if(isDefined(s_instance.e_rotator_linked_ents)) {
+          s_instance.e_rotator_linked_ents rotateYaw(3, float(function_60d95f53()) / 1000);
         }
       }
     }
@@ -1002,30 +1002,30 @@ function function_c88700() {
   if(level.var_59a2c772) {
     foreach(s_instance in level.var_2fb0636f) {
       if(isDefined(s_instance.var_906f7138)) {
-        var_c954ac15 = "<dev string:x931>" + (isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_label) ? "<dev string:x66>" + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_label : "<dev string:x66>") + "<dev string:x93b>" + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_type + "<dev string:x946>" + hashtostring(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_name) + "<dev string:x951>" + s_instance.targetname;
+        str_asset_info = "<dev string:x931>" + (isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_label) ? "<dev string:x66>" + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_label : "<dev string:x66>") + "<dev string:x93b>" + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_type + "<dev string:x946>" + hashtostring(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_name) + "<dev string:x951>" + s_instance.targetname;
 
-        if(is_true(s_instance.var_906f7138.var_734e9da0) && isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98) && isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_ab3948d3[s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98].str_attach_model)) {
-          var_c954ac15 = var_c954ac15 + "<dev string:x960>" + hashtostring(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_ab3948d3[s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98].str_attach_model);
+        if(is_true(s_instance.var_906f7138.b_anim_playing) && isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98) && isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_ab3948d3[s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98].str_attach_model)) {
+          str_asset_info = str_asset_info + "<dev string:x960>" + hashtostring(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_ab3948d3[s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_30bd5f98].str_attach_model);
         } else if(isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_attach_model)) {
-          var_c954ac15 = var_c954ac15 + "<dev string:x978>" + hashtostring(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_attach_model);
+          str_asset_info = str_asset_info + "<dev string:x978>" + hashtostring(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_attach_model);
         }
 
-        if(isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_67bb5365)) {
+        if(isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_model_variant)) {
           if(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_type === "<dev string:x459>") {
             var_9e3d7699 = "<dev string:x996>";
           } else {
             var_9e3d7699 = "<dev string:x9a9>";
           }
 
-          var_c954ac15 = var_c954ac15 + "<dev string:x9bb>" + var_9e3d7699 + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_50f3b70e + 1 + "<dev string:x9c0>" + hashtostring(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_67bb5365);
+          str_asset_info = str_asset_info + "<dev string:x9bb>" + var_9e3d7699 + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_50f3b70e + 1 + "<dev string:x9c0>" + hashtostring(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].str_model_variant);
 
           if(isDefined(s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174)) {
-            var_c954ac15 += "<dev string:x9c6>" + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174;
+            str_asset_info += "<dev string:x9c6>" + s_instance.var_e3cf25b2[s_instance.var_d6cb6df6].var_2ceba174;
           }
         }
 
         if(level.host util::is_player_looking_at(s_instance.var_906f7138 getcentroid(), 0.9, 1, s_instance.var_906f7138)) {
-          print3d(s_instance.var_906f7138.origin + (15, 0, 20), var_c954ac15, (1, 1, 0), 1, 0.2);
+          print3d(s_instance.var_906f7138.origin + (15, 0, 20), str_asset_info, (1, 1, 0), 1, 0.2);
         }
       }
     }

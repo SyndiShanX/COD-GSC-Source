@@ -23,10 +23,10 @@
 #using scripts\cp_common\ui\prompts;
 #using scripts\cp_common\util;
 
-#namespace namespace_9c83b58d;
+#namespace action_takedown;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7e93e9089f28804f", &preinit, undefined, undefined, #"actions");
+  system::register(#"action_takedown", &preinit, undefined, undefined, #"actions");
 }
 
 function private preinit() {
@@ -272,7 +272,7 @@ function takedown_begin(action, fullbody, victim, scene) {
 
   self action_utility::function_b0190b65(action);
   self action_utility::function_c0f7b46e(fullbody, 1);
-  self action_utility::function_e2fcacb2(10);
+  self action_utility::health_regen_pause(10);
 
   if(actions::function_1028d928(action.name, "grab")) {
     self.takedown.var_67582ca5 = victim;
@@ -395,8 +395,8 @@ function function_e3bc3dc9(action) {
       if(!self.takedown.hinted[action.name] && self.var_2cb06cc6.name == "root") {
         var_22a9143 = actions::function_1028d928(action.name, "grab");
         var_86b37828 = self.takedown.takedown[action.name].name;
-        var_6e051 = self.takedown.takedown[action.name].prompt;
-        self.takedown.victim[action.name] prompts::create(#"melee", var_6e051);
+        prompttext = self.takedown.takedown[action.name].prompt;
+        self.takedown.victim[action.name] prompts::create(#"melee", prompttext);
         self.takedown.victim[action.name] prompts::function_a4cf2cde({
           #tag: "j_spine4"});
         self.takedown.victim[action.name] prompts::function_92127496(1);
@@ -409,7 +409,7 @@ function function_e3bc3dc9(action) {
         self.takedown.victim[action.name] prompts::function_68782902(#"melee", 1000);
         self.takedown.victim[action.name] prompts::function_b95d71cd(#"melee", 180);
         self.takedown.victim[action.name] prompts::create(#"melee_hold", #"hash_4759bc1b8324047c");
-        self.takedown.victim[action.name] prompts::function_46df0bc7(#"melee", 5);
+        self.takedown.victim[action.name] prompts::set_priority(#"melee", 5);
         self.takedown.victim[action.name] prompts::function_44d7831a(#"melee_hold", 0);
         self.takedown.victim[action.name] prompts::function_8f5eb0a6(#"melee_hold", 0.1);
         self.takedown.victim[action.name] prompts::function_d03d79d6(#"melee_hold", 0.2);
@@ -923,10 +923,10 @@ function function_970b3d76(action, scene, player) {
   }
 
   player notify(#"takedown_cleanup");
-  player notify(#"hash_1c024a9ada1dc600");
+  player notify(#"takedown_end");
   waitframe(1);
   player actions::function_942d9213();
-  player action_utility::function_e2fcacb2(3);
+  player action_utility::health_regen_pause(3);
   player flag::clear("in_action");
 }
 
@@ -1002,7 +1002,7 @@ function takedown_death(guy) {
   guy.skipdeathanim = 1;
   guy.noragdoll = 1;
   guy pushplayer(0);
-  guy thread action_utility::function_91639a4c(0);
+  guy thread action_utility::set_non_deletable(0);
 
   if(isDefined(level.var_ab828d57)) {
     guy util::delay(0.1, undefined, level.var_ab828d57);
@@ -1132,8 +1132,8 @@ function function_945b4efe(takedown, advance) {
 }
 
 function takedown_cleanup(action, var_949a9f8b, originalorigin, var_d8ba335a) {
-  self notify(#"hash_7ef80ca5708348b8");
-  self endon(#"hash_7ef80ca5708348b8");
+  self notify(#"takedown_cleanup_new");
+  self endon(#"takedown_cleanup_new");
   assert(isPlayer(self));
 
   if(isDefined(originalorigin)) {

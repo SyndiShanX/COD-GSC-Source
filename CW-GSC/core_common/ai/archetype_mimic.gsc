@@ -68,7 +68,7 @@ function function_9e93acd1() {
   self.custom_melee_fire = &function_caa61267;
 
   if(is_true(self.var_c588eb)) {
-    self.var_8706203c = 0;
+    self.ranged_attack_cooldown = 0;
   }
 }
 
@@ -295,7 +295,7 @@ function function_ce7cc822(entity) {
 }
 
 function function_1cd29506(entity) {
-  return !is_true(entity.never_hide) && is_true(entity.should_hide) && (isDefined(entity.prop_array) || mimic_prop_spawn::function_1541ff3a());
+  return !is_true(entity.never_hide) && is_true(entity.should_hide) && (isDefined(entity.prop_array) || mimic_prop_spawn::can_spawn_props());
 }
 
 function function_b773e233(entity) {
@@ -337,10 +337,10 @@ function function_5fa4b25d(entity) {
 
   props = entity.prop_array;
   trap_prop = entity.trap_prop;
-  var_98b1552 = !isDefined(trap_prop);
+  should_spawn_prop = !isDefined(trap_prop);
 
   if(isDefined(trap_prop.spawn_loc.lure_prop_type)) {
-    var_98b1552 = 1;
+    should_spawn_prop = 1;
     level thread mimic_prop_spawn::clean_up_prop(trap_prop);
     arrayremovevalue(entity.prop_array, trap_prop);
     entity.trap_prop = undefined;
@@ -348,7 +348,7 @@ function function_5fa4b25d(entity) {
 
   num_props = randomintrangeinclusive(3, 5);
 
-  if(var_98b1552 && mimic_prop_spawn::function_1541ff3a(1, entity)) {
+  if(should_spawn_prop && mimic_prop_spawn::can_spawn_props(1, entity)) {
     mimic_prop_spawn::function_51012821(entity.origin, entity, undefined, num_props);
     entity.should_hide = 0;
     return;
@@ -394,7 +394,7 @@ function function_1ef44bfb(params) {
   }
 
   if(isPlayer(activator) && dist_sqr < sqr(96)) {
-    self.var_34e5b945 = 1;
+    self.shouldemergeattack = 1;
   } else {
     self.var_a516906f = {
       #origin: origin, #angles: (0, angles[1], 0), #activator: activator
@@ -403,10 +403,10 @@ function function_1ef44bfb(params) {
 
     if(dist_sqr > sqr(200)) {
       if(isentity(activator)) {
-        var_8a9e27f9 = self getcentroid();
-        end_point = var_8a9e27f9 + vectorNormalize(activator getcentroid() - var_8a9e27f9) * 200;
+        mimic_centroid = self getcentroid();
+        end_point = mimic_centroid + vectorNormalize(activator getcentroid() - mimic_centroid) * 200;
 
-        if(bullettracepassed(var_8a9e27f9, end_point, 0, self, activator)) {
+        if(bullettracepassed(mimic_centroid, end_point, 0, self, activator)) {
           self.var_a516906f.anim = #"ai_t9_zm_mimic_com_emerge_prop_quick_2_run_f_01";
         }
       }
@@ -461,14 +461,14 @@ function function_f3b371f1() {
 }
 
 function function_4eb15d93(entity) {
-  return is_true(entity.var_34e5b945);
+  return is_true(entity.shouldemergeattack);
 }
 
 function function_d4d23d4a(entity) {}
 
 function function_d577e006(entity) {
   entity.clamptonavmesh = 1;
-  entity.var_34e5b945 = undefined;
+  entity.shouldemergeattack = undefined;
   entity.var_6f5b56f6 = gettime() + int(5 * 1000);
 }
 
@@ -561,10 +561,10 @@ function private function_224f342a(player_anim, mimic, origin, angles) {
 
   player = self;
   player childthread function_66eaacd9();
-  callback::callback(#"hash_3065435e3005a796", {
+  callback::callback(#"on_mimic_player_grab_start", {
     #player: player
   });
-  player val::set(#"hash_43ae43be63a51874", "ignoreme", 1);
+  player val::set(#"ai_mimic_grab", "ignoreme", 1);
   player clientfield::set_to_player("mimic_grab_hit", 1);
   player.var_7342424d = mimic;
   mimic.grabbed_player = player;
@@ -578,7 +578,7 @@ function private function_224f342a(player_anim, mimic, origin, angles) {
   }
 
   if(isDefined(player)) {
-    callback::callback(#"hash_2745091e63972f13", {
+    callback::callback(#"on_mimic_player_grab_end", {
       #player: player
     });
 
@@ -588,7 +588,7 @@ function private function_224f342a(player_anim, mimic, origin, angles) {
       player applyknockback(200, (to_player[0], to_player[1], 10));
     }
 
-    player val::reset(#"hash_43ae43be63a51874", "ignoreme");
+    player val::reset(#"ai_mimic_grab", "ignoreme");
     player.var_7342424d = undefined;
     player clientfield::set_to_player("mimic_attack_hit", 0);
     player clientfield::set_to_player("mimic_grab_hit", 0);
@@ -704,7 +704,7 @@ function private function_cc64096c(entity) {
 }
 
 function private function_ee186f54(entity) {
-  if(is_true(entity.var_c588eb) && isDefined(entity.favoriteenemy) && gettime() >= entity.var_8706203c && distancesquared(entity.favoriteenemy.origin, entity.origin) <= sqr(500) && bullettracepassed(entity.favoriteenemy geteyeapprox(), entity geteyeapprox(), 0, undefined)) {
+  if(is_true(entity.var_c588eb) && isDefined(entity.favoriteenemy) && gettime() >= entity.ranged_attack_cooldown && distancesquared(entity.favoriteenemy.origin, entity.origin) <= sqr(500) && bullettracepassed(entity.favoriteenemy geteyeapprox(), entity geteyeapprox(), 0, undefined)) {
     entity.var_8c4d3e5d = 1;
   }
 
@@ -713,8 +713,8 @@ function private function_ee186f54(entity) {
 
 function private function_8177d507(entity) {
   entity.var_205ab08b = 1;
-  entity.var_1087b4ab = "j_helmet";
-  entity.var_8706203c = gettime() + int(10 * 1000);
+  entity.projectile_attach_tag = "j_helmet";
+  entity.ranged_attack_cooldown = gettime() + int(10 * 1000);
 }
 
 function function_b2616fd7() {
@@ -902,7 +902,7 @@ function function_fa613511() {
 
   while(true) {
     foreach(prop in level.var_5fafe5ac) {
-      if(is_true(prop.var_3e64167)) {
+      if(is_true(prop.is_trap_prop)) {
         continue;
       }
 
@@ -955,7 +955,7 @@ function function_3bd29cb8() {
   self notify("<dev string:x72a>");
   self endon("<dev string:x72a>");
   trace = function_ea10da3f();
-  closest_point = arraygetclosest(trace[#"position"], level.var_6e175eb);
+  closest_point = arraygetclosest(trace[#"position"], level.mimic_prop_spawn_points);
   mimic_prop_spawn::function_b309db61(array(closest_point), undefined, undefined);
 }
 
@@ -981,7 +981,7 @@ function function_37c34605() {
   level endon(#"kill_" + "<dev string:x766>");
 
   while(true) {
-    foreach(point in level.var_6e175eb) {
+    foreach(point in level.mimic_prop_spawn_points) {
       debugstar(point.origin, 5, (1, 0, 0));
     }
 
@@ -998,12 +998,12 @@ function function_bc75224c() {
   }
 
   level endon(#"kill_" + "<dev string:x781>");
-  var_d6d4c388 = int(5 * 1000);
+  refresh_timer = int(5 * 1000);
   var_88f244b8 = 0;
   spawn_points = [];
 
   while(true) {
-    if(gettime() >= var_88f244b8 + var_d6d4c388) {
+    if(gettime() >= var_88f244b8 + refresh_timer) {
       spawn_points = mimic_prop_spawn::function_bc29cf28();
       var_88f244b8 = gettime();
     }
@@ -1040,8 +1040,8 @@ function function_7f6a5e14() {
   }
 
   level endon(#"kill_" + "<dev string:x7b7>");
-  var_d4034654 = struct::get_array("<dev string:x635>", "<dev string:x64a>");
-  var_d4034654 = arraycombine(var_d4034654, mimic_prop_spawn::function_bc29cf28(), 0, 0);
+  all_spawn_points = struct::get_array("<dev string:x635>", "<dev string:x64a>");
+  all_spawn_points = arraycombine(all_spawn_points, mimic_prop_spawn::function_bc29cf28(), 0, 0);
   waitframe(1);
 
   while(true) {
@@ -1052,10 +1052,10 @@ function function_7f6a5e14() {
     direction_vec = (direction_vec[0] * 8000, direction_vec[1] * 8000, direction_vec[2] * 8000);
     trace = bulletTrace(eye, eye + direction_vec, 0, undefined);
     debugstar(trace[#"position"], 5, (0, 1, 1));
-    spawn_points = arraysortclosest(var_d4034654, trace[#"position"], 1);
+    spawn_points = arraysortclosest(all_spawn_points, trace[#"position"], 1);
 
     foreach(point in spawn_points) {
-      info = function_5ef9a937(point);
+      info = validate_mimic_spawn_point(point);
       function_ccc08aea(info);
     }
 
@@ -1063,7 +1063,7 @@ function function_7f6a5e14() {
   }
 }
 
-function private function_5ef9a937(point) {
+function private validate_mimic_spawn_point(point) {
   if(isDefined(point.lure_prop_type)) {
     switch (point.lure_prop_type) {
       case 0:
@@ -1110,7 +1110,7 @@ function private function_5ef9a937(point) {
 
     passed = !function_4f401255(var_feb3dda6.origin, var_feb3dda6.angles, #"hash_5cfca059cd6fdb4c", level.players[0] getmins(), level.players[0] getmaxs(), [level.players[0]]);
     var_ed56107c = {
-      #passed: passed, #mimic_pos: var_feb3dda6.origin, #var_dc11f544: var_f60dbcf6, #var_20f2bd48: var_d26e393f
+      #passed: passed, #mimic_pos: var_feb3dda6.origin, #grab_start_pos: var_f60dbcf6, #grab_end_pos: var_d26e393f
     };
     validation_info.var_ed56107c[validation_info.var_ed56107c.size] = var_ed56107c;
     i += 15;
@@ -1121,8 +1121,8 @@ function private function_5ef9a937(point) {
 
 function private function_ccc08aea(validation_info) {
   foreach(var_ed56107c in validation_info.var_ed56107c) {
-    debugstar(var_ed56107c.var_dc11f544, 5, var_ed56107c.passed ? (0, 1, 0) : (1, 0, 0));
-    line(var_ed56107c.var_dc11f544, var_ed56107c.var_20f2bd48, var_ed56107c.passed ? (0, 1, 0) : (1, 0, 0), 1, 0, 5);
-    line(var_ed56107c.mimic_pos, var_ed56107c.var_dc11f544, (1, 0, 1), 1, 0, 5);
+    debugstar(var_ed56107c.grab_start_pos, 5, var_ed56107c.passed ? (0, 1, 0) : (1, 0, 0));
+    line(var_ed56107c.grab_start_pos, var_ed56107c.grab_end_pos, var_ed56107c.passed ? (0, 1, 0) : (1, 0, 0), 1, 0, 5);
+    line(var_ed56107c.mimic_pos, var_ed56107c.grab_start_pos, (1, 0, 1), 1, 0, 5);
   }
 }

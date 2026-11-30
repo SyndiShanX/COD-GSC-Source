@@ -235,7 +235,7 @@ function function_3be2d17f(watcher, player) {
 
   player.pers[#"hash_55c15f9af76e4e68"][killstreakslot] = 0;
   player stats::function_e24eec31(self.weapon, #"used", 1);
-  player notify(#"hash_6a3b9d0c6cd28c99", {
+  player notify(#"missile_turret_deployed", {
     #turret: self
   });
 
@@ -421,7 +421,7 @@ function onplaceturret(turret) {
 
   turret.vehicle thread vehicle::watch_freeze_on_flash(isDefined(level.var_6964d56c.customsettings.var_85dc57d4) ? level.var_6964d56c.customsettings.var_85dc57d4 : 3);
   turret.vehicle thread turretscanning();
-  player notify(#"hash_6a3b9d0c6cd28c99", {
+  player notify(#"missile_turret_deployed", {
     #turret: turret.vehicle
   });
 }
@@ -1135,7 +1135,7 @@ function on_player_killed() {
   }
 
   foreach(player in var_f60ab10f) {
-    player playsoundtoplayer(#"hash_37ffaa04e3f898fa", player);
+    player playsoundtoplayer(#"mpl_turret_kill_assist", player);
   }
 }
 
@@ -1268,7 +1268,7 @@ function function_5a5ec846(e_target) {
   }
 
   self.owner function_678f57c8(#"hash_54016137d148e68c", s_params);
-  self.owner stats::function_622feb0d(self.weapon.name, #"hash_3d7965db54a794ce", 1);
+  self.owner stats::function_622feb0d(self.weapon.name, #"missile_turret_destructions", 1);
   self.owner stats::function_6fb0b113(self.weapon.name, #"hash_7575a19de6d2f3bd");
   self.owner contracts::increment_contract(#"hash_189a19dfebc71184");
 

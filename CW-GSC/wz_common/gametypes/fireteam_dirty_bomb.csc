@@ -160,9 +160,9 @@ function private function_a2807fc5(localclientnum, itementry) {
     weapons = self getweaponslist();
 
     foreach(weapon in weapons) {
-      var_16f12c31 = item_world_util::function_3531b9ba(weapon.name);
+      scorestreakitem = item_world_util::function_3531b9ba(weapon.name);
 
-      if(!isDefined(var_16f12c31)) {
+      if(!isDefined(scorestreakitem)) {
         continue;
       }
 

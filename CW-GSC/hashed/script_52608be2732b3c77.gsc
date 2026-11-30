@@ -249,13 +249,13 @@ function function_7fe60e9e(entity) {
   }
 
   targetpos += (0, 0, 36);
-  var_872c6826 = vectortoangles(targetpos - launchpos);
+  dirangles = vectortoangles(targetpos - launchpos);
   angles = function_cc68801f(launchpos, targetpos, 600, getdvarfloat(#"bg_lowgravity", 0));
 
   if(isDefined(angles) && angles[#"lowangle"] > 0) {
-    dir = anglesToForward((-1 * angles[#"lowangle"], var_872c6826[1], var_872c6826[2]));
+    dir = anglesToForward((-1 * angles[#"lowangle"], dirangles[1], dirangles[2]));
   } else {
-    dir = anglesToForward(var_872c6826);
+    dir = anglesToForward(dirangles);
   }
 
   velocity = dir * 600;
@@ -318,7 +318,7 @@ function private function_7d162bd0(projectile, entity) {
   result = projectile waittill(#"projectile_impact", #"projectile_impact_player", #"death");
 
   if(isDefined(projectile)) {
-    projectile thread namespace_ec06fe4a::function_52afe5df(3);
+    projectile thread namespace_ec06fe4a::deletemedelay(3);
   }
 
   if(result._notify != "projectile_impact_player") {

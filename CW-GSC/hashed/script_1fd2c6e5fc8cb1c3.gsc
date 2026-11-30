@@ -788,17 +788,17 @@ function function_50de5cd0(poi) {
   var_a706170a = #"hash_49fdce58155f91e3";
 
   switch (poi.script_noteworthy) {
-    case #"hash_18d800872b06dc78":
+    case #"restricted_sign":
       return [#"hash_bf89fcd37dbdd7e", var_a706170a];
-    case #"hash_69474b7b1e2c98d1":
+    case #"restricted_records":
       return [#"hash_5ec53fb034c31e3", var_a706170a, 2];
-    case #"hash_687373550dc300ce":
+    case #"restricted_server":
       return [#"hash_3029a65b4a3023cc", var_a706170a, 2];
-    case #"hash_589ccf1c22b789d9":
+    case #"restricted_data":
       return [#"hash_1a19a8fc42fd1e5b", var_a706170a, 2];
-    case #"hash_37631412a3176b69":
+    case #"restricted_war":
       return [#"hash_662c750fc4498163", var_a706170a, 2];
-    case #"hash_33d0a3692293faf5":
+    case #"restricted_office":
       return [#"hash_14a60afd57606417", var_a706170a, 2];
     case #"hash_6f8388bf8f055655":
       return [#"hash_6a7f700f0af3ee03", var_a706170a, 2];
@@ -814,9 +814,9 @@ function function_50de5cd0(poi) {
       return [#"hash_3fc4aa3e5250d4d0", #"hash_4f172ac25c442ef1", 2];
     case #"breakroom":
       return function_9ce18e97(#"hash_70ab4a44d4c451f6");
-    case #"hash_2f1f3dc2c2b06f6a":
+    case #"sticky_1":
       return function_9ce18e97(#"hash_7b2a4429e4988509");
-    case #"hash_2f1f3cc2c2b06db7":
+    case #"sticky_2":
       return function_9ce18e97(#"hash_7b2a4129e4987ff0");
   }
 
@@ -851,7 +851,7 @@ function function_aa042bc7(model_str, tag, count, struct) {
     case #"mail":
       var_4843b044 = function_9ce18e97(#"hash_253552a0d5afc38c");
       break;
-    case #"hash_36cbe57b5bdfd2fd":
+    case #"records_room":
       var_4843b044 = function_9ce18e97(#"hash_f5589b0a07b3af3");
       break;
     case #"security_room":
@@ -863,7 +863,7 @@ function function_aa042bc7(model_str, tag, count, struct) {
     case #"surveillance":
       var_4843b044 = function_9ce18e97(#"hash_5cfbfb53294091e7");
       break;
-    case #"hash_1ca67e40febfcfba":
+    case #"break_room":
       var_4843b044 = function_9ce18e97(#"hash_70ab4a44d4c451f6");
       break;
     case #"conference_room":
@@ -875,7 +875,7 @@ function function_aa042bc7(model_str, tag, count, struct) {
     case #"lavatory":
       var_4843b044 = function_9ce18e97(#"hash_1049106f475a8ac1");
       break;
-    case #"hash_7a5dd5c637b247f7":
+    case #"restricted_access":
       var_4843b044 = function_9ce18e97(#"hash_1052bba5d3331092");
       break;
     case #"war_room":
@@ -1206,7 +1206,7 @@ function function_4afadee4(prompt) {
   level.player.var_9ebbaa46.var_7e5a6cf9 = 1;
   level.player notify(#"hash_4dff86580406a1af");
   vol.occupied = 1;
-  level.player waittill(#"hash_51c6ae96a7e40432");
+  level.player waittill(#"bodycarry_end");
   level.player.var_9ebbaa46.var_7e5a6cf9 = undefined;
   level.player namespace_5f6e61d9::function_b5b485f1();
   vol.locker.targetname = "used_locker";

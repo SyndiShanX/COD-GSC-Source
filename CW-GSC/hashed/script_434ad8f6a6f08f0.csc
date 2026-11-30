@@ -116,7 +116,7 @@ function private _objective(objective) {
     case #"hash_fde5a9c153fb103":
       break;
     case #"no_game":
-    case #"hash_6e531fb9475df744":
+    case #"dev_no_script":
       break;
     default:
 

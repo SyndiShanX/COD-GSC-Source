@@ -41,7 +41,7 @@ function private preinit() {
 
   level.var_fa5cacde = getgametypesetting(#"hash_77b7734750cd75e9") || is_true(level.var_fa5cacde);
 
-  if(getdvarint(#"hash_7140b31f7170f18b", 0)) {
+  if(getdvarint(#"audiobots", 0)) {
     setDvar(#"scr_player_ammo", "<dev string:x38>");
   }
 
@@ -67,7 +67,7 @@ function private preinit() {
   callback::on_player_killed(&on_player_killed);
   callback::add_callback(#"hash_6efb8cec1ca372dc", &function_7291a729);
   callback::add_callback(#"hash_6280ac8ed281ce3c", &function_99a2ecf5);
-  callback::add_callback(#"hash_730d00ef91d71acf", &function_8481733a);
+  callback::add_callback(#"bot_difficulty_assigned", &function_8481733a);
   level.var_38c34301 = 500 / function_60d95f53();
 }
 

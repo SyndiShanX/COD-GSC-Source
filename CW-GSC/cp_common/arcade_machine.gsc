@@ -19,37 +19,37 @@ function private autoexec __init__system__() {
   system::register(#"arcade_machine", undefined, undefined, undefined, undefined);
 }
 
-function private function_7718419d(var_c93cfecf = "") {
+function private function_7718419d(game_ref = "") {
   if(!scripted_widgets::exists(#"hash_541706109c2cadca")) {
     scripted_widgets::create(#"hash_541706109c2cadca", #"hash_6db62876e543d679");
   }
 
-  function_62443495(var_c93cfecf);
+  function_62443495(game_ref);
 }
 
-function private function_62443495(var_c93cfecf = "") {
-  if(var_c93cfecf == #"game_select") {
-    scripted_widgets::function_73c9a490(#"hash_541706109c2cadca", 1);
+function private function_62443495(game_ref = "") {
+  if(game_ref == #"game_select") {
+    scripted_widgets::set_focus(#"hash_541706109c2cadca", 1);
     scripted_widgets::function_9ade1d9b(#"hash_541706109c2cadca", "useGameSelect", 1);
     scripted_widgets::function_9ade1d9b(#"hash_541706109c2cadca", "gameRef", "");
     return;
   }
 
-  function_633f25cf(var_c93cfecf);
+  function_633f25cf(game_ref);
   scripted_widgets::function_9ade1d9b(#"hash_541706109c2cadca", "useGameSelect", 0);
-  scripted_widgets::function_9ade1d9b(#"hash_541706109c2cadca", "gameRef", var_c93cfecf);
+  scripted_widgets::function_9ade1d9b(#"hash_541706109c2cadca", "gameRef", game_ref);
 }
 
-function function_633f25cf(var_c93cfecf) {
-  if(!isDefined(var_c93cfecf) || var_c93cfecf == "") {
+function function_633f25cf(game_ref) {
+  if(!isDefined(game_ref) || game_ref == "") {
     return;
   }
 
   player = getPlayers()[0];
 
-  if(!player stats::function_e3eb9a8b(#"hash_4bc6f04ed9a574bc", var_c93cfecf)) {
-    if(player stats::function_505387a6(#"hash_4bc6f04ed9a574bc", var_c93cfecf, 1)) {
-      level thread function_5058f233(var_c93cfecf);
+  if(!player stats::function_e3eb9a8b(#"hash_4bc6f04ed9a574bc", game_ref)) {
+    if(player stats::function_505387a6(#"hash_4bc6f04ed9a574bc", game_ref, 1)) {
+      level thread function_5058f233(game_ref);
     }
   }
 
@@ -77,12 +77,12 @@ function private function_b2669077() {
   }
 }
 
-function function_5058f233(var_c93cfecf, var_c18a5a8b = 5) {
+function function_5058f233(game_ref, var_c18a5a8b = 5) {
   if(scripted_widgets::exists(#"hash_1f8eeac8bf3b0e9b")) {
     scripted_widgets::remove(#"hash_1f8eeac8bf3b0e9b");
   }
 
-  var_ae865aeb = getscriptbundle(var_c93cfecf);
+  var_ae865aeb = getscriptbundle(game_ref);
   previewimage = #"";
 
   if(isDefined(var_ae865aeb) && isDefined(var_ae865aeb.previewimage)) {
@@ -90,7 +90,7 @@ function function_5058f233(var_c93cfecf, var_c18a5a8b = 5) {
   }
 
   scripted_widgets::create(#"hash_1f8eeac8bf3b0e9b", #"hash_11f17c2c3c32912d");
-  scripted_widgets::function_46df0bc7(#"hash_1f8eeac8bf3b0e9b", 5);
+  scripted_widgets::set_priority(#"hash_1f8eeac8bf3b0e9b", 5);
   scripted_widgets::function_9ade1d9b(#"hash_1f8eeac8bf3b0e9b", "image", previewimage);
 
   if(var_c18a5a8b >= float(function_60d95f53()) / 1000) {

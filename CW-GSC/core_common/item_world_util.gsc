@@ -133,7 +133,7 @@ function function_6a0ee21a(attachmentname) {
       level.var_4d26e905[#"suppressed"] = #"suppressed_t9_item_sr";
       level.var_4d26e905[#"suppressed2"] = #"suppressed2_t9_item_sr";
       level.var_4d26e905[#"swayreduc"] = #"hash_57d83338a5296980";
-      level.var_4d26e905[#"hash_cfd82035c8077ea"] = #"hash_66b9864ca183b4ae";
+      level.var_4d26e905[#"swayreduc2"] = #"hash_66b9864ca183b4ae";
       level.var_4d26e905[#"tactical"] = #"tactical_t9_item_sr";
     } else {
       level.var_4d26e905 = [];
@@ -198,7 +198,7 @@ function function_6a0ee21a(attachmentname) {
       level.var_4d26e905[#"suppressed"] = #"hash_bec81919557da77";
       level.var_4d26e905[#"suppressed2"] = #"hash_7823002429b5d54f";
       level.var_4d26e905[#"swayreduc"] = #"hash_6cd8671e4bd51c28";
-      level.var_4d26e905[#"hash_cfd82035c8077ea"] = #"hash_59f84dd254fda616";
+      level.var_4d26e905[#"swayreduc2"] = #"hash_59f84dd254fda616";
       level.var_4d26e905[#"tactical"] = #"hash_3bf739cbe86888f0";
     }
   }

@@ -20,18 +20,18 @@ function init_clientfield() {
     return;
   }
 
-  clientfield::register("world", "" + #"hash_5cf186464ce9cdd6", 1, 1, "counter", &function_33082eb4, 0, 0);
+  clientfield::register("world", "" + #"switch_dark_aether", 1, 1, "counter", &function_33082eb4, 0, 0);
   clientfield::register("world", "" + #"hash_7b3ada6e5b1cf81e", 1, 1, "int", &function_167fc35, 0, 0);
-  clientfield::register("world", "" + #"hash_53c6d001e2faecab", 1, 1, "counter", &function_c4603212, 0, 0);
-  clientfield::register("world", "" + #"hash_266f6fe481bab1bc", 1, 1, "int", &function_4dff5056, 0, 0);
+  clientfield::register("world", "" + #"leave_dark_aether", 1, 1, "counter", &function_c4603212, 0, 0);
+  clientfield::register("world", "" + #"dark_aether_ambient", 1, 1, "int", &function_4dff5056, 0, 0);
   clientfield::register("toplayer", "" + #"hash_1fa45e1c3652d753", 1, 1, "int", &function_6902ffa4, 0, 0);
   clientfield::register("toplayer", "" + #"hash_c34d1c4bd1aa84a", 1, 1, "counter", &function_b56e6c7e, 0, 0);
   clientfield::register("toplayer", "" + #"particle_accelerator_rumble", 1, 1, "counter", &particle_accelerator_rumble, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_7ec80a02e9bb051a", 1, 1, "int", &function_760c94c, 0, 0);
-  clientfield::register("scriptmover", "" + #"hash_5a293ad1c677dc7e", 1, 1, "int", &function_2424f2ac, 0, 0);
+  clientfield::register("scriptmover", "" + #"dark_aether_lightning", 1, 1, "int", &dark_aether_lightning, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_7919b736a767a0f5", 1, 2, "int", &function_e5ffabef, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_54d221181b1a11f", 1, 2, "int", &function_840cc260, 0, 0);
-  clientfield::register("world", "" + #"hash_51ed1d1064cfb0e", 1, 1, "int", &function_32b2a189, 0, 0);
+  clientfield::register("world", "" + #"dark_aether_audio", 1, 1, "int", &dark_aether_audio, 0, 0);
 }
 
 function particle_accelerator_rumble(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
@@ -171,13 +171,13 @@ function function_760c94c(localclientnum, oldval, newval, bnewent, binitialsnap,
   }
 }
 
-function function_2424f2ac(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function dark_aether_lightning(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   if(bwastimejump == 1) {
     util::playFXOnTag(fieldname, #"maps/zm_escape/fx8_pap_lightning_near", self, "tag_origin");
   }
 }
 
-function function_32b2a189(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function dark_aether_audio(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   if(bwastimejump == 1) {
     setsoundcontext("dark_aether", "active");
     clearsubmix("zm_silver_darkaether_leadin", 1.5);

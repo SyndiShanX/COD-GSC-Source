@@ -8,7 +8,7 @@
 #namespace loadout;
 
 function function_87bcb1b() {
-  return level.var_d0e6b79d === 1;
+  return level.enablecac === 1;
 }
 
 function function_c67222df() {

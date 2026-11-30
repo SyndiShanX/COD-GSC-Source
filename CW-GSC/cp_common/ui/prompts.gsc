@@ -47,13 +47,13 @@ function private preload() {
   level.prompts[#"vehicle_attack"] = {
     #button_text: #"hash_6a2aef10bb120a0d", #var_92bb1cb1: &function_99bb5bbe, #var_9a98e590: &function_ab46a161, #notify_string: "attack"};
   level.prompts[#"confirm"] = {
-    #button_text: #"hash_686cc531969c8555", #var_92bb1cb1: &function_eee54dd8, #var_9a98e590: &function_ab46a161, #notify_string: "select", #var_e4c7b05f: #"hash_7179662091387b23"};
+    #button_text: #"hash_686cc531969c8555", #var_92bb1cb1: &function_eee54dd8, #var_9a98e590: &function_ab46a161, #notify_string: "select", #var_e4c7b05f: #"key/mouse1"};
   level.prompts[#"cancel"] = {
     #button_text: #"hash_2ac0a4c8c1d0c8d", #var_92bb1cb1: &function_eee54dd8, #var_9a98e590: &function_ab46a161, #notify_string: "cancel", #var_e4c7b05f: #"hash_2eb2f3b39714ea5f"};
   level.prompts[#"alt1"] = {
-    #button_text: #"hash_1fb4a5c9d34c7339", #var_92bb1cb1: &function_eee54dd8, #var_9a98e590: &function_ab46a161, #notify_string: "alt1", #var_e4c7b05f: #"hash_7179672091387cd6", #lui_button: 7, #var_b35ba5c: "MOUSE2"};
+    #button_text: #"hash_1fb4a5c9d34c7339", #var_92bb1cb1: &function_eee54dd8, #var_9a98e590: &function_ab46a161, #notify_string: "alt1", #var_e4c7b05f: #"key/mouse2", #lui_button: 7, #var_b35ba5c: "MOUSE2"};
   level.prompts[#"alt2"] = {
-    #button_text: #"hash_7b5f7a069d7cd3a", #var_92bb1cb1: &function_eee54dd8, #var_9a98e590: &function_ab46a161, #notify_string: "alt2", #var_e4c7b05f: #"hash_7179682091387e89", #lui_button: 8, #var_b35ba5c: "MOUSE3"};
+    #button_text: #"hash_7b5f7a069d7cd3a", #var_92bb1cb1: &function_eee54dd8, #var_9a98e590: &function_ab46a161, #notify_string: "alt2", #var_e4c7b05f: #"key/mouse3", #lui_button: 8, #var_b35ba5c: "MOUSE3"};
   level.var_a8ea96e8 = [];
   level.var_6a7fb742 = &function_c97a48c7;
   level.var_a29d8d23 = &function_a4cf2cde;
@@ -231,7 +231,7 @@ function function_c97a48c7(prompt, prompt_struct) {
   }
 }
 
-function function_46df0bc7(prompt, priority) {
+function set_priority(prompt, priority) {
   assert(isDefined(self.var_3e95b88f), "<dev string:x333>");
   assert(isDefined(self.var_3e95b88f.prompts[prompt]), "<dev string:x390>" + hashtostring(prompt) + "<dev string:x3f1>");
   priority = int(priority * 10);
@@ -1332,7 +1332,7 @@ function private function_f4bf235a(uid, prompt, state) {
     self.var_3e95b88f.prompts[prompt].state = state;
   }
 
-  self notify(#"hash_4de92efaa3e2025e", {
+  self notify(#"prompt_state_change", {
     #prompt: prompt, #state: state
   });
 
@@ -1675,9 +1675,9 @@ function private function_263b3850(uid, prompt, player) {
       var_7125b341 = 1;
     }
 
-    var_2625ed95 = int((isDefined(self.var_3e95b88f.prompts[prompt].var_de6f0004) ? self.var_3e95b88f.prompts[prompt].var_de6f0004 : 0.25) * 1000);
+    interacttime = int((isDefined(self.var_3e95b88f.prompts[prompt].var_de6f0004) ? self.var_3e95b88f.prompts[prompt].var_de6f0004 : 0.25) * 1000);
 
-    if(var_2625ed95 <= 0 || function_2af9819b(prompt, self.var_3e95b88f.prompts[prompt], player)) {
+    if(interacttime <= 0 || function_2af9819b(prompt, self.var_3e95b88f.prompts[prompt], player)) {
       scripted_widgets::function_f2a9266(uid, self.var_3e95b88f.var_294a441e[prompt], "fraction", -1, self.var_3e95b88f.var_db58523e);
     } else {
       scripted_widgets::function_f2a9266(uid, self.var_3e95b88f.var_294a441e[prompt], "fraction", 0, self.var_3e95b88f.var_db58523e);

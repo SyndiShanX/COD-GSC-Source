@@ -170,16 +170,16 @@ function spawn_think(spawner) {
     self.disableammodrop = !self.script_dropammo;
   }
 
-  if(isDefined(spawner.var_86f65a6)) {
-    self.fixednode = spawner.var_86f65a6;
-  } else if(isDefined(self.var_86f65a6)) {
-    self.fixednode = self.var_86f65a6;
+  if(isDefined(spawner.spawner_fixednode)) {
+    self.fixednode = spawner.spawner_fixednode;
+  } else if(isDefined(self.spawner_fixednode)) {
+    self.fixednode = self.spawner_fixednode;
   }
 
-  if(isDefined(spawner) && isDefined(spawner.var_9d17efa5)) {
-    self.script_accuracy = spawner.var_9d17efa5;
-  } else if(isDefined(self.var_9d17efa5)) {
-    self.script_accuracy = self.var_9d17efa5;
+  if(isDefined(spawner) && isDefined(spawner.spawner_script_accuracy)) {
+    self.script_accuracy = spawner.spawner_script_accuracy;
+  } else if(isDefined(self.spawner_script_accuracy)) {
+    self.script_accuracy = self.spawner_script_accuracy;
   }
 
   if(isDefined(spawner) && isDefined(spawner.spawn_funcs)) {
@@ -327,7 +327,7 @@ function spawn_think_action(spawner) {
     self.script_demeanor = spawner.script_demeanor;
   }
 
-  if(isDefined(spawner.var_b1d64777)) {
+  if(isDefined(spawner.script_disable_random_speed_scale)) {
     self inventory_chopper_gunner(1);
   }
 
@@ -488,7 +488,7 @@ function private function_b6317f7e(node) {
 }
 
 function private go_to_node_using_funcs(node, optional_arrived_at_node_func, require_player_dist) {
-  self endoncallback(&function_e63d4581, #"stop_going_to_node", #"death");
+  self endoncallback(&go_to_node_terminated, #"stop_going_to_node", #"death");
   startnode = undefined;
 
   for(;;) {
@@ -657,8 +657,8 @@ function private go_to_node_using_funcs(node, optional_arrived_at_node_func, req
 
     node util::script_delay();
 
-    if(isDefined(node.var_9ec34b3)) {
-      node scene::play(node.var_9ec34b3, self);
+    if(isDefined(node.scriptbundlename_exit)) {
+      node scene::play(node.scriptbundlename_exit, self);
     }
 
     if(!isDefined(node.target)) {
@@ -684,7 +684,7 @@ function private go_to_node_using_funcs(node, optional_arrived_at_node_func, req
     self deletedelay();
   }
 
-  self function_e63d4581();
+  self go_to_node_terminated();
 }
 
 function private function_eb7a5643(node, startnode = node) {
@@ -724,7 +724,7 @@ function private function_d0bfad14(ent) {
   return self;
 }
 
-function private function_e63d4581(params) {
+function private go_to_node_terminated(params) {
   self.patroller = undefined;
   self.go_to_node = undefined;
 
@@ -802,7 +802,7 @@ function private function_890856aa(struct) {
     goalradius = struct.goalradius;
   }
 
-  if(is_true(struct.var_1e38e46d)) {
+  if(is_true(struct.script_ignore_angles)) {
     self setgoal(struct.origin, undefined, goalradius);
   } else {
     self setgoal(struct.origin, undefined, goalradius, undefined, struct.angles);

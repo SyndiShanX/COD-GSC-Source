@@ -11,7 +11,7 @@
 #namespace namespace_12a6a726;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_72a9f15f4124442", &preinit, undefined, undefined, undefined);
+  system::register(#"sr_supply_drop", &preinit, undefined, undefined, undefined);
 }
 
 function preinit() {

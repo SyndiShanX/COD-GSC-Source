@@ -280,14 +280,14 @@ function private function_9251853b() {
   self doa_fx::function_3ecfde67("egg_explode");
   self namespace_e32bb68::function_3a59ec34("zmb_doa_ai_bfather_egg_explode");
   self namespace_ec06fe4a::function_8c808737();
-  self thread namespace_ec06fe4a::function_52afe5df(0.2);
+  self thread namespace_ec06fe4a::deletemedelay(0.2);
 }
 
 function function_475aaa85() {
   self notify("383d1e3189d7e4f5");
   self endon("383d1e3189d7e4f5");
   self endon(#"death");
-  result = level waittill(#"hash_c1cceae4479f2e5");
+  result = level waittill(#"nukedetonation");
   distsq = distancesquared(self.origin, result.origin);
 
   if(distsq < sqr(1000)) {
@@ -295,7 +295,7 @@ function function_475aaa85() {
     self doa_fx::function_3ecfde67("egg_explode");
     self namespace_e32bb68::function_3a59ec34("zmb_doa_ai_bfather_egg_explode");
     self namespace_ec06fe4a::function_8c808737();
-    self thread namespace_ec06fe4a::function_52afe5df(0.2);
+    self thread namespace_ec06fe4a::deletemedelay(0.2);
     return;
   }
 
@@ -341,7 +341,7 @@ function private function_7512b675(launchdir) {
   self namespace_e32bb68::function_3a59ec34("zmb_doa_ai_bfather_egg_spawn");
   self namespace_ec06fe4a::function_8c808737();
   ai = doa_enemy::function_db55a448(level.doa.var_6b8705f1, self.origin);
-  self thread namespace_ec06fe4a::function_52afe5df(0.2);
+  self thread namespace_ec06fe4a::deletemedelay(0.2);
 }
 
 function private blightfatherdeathstart(entity) {
@@ -928,8 +928,8 @@ function private function_124486ee(delay) {
   var_892397fd = self;
   missile_owner = var_892397fd.var_52334e8c;
   blast_radius = 128;
-  var_83f35abe = 45;
-  var_6927cfa0 = 40;
+  blast_inner_damage = 45;
+  blast_outer_damage = 40;
   var_c45ef84c = sqr(40);
 
   if(delay > 0) {
@@ -965,7 +965,7 @@ function private function_124486ee(delay) {
     trigger = namespace_ec06fe4a::spawntrigger("trigger_radius", groundpos, 2 | 1 | 512, 50, 60);
 
     if(isDefined(trigger)) {
-      trigger thread namespace_ec06fe4a::function_52afe5df(3);
+      trigger thread namespace_ec06fe4a::deletemedelay(3);
       trigger thread namespace_f6712ec9::function_86555fba();
     }
 

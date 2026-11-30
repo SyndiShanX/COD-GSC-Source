@@ -334,7 +334,7 @@ function function_13fc27ea(str_skipto, b_starting) {
   }
 
   if(var_7a191936 == "cp_ger_hub") {
-    if(namespace_70eba6e6::function_8de25d9c()) {
+    if(personnel_profile::function_8de25d9c()) {
       level hub_post_takedown::main();
       level hub_post_takedown::function_e695c6d4();
       level hub_post_takedown::function_7fb12c66();
@@ -395,7 +395,7 @@ function function_58f8a0d8(str_skipto, b_starting) {
 
   level flag::wait_till(#"gameplay_started");
   level thread namespace_4ed3ce47::function_bc5cf85e();
-  level.player namespace_70eba6e6::function_f8bd1258();
+  level.player personnel_profile::function_f8bd1258();
   level function_65f262c1();
   level thread pstfx_teleport(7.5, 1, 1, 1);
   level.player freezecontrols(0);
@@ -1730,7 +1730,7 @@ function function_a422a4a9() {
 
 function function_159b3e() {
   level.player endon(#"death");
-  self endon(#"hash_288f89c41f44b420");
+  self endon(#"kill_all_fidgets");
   var_9a2dd7eb = 0;
   str_scene = "scene_hub_" + (isDefined(level.var_f5552371) ? level.var_f5552371 : "") + "_dialog_" + self.animname;
   a_str_shots = level scene::get_all_shot_names(str_scene);
@@ -1807,7 +1807,7 @@ function function_68f8c016(str_scene, var_7868cbd8) {
 }
 
 function function_8462032a(str_scene, var_7868cbd8) {
-  self endon(#"hash_288f89c41f44b420");
+  self endon(#"kill_all_fidgets");
   self notify(#"hash_3bf08c93cc60b82d");
   self endon(#"hash_3bf08c93cc60b82d");
   self flag::wait_till("flag_fidget_interrupt_start");
@@ -1819,7 +1819,7 @@ function function_8462032a(str_scene, var_7868cbd8) {
 }
 
 function function_4932aa90(str_scene) {
-  self endon(#"hash_288f89c41f44b420");
+  self endon(#"kill_all_fidgets");
 
   if(!self flag::get("no_idle_after_fidget")) {
     level thread scene::play(str_scene, "zone_idle");
@@ -1889,7 +1889,7 @@ function function_877b571() {
 }
 
 function function_1c7c20ac() {
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   level.var_af143f1d = [];
 
   if(level.player gamepadusedlast()) {
@@ -1911,15 +1911,15 @@ function function_1c7c20ac() {
   }
 
   foreach(item in level.var_af143f1d) {
-    namespace_c8e236da::function_ebf737f8(item);
+    promptlist::addprompt(item);
   }
 
-  namespace_c8e236da::function_f7362969(hash("computer_bo_hint"), 0);
+  promptlist::function_f7362969(hash("computer_bo_hint"), 0);
 }
 
 function function_dd8cba4d() {
-  namespace_c8e236da::removelist();
-  namespace_c8e236da::function_f7362969(hash("computer_bo_hint"), 1);
+  promptlist::removelist();
+  promptlist::function_f7362969(hash("computer_bo_hint"), 1);
 }
 
 function function_1dc743f6(var_8ced85ea) {
@@ -2172,10 +2172,10 @@ function private function_b441e593(var_321b9d8c) {
 
     foreach(var_fdf21313 in var_1856af9d.profiles) {
       var_f3cb5eb6 = [];
-      var_f3cb5eb6[#"firstname"] = var_fdf21313.var_34d094eb;
-      var_f3cb5eb6[#"lastname"] = var_fdf21313.var_705af76d;
+      var_f3cb5eb6[#"firstname"] = var_fdf21313.first_name;
+      var_f3cb5eb6[#"lastname"] = var_fdf21313.last_name;
       var_f3cb5eb6[#"middleInitial"] = var_fdf21313.var_24cb87ef;
-      var_f3cb5eb6[#"hash_33186aa99cabddc3"] = var_fdf21313.var_ba5fd550;
+      var_f3cb5eb6[#"profileimage"] = var_fdf21313.var_ba5fd550;
       var_f3cb5eb6[#"dateofbirth"] = var_fdf21313.var_bd730750;
       var_f3cb5eb6[#"placeOfBirth"] = var_fdf21313.var_d4beb13;
       var_f3cb5eb6[#"occupation"] = var_fdf21313.occupation;
@@ -2187,7 +2187,7 @@ function private function_b441e593(var_321b9d8c) {
 
   var_f3cb5eb6 = level.var_408db1a3[var_321b9d8c];
   namespace_6f1d35e1::function_5d2e6f6a(0);
-  namespace_6f1d35e1::function_14291ddf(var_f3cb5eb6[#"hash_33186aa99cabddc3"]);
+  namespace_6f1d35e1::function_14291ddf(var_f3cb5eb6[#"profileimage"]);
   namespace_6f1d35e1::function_ca5c7f26("firstName", var_f3cb5eb6[#"firstname"]);
   namespace_6f1d35e1::function_ca5c7f26("lastName", var_f3cb5eb6[#"lastname"]);
   namespace_6f1d35e1::function_ca5c7f26("middleInitial", var_f3cb5eb6[#"middleInitial"]);
@@ -2575,7 +2575,7 @@ function function_ca7fd487(origin) {
     if(s_result._notify == #"combination_correct") {
       tag util::remove_cursor_hint();
       wait 1;
-      namespace_6fdcb0::function_838e9ba9();
+      combination_lock::function_838e9ba9();
       level flag::set("flag_combination_correct");
       tag delete();
       break;
@@ -2586,12 +2586,12 @@ function function_ca7fd487(origin) {
 function function_f5ee087c() {
   player = level.player;
   player function_61f60c40();
-  namespace_6fdcb0::function_912776e6(#"hash_7a73dc57e2a8e60");
-  namespace_c8e236da::function_ebf737f8(#"hash_2c16a04fab0346fa");
-  namespace_c8e236da::function_ebf737f8(#"hash_87cb1efbc51f19b");
-  namespace_c8e236da::function_ebf737f8(#"hash_5c8c8fae13b36286");
-  namespace_c8e236da::function_ebf737f8(#"hash_68ecec68c06f225b");
-  namespace_c8e236da::function_ebf737f8(#"hash_7d0ad4e924d219af");
+  combination_lock::function_912776e6(#"hash_7a73dc57e2a8e60");
+  promptlist::addprompt(#"hash_2c16a04fab0346fa");
+  promptlist::addprompt(#"hash_87cb1efbc51f19b");
+  promptlist::addprompt(#"hash_5c8c8fae13b36286");
+  promptlist::addprompt(#"hash_68ecec68c06f225b");
+  promptlist::addprompt(#"hash_7d0ad4e924d219af");
   level flag::wait_till("level_is_go");
 
   while(true) {
@@ -2621,7 +2621,7 @@ function function_f5ee087c() {
 
   player function_a1af304b();
   player notifyonplayercommand("show_itin", "+actionslot 4");
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
 }
 
 function function_1d953816() {
@@ -2632,12 +2632,12 @@ function function_1d953816() {
 
 function function_61f60c40() {
   self freezecontrols(1);
-  self val::set(#"hash_25ec54e9c679c85a", "show_hud", 0);
+  self val::set(#"combination_lock", "show_hud", 0);
   wait 0.5;
 }
 
 function function_a1af304b() {
-  self val::reset(#"hash_25ec54e9c679c85a", "show_hud");
+  self val::reset(#"combination_lock", "show_hud");
 
   if(level flag::get("combination_lock_opened")) {
     wait 2;
@@ -2799,10 +2799,10 @@ function function_cd3f7bff() {
 }
 
 function function_851fda41() {
-  namespace_c8e236da::function_ebf737f8(#"hash_2404b7b62786fa93");
-  namespace_c8e236da::function_ebf737f8(#"hash_2404b8b62786fc46");
+  promptlist::addprompt(#"hash_2404b7b62786fa93");
+  promptlist::addprompt(#"hash_2404b8b62786fc46");
   level flag::wait_till("stop_kgb_projector_hint");
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
 }
 
 function function_d0c617ad(struct) {
@@ -2958,12 +2958,12 @@ function test_scripted_camera_lens() {
 function private waittill_end(str_scene_name) {
   self waittillmatch({
     #notetrack: "end"}, str_scene_name);
-  self notify(#"hash_5083923aa1b3d146");
+  self notify(#"notify_anim_end");
 }
 
 function function_2f542be7() {
-  if(namespace_70eba6e6::function_8de25d9c()) {
-    self namespace_70eba6e6::function_516d14be();
+  if(personnel_profile::function_8de25d9c()) {
+    self personnel_profile::function_516d14be();
   }
 }
 

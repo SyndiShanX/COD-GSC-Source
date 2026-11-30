@@ -25,7 +25,7 @@ function function_77be8a83(var_e98de867) {
 
   foreach(index, var_c1d870ac in bundle.ailist) {
     var_89592ba7.var_7c88c117[index] = {
-      #name: isDefined(level.var_ce15b8c9[var_c1d870ac.entryname]) ? level.var_ce15b8c9[var_c1d870ac.entryname] : var_c1d870ac.entryname, #spawned: 0, #var_cffbc08: var_c1d870ac.var_a949845f
+      #name: isDefined(level.var_ce15b8c9[var_c1d870ac.entryname]) ? level.var_ce15b8c9[var_c1d870ac.entryname] : var_c1d870ac.entryname, #spawned: 0, #maxspawned: var_c1d870ac.var_a949845f
     };
   }
 
@@ -58,9 +58,9 @@ function function_3e7317ca(var_e98de867) {
 
 function function_266ee075(var_8452bcb9, var_ddb02c2b) {
   foreach(entry in var_ddb02c2b.var_7c88c117) {
-    var_cffbc08 = function_b9ea4226(entry.var_cffbc08, var_ddb02c2b.var_b0abb10e);
+    maxspawned = function_b9ea4226(entry.maxspawned, var_ddb02c2b.var_b0abb10e);
 
-    if(entry.name === var_8452bcb9 && var_cffbc08 - entry.spawned > 0) {
+    if(entry.name === var_8452bcb9 && maxspawned - entry.spawned > 0) {
       entry.spawned++;
       break;
     }
@@ -69,7 +69,7 @@ function function_266ee075(var_8452bcb9, var_ddb02c2b) {
 
 function function_898aced0(var_8452bcb9, var_ddb02c2b) {
   foreach(entry in var_ddb02c2b.var_7c88c117) {
-    if(entry.name === var_8452bcb9 && entry.var_cffbc08 > 0) {
+    if(entry.name === var_8452bcb9 && entry.maxspawned > 0) {
       entry.spawned--;
       break;
     }
@@ -78,26 +78,26 @@ function function_898aced0(var_8452bcb9, var_ddb02c2b) {
 
 function function_ce65eab6(var_89592ba7) {
   spawned = 0;
-  var_cffbc08 = 0;
+  maxspawned = 0;
   infinite = 0;
 
   foreach(entry in var_89592ba7.var_7c88c117) {
-    if(entry.var_cffbc08 == -1) {
+    if(entry.maxspawned == -1) {
       infinite = 1;
     }
 
     spawned += entry.spawned;
-    var_cffbc08 += function_b9ea4226(entry.var_cffbc08, var_89592ba7.var_b0abb10e);
+    maxspawned += function_b9ea4226(entry.maxspawned, var_89592ba7.var_b0abb10e);
   }
 
   return {
-    #spawned: spawned, #var_cffbc08: infinite ? -1 : var_cffbc08
+    #spawned: spawned, #maxspawned: infinite ? -1 : maxspawned
   };
 }
 
 function function_f6a07949(var_89592ba7) {
   var_aeb18f6 = function_ce65eab6(var_89592ba7);
-  return var_aeb18f6.var_cffbc08 == -1 || var_aeb18f6.spawned < var_aeb18f6.var_cffbc08;
+  return var_aeb18f6.maxspawned == -1 || var_aeb18f6.spawned < var_aeb18f6.maxspawned;
 }
 
 function private function_15541865(&var_8def964, &var_fcfdb752, var_e1be5b85 = 0, var_b0abb10e = 0) {
@@ -111,7 +111,7 @@ function private function_15541865(&var_8def964, &var_fcfdb752, var_e1be5b85 = 0
 
   if(var_74142af1.type === #"survivalailistentry") {
     return_struct = {
-      #aitype_name: var_74142af1.var_5fa96b51[randomint(var_74142af1.var_5fa96b51.size)].var_1b48d0fc
+      #aitype_name: var_74142af1.var_5fa96b51[randomint(var_74142af1.var_5fa96b51.size)].aitypelist
     };
 
     if(var_e1be5b85) {
@@ -149,7 +149,7 @@ function private function_cbafbbab(&var_8def964, &var_bcaf6518) {
       assert(isDefined(var_74142af1.var_5fa96b51) && var_74142af1.var_5fa96b51.size > 0, "<dev string:x139>");
 
       foreach(aitype in var_74142af1.var_5fa96b51) {
-        name = aitype.var_1b48d0fc;
+        name = aitype.aitypelist;
         array::add(var_bcaf6518, name, 0);
       }
 
@@ -170,9 +170,9 @@ function private function_622c131e(&var_5c120708, &var_fcfdb752, var_e1be5b85, v
 
   for(index = 0; index < var_5c120708.size; index++) {
     entry = var_5c120708[index];
-    var_cffbc08 = function_b9ea4226(isDefined(var_fcfdb752[index].var_cffbc08) ? var_fcfdb752[index].var_cffbc08 : 0, var_b0abb10e);
+    maxspawned = function_b9ea4226(isDefined(var_fcfdb752[index].maxspawned) ? var_fcfdb752[index].maxspawned : 0, var_b0abb10e);
 
-    if(is_true(var_e1be5b85) && isDefined(var_fcfdb752[index]) && !function_9a90dff7(var_fcfdb752[index]) && var_cffbc08 - var_fcfdb752[index].spawned <= 0) {
+    if(is_true(var_e1be5b85) && isDefined(var_fcfdb752[index]) && !function_9a90dff7(var_fcfdb752[index]) && maxspawned - var_fcfdb752[index].spawned <= 0) {
       continue;
     }
 
@@ -214,10 +214,10 @@ function function_c60389b6(var_e3c68634, var_b0abb10e) {
   }
 
   scale = isDefined(var_b0abb10e) ? var_b0abb10e : 0;
-  max_spawned = var_e3c68634.var_cffbc08 + var_e3c68634.var_cffbc08 * scale * count;
+  max_spawned = var_e3c68634.maxspawned + var_e3c68634.maxspawned * scale * count;
   return max_spawned - var_e3c68634.spawned;
 }
 
 function function_9a90dff7(var_e3c68634) {
-  return var_e3c68634.var_cffbc08 === -1;
+  return var_e3c68634.maxspawned === -1;
 }

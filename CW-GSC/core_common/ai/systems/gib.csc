@@ -65,7 +65,7 @@ function private function_3aa023f1(name) {
   return gibpieces;
 }
 
-function private function_9fe14ca3(entity, gibflag, var_c3317960) {
+function private function_9fe14ca3(entity, gibflag, dismembermenttype) {
   if(gibflag == 8) {
     part = "head";
   } else if(gibflag == 16 || gibflag == 32) {
@@ -78,7 +78,7 @@ function private function_9fe14ca3(entity, gibflag, var_c3317960) {
     return undefined;
   }
 
-  name = entity getplayergibdef(part, var_c3317960);
+  name = entity getplayergibdef(part, dismembermenttype);
 
   if(!isDefined(name)) {
     assertmsg("<dev string:x8c>" + gibflag);
@@ -124,8 +124,8 @@ function private function_9fe14ca3(entity, gibflag, var_c3317960) {
   return gibpieces;
 }
 
-function function_c0099e86(entity, gibflag, var_c3317960) {
-  gibpiece = function_9fe14ca3(entity, gibflag, var_c3317960);
+function function_c0099e86(entity, gibflag, dismembermenttype) {
+  gibpiece = function_9fe14ca3(entity, gibflag, dismembermenttype);
 
   if(!isDefined(gibpiece)) {
     return undefined;
@@ -142,12 +142,12 @@ function function_c0099e86(entity, gibflag, var_c3317960) {
   return gibpiece[side];
 }
 
-function private function_d956078a(entity, var_c3317960) {
+function private function_d956078a(entity, dismembermenttype) {
   name = entity.gibdef;
 
   if(isDefined(entity.var_868d0717)) {
-    if(isDefined(entity.var_868d0717[var_c3317960])) {
-      name = entity.var_868d0717[var_c3317960];
+    if(isDefined(entity.var_868d0717[dismembermenttype])) {
+      name = entity.var_868d0717[dismembermenttype];
     } else if(isDefined(entity.var_868d0717[0])) {
       name = entity.var_868d0717[0];
     }
@@ -156,15 +156,15 @@ function private function_d956078a(entity, var_c3317960) {
   return name;
 }
 
-function private function_69db754(entity, gibflag, var_c3317960) {
+function private function_69db754(entity, gibflag, dismembermenttype) {
   if(isPlayer(entity) || entity isplayercorpse()) {
-    return function_c0099e86(entity, gibflag, var_c3317960);
+    return function_c0099e86(entity, gibflag, dismembermenttype);
   }
 
   if(isDefined(entity.gib_data)) {
     gibpieces = function_3aa023f1(entity.gib_data.gibdef);
   } else {
-    gibpieces = function_3aa023f1(function_d956078a(entity, var_c3317960));
+    gibpieces = function_3aa023f1(function_d956078a(entity, dismembermenttype));
   }
 
   return gibpieces[gibflag];
@@ -202,10 +202,10 @@ function private _annihilatecorpse() {
   }
 }
 
-function private _clonegibdata(localclientnum, entity, var_c3317960, clone) {
+function private _clonegibdata(localclientnum, entity, dismembermenttype, clone) {
   clone.gib_data = spawnStruct();
   clone.gib_data.gib_state = entity.gib_state;
-  clone.gib_data.gibdef = function_d956078a(entity, var_c3317960);
+  clone.gib_data.gibdef = function_d956078a(entity, dismembermenttype);
   clone.gib_data.hatmodel = entity.hatmodel;
   clone.gib_data.head = entity.head;
   clone.gib_data.legdmg1 = entity.legdmg1;
@@ -273,12 +273,12 @@ function private _getgibbedtorsomodel(localclientnum, entity) {
   return isDefined(entity.gib_data) ? entity.gib_data.torsodmg1 : entity.torsodmg1;
 }
 
-function private _gibpiecetag(localclientnum, entity, gibflag, var_c3317960) {
-  if(!_hasgibdef(self, var_c3317960)) {
+function private _gibpiecetag(localclientnum, entity, gibflag, dismembermenttype) {
+  if(!_hasgibdef(self, dismembermenttype)) {
     return;
   }
 
-  gibpiece = function_69db754(entity, gibflag, var_c3317960);
+  gibpiece = function_69db754(entity, gibflag, dismembermenttype);
 
   if(isDefined(gibpiece)) {
     return gibpiece.gibfxtag;
@@ -303,10 +303,10 @@ function private function_ba120c50(gibflags) {
   return var_ec7623a6;
 }
 
-function private _gibentity(localclientnum, gibflags, shouldspawngibs, var_c3317960) {
+function private _gibentity(localclientnum, gibflags, shouldspawngibs, dismembermenttype) {
   entity = self;
 
-  if(!_hasgibdef(entity, var_c3317960)) {
+  if(!_hasgibdef(entity, dismembermenttype)) {
     return;
   }
 
@@ -330,7 +330,7 @@ function private _gibentity(localclientnum, gibflags, shouldspawngibs, var_c3317
             _playgibfx(localclientnum, entity, var_c0c9eae3[#"fx"], var_c0c9eae3[#"tag"]);
           }
         } else {
-          gibpiece = function_69db754(entity, currentgibflag, var_c3317960);
+          gibpiece = function_69db754(entity, currentgibflag, dismembermenttype);
 
           if(isDefined(gibpiece)) {
             _playgibfx(localclientnum, entity, gibpiece.gibfx, gibpiece.gibfxtag);
@@ -348,7 +348,7 @@ function private _gibentity(localclientnum, gibflags, shouldspawngibs, var_c3317
         entity hide();
         entity.ignoreragdoll = 1;
       } else {
-        gibpiece = function_69db754(entity, currentgibflag, var_c3317960);
+        gibpiece = function_69db754(entity, currentgibflag, dismembermenttype);
 
         if(isDefined(gibpiece)) {
           if(shouldspawngibs) {
@@ -379,8 +379,8 @@ function private _gibentity(localclientnum, gibflags, shouldspawngibs, var_c3317
   }
 }
 
-function private _setgibbed(localclientnum, entity, gibflag, var_c3317960) {
-  gib_state = (_getgibbedstate(localclientnum, entity) & 512 - 1 | gibflag & 512 - 1) + (var_c3317960 << 9);
+function private _setgibbed(localclientnum, entity, gibflag, dismembermenttype) {
+  gib_state = (_getgibbedstate(localclientnum, entity) & 512 - 1 | gibflag & 512 - 1) + (dismembermenttype << 9);
 
   if(isDefined(entity.gib_data)) {
     entity.gib_data.gib_state = gib_state;
@@ -390,12 +390,12 @@ function private _setgibbed(localclientnum, entity, gibflag, var_c3317960) {
   entity.gib_state = gib_state;
 }
 
-function private _gibcliententityinternal(localclientnum, entity, gibflag, var_c3317960) {
+function private _gibcliententityinternal(localclientnum, entity, gibflag, dismembermenttype) {
   if(!util::is_mature() || util::is_gib_restricted_build()) {
     return;
   }
 
-  if(!isDefined(entity) || !_hasgibdef(entity, var_c3317960)) {
+  if(!isDefined(entity) || !_hasgibdef(entity, dismembermenttype)) {
     return;
   }
 
@@ -412,13 +412,13 @@ function private _gibcliententityinternal(localclientnum, entity, gibflag, var_c
     entity detach(legmodel, "");
   }
 
-  _setgibbed(localclientnum, entity, gibflag, var_c3317960);
+  _setgibbed(localclientnum, entity, gibflag, dismembermenttype);
   entity setModel(_getgibbedtorsomodel(localclientnum, entity));
   entity attach(_getgibbedlegmodel(localclientnum, entity), "");
-  entity _gibentity(localclientnum, gibflag, 1, var_c3317960);
+  entity _gibentity(localclientnum, gibflag, 1, dismembermenttype);
 }
 
-function private _gibclientextrainternal(localclientnum, entity, gibflag, var_c3317960) {
+function private _gibclientextrainternal(localclientnum, entity, gibflag, dismembermenttype) {
   if(!util::is_mature() || util::is_gib_restricted_build()) {
     return;
   }
@@ -447,16 +447,16 @@ function private _gibclientextrainternal(localclientnum, entity, gibflag, var_c3
     }
   }
 
-  _setgibbed(localclientnum, entity, gibflag, var_c3317960);
-  entity _gibentity(localclientnum, gibflag, 1, var_c3317960);
+  _setgibbed(localclientnum, entity, gibflag, dismembermenttype);
+  entity _gibentity(localclientnum, gibflag, 1, dismembermenttype);
 }
 
 function private _gibhandler(localclientnum, oldvalue, newvalue, bnewent, binitialsnap, fieldname, wasdemojump) {
   entity = self;
-  var_c3317960 = fieldname >> 9 & 32 - 1;
+  dismembermenttype = fieldname >> 9 & 32 - 1;
 
-  if(16 < var_c3317960) {
-    var_c3317960 = 0;
+  if(16 < dismembermenttype) {
+    dismembermenttype = 0;
   }
 
   if(isPlayer(entity) || entity isplayercorpse()) {
@@ -480,7 +480,7 @@ function private _gibhandler(localclientnum, oldvalue, newvalue, bnewent, biniti
     gibflags = 0 ^ fieldname;
   }
 
-  entity _gibentity(bnewent, gibflags, shouldspawngibs, var_c3317960);
+  entity _gibentity(bnewent, gibflags, shouldspawngibs, dismembermenttype);
   entity.gib_state = fieldname;
 }
 
@@ -612,8 +612,8 @@ function private _handlegibleftleg(localclientnum) {
   cliententgibleftleg(localclientnum, entity, 0);
 }
 
-function private _hasgibdef(entity, var_c3317960) {
-  return isDefined(entity.gib_data) && isDefined(entity.gib_data.gibdef) || isDefined(entity.gibdef) || isDefined(entity getplayergibdef("arms", var_c3317960)) && isDefined(entity getplayergibdef("legs", var_c3317960));
+function private _hasgibdef(entity, dismembermenttype) {
+  return isDefined(entity.gib_data) && isDefined(entity.gib_data.gibdef) || isDefined(entity.gibdef) || isDefined(entity getplayergibdef("arms", dismembermenttype)) && isDefined(entity getplayergibdef("legs", dismembermenttype));
 }
 
 function _playgibfx(localclientnum, entity, fxfilename, fxtag) {
@@ -669,38 +669,38 @@ function cliententgibannihilate(localclientnum, entity) {
   entity _gibentity(localclientnum, 50 | 384, 1, 0);
 }
 
-function cliententgibhead(localclientnum, entity, var_c3317960) {
-  _gibclientextrainternal(localclientnum, entity, 8, var_c3317960);
+function cliententgibhead(localclientnum, entity, dismembermenttype) {
+  _gibclientextrainternal(localclientnum, entity, 8, dismembermenttype);
 }
 
-function cliententgibleftarm(localclientnum, entity, var_c3317960) {
+function cliententgibleftarm(localclientnum, entity, dismembermenttype) {
   if(isgibbed(localclientnum, entity, 16)) {
     return;
   }
 
-  _gibcliententityinternal(localclientnum, entity, 32, var_c3317960);
+  _gibcliententityinternal(localclientnum, entity, 32, dismembermenttype);
 }
 
-function cliententgibrightarm(localclientnum, entity, var_c3317960) {
+function cliententgibrightarm(localclientnum, entity, dismembermenttype) {
   if(isgibbed(localclientnum, entity, 32)) {
     return;
   }
 
-  _gibcliententityinternal(localclientnum, entity, 16, var_c3317960);
+  _gibcliententityinternal(localclientnum, entity, 16, dismembermenttype);
 }
 
-function cliententgibleftleg(localclientnum, entity, var_c3317960) {
-  _gibcliententityinternal(localclientnum, entity, 256, var_c3317960);
+function cliententgibleftleg(localclientnum, entity, dismembermenttype) {
+  _gibcliententityinternal(localclientnum, entity, 256, dismembermenttype);
 }
 
-function cliententgibrightleg(localclientnum, entity, var_c3317960) {
-  _gibcliententityinternal(localclientnum, entity, 128, var_c3317960);
+function cliententgibrightleg(localclientnum, entity, dismembermenttype) {
+  _gibcliententityinternal(localclientnum, entity, 128, dismembermenttype);
 }
 
-function createscriptmodelofentity(localclientnum, entity, var_c3317960) {
+function createscriptmodelofentity(localclientnum, entity, dismembermenttype) {
   clone = spawn(localclientnum, entity.origin, "script_model");
   clone.angles = entity.angles;
-  _clonegibdata(localclientnum, entity, var_c3317960, clone);
+  _clonegibdata(localclientnum, entity, dismembermenttype, clone);
   gibstate = _getgibbedstate(localclientnum, clone);
 
   if(!util::is_mature() || util::is_gib_restricted_build()) {

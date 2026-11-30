@@ -37,9 +37,9 @@ function private function_116fd9a7() {
   item_world::function_861f348d(#"hash_1f0d729dc6dd1202", &function_898628ef);
   item_world::function_861f348d(#"generic_weapon_pickup", &function_a712496a);
   item_world::function_861f348d(#"generic_equipment_pickup", &function_2eebeff5);
-  item_world::function_861f348d(#"hash_20ffbe34a3390916", &function_6598f0a0);
+  item_world::function_861f348d(#"self_revive_pickup", &function_6598f0a0);
   item_world::function_861f348d(#"generic_ammo_pickup", &function_d045e83b);
-  item_world::function_861f348d(#"hash_3a90f48f62134d29", &function_8c369ecb);
+  item_world::function_861f348d(#"field_upgrade_pickup", &function_8c369ecb);
 }
 
 function private function_77512b90(killstreakbundle, hasscorestreak = 0) {
@@ -83,9 +83,9 @@ function private function_898628ef(item, player, networkid, itemid, itemcount, i
     weapons = itemcount getweaponslist();
 
     foreach(weapon in weapons) {
-      var_16f12c31 = item_world_util::function_3531b9ba(weapon.name);
+      scorestreakitem = item_world_util::function_3531b9ba(weapon.name);
 
-      if(!isDefined(var_16f12c31)) {
+      if(!isDefined(scorestreakitem)) {
         continue;
       }
 
@@ -98,7 +98,7 @@ function private function_898628ef(item, player, networkid, itemid, itemcount, i
       hasammo = ammo > 0;
 
       if(hasammo) {
-        itempoint = function_4ba8fde(var_16f12c31);
+        itempoint = function_4ba8fde(scorestreakitem);
         var_390fc2d8 = getscriptbundle(itempoint.itementry.killstreak);
 
         if(var_390fc2d8.ksinventoryweapon.name == #"inventory_planemortar") {
@@ -275,7 +275,7 @@ function private function_8c369ecb(item, player, networkid, itemid, itemcount, i
 
   itemamount setweaponammoclip(weapon, 1);
   weaponindex = getitemindexfromref(weapon.name);
-  self luinotifyevent(#"hash_14ebcb39234f4126", 1, weaponindex);
+  self luinotifyevent(#"field_upgrade_received", 1, weaponindex);
   return slotid - 1;
 }
 

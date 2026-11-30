@@ -16,7 +16,7 @@ function init() {
   clientfield::register("scriptmover", "" + #"damaged_smoke", 16000, 1, "int", &damaged_smoke, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_4cf52ac8c941f331", 16000, 1, "int", &function_38a9e5d1, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_20b22d2242b107cc", 16000, 1, "int", &function_33827fb9, 0, 0);
-  clientfield::register("scriptmover", "" + #"hash_354f2f0ca110088b", 16000, 1, "counter", &function_773683a7, 0, 0);
+  clientfield::register("scriptmover", "" + #"collector_damage_fx", 16000, 1, "counter", &collector_damage_fx, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_221e597b28199323", 16000, 1, "int", &function_a229f8c1, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_48cdaba6cfee3ee8", 16000, 1, "int", &function_4c4184dd, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_11d9c3835adcaece", 16000, 1, "int", &function_6909812d, 0, 0);
@@ -96,7 +96,7 @@ function function_33827fb9(localclientnum, oldval, newval, bnewent, binitialsnap
   }
 }
 
-function function_773683a7(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
+function collector_damage_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
   playFX(bwasdemojump, #"sr/fx9_obj_console_defend_dmg_os", self.origin + (0, 0, 32), anglesToForward(self.angles), anglestoup(self.angles));
 }
 

@@ -45,7 +45,7 @@ function function_32160152(player, modelname, origin, angles, scale = 1) {
     model waittill(#"scenes_done");
     model namespace_e32bb68::function_3a59ec34("evt_doa_pickup_giftbox_explode");
     model namespace_ec06fe4a::function_8c808737();
-    model thread namespace_ec06fe4a::function_52afe5df(1);
+    model thread namespace_ec06fe4a::deletemedelay(1);
     model doa_fx::turnofffx("glow_yellow");
     model doa_fx::turnofffx("player_trail_yellow");
     waitframe(1);

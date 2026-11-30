@@ -26,7 +26,7 @@
 #namespace namespace_2ab93693;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_662c938bd03bd1ad", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_662c938bd03bd1ad", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {
@@ -36,18 +36,18 @@ function private preinit() {
   clientfield::register("actor", "" + #"hash_177f6b02e0b5436b", 1, 1, "int");
   clientfield::register("actor", "" + #"hash_40a7e84c380b9b1a", 1, 1, "int");
   callback::on_connect(&on_connect);
-  namespace_1b527536::function_36e0540e(#"ring_of_fire", 1, 35, "field_upgrade_ring_of_fire_item_sr");
-  namespace_1b527536::function_36e0540e(#"ring_of_fire_1", 1, 35, "field_upgrade_ring_of_fire_1_item_sr");
-  namespace_1b527536::function_36e0540e(#"ring_of_fire_2", 1, 35, "field_upgrade_ring_of_fire_2_item_sr");
-  namespace_1b527536::function_36e0540e(#"ring_of_fire_3", 1, 35, "field_upgrade_ring_of_fire_3_item_sr");
-  namespace_1b527536::function_36e0540e(#"ring_of_fire_4", 1, 35, "field_upgrade_ring_of_fire_4_item_sr");
-  namespace_1b527536::function_36e0540e(#"ring_of_fire_5", 1, 35, "field_upgrade_ring_of_fire_5_item_sr");
-  namespace_1b527536::function_dbd391bf(#"ring_of_fire", &function_309daad7);
-  namespace_1b527536::function_dbd391bf(#"ring_of_fire_1", &function_309daad7);
-  namespace_1b527536::function_dbd391bf(#"ring_of_fire_2", &function_309daad7);
-  namespace_1b527536::function_dbd391bf(#"ring_of_fire_3", &function_309daad7);
-  namespace_1b527536::function_dbd391bf(#"ring_of_fire_4", &function_309daad7);
-  namespace_1b527536::function_dbd391bf(#"ring_of_fire_5", &function_309daad7);
+  zm_field_upgrades::function_36e0540e(#"ring_of_fire", 1, 35, "field_upgrade_ring_of_fire_item_sr");
+  zm_field_upgrades::function_36e0540e(#"ring_of_fire_1", 1, 35, "field_upgrade_ring_of_fire_1_item_sr");
+  zm_field_upgrades::function_36e0540e(#"ring_of_fire_2", 1, 35, "field_upgrade_ring_of_fire_2_item_sr");
+  zm_field_upgrades::function_36e0540e(#"ring_of_fire_3", 1, 35, "field_upgrade_ring_of_fire_3_item_sr");
+  zm_field_upgrades::function_36e0540e(#"ring_of_fire_4", 1, 35, "field_upgrade_ring_of_fire_4_item_sr");
+  zm_field_upgrades::function_36e0540e(#"ring_of_fire_5", 1, 35, "field_upgrade_ring_of_fire_5_item_sr");
+  zm_field_upgrades::function_dbd391bf(#"ring_of_fire", &function_309daad7);
+  zm_field_upgrades::function_dbd391bf(#"ring_of_fire_1", &function_309daad7);
+  zm_field_upgrades::function_dbd391bf(#"ring_of_fire_2", &function_309daad7);
+  zm_field_upgrades::function_dbd391bf(#"ring_of_fire_3", &function_309daad7);
+  zm_field_upgrades::function_dbd391bf(#"ring_of_fire_4", &function_309daad7);
+  zm_field_upgrades::function_dbd391bf(#"ring_of_fire_5", &function_309daad7);
   namespace_9ff9f642::register_burn(#"ring_of_fire", 25, 5, "" + #"hash_177f6b02e0b5436b", "" + #"hash_40a7e84c380b9b1a");
   namespace_9ff9f642::register_burn(#"ring_of_fire_1", 25, 10, "" + #"hash_177f6b02e0b5436b", "" + #"hash_40a7e84c380b9b1a");
   namespace_9ff9f642::register_burn(#"ring_of_fire_2", 25, 10, "" + #"hash_177f6b02e0b5436b", "" + #"hash_40a7e84c380b9b1a");
@@ -67,7 +67,7 @@ function on_connect() {
 }
 
 function function_309daad7(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   weapon = params.weapon;
 
   if(isDefined(params.projectile) && !isDefined(params.projectile.owner)) {
@@ -286,7 +286,7 @@ function private function_64a3f9c6(var_dfbbc9a0 = 0, var_feefd408 = 0, var_cf53a
           }
 
           playFX(#"hash_2d3cd6bf4ac44fc0", missile.origin, (var_c51499f8, 0, 0), (0, 0, 1), 0, self.owner.team);
-          missile notify(#"hash_38b24dfa52842786");
+          missile notify(#"grenade_dissipate");
           missile delete();
         }
       }

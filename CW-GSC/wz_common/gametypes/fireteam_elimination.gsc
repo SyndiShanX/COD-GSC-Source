@@ -213,7 +213,7 @@ function function_13de4626() {
     return;
   }
 
-  if(!function_1a22a165(self.team) || !isalive(self) && self.pers[#"lives"] <= 0) {
+  if(!isteamalive(self.team) || !isalive(self) && self.pers[#"lives"] <= 0) {
     self globallogic_score::function_78e7b549(0.85, "loss");
   }
 }
@@ -244,7 +244,7 @@ function private ondeadevent(team) {
   var_e5bc959 = undefined;
 
   foreach(var_20648004 in level.teams) {
-    if(function_1a22a165(var_20648004)) {
+    if(isteamalive(var_20648004)) {
       globallogic_score::giveteamscoreforobjective(var_20648004, 1);
       aliveteamcount++;
       var_e5bc959 = var_20648004;
@@ -252,9 +252,9 @@ function private ondeadevent(team) {
   }
 
   if(aliveteamcount == 1) {
-    var_89be624f = getPlayers(var_e5bc959);
+    winningplayers = getPlayers(var_e5bc959);
 
-    foreach(winner in var_89be624f) {
+    foreach(winner in winningplayers) {
       winner stats::function_dad108fa(#"hash_28b6ab1b019d73", 1);
     }
   }
@@ -282,7 +282,7 @@ function private ondeadevent(team) {
   }
 }
 
-function private function_1a22a165(team) {
+function private isteamalive(team) {
   players = getPlayers(team);
 
   foreach(player in players) {
@@ -369,7 +369,7 @@ function private function_a3e78cba() {
 
   if(level.var_8166e83a >= 0) {
     foreach(exfilstruct in var_8bf4109d) {
-      if(exfilstruct.var_6956912d == level.var_8166e83a) {
+      if(exfilstruct.script_objective_set == level.var_8166e83a) {
         level.exfilstruct = exfilstruct;
         break;
       }
@@ -378,7 +378,7 @@ function private function_a3e78cba() {
     level.exfilstruct = var_8bf4109d[randomint(var_8bf4109d.size)];
   }
 
-  level.var_5d5301ba = level.exfilstruct.var_6956912d;
+  level.var_5d5301ba = level.exfilstruct.script_objective_set;
 
   if(!isDefined(level.var_5d5301ba)) {
     assertmsg("<dev string:x38>");
@@ -399,12 +399,12 @@ function private function_a3e78cba() {
 }
 
 function private function_c21c59f() {
-  level.var_8e875f24 = exfil_chopper::function_c21c59f(level.exfilstruct, #"hash_40ec3d423b284abf");
+  level.var_8e875f24 = exfil_chopper::function_c21c59f(level.exfilstruct, #"fireteam_exfil");
   level.var_8e875f24.onbeginuse = &function_e96dd5cf;
   level.var_8e875f24.onenduse = &function_7447e7df;
   level.var_8e875f24.onuse = &function_d5dfe4b;
   level.var_8e875f24.oncontested = &function_e49cc01a;
-  level.var_8e875f24.useweapon = getweapon(#"hash_52ea38778c7d2fb3");
+  level.var_8e875f24.useweapon = getweapon(#"vip_harness");
   level.var_8e875f24.var_dddda5d8 = 1;
   level.var_8e875f24.dontlinkplayertotrigger = 1;
   level.var_8e875f24 gameobjects::function_8f776dd0(1);
@@ -525,9 +525,9 @@ function function_93ef48b(vip, helicopter) {
   function_3d30adf7(vip.team);
   round::set_winner(vip.team);
   thread globallogic::function_a3e3bd39(vip.team, 12);
-  var_89be624f = getPlayers(vip.team);
+  winningplayers = getPlayers(vip.team);
 
-  foreach(winner in var_89be624f) {
+  foreach(winner in winningplayers) {
     winner stats::function_dad108fa(#"hash_28b6ab1b019d73", 1);
   }
 
@@ -553,7 +553,7 @@ function function_3d30adf7(winningteam) {
   var_9238c552 = [];
 
   foreach(team, _ in level.teams) {
-    if(function_1a22a165(team)) {
+    if(isteamalive(team)) {
       players = getPlayers(team);
       team_kills = function_7e309c84(team, players);
       damage_done = function_3915e148(team, players);
@@ -731,7 +731,7 @@ function private function_dc3115e2(item, player, networkid, itemid, itemcount, i
   slot clientfield::set_player_uimodel("hudItems.playerLivesRemaining", slot.pers[#"lives"]);
   slot clientfield::set_player_uimodel("hudItems.playerLivesRemainingPredicted", slot.pers[#"lives"]);
   slot spawn::function_1390f875();
-  slot luinotifyevent(#"hash_4f2c417a86cf227");
+  slot luinotifyevent(#"redeploy_received");
   return true;
 }
 
@@ -741,7 +741,7 @@ function private function_a882bcee(item, player, networkid, itemid, itemcount, i
   foreach(squadplayer in squadplayers) {
     squadplayer.pers[#"lives"]++;
     squadplayer spawn::function_1390f875();
-    squadplayer luinotifyevent(#"hash_4f2c417a86cf227");
+    squadplayer luinotifyevent(#"redeploy_received");
   }
 
   return true;
@@ -809,7 +809,7 @@ function function_c77a61d() {
   objective_add(self.objectiveid, "active", self.model.origin, objective);
   function_9a8950ee(self.objectiveid, 1);
   objective_setgamemodeflags(self.objectiveid, 1);
-  objective_setteam(self.objectiveid, #"hash_34db99d80fb3607f");
+  objective_setteam(self.objectiveid, #"team100");
 
   if(level.var_46f2c796 != 0) {
     self.model playLoopSound(#"evt_dirtybomb_alarm", 1);
@@ -871,7 +871,7 @@ function function_7545eaf0() {
   level.var_93c1de64 = [];
 
   foreach(bomb in var_93c1de64) {
-    if(bomb.var_6956912d === level.var_5d5301ba) {
+    if(bomb.script_objective_set === level.var_5d5301ba) {
       level.var_93c1de64[level.var_93c1de64.size] = bomb;
     }
   }
@@ -924,7 +924,7 @@ function function_7545eaf0() {
 }
 
 function function_6ca1fed3() {
-  var_9e7a53fd = level.var_ffa615ef.origin;
+  exfilorigin = level.var_ffa615ef.origin;
 
   foreach(var_30c82ccc in level.var_93c1de64) {
     origin = var_30c82ccc.origin;
@@ -933,8 +933,8 @@ function function_6ca1fed3() {
       continue;
     }
 
-    origin = (origin[0], origin[1], var_9e7a53fd[2] + 5000);
-    var_6e241132 = origin - var_9e7a53fd;
+    origin = (origin[0], origin[1], exfilorigin[2] + 5000);
+    var_6e241132 = origin - exfilorigin;
     var_6e241132 = (var_6e241132[0], var_6e241132[1], 0);
     var_602d4d77 = vectorNormalize(var_6e241132);
     var_602d4d77 *= 800;
@@ -1030,7 +1030,7 @@ function private function_a90b3aca() {
   }
 
   level.exfilstruct = var_8bf4109d[level.var_99a6bc80];
-  level.var_5d5301ba = level.exfilstruct.var_6956912d;
+  level.var_5d5301ba = level.exfilstruct.script_objective_set;
 
   if(!isDefined(level.var_5d5301ba)) {
     assertmsg("<dev string:x38>");
@@ -1062,7 +1062,7 @@ function private function_b6420ef7() {
   level.var_93c1de64 = [];
 
   foreach(bomb in var_93c1de64) {
-    if(bomb.var_6956912d === level.var_5d5301ba) {
+    if(bomb.script_objective_set === level.var_5d5301ba) {
       level.var_93c1de64[level.var_93c1de64.size] = bomb;
     }
   }

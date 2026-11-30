@@ -18,8 +18,8 @@ function private preinit() {
 }
 
 function private function_bc02ac38() {
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_5433bc44);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &function_b6eaa74f);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_5433bc44);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &function_b6eaa74f);
   self.var_84fed14b = 40;
   self.var_d6691161 = 175;
   self.var_5d662124 = 2;

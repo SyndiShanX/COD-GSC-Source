@@ -601,7 +601,7 @@ function function_794f4716() {
   self.ignore_vehicle_underneath_splash_scalar = 1;
   self.var_2df02a0c = 1;
   self val::set(#"hash_682ad3df1640e158", "allowdeath", 0);
-  self val::set(#"hash_26706cb1f9f3a0ed", "takedamage", 0);
+  self val::set(#"turret_take_damage", "takedamage", 0);
   self.var_63d65a8d = "arc";
   self.var_7eb3ebd5 = [];
   self.var_aac73d6c = 1;
@@ -742,14 +742,14 @@ function function_b8952a40(e_target) {
 }
 
 function get_target_offset(target) {
-  var_8134d046 = -12;
+  target_z_offset = -12;
   stance = target getstance();
 
   if(stance == "prone") {
-    var_8134d046 = -2;
+    target_z_offset = -2;
   }
 
-  return (0, 0, var_8134d046);
+  return (0, 0, target_z_offset);
 }
 
 function function_5acbddc8() {

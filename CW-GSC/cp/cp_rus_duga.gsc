@@ -74,7 +74,7 @@ function init_callbacks() {
 }
 
 function function_48737ebb() {
-  level.var_de6ca1e4 = self namespace_70eba6e6::function_33bf99f8(1);
+  level.var_de6ca1e4 = self personnel_profile::function_33bf99f8(1);
   var_1584d516 = self player_decision::function_1c4fb6d4();
   level.var_96d76ea = self player_decision::function_d9f060cc();
 

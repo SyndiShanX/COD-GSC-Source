@@ -71,7 +71,7 @@ function function_b974aa72(origin, player) {
       waitframe(1);
       timeout = gettime() + 1000;
 
-      while(is_true(player.doa.var_a5eb0385) && gettime() < timeout) {
+      while(is_true(player.doa.blockinput) && gettime() < timeout) {
         waitframe(1);
       }
     }
@@ -132,7 +132,7 @@ function function_b974aa72(origin, player) {
 
   if(isDefined(siegebot)) {
     siegebot makeunusable();
-    siegebot thread namespace_ec06fe4a::function_52afe5df();
+    siegebot thread namespace_ec06fe4a::deletemedelay();
   }
 
   player thread doa_player_utility::turnplayershieldon();

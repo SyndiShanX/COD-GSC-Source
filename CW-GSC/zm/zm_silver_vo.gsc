@@ -54,7 +54,7 @@ function on_ai_spawned() {
 }
 
 function function_c3b9424b() {
-  level endon(#"end_game", #"game_ended", #"hash_6dae739b31c68d72");
+  level endon(#"end_game", #"game_ended", #"exfil_begins");
   self endon(#"death");
   level flag::wait_till(#"hash_2406ec20430ec032");
   level.var_b68b30f7 = 0;
@@ -591,7 +591,7 @@ function function_afe33aa6() {
   level zm_vo::function_d6f8bbd9(#"vox_mq_6_decontamination_start_psys_0", undefined, function_a1ef346b());
   level flag::wait_till(#"steiner_merge_done");
   level zm_vo::function_d6f8bbd9(#"vox_mq_6_decontamination_complete_psys_0", undefined, function_a1ef346b());
-  level flag::wait_till(#"hash_821afd1816759c2");
+  level flag::wait_till(#"orlov_escapes");
   level zm_vo::function_d6f8bbd9(#"vox_mq_6_restored_orlov_escapes_psys_0", undefined, function_a1ef346b());
 
   switch (level.var_4d16d15f) {

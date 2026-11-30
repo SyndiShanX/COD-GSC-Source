@@ -129,7 +129,7 @@ function event_handler[level_init] main(eventstruct) {
     clientfield::register("toplayer", "" + #"hash_69dc133e22a2769f", 28000, 1, "int");
     clientfield::register("toplayer", "" + #"hash_4cb4c776a64a6cca", 28000, getminbitcountfornum(5), "int");
     clientfield::register("scriptmover", "" + #"hash_27556b053ce9a6a2", 1, 1, "counter");
-    clientfield::register("toplayer", "" + #"hash_d4826b65faa9efb", 28000, 1, "int");
+    clientfield::register("toplayer", "" + #"radiation_player_fx", 28000, 1, "int");
     clientfield::register("toplayer", "" + #"hash_4c2c37e44f9d6cf4", 28000, 2, "int");
     clientfield::register("toplayer", "" + #"music_underscore", 1, getminbitcountfornum(4), "int");
     clientfield::register("toplayer", "" + #"pstfx_sprite_rain_loop", 28000, getminbitcountfornum(2), "int");
@@ -141,7 +141,7 @@ function event_handler[level_init] main(eventstruct) {
     clientfield::register("world", "" + #"hash_6ecd61d493349ec0", 28000, getminbitcountfornum(2), "int");
     clientfield::register("scriptmover", "" + #"hash_431b27e4b133e650", 28000, 1, "int");
     clientfield::register("world", "" + #"hash_1fb207d10fbe27ce", 28000, 1, "int");
-    clientfield::register("world", "" + #"hash_5a36f05cbdf2580", 28000, getminbitcountfornum(12), "int");
+    clientfield::register("world", "" + #"tungsten_audio", 28000, getminbitcountfornum(12), "int");
     clientfield::register("allplayers", "" + #"hash_3198b85c253e79d4", 28000, 1, "int");
     clientfield::register("actor", "" + #"hash_3e4641a9ea00d061", 28000, 1, "int");
     clientfield::register("world", "" + #"SetPBGExposureBank", 28000, 1, "int");
@@ -204,7 +204,7 @@ function event_handler[level_init] main(eventstruct) {
   level.var_baed3b8e = 1750;
   level.var_ac94c2b8 = 2;
   level.var_495b36fa = &function_495b36fa;
-  callback::add_callback(#"hash_594217387367ebb4", &function_d81240c3);
+  callback::add_callback(#"on_exfil_start", &on_exfil_start);
   namespace_591b4396::function_fa5bd408(array("zone_helipads", "zone_helipads_2", "zone_helipads_3", "zone_helipads_4"));
   level thread zm_perks::spare_change();
   namespace_471b2690::init();
@@ -290,7 +290,7 @@ function function_88a42ff9() {
     }
 
     switch (s_magic_box.script_noteworthy) {
-      case #"hash_56d1c62d9d855079":
+      case #"helipads_chest":
         s_magic_box function_b4abc0a1("map_box_loc_staging_area");
         break;
       case #"hash_4df315302311fca6":
@@ -308,7 +308,7 @@ function function_88a42ff9() {
       case #"hash_367f50ca7e5de64e":
         s_magic_box function_b4abc0a1("map_box_loc_amplifier");
         break;
-      case #"hash_6a534c1571dbef87":
+      case #"observation_chest":
         s_magic_box function_b4abc0a1("map_box_loc_tower");
         break;
       default:
@@ -664,11 +664,11 @@ function function_218424b3(get_all = 0) {
 }
 
 function function_30815e9d(get_all = 0) {
-  if(isDefined(level.zm_loc_types[#"hash_b7c88561b5e9b2c"]) && level.zm_loc_types[#"hash_b7c88561b5e9b2c"].size) {
+  if(isDefined(level.zm_loc_types[#"abom_location"]) && level.zm_loc_types[#"abom_location"].size) {
     if(get_all) {
-      s_spawn_loc = level.zm_loc_types[#"hash_b7c88561b5e9b2c"];
+      s_spawn_loc = level.zm_loc_types[#"abom_location"];
     } else {
-      s_spawn_loc = array::random(level.zm_loc_types[#"hash_b7c88561b5e9b2c"]);
+      s_spawn_loc = array::random(level.zm_loc_types[#"abom_location"]);
     }
   }
 
@@ -676,11 +676,11 @@ function function_30815e9d(get_all = 0) {
 }
 
 function function_d9f5ec34(get_all = 0) {
-  if(isDefined(level.zm_loc_types[#"hash_2fe3f22c14b70850"]) && level.zm_loc_types[#"hash_2fe3f22c14b70850"].size) {
+  if(isDefined(level.zm_loc_types[#"soa_location"]) && level.zm_loc_types[#"soa_location"].size) {
     if(get_all) {
-      s_spawn_loc = level.zm_loc_types[#"hash_2fe3f22c14b70850"];
+      s_spawn_loc = level.zm_loc_types[#"soa_location"];
     } else {
-      s_spawn_loc = array::random(level.zm_loc_types[#"hash_2fe3f22c14b70850"]);
+      s_spawn_loc = array::random(level.zm_loc_types[#"soa_location"]);
     }
   }
 
@@ -688,15 +688,15 @@ function function_d9f5ec34(get_all = 0) {
 }
 
 function function_41a4961d(get_all = 0) {
-  if(isDefined(level.zm_loc_types[#"hash_2fe3f22c14b70850"]) && level.zm_loc_types[#"hash_2fe3f22c14b70850"].size) {
+  if(isDefined(level.zm_loc_types[#"soa_location"]) && level.zm_loc_types[#"soa_location"].size) {
     if(get_all) {
-      s_spawn_loc = level.zm_loc_types[#"hash_2fe3f22c14b70850"];
+      s_spawn_loc = level.zm_loc_types[#"soa_location"];
     } else {
-      locs = level.zm_loc_types[#"hash_2fe3f22c14b70850"];
+      locs = level.zm_loc_types[#"soa_location"];
 
       if(getPlayers().size > 1) {
         var_a6c95035 = [];
-        var_b0becd1e = namespace_19c99142::function_a64f7068();
+        var_b0becd1e = archetype_soa::function_a64f7068();
 
         if(!isDefined(var_b0becd1e)) {
           return array::random(locs);
@@ -1104,7 +1104,7 @@ function function_1d787beb() {
   if(isDefined(level.var_eb59a95c)) {
     var_d7eff26a = [[level.var_eb59a95c]]();
   } else {
-    var_91562d8c = level.zm_loc_types[#"hash_b7c88561b5e9b2c"];
+    var_91562d8c = level.zm_loc_types[#"abom_location"];
 
     if(isDefined(var_91562d8c.size)) {
       var_d7eff26a = zm_spawner::function_20e7d186(var_91562d8c);
@@ -1113,7 +1113,7 @@ function function_1d787beb() {
 
   if(isentity(self) && isDefined(var_d7eff26a)) {
     self zm_ai_utility::function_a8dc3363(var_d7eff26a);
-    self thread namespace_361e505d::spawn_fade_in();
+    self thread archetype_abom::spawn_fade_in();
   }
 
   return true;
@@ -1144,7 +1144,7 @@ function function_817bfebd() {
       if(isDefined(point) && zm_utility::check_point_in_playable_area(point)) {
         angles = (0, vectortoyaw(closest_player.origin - point), 0);
         self forceteleport(self.origin, angles);
-        self thread namespace_19c99142::spawn_fade_in();
+        self thread archetype_soa::spawn_fade_in();
         waitframe(1);
         zm_ai_utility::function_a8dc3363({
           #origin: point
@@ -1555,7 +1555,7 @@ function function_8937f221(a_str_zone_names) {
 }
 
 function function_64ed78df() {
-  self callback::function_d8abfc3d(#"hash_29cb63a7ebb5d699", &function_b7bf6e96);
+  self callback::function_d8abfc3d(#"on_entity_hidden_in_prop", &function_b7bf6e96);
   self callback::function_d8abfc3d(#"on_entity_revealed", &function_64515cbe);
 }
 
@@ -1702,22 +1702,22 @@ function function_7dc5b077(e_player) {
 }
 
 function function_5f6a508b(e_player) {
-  if(!isDefined(e_player) || e_player flag::get(#"hash_d4826b65faa9efb")) {
+  if(!isDefined(e_player) || e_player flag::get(#"radiation_player_fx")) {
     return;
   }
 
-  e_player flag::set(#"hash_d4826b65faa9efb");
-  e_player clientfield::set_to_player("" + #"hash_d4826b65faa9efb", 1);
+  e_player flag::set(#"radiation_player_fx");
+  e_player clientfield::set_to_player("" + #"radiation_player_fx", 1);
   e_player clientfield::set_to_player("" + #"hash_4c2c37e44f9d6cf4", 1);
 }
 
 function function_882a2c43(e_player, var_468fde99 = 1) {
-  if(!isDefined(e_player) || var_468fde99 && !e_player flag::get(#"hash_d4826b65faa9efb")) {
+  if(!isDefined(e_player) || var_468fde99 && !e_player flag::get(#"radiation_player_fx")) {
     return;
   }
 
-  e_player flag::clear(#"hash_d4826b65faa9efb");
-  e_player clientfield::set_to_player("" + #"hash_d4826b65faa9efb", 0);
+  e_player flag::clear(#"radiation_player_fx");
+  e_player clientfield::set_to_player("" + #"radiation_player_fx", 0);
   e_player clientfield::set_to_player("" + #"hash_4c2c37e44f9d6cf4", 0);
 }
 
@@ -1927,7 +1927,7 @@ function enable_player_controls() {
   self val::reset(#"lock_player_controls", "show_weapon_hud");
 }
 
-function function_d81240c3() {
+function on_exfil_start() {
   level endon(#"game_ended");
 
   while(!isDefined(level.var_117d5f10)) {
@@ -2035,7 +2035,7 @@ function function_dd3953d3() {
       step_name = #"collect_parts";
       break;
     case 3:
-      step_name = #"hash_434b5ee7bea53369";
+      step_name = #"destroy_crystals";
       break;
     case 4:
       step_name = #"hash_31740aafc81f583a";
@@ -2221,8 +2221,8 @@ function function_40985978(start_weapon) {
     }
   }
 
-  self thread zm_perks::function_29387491(#"hash_47d7a8105237c88");
-  self thread zm_perks::function_29387491(#"hash_38c08136902fd553");
+  self thread zm_perks::function_29387491(#"talent_juggernog");
+  self thread zm_perks::function_29387491(#"talent_tombstone");
   self thread zm_perks::function_29387491(#"talent_deadshot");
   self thread zm_perks::function_29387491(#"talent_quickrevive");
 
@@ -2363,7 +2363,7 @@ function run_step(ee, step, var_5ea5c94d) {
   self endon(#"game_ended");
   ee.started = 1;
   step.started = 1;
-  self thread function_3f795dc3(ee, step, var_5ea5c94d);
+  self thread run_step_setup(ee, step, var_5ea5c94d);
 
   if(!step.completed) {
     waitresult = self waittill(step.var_e788cdd7 + "<dev string:x3ac>", step.var_e788cdd7 + "<dev string:x3c0>");
@@ -2394,7 +2394,7 @@ function run_step(ee, step, var_5ea5c94d) {
   self flag::set(ee.name + "<dev string:x287>");
 }
 
-function private function_3f795dc3(ee, step, var_5ea5c94d) {
+function private run_step_setup(ee, step, var_5ea5c94d) {
   if(isentity(self)) {
     self endon(#"death");
     self endon(#"disconnect");

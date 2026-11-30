@@ -100,28 +100,28 @@ function setup_tables() {
   var_c443493d = getEntArray("crafting_trigger", "targetname");
 
   foreach(trigger in var_c443493d) {
-    var_6886faaa = trigger.var_6886faaa;
+    blueprint_list = trigger.blueprint_list;
 
-    if(isDefined(var_6886faaa)) {
-      trigger.craftfoundry = function_c1552513(var_6886faaa);
+    if(isDefined(blueprint_list)) {
+      trigger.craftfoundry = function_c1552513(blueprint_list);
     } else {
       assertmsg("<dev string:x38>");
     }
 
     unitrigger = function_f665fde0(trigger);
 
-    if(!isDefined(level.a_t_crafting[var_6886faaa])) {
-      level.a_t_crafting[var_6886faaa] = [];
+    if(!isDefined(level.a_t_crafting[blueprint_list])) {
+      level.a_t_crafting[blueprint_list] = [];
     }
 
-    if(!isDefined(level.a_t_crafting[var_6886faaa])) {
-      level.a_t_crafting[var_6886faaa] = [];
-    } else if(!isarray(level.a_t_crafting[var_6886faaa])) {
-      level.a_t_crafting[var_6886faaa] = array(level.a_t_crafting[var_6886faaa]);
+    if(!isDefined(level.a_t_crafting[blueprint_list])) {
+      level.a_t_crafting[blueprint_list] = [];
+    } else if(!isarray(level.a_t_crafting[blueprint_list])) {
+      level.a_t_crafting[blueprint_list] = array(level.a_t_crafting[blueprint_list]);
     }
 
-    if(!isinarray(level.a_t_crafting[var_6886faaa], unitrigger)) {
-      level.a_t_crafting[var_6886faaa][level.a_t_crafting[var_6886faaa].size] = unitrigger;
+    if(!isinarray(level.a_t_crafting[blueprint_list], unitrigger)) {
+      level.a_t_crafting[blueprint_list][level.a_t_crafting[blueprint_list].size] = unitrigger;
     }
 
     level thread function_3012605d(unitrigger);
@@ -212,7 +212,7 @@ function get_component(component, blueprint) {
   }
 
   if(isDefined(blueprint)) {
-    var_f61629fd = blueprint.name;
+    blueprint_name = blueprint.name;
   }
 
   if(!isDefined(level.crafting_components[component.name])) {
@@ -221,11 +221,11 @@ function get_component(component, blueprint) {
         component_name = hashtostring(component_name);
       }
 
-      if(isDefined(var_f61629fd)) {
-        var_f61629fd = hashtostring(var_f61629fd);
+      if(isDefined(blueprint_name)) {
+        blueprint_name = hashtostring(blueprint_name);
       }
 
-      assertmsg("<dev string:xc3>" + (isDefined(component_name) ? component_name : "<dev string:xe3>") + "<dev string:xf0>" + (isDefined(var_f61629fd) ? var_f61629fd : "<dev string:xe3>"));
+      assertmsg("<dev string:xc3>" + (isDefined(component_name) ? component_name : "<dev string:xe3>") + "<dev string:xf0>" + (isDefined(blueprint_name) ? blueprint_name : "<dev string:xe3>"));
     }
 
     function_4765f5b3(component);
@@ -373,7 +373,7 @@ function function_735c3a67(player, unitrigger) {
   if(isDefined(player)) {
     unitrigger.locked = 1;
     unitrigger.blueprint.locked = 1;
-    player playSound(#"hash_1fff2aa71bff91fa");
+    player playSound(#"zmb_crafting_start");
   }
 }
 
@@ -683,7 +683,7 @@ function function_86531922(e_holder, w_item) {
     self thread zm_audio::create_and_play_dialog(#"shield_piece", #"pickup");
   }
 
-  self playSound(#"hash_230737b2535a3374");
+  self playSound(#"zmb_crafting_pickup_generic");
 
   if(w_item.var_f56ac2bd !== "") {
     level zm_ui_inventory::function_7df6bb60(hash(w_item.var_f56ac2bd), 1);
@@ -698,7 +698,7 @@ function function_d56724a6(e_holder, w_item) {
   if(isDefined(w_item.var_25bb96cc)) {
     self playSound(w_item.var_25bb96cc);
   } else {
-    self playSound(#"hash_230737b2535a3374");
+    self playSound(#"zmb_crafting_pickup_generic");
   }
 
   if(isDefined(w_item.gadgetreadysoundplayer)) {
@@ -1108,7 +1108,7 @@ function private function_9693e041(player) {
       str = self.blueprint.repairprompt;
       str_pc = function_c9163c5d(str);
       hint_str = player zm_utility::function_d6046228(str, str_pc);
-      backup_str = player zm_utility::function_d6046228(#"zombie/repair_shield", #"hash_197687e8f04962c9");
+      backup_str = player zm_utility::function_d6046228(#"zombie/repair_shield", #"zombie/repair_shield_keyboard");
       self.hint_string = isDefined(hint_str) ? hint_str : backup_str;
       _shad_turret_debug_server = 1;
     } else {
@@ -1342,7 +1342,7 @@ function private function_df8ce6e2(player) {
   if(!is_true(var_d97673ff)) {
     player zm_weapons::weapon_give(self.stub.blueprint.w_result);
   } else {
-    player playSound(#"hash_230737b2535a3374");
+    player playSound(#"zmb_crafting_pickup_generic");
   }
 
   player notify(#"hash_77d44943fb143b18", {
@@ -1541,7 +1541,7 @@ function function_fe738a08(table_id) {
   origin = unitrigger.origin;
   forward = anglesToForward(unitrigger.angles);
   right = anglestoright(unitrigger.angles);
-  var_21f5823e = vectortoangles(forward * -1);
+  plangles = vectortoangles(forward * -1);
   plorigin = origin + 48 * forward;
 
   switch (entnum) {
@@ -1560,5 +1560,5 @@ function function_fe738a08(table_id) {
   }
 
   self setOrigin(plorigin);
-  self setplayerangles(var_21f5823e);
+  self setplayerangles(plangles);
 }

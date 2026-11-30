@@ -108,16 +108,16 @@ function private _objective(objective) {
       thread function_f65bf20a();
       break;
     case #"tundra_combat":
-      level notify(#"hash_d0fb1042d2d6aa");
+      level notify(#"start_alarms");
       thread function_bca722a8();
       thread function_ac9af666();
       break;
     case #"dev_vip_active":
-      level notify(#"hash_d0fb1042d2d6aa");
+      level notify(#"start_alarms");
       thread function_ac9af666();
       break;
     case #"tundra_outro":
-      level notify(#"hash_d0fb1042d2d6aa");
+      level notify(#"start_alarms");
       thread function_bca722a8();
       thread function_ac9af666();
       break;
@@ -210,7 +210,7 @@ function private missile() {
   var_54b85925 = undefined;
   thread function_727d6e9c();
   wait 2;
-  level notify(#"hash_d0fb1042d2d6aa");
+  level notify(#"start_alarms");
 }
 
 function function_641ef2a8() {
@@ -244,7 +244,7 @@ function alarms() {
   }
 
   level.snd_alarms = 1;
-  level waittill(#"hash_d0fb1042d2d6aa");
+  level waittill(#"start_alarms");
   var_5b06b09f = [(866, 2568, 576), (-891, 3078, 663), (-2877, 3617, 510), (-2038, -817, 280), (49, -3951, 432)];
   var_d047eec7 = snd::play("evt_building_alarm", var_5b06b09f);
 }

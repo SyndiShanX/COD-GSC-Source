@@ -51,7 +51,7 @@ function function_4c2d4fc4(message, title = #"", var_9696a2d = 0, var_db331a85 =
     }
 
     scripted_widgets::create(#"hint_tutorial", var_48bf6e66);
-    scripted_widgets::function_46df0bc7(#"hint_tutorial", 100);
+    scripted_widgets::set_priority(#"hint_tutorial", 100);
   }
 
   if(isDefined(var_572eedec)) {
@@ -172,7 +172,7 @@ function pause(var_1d470cc4 = #"ui_cancel", var_63d0d48f = #"hash_3f87d00d07eb79
     setDvar(#"ui_busyblockingamemenu", !is_gamepad);
     namespace_82bfe441::fade(1, "FadeImmediate");
     objectives::hide_all();
-    scripted_widgets::function_73c9a490(#"hint_tutorial", 1);
+    scripted_widgets::set_focus(#"hint_tutorial", 1);
     scripted_widgets::function_9ade1d9b(#"hint_tutorial", "pausePromptCancelMessage", var_63d0d48f);
     scripted_widgets::function_9ade1d9b(#"hint_tutorial", "input", var_1d470cc4);
     scripted_widgets::function_24e5fa63(#"hint_tutorial", var_1d470cc4, 1);
@@ -241,7 +241,7 @@ function function_9f427d88(var_67df10fb = 1, var_f191bdbc) {
   }
 
   if(scripted_widgets::exists(#"hint_tutorial")) {
-    scripted_widgets::function_73c9a490(#"hint_tutorial", 0);
+    scripted_widgets::set_focus(#"hint_tutorial", 0);
     scripted_widgets::remove(#"hint_tutorial");
   }
 

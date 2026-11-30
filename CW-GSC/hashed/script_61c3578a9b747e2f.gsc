@@ -24,24 +24,24 @@
 #namespace namespace_9111e6ab;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_6c156e681484d01a", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_6c156e681484d01a", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {
   clientfield::register("allplayers", "" + #"hash_1668fcf85f7c231", 1, 2, "int");
   clientfield::register("actor", "" + #"hash_70a85ea8b0e1b09c", 1, 2, "int");
-  namespace_1b527536::function_36e0540e(#"lightning_links", 1, 50, #"field_upgrade_lightning_links_item_sr");
-  namespace_1b527536::function_36e0540e(#"lightning_links_1", 1, 50, #"field_upgrade_lightning_links_1_item_sr");
-  namespace_1b527536::function_36e0540e(#"lightning_links_2", 1, 50, #"field_upgrade_lightning_links_2_item_sr");
-  namespace_1b527536::function_36e0540e(#"lightning_links_3", 1, 50, #"field_upgrade_lightning_links_3_item_sr");
-  namespace_1b527536::function_36e0540e(#"lightning_links_4", 1, 50, #"field_upgrade_lightning_links_4_item_sr");
-  namespace_1b527536::function_36e0540e(#"lightning_links_5", 1, 50, #"field_upgrade_lightning_links_5_item_sr");
-  namespace_1b527536::function_dbd391bf(#"lightning_links", &function_913fe266);
-  namespace_1b527536::function_dbd391bf(#"lightning_links_1", &function_913fe266);
-  namespace_1b527536::function_dbd391bf(#"lightning_links_2", &function_913fe266);
-  namespace_1b527536::function_dbd391bf(#"lightning_links_3", &function_913fe266);
-  namespace_1b527536::function_dbd391bf(#"lightning_links_4", &function_913fe266);
-  namespace_1b527536::function_dbd391bf(#"lightning_links_5", &function_913fe266);
+  zm_field_upgrades::function_36e0540e(#"lightning_links", 1, 50, #"field_upgrade_lightning_links_item_sr");
+  zm_field_upgrades::function_36e0540e(#"lightning_links_1", 1, 50, #"field_upgrade_lightning_links_1_item_sr");
+  zm_field_upgrades::function_36e0540e(#"lightning_links_2", 1, 50, #"field_upgrade_lightning_links_2_item_sr");
+  zm_field_upgrades::function_36e0540e(#"lightning_links_3", 1, 50, #"field_upgrade_lightning_links_3_item_sr");
+  zm_field_upgrades::function_36e0540e(#"lightning_links_4", 1, 50, #"field_upgrade_lightning_links_4_item_sr");
+  zm_field_upgrades::function_36e0540e(#"lightning_links_5", 1, 50, #"field_upgrade_lightning_links_5_item_sr");
+  zm_field_upgrades::function_dbd391bf(#"lightning_links", &function_913fe266);
+  zm_field_upgrades::function_dbd391bf(#"lightning_links_1", &function_913fe266);
+  zm_field_upgrades::function_dbd391bf(#"lightning_links_2", &function_913fe266);
+  zm_field_upgrades::function_dbd391bf(#"lightning_links_3", &function_913fe266);
+  zm_field_upgrades::function_dbd391bf(#"lightning_links_4", &function_913fe266);
+  zm_field_upgrades::function_dbd391bf(#"lightning_links_5", &function_913fe266);
   zm_equipment::function_76beede2(#"lightning_links", "MOD_ELECTROCUTED");
   zm_equipment::function_76beede2(#"lightning_links_1", "MOD_ELECTROCUTED");
   zm_equipment::function_76beede2(#"lightning_links_2", "MOD_ELECTROCUTED");
@@ -51,7 +51,7 @@ function private preinit() {
 }
 
 function function_913fe266(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   var_9cec4bff = 100;
   var_53a5b34d = 400;
 
@@ -92,9 +92,9 @@ function function_1e0fa475(weapon, var_2b003a39, var_5baceff5, n_duration) {
   util::wait_network_frame();
 
   while(isalive(self) && !self laststand::player_is_in_laststand() && !self scene::is_igc_active() && n_duration > 0) {
-    var_281b41ca = function_a1ef346b(self.team, self.origin, var_5baceff5);
+    a_nearby_players = function_a1ef346b(self.team, self.origin, var_5baceff5);
 
-    foreach(player in var_281b41ca) {
+    foreach(player in a_nearby_players) {
       if(!isDefined(player) || player === self) {
         continue;
       }
@@ -247,9 +247,9 @@ function function_165a06f0(player_source, var_2b003a39, var_5baceff5, weapon) {
     }
 
     if(is_true(player_source.var_60b31640)) {
-      var_281b41ca = function_a1ef346b(player_source.team, player_source.origin, var_5baceff5);
+      a_nearby_players = function_a1ef346b(player_source.team, player_source.origin, var_5baceff5);
 
-      foreach(player in var_281b41ca) {
+      foreach(player in a_nearby_players) {
         if(player == player_source || !is_true(player.var_23fa23a9)) {
           continue;
         }

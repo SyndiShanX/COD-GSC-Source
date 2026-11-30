@@ -505,7 +505,7 @@ function function_aee5f6a6(var_b56433f8) {
 }
 
 function function_1e132b9f(blendtime, clearanims) {
-  self notify(#"hash_23e6132220ac0e4d");
+  self notify(#"player_action_anim");
   self notify(#"new_scripted_anim");
 
   if(!isDefined(blendtime)) {
@@ -535,7 +535,7 @@ function function_1e132b9f(blendtime, clearanims) {
 
 function function_3f4de57b(animnameplay, blendtime = isDefined(level.player_actions.blend[self.animname][animnameplay]) ? level.player_actions.blend[self.animname][animnameplay] : 0.2, clearanims = 1) {
   self function_1e132b9f(blendtime, clearanims);
-  self endon(#"death", #"entitydeleted", #"hash_23e6132220ac0e4d");
+  self endon(#"death", #"entitydeleted", #"player_action_anim");
   animplay = level.player_actions.anims[self.animname][animnameplay];
   assert(isDefined(animplay));
   self thread animation::play(animplay, self.origin, self.angles, 1, blendtime, blendtime);
@@ -560,7 +560,7 @@ function function_d621e6d6(animloopname, blendtime) {
   self function_1e132b9f(blendtime);
   self endon(#"death");
   self endon(#"entitydeleted");
-  self endon(#"hash_23e6132220ac0e4d");
+  self endon(#"player_action_anim");
   animloop = level.player_actions.anims[self.animname][animloopname];
   self thread animation::play(animloop, self.origin, self.angles, 1, blendtime, blendtime);
   self.var_d621e6d6 = animloop;
@@ -728,7 +728,7 @@ function function_35d0bd11(in_bodyshield) {
     self notsolid();
     self clearenemy();
     self setgoal(self.origin);
-    self thread function_91639a4c(1);
+    self thread set_non_deletable(1);
     self animcustom(&function_e9aef609);
     self.in_bodyshield = 1;
     return;
@@ -738,7 +738,7 @@ function function_35d0bd11(in_bodyshield) {
   self battlechatter::bc_allow(1);
   self util::delay(float(function_60d95f53()) / 1000, undefined, &solid);
   self setgoal(self.origin);
-  self thread function_91639a4c(0);
+  self thread set_non_deletable(0);
 
   if(isDefined(self.magic_bullet_shield)) {
     self util::stop_magic_bullet_shield();
@@ -832,8 +832,8 @@ function function_b0190b65(action) {
 
   self.takedown.stance[action.name] = self getstance();
   self setstance("stand");
-  self val::set(#"hash_16b14161e87e9ac4", "allow_crouch", 0);
-  self val::set(#"hash_16b14161e87e9ac4", "allow_prone", 0);
+  self val::set(#"takedown_state", "allow_crouch", 0);
+  self val::set(#"takedown_state", "allow_prone", 0);
   self gesture_play("ges_body_shield_gundown_quick");
   self function_9d7828b0(0.5);
 }
@@ -854,7 +854,7 @@ function function_5faaaecd() {
 
 function function_44a46209(var_d8ba335a) {
   assert(isPlayer(self));
-  self val::reset_all(#"hash_16b14161e87e9ac4");
+  self val::reset_all(#"takedown_state");
 
   if(!is_true(self.takedown.var_84ade654)) {
     return;
@@ -944,14 +944,14 @@ function scene_stop() {
   }
 }
 
-function function_91639a4c(var_ee1fe147) {
+function set_non_deletable(var_ee1fe147) {
   self notify("2cb5a47e02c20ef");
   self endon("2cb5a47e02c20ef");
-  self function_a17b179f(var_ee1fe147);
+  self setnondeletable(var_ee1fe147);
 
   if(is_true(var_ee1fe147)) {
     self endon(#"death");
-    self waittill(#"hash_7884feb21ff33557");
+    self waittill(#"nondelete");
     self.var_d5bd339b = 1;
     return;
   }
@@ -978,7 +978,7 @@ function function_71180c30(isolated) {
     victim.var_419b4b2.diequietly = victim.diequietly;
     victim.var_419b4b2.var_e9c62827 = victim.var_e9c62827;
     victim.var_419b4b2.var_3544dda3 = victim flag::get("scripted_lookat_disable");
-    victim thread function_91639a4c(1);
+    victim thread set_non_deletable(1);
     victim flag::set("scripted_lookat_disable");
     victim.ignoreall = 1;
     victim.ignoreme = 1;
@@ -1006,7 +1006,7 @@ function function_71180c30(isolated) {
   }
 
   if(isDefined(victim.var_419b4b2)) {
-    victim thread function_91639a4c(0);
+    victim thread set_non_deletable(0);
     victim.ignoreall = victim.var_419b4b2.ignoreall;
     victim.ignoreme = victim.var_419b4b2.ignoreme;
     victim.var_6eed8aea = victim.var_419b4b2.var_6eed8aea;
@@ -1136,7 +1136,7 @@ function function_396e2076(var_860605de = 1, var_4170b151 = 1, do_wait = 0) {
   return result;
 }
 
-function function_e2fcacb2(time = 3) {
+function health_regen_pause(time = 3) {
   self thread function_cc15d11(time);
 }
 
@@ -1147,11 +1147,11 @@ function private function_cc15d11(time) {
   self endon(#"death");
 
   if(time > 0) {
-    self val::set(#"hash_1ac08695042a6154", "disablegadgets", 1);
+    self val::set(#"health_regen_pause", "disablegadgets", 1);
     wait time;
   }
 
-  self val::reset_all(#"hash_1ac08695042a6154");
+  self val::reset_all(#"health_regen_pause");
 }
 
 function function_29fd0abd() {

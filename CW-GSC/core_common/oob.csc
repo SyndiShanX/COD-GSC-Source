@@ -43,7 +43,7 @@ function private preinit() {
 function on_localplayer_connect(localclientnum) {
   setuimodelvalue(createuimodel(function_1df4c3b0(localclientnum, #"hud_items"), "outOfBoundsEndTime"), 0);
 
-  if(getdvarstring(#"hash_4e9b02559bacb944", "<dev string:x38>") == "<dev string:x3c>") {
+  if(getdvarstring(#"territorydebug", "<dev string:x38>") == "<dev string:x3c>") {
     oobtriggers = function_29bda34d(localclientnum, "<dev string:x43>");
 
     foreach(oobtrigger in oobtriggers) {

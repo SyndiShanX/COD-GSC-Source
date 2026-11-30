@@ -146,7 +146,7 @@ function canprocesschallenges() {
     return true;
   }
 
-  if(getdvarint(#"hash_4a5c76bca8b0e3d8", 0) > 0) {
+  if(getdvarint(#"nochallenges", 0) > 0) {
     return false;
   }
 
@@ -594,7 +594,7 @@ function function_90185171(totaltimeplayed, iswinner) {
     return;
   } else {
     var_e521cb78 = totaltimeplayed;
-    var_e521cb78 = int(var_e521cb78 * (isDefined(level.var_b4320b5b[#"hash_2873049796893c2"]) ? level.var_b4320b5b[#"hash_2873049796893c2"] : 1));
+    var_e521cb78 = int(var_e521cb78 * (isDefined(level.var_b4320b5b[#"battlepassxpscalar"]) ? level.var_b4320b5b[#"battlepassxpscalar"] : 1));
 
     if(!isdedicated()) {
       if(ispc()) {
@@ -768,7 +768,7 @@ function function_fd112605() {
 }
 
 function function_ca7c50ce() {
-  return self.pers[#"controllerparticipation"] / self.pers[#"controllerparticipationchecks"] + self.pers[#"hash_2013e34fb3c104e9"];
+  return self.pers[#"controllerparticipation"] / self.pers[#"controllerparticipationchecks"] + self.pers[#"controllerparticipationboost"];
 }
 
 function controllerparticipationcheck() {
@@ -805,7 +805,7 @@ function controllerparticipationcheck() {
 
       if(difference > 0) {
         difference += 0.02;
-        self.pers[#"hash_2013e34fb3c104e9"] = difference;
+        self.pers[#"controllerparticipationboost"] = difference;
       }
 
       self.pers[#"controllerparticipationsuccessafterinactivitywarning"] = 1;

@@ -45,13 +45,13 @@ function function_d17296b4(localclientnum, oldval, newval, bnewent, binitialsnap
     self camerasetposition(s_teleport_room.origin);
     self camerasetlookat(s_teleport_room.angles);
     self cameraactivate(1);
-    self flag::set(#"hash_7151daf10b79dc1");
+    self flag::set(#"vortex_third_person");
     self.var_535fa083 = self playSound(fieldname, #"hash_38dea1bc296d1a50");
     return;
   }
 
   self cameraactivate(0);
-  self flag::clear(#"hash_7151daf10b79dc1");
+  self flag::clear(#"vortex_third_person");
 
   if(isDefined(self.var_535fa083)) {
     stopsound(self.var_535fa083);

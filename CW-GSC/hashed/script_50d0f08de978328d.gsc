@@ -430,7 +430,7 @@ function function_ee725386() {
 
     foreach(zone in level.active_zones) {
       zone.gameobject gameobjects::enable_object();
-      function_18fbab10(zone.gameobject.objectiveid, #"hash_3f7d871e78c8264f");
+      function_18fbab10(zone.gameobject.objectiveid, #"hardpoint_codcaster");
       objective_onentity(zone.gameobject.objectiveid, zone.objectiveanchor);
       zone.gameobject.capturecount = 0;
     }
@@ -1614,7 +1614,7 @@ function function_e7392e03() {
   globallogic_audio::leader_dialog("roundOvertime");
 
   foreach(player in level.players) {
-    player luinotifyevent(#"hash_6b67aa04e378d681", 1, 8);
+    player luinotifyevent(#"game_update_notification", 1, 8);
   }
 
   if(is_true(level.var_e89ee661)) {

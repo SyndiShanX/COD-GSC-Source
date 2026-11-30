@@ -149,10 +149,10 @@ function function_b4b9937(localclientnum, newval, str_state) {
     if(isDefined(self) && !isDefined(self.var_ed9e4472)) {
       self function_be9ece7("open");
       self.var_ed9e4472 = self zbarriergetpiece(1);
-      self.var_ed9e4472.var_fc558e74 = "magicbox";
+      self.var_ed9e4472.pingable_targetname = "magicbox";
 
       if(isDefined(var_e0f13b51)) {
-        var_e0f13b51.var_fc558e74 = "magicbox";
+        var_e0f13b51.pingable_targetname = "magicbox";
       }
 
       waitframe(1);

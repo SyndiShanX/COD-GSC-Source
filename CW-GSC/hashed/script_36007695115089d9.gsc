@@ -9,7 +9,7 @@
 #using scripts\core_common\struct;
 #using scripts\core_common\system_shared;
 
-#namespace namespace_cf48051e;
+#namespace groundwar_dom;
 
 function private autoexec __init__system__() {
   system::register(#"hash_112a74f076cda31", &function_62730899, undefined, undefined, #"territory");

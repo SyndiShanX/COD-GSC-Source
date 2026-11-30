@@ -29,8 +29,8 @@ function private function_c0f1d81b() {
   self.var_d6691161 = 0;
   self.var_5d662124 = 2;
   self.var_3daa0191 = &function_b61c27bb;
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_96f5d31b);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &function_cd8db309);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_96f5d31b);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &function_cd8db309);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &function_b8458486);
   callback::function_d8abfc3d(#"hash_551381cffdc79048", &player_vehicle::function_948f0984);
   callback::function_d8abfc3d(#"on_vehicle_damage", &on_vehicle_damage);

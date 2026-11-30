@@ -84,7 +84,7 @@ function onplayerkilled(s_params) {
   }
 
   weapon = s_params.weapon;
-  var_4fd6205f = isDefined(self.var_c6a21b50.owner) ? self.var_c6a21b50.owner == s_params.eattacker : 0;
+  attackerisowner = isDefined(self.var_c6a21b50.owner) ? self.var_c6a21b50.owner == s_params.eattacker : 0;
 
   if(!isDefined(s_params.eattacker) || !isPlayer(s_params.eattacker)) {
     return;
@@ -103,7 +103,7 @@ function onplayerkilled(s_params) {
     killstreaks::processscoreevent(#"hash_152856ae19af395b", self.var_c6a21b50.owner, self, level.var_87226c31.concertinawireweapon);
   }
 
-  if(var_4fd6205f) {
+  if(attackerisowner) {
     relativepos = vectorNormalize(self.origin - s_params.eattacker.origin);
     dir = anglesToForward(s_params.eattacker getplayerangles());
     dotproduct = vectordot(dir, relativepos);
@@ -234,10 +234,10 @@ function function_6fe5a945(player) {
 
 function function_5ea6e77d(point, upangles) {
   var_2fa728ff = point + upangles * -10;
-  var_71fcd06b = point + upangles * 10;
+  tracestartpoint = point + upangles * 10;
   mins = (-10, -10, -10);
   maxs = (10, 10, 10);
-  var_e07c7e8 = physicstrace(var_71fcd06b, var_2fa728ff, mins, maxs, self, 1);
+  var_e07c7e8 = physicstrace(tracestartpoint, var_2fa728ff, mins, maxs, self, 1);
   return var_e07c7e8[#"fraction"] < 1;
 }
 

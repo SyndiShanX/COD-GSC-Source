@@ -93,12 +93,12 @@ function function_34700b93(func, obj) {
   remove_callback(#"hash_4e737d409e1399c9", func, obj);
 }
 
-function function_74872db6(func, obj) {
-  add_callback(#"hash_6df5348c2fb9a509", func, obj);
+function on_round_begin(func, obj) {
+  add_callback(#"on_round_begin", func, obj);
 }
 
 function function_50fdac80(func, obj) {
-  remove_callback(#"hash_6df5348c2fb9a509", func, obj);
+  remove_callback(#"on_round_begin", func, obj);
 }
 
 function on_round_end(func, obj) {

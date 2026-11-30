@@ -605,7 +605,7 @@ function private function_7d880672(original_origin, original_yaw, refly) {
   if(refly > 2) {
     speed = 1000;
     velocity = direction * speed;
-    self player_free_fall::function_7705a7fc(2, velocity);
+    self player_free_fall::start_free_fall(2, velocity);
   }
 
   if(refly % 2 == 0) {
@@ -1266,7 +1266,7 @@ function function_b80277f7() {
 
 function function_1c06c249(plane) {
   if(isPlayer(self) && isDefined(plane)) {
-    self match_record::function_ded5f5b6(#"hash_1657e02fb5073e4a", plane.origin);
+    self match_record::function_ded5f5b6(#"deployment_jump_pos", plane.origin);
     self match_record::set_player_stat(#"deployment_jump_time", gettime());
     self match_record::set_player_stat(#"hash_63b95d780b2bd355", self flag::get(#"hash_224cb97b8f682317"));
   }
@@ -1425,7 +1425,7 @@ function player_exit_vehicle(aircraft) {
 function start_freefall(velocity, height) {
   self function_8a945c0e(0);
   self callback::function_d8abfc3d(#"freefall", &function_3b9bcf85);
-  self player_free_fall::function_7705a7fc(0, height);
+  self player_free_fall::start_free_fall(0, height);
   self playsoundtoplayer(#"evt_deploy_plr", self);
   self.var_97b0977 = 1;
   self hud_message::clearlowermessage();
@@ -1436,7 +1436,7 @@ function start_freefall(velocity, height) {
 
 function function_4630bf0a() {
   if(isPlayer(self)) {
-    self match_record::function_ded5f5b6(#"hash_7d9d379ecba10793", self.origin);
+    self match_record::function_ded5f5b6(#"deployment_land_pos", self.origin);
     self match_record::set_player_stat(#"deployment_land_time", gettime());
     self.deployment_land_time = gettime();
   }
@@ -1671,7 +1671,7 @@ function function_bc144896() {
   }
 }
 
-function function_ed4c9a32(falltime, popinstant, var_921a1f7e, startingvelocity, takeweapons) {
+function function_ed4c9a32(falltime, popinstant, controlsoverridestruct, startingvelocity, takeweapons) {
   self endon(#"disconnect");
   level endon(#"game_ended");
   self notify(#"freefallfromplanestatemachine");
@@ -1680,7 +1680,7 @@ function function_ed4c9a32(falltime, popinstant, var_921a1f7e, startingvelocity,
   player.var_97b0977 = 1;
   player.ffsm_state = 1;
   player.ffsm_nextstreamhinttime = 0;
-  player ffsm_introsetup(falltime, popinstant, var_921a1f7e, startingvelocity, takeweapons);
+  player ffsm_introsetup(falltime, popinstant, controlsoverridestruct, startingvelocity, takeweapons);
   player ffsm_skydive_stateenter();
   var_d5dd0ca5 = 2000;
   starttime = gettime();
@@ -1717,12 +1717,12 @@ function function_ed4c9a32(falltime, popinstant, var_921a1f7e, startingvelocity,
       }
     }
 
-    var_a58af056 = is_true(player.inlaststand);
+    bislaststand = is_true(player.inlaststand);
     bisland = player isonground() && (player.ffsm_state == 3 || player function_b9370594());
     var_b1f6ff7a = player isplayerswimming() && (player.ffsm_state == 3 || player function_b9370594());
     bisdead = !isalive(player);
 
-    if(var_a58af056 || bisland || var_b1f6ff7a || bisdead) {
+    if(bislaststand || bisland || var_b1f6ff7a || bisdead) {
       player ffsm_onground_stateenter();
       player.ffsm_state = undefined;
       player.ffsm_isgulagrespawn = undefined;
@@ -1738,7 +1738,7 @@ function function_b9370594() {
   return isDefined(self.ffsm_state) && (self.ffsm_state == 5 || self.ffsm_state == 6);
 }
 
-function ffsm_introsetup(falltime, popinstant, var_921a1f7e, startingvelocity, takeweapons) {
+function ffsm_introsetup(falltime, popinstant, controlsoverridestruct, startingvelocity, takeweapons) {
   if(getdvarint(#"hash_517fa3f3ae2f8e77", 0) == 1) {
     self thread function_c3c0b24b();
   }
@@ -1772,7 +1772,7 @@ function ffsm_introsetup(falltime, popinstant, var_921a1f7e, startingvelocity, t
     self function_41170420(1);
   }
 
-  if(is_true(var_921a1f7e)) {
+  if(is_true(controlsoverridestruct)) {
     self thread player_free_fall::function_2979b1be(0);
   } else {
     self thread player_free_fall::function_2979b1be(popinstant);
@@ -1867,12 +1867,12 @@ function draw_line(start, end, drawtimeseconds, color) {
   }
 }
 
-function draw_angles(origin, angles, var_753aae30, scalar) {
+function draw_angles(origin, angles, drawtimeinseconds, scalar) {
   if(!isDefined(scalar)) {
     scalar = 1;
   }
 
-  drawframes = int(var_753aae30 / float(function_60d95f53()) / 1000);
+  drawframes = int(drawtimeinseconds / float(function_60d95f53()) / 1000);
 
   for(frame = 0; frame < drawframes; frame++) {
     fwd = anglesToForward(angles);

@@ -103,7 +103,7 @@ function function_cdd81094(weapon) {
   return level.var_acb08231[weapon.var_5c238c21];
 }
 
-function function_e1983f22() {
+function isbattlechatterenabled() {
   return sessionmodeismultiplayergame() || sessionmodeiszombiesgame();
 }
 

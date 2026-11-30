@@ -38,7 +38,7 @@ function function_d28e9b17() {
 
   self notify(#"kill_duplicate_shields");
   waitframe(1);
-  self endon(#"hash_1e2c098e8231a30f", #"kill_duplicate_shields");
+  self endon(#"boxing_done", #"kill_duplicate_shields");
   org = namespace_ec06fe4a::spawnmodel(self.origin, "tag_origin");
 
   if(isDefined(org)) {
@@ -104,7 +104,7 @@ function function_c2d94d61() {
 }
 
 function private function_7c757878(player, mod = "MOD_UNKNOWN", var_70c63791) {
-  player endon(#"hash_1e2c098e8231a30f");
+  player endon(#"boxing_done");
 
   if(isPlayer(player)) {
     player endon(#"disconnect");
@@ -162,7 +162,7 @@ function private function_7c757878(player, mod = "MOD_UNKNOWN", var_70c63791) {
 }
 
 function private function_61888137(org) {
-  self endon(#"hash_1e2c098e8231a30f", #"kill_duplicate_shields");
+  self endon(#"boxing_done", #"kill_duplicate_shields");
 
   if(isPlayer(self)) {
     self endon(#"disconnect");
@@ -182,12 +182,12 @@ function private function_61888137(org) {
 
   wait 3;
   self namespace_e32bb68::function_3a59ec34("evt_doa_pickup_boxers_active_end");
-  self notify(#"hash_1e2c098e8231a30f");
+  self notify(#"boxing_done");
 }
 
 function private function_f0855523(org) {
-  result = self waittill(#"hash_1e2c098e8231a30f", #"entering_last_stand", #"kill_shield", #"doa_playervehiclepickup", #"kill_duplicate_shields", #"player_died", #"disconnect", #"enter_vehicle", #"death", #"clone_shutdown");
-  self notify(#"hash_1e2c098e8231a30f");
+  result = self waittill(#"boxing_done", #"entering_last_stand", #"kill_shield", #"doa_playervehiclepickup", #"kill_duplicate_shields", #"player_died", #"disconnect", #"enter_vehicle", #"death", #"clone_shutdown");
+  self notify(#"boxing_done");
 
   if(isDefined(org) && isDefined(org.trigger1)) {
     org.trigger1 delete();

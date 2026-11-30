@@ -16,10 +16,10 @@ function setup_group(a_ai_allies, str_flag_name, origin_destination, var_b05557d
 }
 
 function setup(ai_ally, str_flag_name, origin_destination, var_b05557d5, var_7b06dc88, var_90c75dbe, var_92c0650f) {
-  setDvar(#"hash_38c88655f7992f1", 0);
-  ai_ally notify(#"hash_b28e3170e3298cc");
-  ai_ally notify(#"hash_7328a58406b403f2");
-  ai_ally endon(#"hash_7328a58406b403f2");
+  setDvar(#"debug_buddy_follow", 0);
+  ai_ally notify(#"terminate_color_wait");
+  ai_ally notify(#"buddy_follow_stop");
+  ai_ally endon(#"buddy_follow_stop");
   ai_ally endon(#"death");
   ai_ally thread function_26516a6b();
 
@@ -58,7 +58,7 @@ function update_destination(origin_destination) {
 }
 
 function private enable(ai_ally, origin_destination, var_b05557d5, var_7b06dc88, var_90c75dbe, var_92c0650f) {
-  ai_ally endon(#"hash_7328a58406b403f2");
+  ai_ally endon(#"buddy_follow_stop");
   ai_ally endon(#"death");
   ai_ally colors::enable();
   waitframe(1);
@@ -67,23 +67,23 @@ function private enable(ai_ally, origin_destination, var_b05557d5, var_7b06dc88,
 }
 
 function private disable(ai_ally) {
-  ai_ally endon(#"hash_7328a58406b403f2");
+  ai_ally endon(#"buddy_follow_stop");
   ai_ally endon(#"death");
-  ai_ally notify(#"hash_44705d910aba5899");
+  ai_ally notify(#"buddy_follow_reset_color");
   ai_ally colors::enable();
 }
 
 function private function_26516a6b() {
   self endon(#"death");
-  self endon(#"hash_b28e3170e3298cc");
-  self waittill(#"hash_7328a58406b403f2");
+  self endon(#"terminate_color_wait");
+  self waittill(#"buddy_follow_stop");
   self colors::enable();
 }
 
 function private function_3bec0f16(origin_destination, var_b05557d5, var_7b06dc88, var_90c75dbe, var_92c0650f) {
-  self endon(#"hash_7328a58406b403f2");
+  self endon(#"buddy_follow_stop");
   self endon(#"death");
-  self endon(#"hash_44705d910aba5899");
+  self endon(#"buddy_follow_reset_color");
 
   if(!isDefined(var_b05557d5)) {
     var_b05557d5 = 300;
@@ -122,14 +122,14 @@ function private function_3bec0f16(origin_destination, var_b05557d5, var_7b06dc8
 
     while(!isDefined(node) && int_tries < 10) {
       if(isDefined(self.origin_destination)) {
-        if(getDvar(#"hash_38c88655f7992f1", 0)) {
+        if(getDvar(#"debug_buddy_follow", 0)) {
           print3d(self.origin_destination, "<dev string:x41>", (1, 0, 0), 1, 1, 100);
         }
 
         a_nodes = getnodesinradius(e_player.origin, var_b05557d5, 16);
         a_nodes = arraysortclosest(a_nodes, self.origin_destination);
 
-        if(getDvar(#"hash_38c88655f7992f1", 0)) {
+        if(getDvar(#"debug_buddy_follow", 0)) {
           foreach(node in a_nodes) {
             print3d(node.origin, "<dev string:x41>", (0, 0, 1), 1, 1, 100);
           }
@@ -167,7 +167,7 @@ function private function_3bec0f16(origin_destination, var_b05557d5, var_7b06dc8
           waitframe(1);
         }
 
-        if(isDefined(node) && getDvar(#"hash_38c88655f7992f1", 0)) {
+        if(isDefined(node) && getDvar(#"debug_buddy_follow", 0)) {
           print3d(node.origin + (0, 0, 32), "<dev string:x41>", (1, 0, 0), 1, 1, 100);
         }
       } else if(int_tries < 7.14286) {
@@ -179,7 +179,7 @@ function private function_3bec0f16(origin_destination, var_b05557d5, var_7b06dc8
       int_tries++;
 
       if(!isDefined(node) || distance2dsquared(e_player getorigin(), node.origin) > var_1f293173) {
-        if(isDefined(node) && getDvar(#"hash_38c88655f7992f1", 0)) {
+        if(isDefined(node) && getDvar(#"debug_buddy_follow", 0)) {
           sphere(node.origin, 6, (1, 0, 0), 0, 20);
           line(node.origin, self.origin, (1, 0, 0), 1, 0, 20);
         }
@@ -218,7 +218,7 @@ function private function_3bec0f16(origin_destination, var_b05557d5, var_7b06dc8
         self usecovernode(node);
       }
 
-      if(getDvar(#"hash_38c88655f7992f1", 0)) {
+      if(getDvar(#"debug_buddy_follow", 0)) {
         sphere(node.origin, 8, (1, 1, 1), 0, 440);
         line(node.origin, self.origin, (1, 1, 1), 1, 0, 140);
       }
@@ -286,7 +286,7 @@ function private debug(e_player, var_90c75dbe) {
   self.status = "<dev string:x64>";
 
   while(true) {
-    if(getDvar(#"hash_38c88655f7992f1", 0)) {
+    if(getDvar(#"debug_buddy_follow", 0)) {
       if(isDefined(self.origin_destination)) {
         if(!isDefined(level.var_eaa1c88c)) {
           var_eaa1c88c = distance2d(self.origin, self.origin_destination) + var_90c75dbe;

@@ -182,7 +182,7 @@ function scoreeventplayerkill(data, time) {
   attacker.var_a7f5c61e = data.var_be469b25;
   var_5fa4aeed = data.var_5fa4aeed;
   var_8099aa99 = data.var_8099aa99;
-  var_4d1f1cc0 = data.var_60cb0c39;
+  var_4d1f1cc0 = data.isobjectivekill;
   attackervehicle = data.attackervehicle;
 
   if(level.lastkilltime != time) {
@@ -792,7 +792,7 @@ function scoreeventplayerkill(data, time) {
             attacker stats::function_7fd36562(data.var_b840fc2a, #"objective_kills", 1);
           }
         } else {
-          processscoreevent(#"hash_5b50fec911597745", attacker, victim, weapon);
+          processscoreevent(#"freelance_ekia", attacker, victim, weapon);
 
           if(isDefined(data.var_adb68654)) {
             if(var_4d1f1cc0 === 1) {
@@ -804,7 +804,7 @@ function scoreeventplayerkill(data, time) {
             data.var_adb68654 stats::function_7fd36562(data.var_b840fc2a, #"passenger_assists", 1);
           }
 
-          attacker stats::function_7fd36562(data.var_b840fc2a, #"hash_66e44aa1270586a0", 1);
+          attacker stats::function_7fd36562(data.var_b840fc2a, #"freelance_kills", 1);
         }
       }
     }
@@ -812,7 +812,7 @@ function scoreeventplayerkill(data, time) {
     if(data.var_3f8dd192 === 1) {
       if(isDefined(data.var_adb68654) && data.var_8badc7f8 === 1) {
         data.var_7b4d33ac = 1;
-        processscoreevent(#"hash_5b50fec911597745", attacker, victim, weapon);
+        processscoreevent(#"freelance_ekia", attacker, victim, weapon);
 
         if(var_4d1f1cc0 === 1) {
           processscoreevent(#"hash_32393e7bdd5d6163", data.var_adb68654);
@@ -821,7 +821,7 @@ function scoreeventplayerkill(data, time) {
           data.var_adb68654 stats::function_7fd36562(data.var_b840fc2a, #"passenger_assists", 1);
         }
 
-        attacker stats::function_7fd36562(data.var_b840fc2a, #"hash_66e44aa1270586a0", 1);
+        attacker stats::function_7fd36562(data.var_b840fc2a, #"freelance_kills", 1);
       }
     }
 

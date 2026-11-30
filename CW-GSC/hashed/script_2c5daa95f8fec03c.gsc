@@ -306,7 +306,7 @@ function function_76e239dc(entity, attacker) {
           if(isDefined(level.var_887c77a4) && isPlayer(attacker)) {
             if(sessionmodeiszombiesgame()) {
               if(isPlayer(attacker)) {
-                attacker stats::function_dad108fa(#"hash_2805701e53ce32a1", 1);
+                attacker stats::function_dad108fa(#"armor_destroyed_s1", 1);
               }
 
               level scoreevents::doscoreeventcallback("scoreEventZM", {

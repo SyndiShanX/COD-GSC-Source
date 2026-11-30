@@ -35,7 +35,7 @@
 #namespace zm_perk_tombstone;
 
 function private autoexec __init__system__() {
-  system::register(#"zm_perk_tombstone", &preinit, undefined, undefined, #"hash_2d064899850813e2");
+  system::register(#"zm_perk_tombstone", &preinit, undefined, undefined, #"sr_perks");
 }
 
 function private preinit() {
@@ -43,12 +43,12 @@ function private preinit() {
 }
 
 function function_27473e44() {
-  zm_perks::register_perk_basic_info(#"hash_38c08136902fd553", #"perk_tombstone", 2000, #"hash_30c002174ad27054", getweapon("zombie_perk_bottle_tombstone"), undefined, #"hash_46862a73c93d9338");
-  zm_perks::register_perk_precache_func(#"hash_38c08136902fd553", &precache);
-  zm_perks::register_perk_clientfields(#"hash_38c08136902fd553", &register_clientfield, &set_clientfield);
-  zm_perks::register_perk_machine(#"hash_38c08136902fd553", &perk_machine_setup);
-  zm_perks::register_perk_threads(#"hash_38c08136902fd553", &perk_give, &function_6df7ba74);
-  zm_perks::register_perk_host_migration_params(#"hash_38c08136902fd553", "vending_tombstone", "tombstone_light");
+  zm_perks::register_perk_basic_info(#"talent_tombstone", #"perk_tombstone", 2000, #"hash_30c002174ad27054", getweapon("zombie_perk_bottle_tombstone"), undefined, #"hash_46862a73c93d9338");
+  zm_perks::register_perk_precache_func(#"talent_tombstone", &precache);
+  zm_perks::register_perk_clientfields(#"talent_tombstone", &register_clientfield, &set_clientfield);
+  zm_perks::register_perk_machine(#"talent_tombstone", &perk_machine_setup);
+  zm_perks::register_perk_threads(#"talent_tombstone", &perk_give, &function_6df7ba74);
+  zm_perks::register_perk_host_migration_params(#"talent_tombstone", "vending_tombstone", "tombstone_light");
   callback::on_bleedout(&on_player_bleedout);
   callback::on_laststand(&on_player_laststand);
   callback::function_716834ed(&function_716834ed);
@@ -66,10 +66,10 @@ function precache() {
   }
 
   level._effect[#"tombstone_light"] = "maps/zm_gold/fx9_sur_machine_tombstone_eye_smk";
-  level.machine_assets[#"hash_38c08136902fd553"] = spawnStruct();
-  level.machine_assets[#"hash_38c08136902fd553"].weapon = getweapon("zombie_perk_bottle_tombstone");
-  level.machine_assets[#"hash_38c08136902fd553"].off_model = "p9_sur_machine_tombstone_off";
-  level.machine_assets[#"hash_38c08136902fd553"].on_model = "p9_sur_machine_tombstone";
+  level.machine_assets[#"talent_tombstone"] = spawnStruct();
+  level.machine_assets[#"talent_tombstone"].weapon = getweapon("zombie_perk_bottle_tombstone");
+  level.machine_assets[#"talent_tombstone"].off_model = "p9_sur_machine_tombstone_off";
+  level.machine_assets[#"talent_tombstone"].on_model = "p9_sur_machine_tombstone";
 }
 
 function register_clientfield() {
@@ -100,7 +100,7 @@ function perk_machine_setup(use_trigger, perk_machine, bump_trigger, collision) 
 function perk_give() {}
 
 function function_6df7ba74(b_pause, str_perk, str_result, n_slot) {
-  self notify(#"hash_3c6513b34d68ea46");
+  self notify(#"tombstone_take");
   self.var_1399a943 = undefined;
 }
 
@@ -150,9 +150,9 @@ function function_716834ed() {
           self.var_7d3caa9 = [];
         }
 
-        var_16f12c31 = structcopy(self.inventory.items[17]);
-        var_fe58c446 = structcopy(self.inventory.items[13]);
-        var_312d49ec = structcopy(self.inventory.items[7]);
+        scorestreakitem = structcopy(self.inventory.items[17]);
+        tacticalitem = structcopy(self.inventory.items[13]);
+        lethalitem = structcopy(self.inventory.items[7]);
         var_61bf1830 = structcopy(self.inventory.items[17 + 1]);
         var_61bf1830.hidetime = 0;
         weapon1 = var_61bf1830.var_627c698b;
@@ -179,10 +179,10 @@ function function_716834ed() {
           }
         }
 
-        var_42045b62 = {
-          #armor: self.armor, #var_6032cf15: self.armortier, #scrap: isDefined(self.var_595a11bc) ? self.var_595a11bc : 0, #var_c7f20631: isDefined(self.var_72d64cfd) ? self.var_72d64cfd : 0, #scorestreak: var_16f12c31, #tactical: var_fe58c446, #lethal: var_312d49ec, #weapon1: var_61bf1830, #weapon2: var_c6dd36cf
+        s_tombstone_stash = {
+          #armor: self.armor, #var_6032cf15: self.armortier, #scrap: isDefined(self.var_595a11bc) ? self.var_595a11bc : 0, #var_c7f20631: isDefined(self.var_72d64cfd) ? self.var_72d64cfd : 0, #scorestreak: scorestreakitem, #tactical: tacticalitem, #lethal: lethalitem, #weapon1: var_61bf1830, #weapon2: var_c6dd36cf
         };
-        var_42045b62 = function_314e7dbf(var_42045b62);
+        s_tombstone_stash = function_314e7dbf(s_tombstone_stash);
 
         if(!isDefined(self.var_7d3caa9)) {
           self.var_7d3caa9 = [];
@@ -190,7 +190,7 @@ function function_716834ed() {
           self.var_7d3caa9 = array(self.var_7d3caa9);
         }
 
-        self.var_7d3caa9[self.var_7d3caa9.size] = var_42045b62;
+        self.var_7d3caa9[self.var_7d3caa9.size] = s_tombstone_stash;
       }
     }
 
@@ -280,7 +280,7 @@ function on_spawned() {
 }
 
 function function_dfd10619() {
-  self endon(#"disconnect", #"zombified", #"player_revived", #"bled_out", #"hash_3c6513b34d68ea46");
+  self endon(#"disconnect", #"zombified", #"player_revived", #"bled_out", #"tombstone_take");
   level endon(#"end_game");
   usinggamepad = self gamepadusedlast();
 
@@ -850,7 +850,7 @@ function function_c7f0270c(player) {
 function function_f11599cf(player_owner) {
   player_owner endon(#"disconnect");
   player_owner waittill(#"spawned_player");
-  player_owner waittilltimeout(180, #"hash_52bcdd4b631e0fed");
+  player_owner waittilltimeout(180, #"cleanup_tombstone_stash");
   self function_64d23fc();
 }
 
@@ -990,7 +990,7 @@ function function_8bc73ff9() {
   self clientfield::set_player_uimodel("hudItems.rareScrap", isDefined(self.var_72d64cfd) ? self.var_72d64cfd : 0);
   self.killsconfirmed = isDefined(self.var_595a11bc) ? self.var_595a11bc : 0;
   self.killsdenied = isDefined(self.var_72d64cfd) ? self.var_72d64cfd : 0;
-  self notify(#"hash_52bcdd4b631e0fed");
+  self notify(#"cleanup_tombstone_stash");
 }
 
 function special_revive() {

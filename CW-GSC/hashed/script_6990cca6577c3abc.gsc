@@ -349,8 +349,8 @@ function function_6c14b72a() {
   if(isDefined(level.var_99018b7a)) {
     var_13ef9467 = [];
 
-    foreach(var_5d028bf5 in level.var_99018b7a) {
-      if(!isDefined(var_5d028bf5.health) || var_5d028bf5.health <= 0) {
+    foreach(da_crystal in level.var_99018b7a) {
+      if(!isDefined(da_crystal.health) || da_crystal.health <= 0) {
         continue;
       }
 
@@ -360,7 +360,7 @@ function function_6c14b72a() {
         var_13ef9467 = array(var_13ef9467);
       }
 
-      var_13ef9467[var_13ef9467.size] = var_5d028bf5;
+      var_13ef9467[var_13ef9467.size] = da_crystal;
     }
 
     return var_13ef9467;

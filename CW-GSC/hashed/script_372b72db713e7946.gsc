@@ -422,11 +422,11 @@ function function_ba67eb3b() {
 
 function function_848b5c69() {
   wait 2;
-  level.player val::set(#"hash_4dc1b5696b832566", "allowdeath", 0);
+  level.player val::set(#"intro_neardeath", "allowdeath", 0);
   level.player dodamage(1000, (6943, -626, 66));
   snd::client_msg("audio_triton_enable_approach_end");
   wait 10;
-  level.player val::reset(#"hash_4dc1b5696b832566", "allowdeath");
+  level.player val::reset(#"intro_neardeath", "allowdeath");
 }
 
 function function_86531f64() {
@@ -572,7 +572,7 @@ function function_e9849cb4() {
 
 function function_993246a7() {
   level flag::wait_till("flg_emp_blast");
-  objectives::remove(#"hash_62624188ae803d4f");
+  objectives::remove(#"obj_approach");
   objectives::scripted("obj_emp_mg", undefined, #"hash_1955f1a3c2418318", 0);
   level waittill(#"flg_wall_crash");
   objectives::remove("obj_emp_mg");

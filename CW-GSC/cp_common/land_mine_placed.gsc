@@ -108,7 +108,7 @@ function function_2371350(s_info) {
   self clientfield::set("show_blink_fx", 0);
   playSoundAtPosition(#"wpn_semtex_alert", self.origin);
   s_info.player playRumbleOnEntity("gadget_deploy_small");
-  level notify(#"hash_16165b3f25c881f4");
+  level notify(#"mine_disarmed");
 }
 
 function function_dc857fe9(s_notify) {

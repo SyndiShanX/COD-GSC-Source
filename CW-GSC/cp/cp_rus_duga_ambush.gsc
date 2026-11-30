@@ -71,7 +71,7 @@ function main(str_objective, b_skipto) {
   level thread objectives();
   level thread function_c8e55c36();
   level thread function_988a0515();
-  level thread function_d5f016b9();
+  level thread knockdown_sequence();
   level thread combat();
   level thread function_afde770b();
   level flag::wait_till("flag_ambush_complete");
@@ -556,13 +556,13 @@ function function_7369d400() {
   self function_35c76ffa();
 }
 
-function function_d5f016b9() {
+function knockdown_sequence() {
   animation::add_notetrack_func("duga_ambush::post_rpg_setdress", &function_8eb5cf53);
   e_player = getPlayers()[0];
-  e_player val::set(#"hash_74901644ca8bb461", "freezecontrols", 1);
-  e_player val::set(#"hash_74901644ca8bb461", "ignoreme", 1);
-  e_player val::set(#"hash_74901644ca8bb461", "allow_melee", 0);
-  e_player thread function_81efc465();
+  e_player val::set(#"knockdown_sequence", "freezecontrols", 1);
+  e_player val::set(#"knockdown_sequence", "ignoreme", 1);
+  e_player val::set(#"knockdown_sequence", "allow_melee", 0);
+  e_player thread ambush_damage();
   level.var_9a7fa939 = spawner::simple_spawn("spawner_perseus_forces");
   function_1eaaceab(level.var_9a7fa939);
   array::thread_all(level.var_9a7fa939, &ai::set_goal, "vol_perseus_guys_1", "targetname");
@@ -603,7 +603,7 @@ function function_d5f016b9() {
   savegame::checkpoint_save_asap(1);
   e_player namespace_ac5221d7::function_a22db743();
   e_player val::reset(#"hold_fire", "disable_weapon_fire");
-  e_player val::reset_all(#"hash_74901644ca8bb461");
+  e_player val::reset_all(#"knockdown_sequence");
   e_player showcrosshair(1);
   level battlechatter::bc_allow(1);
   namespace_82bfe441::fade(0, "FadeMedium");
@@ -633,16 +633,16 @@ function function_69003993() {
   level.player dialogue::radio(a_aliases[randomintrange(0, a_aliases.size)]);
 }
 
-function function_81efc465() {
+function ambush_damage() {
   self endon(#"death");
   self waittill(#"hash_47ccab5fd8f030dd");
-  self val::set(#"hash_3dea9ef6a82e7187", "allowdeath", 0);
-  self action_utility::function_e2fcacb2(11);
+  self val::set(#"ambush_damage", "allowdeath", 0);
+  self action_utility::health_regen_pause(11);
   self dodamage(self.health * 0.9, self.origin);
   self util::delay(0.2, undefined, &clientfield::set_to_player, "pstfx_player_rpg_explosion", 1);
   self util::delay(9, undefined, &clientfield::set_to_player, "pstfx_player_rpg_explosion", 0);
   self waittill(#"hash_5a952c6bfa46ff46");
-  self val::set(#"hash_3dea9ef6a82e7187", "allowdeath", 1);
+  self val::set(#"ambush_damage", "allowdeath", 1);
 }
 
 function function_8eb5cf53(parms) {
@@ -651,10 +651,10 @@ function function_8eb5cf53(parms) {
 
 function function_e8412d98(a_ents) {
   w = getweapon(#"ar_damage_t9", array("scope4x", "stalker", "fastreload", "speedgrip"));
-  var_1b36c4d5 = spawnweapon(w, a_ents[#"hash_4165e2ff74a48a3d"].origin, a_ents[#"hash_4165e2ff74a48a3d"].angles, 0);
-  a_ents[#"hash_4165e2ff74a48a3d"] hide();
-  a_ents[#"hash_4165e2ff74a48a3d"] setcontents(0);
-  var_1b36c4d5 linkTo(a_ents[#"hash_4165e2ff74a48a3d"]);
+  var_1b36c4d5 = spawnweapon(w, a_ents[#"player_ak"].origin, a_ents[#"player_ak"].angles, 0);
+  a_ents[#"player_ak"] hide();
+  a_ents[#"player_ak"] setcontents(0);
+  var_1b36c4d5 linkTo(a_ents[#"player_ak"]);
 }
 
 function function_3524b1f1(a_ents) {

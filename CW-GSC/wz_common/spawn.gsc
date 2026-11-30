@@ -145,7 +145,7 @@ function private function_c263fd97() {
   level endon(#"start_warzone");
   self endon(#"disconnect");
 
-  if(namespace_66d6aa44::function_14956b80()) {
+  if(intro_cinematics::function_14956b80()) {
     return;
   }
 

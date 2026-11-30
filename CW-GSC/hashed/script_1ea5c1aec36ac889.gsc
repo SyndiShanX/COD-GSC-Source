@@ -29,7 +29,7 @@ function private autoexec __init__system__() {
 
 function private preinit() {
   level.var_b617b3fe = getweapon(#"hash_7993749c94189bd9");
-  clientfield::register("scriptmover", "" + #"hash_547dd74a97b1fdba", 24000, 2, "int");
+  clientfield::register("scriptmover", "" + #"klaus_target_marker", 24000, 2, "int");
   weaponobjects::function_e6400478(#"hash_7993749c94189bd9", &function_c3a836cd, 1);
   zm_perk_tombstone::function_7c589e7("tactical", #"hash_7ada82abc5dad90e");
   callback::on_item_pickup(&function_18140c5c);
@@ -123,23 +123,23 @@ function function_eb6180c9(watcher) {
   }
 }
 
-function private function_d6f65535(str_notify) {
+function private hide_target_marker(str_notify) {
   if(isDefined(self.var_310a3632.mdl_target)) {
-    self.var_310a3632.mdl_target notify(#"hash_7adeef9b9b822b42");
-    self.var_310a3632.mdl_target clientfield::set("" + #"hash_547dd74a97b1fdba", 0);
+    self.var_310a3632.mdl_target notify(#"hide_target_marker");
+    self.var_310a3632.mdl_target clientfield::set("" + #"klaus_target_marker", 0);
   }
 }
 
 function private function_67c8b5c3() {
-  level endoncallback(&function_d6f65535, #"hash_279a97271de2b7e1");
-  self endoncallback(&function_d6f65535, #"disconnect", #"hash_7b63ce1ec3e195b4", #"hash_65d1a61342635458");
+  level endoncallback(&hide_target_marker, #"klaus_activated");
+  self endoncallback(&hide_target_marker, #"disconnect", #"hash_7b63ce1ec3e195b4", #"hash_65d1a61342635458");
   waitresult = self waittill(#"offhand_end", #"hash_7f812cfd98c00a7b");
 
   if(waitresult._notify === #"hash_7f812cfd98c00a7b" && isDefined(level.klaus) && !level.klaus flag::get(#"hash_3218e127380e4a29")) {
     level.klaus waittill(#"death", #"hash_3218e127380e4a29", #"hash_6edebe8930290c3b");
   }
 
-  self function_d6f65535();
+  self hide_target_marker();
 }
 
 function private function_28a8ddad() {
@@ -156,7 +156,7 @@ function private function_7128234b() {
   e_target = self.var_310a3632.mdl_target;
 
   if(isDefined(e_target)) {
-    self function_d6f65535();
+    self hide_target_marker();
     util::wait_network_frame();
 
     if(isDefined(e_target)) {
@@ -200,7 +200,7 @@ function private function_b66d4fac() {
     self function_9132ad8e();
     self.var_310a3632.mdl_target moveTo(self.var_310a3632.var_689f4026, float(function_60d95f53()) / 1000);
     b_valid = function_b864b947(self.var_310a3632.var_6164d302);
-    self.var_310a3632.mdl_target clientfield::set("" + #"hash_547dd74a97b1fdba", is_true(b_valid) ? 1 : 2);
+    self.var_310a3632.mdl_target clientfield::set("" + #"klaus_target_marker", is_true(b_valid) ? 1 : 2);
     wait 0.1;
 
     debugstar(self.var_310a3632.mdl_target.origin);
@@ -240,7 +240,7 @@ function event_handler[grenade_fire] function_6ed5772c(eventstruct) {
     assert(isDefined(self.var_310a3632.var_689f4026));
     var_72c2d810 = self.var_310a3632.var_6164d302;
 
-    if(isDefined(level.klaus) && level flag::get(#"hash_279a97271de2b7e1")) {
+    if(isDefined(level.klaus) && level flag::get(#"klaus_activated")) {
       if(function_b864b947(var_72c2d810)) {
         b_valid = level.klaus zodcompanionutility::function_fc7a4f48(var_72c2d810, 1);
       }
@@ -261,7 +261,7 @@ function event_handler[grenade_fire] function_6ed5772c(eventstruct) {
     }
 
     if(is_true(b_valid)) {
-      self.var_310a3632.mdl_target util::delay(0.1, array("death", #"hash_7adeef9b9b822b42"), &clientfield::set, "" + #"hash_547dd74a97b1fdba", 3);
+      self.var_310a3632.mdl_target util::delay(0.1, array("death", #"hide_target_marker"), &clientfield::set, "" + #"klaus_target_marker", 3);
       self notify(#"hash_7f812cfd98c00a7b");
 
       if(is_true(self.var_310a3632.b_hint)) {

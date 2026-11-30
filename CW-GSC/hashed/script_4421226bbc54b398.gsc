@@ -129,14 +129,14 @@ function function_e439076f(var_5937b8ee) {
   namespace_8d0ae0b4::function_b9cd2b6c(xp_gain);
 }
 
-function private function_2ea9419c(type, amount = 1, var_8e592166 = 1) {
+function private function_2ea9419c(type, amount = 1, showreward = 1) {
   if(zm_utility::gunship_ambush_index_0(self)) {
     return;
   }
 
   self stats::inc_stat(#"hash_65febbdf3f1ab4d7", type, amount);
 
-  if(is_true(var_8e592166)) {
+  if(is_true(showreward)) {
     self thread function_6e4a862f(type, amount);
   }
 }
@@ -152,7 +152,7 @@ function private function_6e4a862f(type, amount) {
   }
 }
 
-function function_d59d7b74(amount = 1, var_8e592166 = 1) {
+function function_d59d7b74(amount = 1, showreward = 1) {
   var_1c26a346 = stats::get_stat(#"hash_65febbdf3f1ab4d7", #"rare");
 
   if(!isint(var_1c26a346)) {
@@ -173,10 +173,10 @@ function function_d59d7b74(amount = 1, var_8e592166 = 1) {
     }
   }
 
-  function_2ea9419c(#"rare", amount, var_8e592166);
+  function_2ea9419c(#"rare", amount, showreward);
 }
 
-function function_89a45cd4(amount = 1, var_8e592166 = 1) {
+function function_89a45cd4(amount = 1, showreward = 1) {
   var_34979522 = stats::get_stat(#"hash_65febbdf3f1ab4d7", #"epic");
 
   if(!isint(var_34979522)) {
@@ -197,10 +197,10 @@ function function_89a45cd4(amount = 1, var_8e592166 = 1) {
     }
   }
 
-  function_2ea9419c(#"epic", amount, var_8e592166);
+  function_2ea9419c(#"epic", amount, showreward);
 }
 
-function function_74f5b460(amount = 1, var_8e592166 = 1) {
+function function_74f5b460(amount = 1, showreward = 1) {
   var_abde766a = stats::get_stat(#"hash_65febbdf3f1ab4d7", #"legendary");
 
   if(!isint(var_abde766a)) {
@@ -221,11 +221,11 @@ function function_74f5b460(amount = 1, var_8e592166 = 1) {
     }
   }
 
-  function_2ea9419c(#"legendary", amount, var_8e592166);
+  function_2ea9419c(#"legendary", amount, showreward);
 }
 
 function function_37c1c391(eventstruct) {
-  if(level.var_fdcaf3a6 === level.contentmanager.var_1d9d92ba) {
+  if(level.exfil_instance === level.contentmanager.var_1d9d92ba) {
     return;
   }
 
@@ -398,9 +398,9 @@ function function_15c36044(star_rating = 1) {
   return false;
 }
 
-function function_e6a712db(var_8e592166 = 1) {
+function function_e6a712db(showreward = 1) {
   if(!is_true(level.onlinegame)) {
-    var_8e592166 = 0;
+    showreward = 0;
   }
 
   self thread function_7b6ac8d5(4);
@@ -408,18 +408,18 @@ function function_e6a712db(var_8e592166 = 1) {
   if(zm_utility::is_survival()) {
     star_rating = zm_utility::function_e3025ca5();
     var_3bf72bdb = function_9ab33c13(star_rating);
-    function_d59d7b74(var_3bf72bdb, var_8e592166);
+    function_d59d7b74(var_3bf72bdb, showreward);
 
     if(is_true(getgametypesetting(#"hash_534a70940dadf3e7"))) {
       var_8f88887b = function_1cda88b8(star_rating);
       var_a1b51775 = function_15c36044(star_rating);
 
       if(var_8f88887b > 0) {
-        function_89a45cd4(var_8f88887b, var_8e592166);
+        function_89a45cd4(var_8f88887b, showreward);
       }
 
       if(var_a1b51775 > 0) {
-        function_74f5b460(var_a1b51775, var_8e592166);
+        function_74f5b460(var_a1b51775, showreward);
       }
     }
 
@@ -469,17 +469,17 @@ function function_e6a712db(var_8e592166 = 1) {
   }
 
   var_3bf72bdb = function_a5fde6a9(round);
-  function_d59d7b74(var_3bf72bdb, var_8e592166);
+  function_d59d7b74(var_3bf72bdb, showreward);
 
   if(is_true(getgametypesetting(#"hash_534a70940dadf3e7"))) {
     var_8f88887b = function_b299bcd5(round);
 
     if(var_8f88887b > 0) {
-      function_89a45cd4(var_8f88887b, var_8e592166);
+      function_89a45cd4(var_8f88887b, showreward);
     }
 
     if(round >= 20) {
-      function_74f5b460(1, var_8e592166);
+      function_74f5b460(1, showreward);
     }
   }
 }
@@ -553,9 +553,9 @@ function function_a5fde6a9(round) {
   return var_32ea0039;
 }
 
-function function_3a2e46e0(var_8e592166 = 1) {
+function function_3a2e46e0(showreward = 1) {
   if(!is_true(level.onlinegame)) {
-    var_8e592166 = 0;
+    showreward = 0;
   }
 
   self thread function_7b6ac8d5(1);
@@ -565,18 +565,18 @@ function function_3a2e46e0(var_8e592166 = 1) {
     var_5937b8ee = function_3e6a3070(star_rating);
     self thread function_e439076f(var_5937b8ee);
     var_3bf72bdb = function_9ab33c13(star_rating);
-    function_d59d7b74(var_3bf72bdb, var_8e592166);
+    function_d59d7b74(var_3bf72bdb, showreward);
 
     if(is_true(getgametypesetting(#"hash_534a70940dadf3e7"))) {
       var_8f88887b = function_1cda88b8(star_rating);
       var_a1b51775 = function_15c36044(star_rating);
 
       if(var_8f88887b > 0) {
-        function_89a45cd4(var_8f88887b, var_8e592166);
+        function_89a45cd4(var_8f88887b, showreward);
       }
 
       if(var_a1b51775 > 0) {
-        function_74f5b460(var_a1b51775, var_8e592166);
+        function_74f5b460(var_a1b51775, showreward);
       }
     }
 
@@ -602,18 +602,18 @@ function function_3a2e46e0(var_8e592166 = 1) {
   }
 
   if(is_true(level.var_e5e795ee)) {
-    function_d59d7b74(var_32ea0039, var_8e592166);
+    function_d59d7b74(var_32ea0039, showreward);
   }
 
   if(is_true(getgametypesetting(#"hash_534a70940dadf3e7"))) {
     var_8f88887b = function_b299bcd5(var_1fb4cd01);
 
     if(var_8f88887b > 0) {
-      function_89a45cd4(var_8f88887b, var_8e592166);
+      function_89a45cd4(var_8f88887b, showreward);
     }
 
     if(var_1fb4cd01 >= 20) {
-      function_74f5b460(1, var_8e592166);
+      function_74f5b460(1, showreward);
     }
   }
 }
@@ -811,13 +811,13 @@ function function_70067981(round) {
   return true;
 }
 
-function function_73cddc69(var_8e592166 = 1) {
+function function_73cddc69(showreward = 1) {
   if(isDefined(level.var_24a62388)) {
     self[[level.var_24a62388]]();
   }
 
   if(!is_true(level.onlinegame)) {
-    var_8e592166 = 0;
+    showreward = 0;
   }
 
   if(!isDefined(self.var_204e6c25)) {
@@ -845,7 +845,7 @@ function function_73cddc69(var_8e592166 = 1) {
     self function_a2d61378(star_rating);
     self function_e32813ee(star_rating);
     var_64bd84cc = function_4f5dff62(star_rating, #"rare");
-    self function_d59d7b74(var_64bd84cc, var_8e592166);
+    self function_d59d7b74(var_64bd84cc, showreward);
 
     if(is_true(getgametypesetting(#"hash_534a70940dadf3e7"))) {
       var_bc3885e0 = function_4f5dff62(star_rating, #"epic");
@@ -861,10 +861,10 @@ function function_73cddc69(var_8e592166 = 1) {
         }
 
         if(is_true(level.var_e578d0db)) {
-          self function_89a45cd4(var_bc3885e0, var_8e592166);
+          self function_89a45cd4(var_bc3885e0, showreward);
         }
       } else {
-        self function_89a45cd4(var_bc3885e0, var_8e592166);
+        self function_89a45cd4(var_bc3885e0, showreward);
       }
 
       if(star_rating <= 3 && var_629196dd > 0) {
@@ -877,10 +877,10 @@ function function_73cddc69(var_8e592166 = 1) {
         }
 
         if(is_true(level.var_8a84008)) {
-          self function_74f5b460(var_629196dd, var_8e592166);
+          self function_74f5b460(var_629196dd, showreward);
         }
       } else {
-        self function_74f5b460(var_629196dd, var_8e592166);
+        self function_74f5b460(var_629196dd, showreward);
       }
     }
 
@@ -900,9 +900,9 @@ function function_73cddc69(var_8e592166 = 1) {
   if(round >= 10) {
     amount = int(round / 10) - 1;
     amount = math::clamp(amount, 1, 9);
-    self function_d59d7b74(amount, var_8e592166);
+    self function_d59d7b74(amount, showreward);
   } else {
-    self function_d59d7b74(1, var_8e592166);
+    self function_d59d7b74(1, showreward);
   }
 
   if(is_true(getgametypesetting(#"hash_534a70940dadf3e7"))) {
@@ -916,11 +916,11 @@ function function_73cddc69(var_8e592166 = 1) {
       }
 
       if(is_true(level.var_e578d0db)) {
-        function_89a45cd4(1, var_8e592166);
+        function_89a45cd4(1, showreward);
       }
     } else if(round > 15) {
       var_8f88887b = function_1c7ac571(round);
-      function_89a45cd4(var_8f88887b, var_8e592166);
+      function_89a45cd4(var_8f88887b, showreward);
     }
 
     if(round == 20) {
@@ -933,7 +933,7 @@ function function_73cddc69(var_8e592166 = 1) {
       }
 
       if(is_true(level.var_8a84008)) {
-        function_74f5b460(1, var_8e592166);
+        function_74f5b460(1, showreward);
       }
 
       return;
@@ -949,7 +949,7 @@ function function_73cddc69(var_8e592166 = 1) {
       }
 
       if(is_true(level.var_fb82a5bd)) {
-        function_74f5b460(1, var_8e592166);
+        function_74f5b460(1, showreward);
       }
 
       return;
@@ -957,7 +957,7 @@ function function_73cddc69(var_8e592166 = 1) {
 
     if(round > 25) {
       var_a1b51775 = function_70067981(round);
-      function_74f5b460(var_a1b51775, var_8e592166);
+      function_74f5b460(var_a1b51775, showreward);
     }
   }
 }

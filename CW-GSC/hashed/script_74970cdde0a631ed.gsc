@@ -43,7 +43,7 @@ function function_9c1c5551(origin, player) {
       waitframe(1);
       timeout = gettime() + 1000;
 
-      while(is_true(player.doa.var_a5eb0385) && gettime() < timeout) {
+      while(is_true(player.doa.blockinput) && gettime() < timeout) {
         waitframe(1);
       }
     }
@@ -98,7 +98,7 @@ function function_9c1c5551(origin, player) {
     }
 
     if(isDefined(tank)) {
-      tank namespace_ec06fe4a::function_52afe5df();
+      tank namespace_ec06fe4a::deletemedelay();
     }
   }
 

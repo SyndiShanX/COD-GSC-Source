@@ -37,8 +37,8 @@ function function_38ae4287() {
     return;
   }
 
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_1b957284);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &function_a7401191);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_1b957284);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &function_a7401191);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &function_e2d16bde);
   self vehicle_ai::get_state_callbacks("off").enter_func = &function_6d4df083;
   self vehicle_ai::get_state_callbacks("off").exit_func = &function_b488602f;
@@ -479,7 +479,7 @@ function private function_479389f3() {
 
   var_d643c4fc = 0;
   var_e10b67f7 = [];
-  var_b0e8278f = (0, 0, 0);
+  avgorigin = (0, 0, 0);
   avgnormal = (0, 0, 0);
   var_4c962569 = 0;
 
@@ -490,7 +490,7 @@ function private function_479389f3() {
     }
 
     if(trace[#"fraction"] < 1) {
-      var_b0e8278f += var_33a206d0[tag];
+      avgorigin += var_33a206d0[tag];
       var_4c962569 += trace[#"position"][2] - var_33a206d0[tag][2];
       avgnormal += trace[#"normal"];
       var_e10b67f7[tag] = trace;
@@ -506,7 +506,7 @@ function private function_479389f3() {
     }
 
     if(trace[#"fraction"] < 1) {
-      var_b0e8278f += var_8fc02d3b[tag];
+      avgorigin += var_8fc02d3b[tag];
       var_4c962569 += trace[#"position"][2] - var_8fc02d3b[tag][2];
       avgnormal += trace[#"normal"];
       var_d3532cfe[tag] = trace;
@@ -536,8 +536,8 @@ function private function_479389f3() {
     return false;
   }
 
-  var_b0e8278f /= var_d3532cfe.size + var_e10b67f7.size;
-  self.helilandingorigin = var_b0e8278f;
+  avgorigin /= var_d3532cfe.size + var_e10b67f7.size;
+  self.helilandingorigin = avgorigin;
   self.var_6fac6f50 = var_4c962569;
   self.var_67136cb0 = avgnormal;
   return true;
@@ -748,28 +748,28 @@ function private function_cbc5f534(chopper) {
   chopper endon(#"pilot_exit");
   self notify("<dev string:x14e>");
   self endon("<dev string:x14e>");
-  var_c3de1760 = [];
+  valid_types = [];
   var_db7f7f7c = function_951b4205();
 
   foreach(asset in var_db7f7f7c) {
     if(isDefined(asset.name)) {
       if(asset.name == "<dev string:x162>") {
-        array::add(var_c3de1760, "<dev string:x162>");
+        array::add(valid_types, "<dev string:x162>");
         continue;
       }
 
       if(asset.name == "<dev string:x199>") {
-        array::add(var_c3de1760, "<dev string:x199>");
+        array::add(valid_types, "<dev string:x199>");
         continue;
       }
 
       if(asset.name == "<dev string:x1d8>") {
-        array::add(var_c3de1760, "<dev string:x1d8>");
+        array::add(valid_types, "<dev string:x1d8>");
       }
     }
   }
 
-  if(var_c3de1760.size < 3) {
+  if(valid_types.size < 3) {
     return;
   }
 

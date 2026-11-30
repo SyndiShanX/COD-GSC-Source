@@ -77,13 +77,13 @@ function function_a485d734() {
   }
 
   self.health = self.maxhealth;
-  self.var_f979e699 = isDefined(self.subarchetype) ? 200 : 500;
+  self.pointvalue = isDefined(self.subarchetype) ? 200 : 500;
   self.no_gib = 1;
   self.var_4dcf6637 = 1;
   self.no_ragdoll = 1;
   self.zombie_move_speed = "walk";
   self.var_216935f8 = 1;
-  self.var_c7121c91 = 1;
+  self.ignorenuke = 1;
   self.var_32c5c724 = 1;
   self.org = namespace_ec06fe4a::spawnmodel(self.origin, "tag_origin", (0, 0, 0), "steiner org");
 
@@ -340,7 +340,7 @@ function private function_3aa93442(entity) {
         org = namespace_ec06fe4a::spawnmodel(target_origin, "tag_origin", (0, 0, 0), "steiner blast org");
 
         if(isDefined(org)) {
-          org thread namespace_ec06fe4a::function_52afe5df(2);
+          org thread namespace_ec06fe4a::deletemedelay(2);
           org thread function_f7d9bc34();
         }
 
@@ -593,7 +593,7 @@ function private function_f2cb8145(var_ec2c535e, destroyed) {
     return;
   }
 
-  self namespace_ec06fe4a::function_52afe5df(0.2);
+  self namespace_ec06fe4a::deletemedelay(0.2);
 
   if(level.var_879dbfb8 > 0) {
     level.var_879dbfb8--;

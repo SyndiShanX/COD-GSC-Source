@@ -62,7 +62,7 @@ function init() {
   function_e21028db("init");
   level thread scene::init(#"p9_fxanim_zm_ndu_bomber_nose_bundle");
   level thread scene::init(#"p9_fxanim_zm_ndu_halftruck_bundle");
-  namespace_207ea311::function_c6b98f73(array("zone_proto_upstairs", "zone_proto_interior_cave", "zone_proto_interior_lower", "zone_proto_upstairs_2", "zone_tunnel_interior", "zone_power_room", "zone_power_room_outside", "zone_power_trans_north", "zone_power_trans_south", "zone_trans_north", "zone_trans_south", "zone_center_upper_west", "zone_center_upper_north", "zone_center_upper", "zone_center_lower", "zone_power_tunnel", "zone_trans_south_tunnel", "zone_trans_south_pap_room", "zone_trans_north_pap_room"));
+  zm_flashlight::function_c6b98f73(array("zone_proto_upstairs", "zone_proto_interior_cave", "zone_proto_interior_lower", "zone_proto_upstairs_2", "zone_tunnel_interior", "zone_power_room", "zone_power_room_outside", "zone_power_trans_north", "zone_power_trans_south", "zone_trans_north", "zone_trans_south", "zone_center_upper_west", "zone_center_upper_north", "zone_center_upper", "zone_center_lower", "zone_power_tunnel", "zone_trans_south_tunnel", "zone_trans_south_pap_room", "zone_trans_north_pap_room"));
   level thread function_cd3e7a69();
 
   if(getgametypesetting(#"zmpapenabled") != 1) {
@@ -72,18 +72,18 @@ function init() {
   execdevgui("<dev string:x38>");
   level thread function_1579f31();
 
-  clientfield::register("world", "" + #"hash_5cf186464ce9cdd6", 1, 1, "counter");
+  clientfield::register("world", "" + #"switch_dark_aether", 1, 1, "counter");
   clientfield::register("world", "" + #"hash_7b3ada6e5b1cf81e", 1, 1, "int");
-  clientfield::register("world", "" + #"hash_53c6d001e2faecab", 1, 1, "counter");
-  clientfield::register("world", "" + #"hash_266f6fe481bab1bc", 1, 1, "int");
+  clientfield::register("world", "" + #"leave_dark_aether", 1, 1, "counter");
+  clientfield::register("world", "" + #"dark_aether_ambient", 1, 1, "int");
   clientfield::register("toplayer", "" + #"hash_1fa45e1c3652d753", 1, 1, "int");
   clientfield::register("toplayer", "" + #"hash_c34d1c4bd1aa84a", 1, 1, "counter");
   clientfield::register("toplayer", "" + #"particle_accelerator_rumble", 1, 1, "counter");
   clientfield::register("scriptmover", "" + #"hash_7ec80a02e9bb051a", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_5a293ad1c677dc7e", 1, 1, "int");
+  clientfield::register("scriptmover", "" + #"dark_aether_lightning", 1, 1, "int");
   clientfield::register("scriptmover", "" + #"hash_7919b736a767a0f5", 1, 2, "int");
   clientfield::register("scriptmover", "" + #"hash_54d221181b1a11f", 1, 2, "int");
-  clientfield::register("world", "" + #"hash_51ed1d1064cfb0e", 1, 1, "int");
+  clientfield::register("world", "" + #"dark_aether_audio", 1, 1, "int");
   level thread pap_quest_init();
   level thread function_52d97f7e();
   level thread function_4b593f32();
@@ -867,7 +867,7 @@ function function_5ea16763(state, dest_ent) {
     level waittill(#"halfway_done_with_vortex_fx");
     waitframe(1);
     all_players = getPlayers();
-    level clientfield::set("" + #"hash_51ed1d1064cfb0e", 1);
+    level clientfield::set("" + #"dark_aether_audio", 1);
 
     foreach(player in all_players) {
       player clientfield::set_to_player("" + #"music_underscore", 2);
@@ -875,7 +875,7 @@ function function_5ea16763(state, dest_ent) {
 
     level clientfield::set("newtonian_negation", 1);
     function_e21028db("on");
-    level clientfield::set("" + #"hash_266f6fe481bab1bc", 1);
+    level clientfield::set("" + #"dark_aether_ambient", 1);
     level util::set_lighting_state(1);
     hidemiscmodels("zm_silver_normal_computers");
     level flag::set(#"dark_aether_active");
@@ -924,8 +924,8 @@ function function_5ea16763(state, dest_ent) {
   level waittill(#"halfway_done_with_vortex_fx");
   waitframe(1);
   all_players = getPlayers();
-  level clientfield::set("" + #"hash_51ed1d1064cfb0e", 0);
-  level clientfield::set("" + #"hash_266f6fe481bab1bc", 0);
+  level clientfield::set("" + #"dark_aether_audio", 0);
+  level clientfield::set("" + #"dark_aether_ambient", 0);
 
   foreach(player in all_players) {
     player clientfield::set_to_player("" + #"music_underscore", 3);
@@ -948,7 +948,7 @@ function function_5ea16763(state, dest_ent) {
 
 function function_79ef019() {
   wait 1.5;
-  level clientfield::increment("" + #"hash_53c6d001e2faecab");
+  level clientfield::increment("" + #"leave_dark_aether");
 }
 
 function function_9c8b7bf2() {
@@ -987,7 +987,7 @@ function function_716add58() {
     }
 
     level thread zm_silver_util::function_4cc5fca6();
-    level clientfield::increment("" + #"hash_5cf186464ce9cdd6");
+    level clientfield::increment("" + #"switch_dark_aether");
     level.var_fe6ca5e8 = 1;
     wait 7;
     level.var_fe6ca5e8 = undefined;
@@ -1028,7 +1028,7 @@ function function_716add58() {
     }
 
     level thread zm_silver_util::function_4cc5fca6();
-    level clientfield::increment("" + #"hash_5cf186464ce9cdd6");
+    level clientfield::increment("" + #"switch_dark_aether");
     level.var_fe6ca5e8 = 1;
     wait 7;
     level.var_fe6ca5e8 = undefined;
@@ -1051,7 +1051,7 @@ function function_716add58() {
     level flag::set("rbz_exfil_allowed");
 
     foreach(player in getPlayers()) {
-      player val::reset(#"hash_6316e79204ae05eb", "ignoreme");
+      player val::reset(#"echo_zone", "ignoreme");
       var_743a066e = getaiarchetypearray(#"hash_7c0d83ac1e845ac2");
 
       if(isDefined(var_743a066e)) {
@@ -1353,21 +1353,21 @@ function private function_bde52114(cmd) {
       break;
     case #"hash_4ddc655ce16a22ae":
       foreach(player in getPlayers()) {
-        player clientfield::set("<dev string:x109>" + #"hash_63af42145e260fb5", 0);
-        player clientfield::set("<dev string:x109>" + #"hash_63af42145e260fb5", 1);
+        player clientfield::set("<dev string:x109>" + #"control_flashlight", 0);
+        player clientfield::set("<dev string:x109>" + #"control_flashlight", 1);
       }
 
       break;
     case #"hash_6e3bbba4f0ed5552":
       foreach(player in getPlayers()) {
-        player clientfield::set("<dev string:x109>" + #"hash_63af42145e260fb5", 0);
+        player clientfield::set("<dev string:x109>" + #"control_flashlight", 0);
       }
 
       break;
     case #"hash_651a8146d52739a":
       foreach(player in getPlayers()) {
-        player clientfield::set("<dev string:x109>" + #"hash_63af42145e260fb5", 0);
-        player clientfield::set("<dev string:x109>" + #"hash_63af42145e260fb5", 2);
+        player clientfield::set("<dev string:x109>" + #"control_flashlight", 0);
+        player clientfield::set("<dev string:x109>" + #"control_flashlight", 2);
       }
 
       break;

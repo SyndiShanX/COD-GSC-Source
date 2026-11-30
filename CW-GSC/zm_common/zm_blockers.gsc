@@ -3057,7 +3057,7 @@ function function_53117870() {
   var_a0878328 = [];
 
   foreach(door in self.doors) {
-    if(is_true(door.var_5d16ec51)) {
+    if(is_true(door.script_pingable)) {
       ent = door;
 
       if(isDefined(door.target)) {

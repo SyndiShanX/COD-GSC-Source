@@ -94,7 +94,7 @@ function private on_menu_response(eventstruct) {
     return;
   }
 
-  if(eventstruct.response === "scorestreak_pool_purchase" && level.var_5b544215 === 1) {
+  if(eventstruct.response === "scorestreak_pool_purchase" && level.killstreakearn === 1) {
     killstreakslot = level.var_b84cb28e[eventstruct.intpayload];
 
     if(isDefined(killstreakslot)) {
@@ -121,7 +121,7 @@ function private on_menu_response(eventstruct) {
     return;
   }
 
-  if(eventstruct.response === "scorestreak_pool_purchase_and_use" && level.var_5b544215 === 1) {
+  if(eventstruct.response === "scorestreak_pool_purchase_and_use" && level.killstreakearn === 1) {
     eventstruct = eventstruct;
     var_180d3406 = getscriptbundlelist(level.var_d1455682.var_a45c9c63);
     var_b133a8aa = getscriptbundle(var_180d3406[eventstruct.intpayload]);

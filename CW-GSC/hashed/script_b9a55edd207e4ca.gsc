@@ -60,7 +60,7 @@ function init() {
   callback::add_callback(#"hash_740a58650e79dbfd", &function_c3623479);
   callback::add_callback(#"hash_40cd438036ae13df", &function_1f93e91f);
   callback::on_player_killed(&on_player_killed);
-  callback::add_callback(#"wave_spawn_triggered", &function_a4740127);
+  callback::add_callback(#"wave_spawn_triggered", &wave_spawn_triggered);
   level.var_61d4f517 = getgametypesetting(#"hash_3513cf8b4287cdd7");
   level.var_5c49de55 = getgametypesetting(#"hash_6eef7868c4f5ddbc");
 
@@ -119,8 +119,8 @@ function function_c11071a8() {
   players = function_e1ca24fe(players);
 
   foreach(player in players) {
-    player val::set(#"hash_4a7df1f1aa746fdc", "freezecontrols", 1);
-    player val::set(#"hash_4a7df1f1aa746fdc", "disablegadgets", 1);
+    player val::set(#"player_groundwar", "freezecontrols", 1);
+    player val::set(#"player_groundwar", "disablegadgets", 1);
 
     if(isDefined(player.startspawn)) {
       if(isDefined(player.startspawn.origin)) {
@@ -141,8 +141,8 @@ function function_c11071a8() {
       continue;
     }
 
-    player val::reset(#"hash_4a7df1f1aa746fdc", "freezecontrols");
-    player val::reset(#"hash_4a7df1f1aa746fdc", "disablegadgets");
+    player val::reset(#"player_groundwar", "freezecontrols");
+    player val::reset(#"player_groundwar", "disablegadgets");
   }
 }
 
@@ -198,10 +198,10 @@ function function_3b948dcf() {
   }
 
   waitframe(1);
-  level.var_35d74f0a = location::function_2e7ce8a0();
-  deathcircle = death_circle::function_a8749d88(level.var_35d74f0a.origin, level.var_35d74f0a.radius, 5, 1);
+  level.currentlocation = location::function_2e7ce8a0();
+  deathcircle = death_circle::function_a8749d88(level.currentlocation.origin, level.currentlocation.radius, 5, 1);
   level thread death_circle::function_dc15ad60(deathcircle);
-  function_aef30871(level.var_35d74f0a);
+  function_aef30871(level.currentlocation);
 }
 
 function function_aef30871(location) {
@@ -491,8 +491,8 @@ function give_max_ammo() {
 function function_cb5befb2() {
   circlespawns = [];
   spawns = spawning::function_4fe2525a();
-  circleorigin = level.var_35d74f0a.origin;
-  circleradius = level.var_35d74f0a.radius;
+  circleorigin = level.currentlocation.origin;
+  circleradius = level.currentlocation.radius;
 
   foreach(spawn in spawns) {
     distance = distance2d(spawn.origin, circleorigin);
@@ -552,7 +552,7 @@ function function_4212369d() {
     level.var_11fa5782 = &function_11fa5782;
     vehicles = [];
 
-    if(is_true(getgametypesetting(#"hash_7fc70ca67b167d76"))) {
+    if(is_true(getgametypesetting(#"wzenablecargotruckdrops"))) {
       vehicles[vehicles.size] = #"vehicle_t9_mil_ru_truck_transport_player";
       vehicles[vehicles.size] = #"vehicle_t9_mil_ru_truck_transport_player";
     }
@@ -566,7 +566,7 @@ function function_4212369d() {
       vehicles[vehicles.size] = #"hash_6595f5efe62a4ec";
     }
 
-    if(is_true(getgametypesetting(#"hash_21ac269b4a3e7e37"))) {
+    if(is_true(getgametypesetting(#"wzenabletankdrops"))) {
       vehicles[vehicles.size] = #"hash_28d512b739c9d9c1";
       vehicles[vehicles.size] = #"hash_28d512b739c9d9c1";
     }
@@ -688,7 +688,7 @@ function on_player_killed(params) {
       if(squadplayers.size >= max(2, (isDefined(level.var_704bcca1) ? level.var_704bcca1 : 0) - 1)) {
         scoreevents::processscoreevent(#"hash_44c301a9ab6ae990", attacker, self, params.weapon);
         attacker stats::function_cc215323(#"hash_1cfa004323a2ffe6", 1);
-        attacker stats::function_dad108fa(#"hash_626ed693fa15cd7", 1);
+        attacker stats::function_dad108fa(#"squad_wipe_s6", 1);
 
         if(attacker stats::get_stat_global(#"hash_13ea35c63c00066c") >= 10) {
           attacker giveachievement(#"mp_achievement_squad_wipes");
@@ -710,7 +710,7 @@ function on_player_killed(params) {
   }
 }
 
-function function_a4740127() {
+function wave_spawn_triggered() {
   if(!level flag::get(#"hash_60fcdd11812a0134")) {
     return;
   }

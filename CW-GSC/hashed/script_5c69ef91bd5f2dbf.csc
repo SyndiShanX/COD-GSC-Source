@@ -13,10 +13,10 @@
 #using scripts\core_common\system_shared;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_361e505d;
+#namespace archetype_abom;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7776caebba9c5d5a", &preinit, undefined, undefined, undefined);
+  system::register(#"archetype_abom", &preinit, undefined, undefined, undefined);
 }
 
 function preinit() {
@@ -497,14 +497,14 @@ function function_3a01e8d7(localclientnum, oldval, newval, bnewent, binitialsnap
 
 function function_d96bc835(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
   if(bwasdemojump) {
-    self flag::set(#"hash_42f4206825b6195");
+    self flag::set(#"abom_moving");
     function_757801a6(fieldname, undefined, is_true(self.var_3cb6f7b8[0]));
     function_9b9a5f77(fieldname, undefined, is_true(self.var_3cb6f7b8[1]));
     function_94de7e4(fieldname, undefined, is_true(self.var_3cb6f7b8[2]));
     return;
   }
 
-  self flag::clear(#"hash_42f4206825b6195");
+  self flag::clear(#"abom_moving");
   function_799e56b5(self, 0);
   function_799e56b5(self, 1);
   function_799e56b5(self, 2);

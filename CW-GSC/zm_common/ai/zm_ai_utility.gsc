@@ -304,7 +304,7 @@ function function_f7014c3d(base_health) {
     var_b3e29825 = self ai::function_9139c839().var_15c336d1;
     base = isDefined(base_health) ? base_health : 100;
     max = isDefined(self ai::function_9139c839().maxhealth) ? self ai::function_9139c839().maxhealth : base;
-    var_5d195d82 = self ai::function_9139c839().var_854eebd;
+    per_player_increase = self ai::function_9139c839().numplayerhealthscale;
     result_health = base;
 
     if(current_round > 1 && isDefined(var_b3e29825)) {
@@ -336,8 +336,8 @@ function function_f7014c3d(base_health) {
 
     num_players = getPlayers().size;
 
-    if(isDefined(var_5d195d82) && num_players > 1) {
-      result_health += result_health * (num_players - 1) * var_5d195d82;
+    if(isDefined(per_player_increase) && num_players > 1) {
+      result_health += result_health * (num_players - 1) * per_player_increase;
     }
 
     level.var_41dd92fd[ai_name] = {
@@ -352,13 +352,13 @@ function function_b5fe98(n_round) {
   var_b3e29825 = self ai::function_9139c839().var_15c336d1;
   base_health = isDefined(self.basehealth) ? self.basehealth : 150;
   max_health = self ai::function_9139c839().maxhealth;
-  var_5d195d82 = self ai::function_9139c839().var_854eebd;
+  per_player_increase = self ai::function_9139c839().numplayerhealthscale;
   result_health = base_health;
-  var_22fbe1cc = 1;
+  n_round_counter = 1;
   n_index = 0;
 
-  while(var_22fbe1cc < n_round) {
-    if(isDefined(var_b3e29825[n_index + 1].start_round) && var_22fbe1cc >= var_b3e29825[n_index + 1].start_round) {
+  while(n_round_counter < n_round) {
+    if(isDefined(var_b3e29825[n_index + 1].start_round) && n_round_counter >= var_b3e29825[n_index + 1].start_round) {
       n_index++;
     }
 
@@ -366,7 +366,7 @@ function function_b5fe98(n_round) {
       result_health += var_b3e29825[n_index].var_928e93a0;
     }
 
-    var_22fbe1cc++;
+    n_round_counter++;
   }
 
   self callback::callback(#"hash_2f825f8e38a8b04d", {
@@ -379,8 +379,8 @@ function function_b5fe98(n_round) {
 
   num_players = getPlayers().size;
 
-  if(isDefined(var_5d195d82) && num_players > 1) {
-    result_health += result_health * (num_players - 1) * var_5d195d82;
+  if(isDefined(per_player_increase) && num_players > 1) {
+    result_health += result_health * (num_players - 1) * per_player_increase;
   }
 
   return int(result_health);

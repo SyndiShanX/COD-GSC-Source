@@ -119,7 +119,7 @@ function setup_capture_zones(var_6c9e0594) {
   decay_progress = isDefined(getgametypesetting(#"decayprogress")) ? getgametypesetting(#"decayprogress") : 0;
   var_3bf7dda = isDefined(getgametypesetting(#"autodecaytime")) ? getgametypesetting(#"autodecaytime") : undefined;
   var_1c72bdec = getgametypesetting(#"capturetime");
-  var_17cc111a = getgametypesetting(#"hash_130d127406ab976e");
+  var_17cc111a = getgametypesetting(#"mincapturetime");
   var_49e24f2 = getgametypesetting(#"maxusers");
 
   if(level.flagcanbeneutralized) {
@@ -458,7 +458,7 @@ function function_843bafab(team) {
 function on_begin_use(sentient) {
   self.didstatusnotify = 0;
 
-  if(!self gameobjects::function_abb86400()) {
+  if(!self gameobjects::is_owned()) {
     function_ea620e62("securing" + self.label, function_67e581be(sentient.team), "objective" + self.label);
     return;
   }
@@ -527,7 +527,7 @@ function on_use_update(var_98fb2758, progress, change) {
   }
 
   if(progress > 0.05 && change && !self.didstatusnotify) {
-    if(!self gameobjects::function_abb86400()) {
+    if(!self gameobjects::is_owned()) {
       var_e6d916f3 = function_66d7165e(var_98fb2758);
       function_ea620e62("securing" + self.label, var_e6d916f3, "objective" + self.label);
     } else {
@@ -718,7 +718,7 @@ function on_use(sentient) {
 
   print("<dev string:x1aa>" + self.label);
 
-  var_24672ed6 = !self gameobjects::function_abb86400();
+  var_24672ed6 = !self gameobjects::is_owned();
   enemy_players = function_1575fa8b(var_5e54cb59);
   self capture_flag(var_5e54cb59, var_24672ed6);
   var_d89c1031 = self gameobjects::function_167d3a40();
@@ -1452,8 +1452,8 @@ function function_15cbf89(gameobject) {
 
   while(true) {
     currentprogress = gameobject.curprogress;
-    var_f802a6b1 = gameobject.usetime;
-    currentpercentage = currentprogress / var_f802a6b1;
+    maxprogress = gameobject.usetime;
+    currentpercentage = currentprogress / maxprogress;
     var_5b37f77b = gameobject.claimant;
     iscontested = isDefined(gameobject.contested) ? gameobject.contested : 0;
 

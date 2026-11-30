@@ -223,7 +223,7 @@ function private function_de0e95b7(tpoint) {
   }
 
   if(!function_96c81b85(tpoint, var_63e5d5aa)) {
-    if(self function_b39b0b55(tpoint.origin, (1, 0, 0), #"hash_53dde4c9c6077ed0")) {
+    if(self function_b39b0b55(tpoint.origin, (1, 0, 0), #"not visible")) {
       recordline(tpoint.origin + (0, 0, 70), var_63e5d5aa, (1, 0, 0), "<dev string:x38>", self);
     }
 
@@ -251,7 +251,7 @@ function function_13796beb(point) {
   return getclosestpointonnavmesh(point, 64, 16);
 }
 
-function private function_f14a768c(trigger, var_e125ba43) {
+function private function_f14a768c(trigger, debuglabel) {
   pixbeginevent(#"");
   dir = trigger.origin - self.origin;
   dist = distance2d(trigger.origin, self.origin);
@@ -260,17 +260,17 @@ function private function_f14a768c(trigger, var_e125ba43) {
 
   if(isDefined(tracepoint) && self function_794e2efa(trigger, tracepoint)) {
     pixendevent();
-    return self set_position(tracepoint, var_e125ba43);
+    return self set_position(tracepoint, debuglabel);
   }
 
   var_1ccbeeaa = self function_13796beb(trigger.origin);
 
   if(isDefined(var_1ccbeeaa) && self function_794e2efa(trigger, var_1ccbeeaa)) {
     pixendevent();
-    return self set_position(var_1ccbeeaa, var_e125ba43);
+    return self set_position(var_1ccbeeaa, debuglabel);
   }
 
-  self function_b39b0b55(trigger.origin, (1, 0, 0), var_e125ba43 + hashtostring(#"hash_7d1aa4caccc3dd42"));
+  self function_b39b0b55(trigger.origin, (1, 0, 0), debuglabel + hashtostring(#"hash_7d1aa4caccc3dd42"));
 
   pixendevent();
   return 0;
@@ -304,11 +304,11 @@ function private function_d45bace(info) {
   return self set_position(point.origin, #"goal");
 }
 
-function private set_position(point, var_e125ba43) {
+function private set_position(point, debuglabel) {
   navmeshpoint = function_13796beb(point);
 
   if(!isDefined(navmeshpoint)) {
-    self function_b39b0b55(point, (1, 0, 0), var_e125ba43 + hashtostring(#"hash_7d1aa4caccc3dd42"));
+    self function_b39b0b55(point, (1, 0, 0), debuglabel + hashtostring(#"hash_7d1aa4caccc3dd42"));
 
     if(self bot::should_record(#"hash_6356356a050dc83d")) {
       recordline(self.origin, point, (1, 0, 0), "<dev string:x38>", self);
@@ -320,7 +320,7 @@ function private set_position(point, var_e125ba43) {
   self function_a57c34b7(navmeshpoint);
   self.bot.var_aa94cd1b = undefined;
 
-  self function_b39b0b55(navmeshpoint, (0, 1, 0), var_e125ba43);
+  self function_b39b0b55(navmeshpoint, (0, 1, 0), debuglabel);
 
   if(self bot::should_record(#"hash_6356356a050dc83d")) {
     recordline(self.origin, navmeshpoint, (0, 1, 0), "<dev string:x38>", self);

@@ -28,7 +28,7 @@ function debug_manager() {
 
   while(true) {
     waitframe(1);
-    function_613009e2();
+    debug_smart_objects();
 
     if(!debug_enabled()) {
       continue;
@@ -38,7 +38,7 @@ function debug_manager() {
     function_84811192("<dev string:xf5>", "<dev string:x115>" + level flag::get("<dev string:x12a>"));
     function_84811192("<dev string:xf5>", "<dev string:x13d>" + level flag::get("<dev string:x152>"));
     function_ea707af9("<dev string:xf5>");
-    function_6a467cff();
+    debug_stealth_regions();
     function_5a47b49c();
   }
 }
@@ -144,7 +144,7 @@ function debug_enemy() {
       function_d0c3b413();
     }
 
-    num = function_f7282bd9();
+    num = debug_enemy_ent();
 
     if(num == self getentitynumber()) {
       function_48f1fd1c();
@@ -159,33 +159,33 @@ function debug_enabled() {
   return int(dvar);
 }
 
-function function_f7282bd9() {
-  dvar = getdvarstring(#"hash_1d243583f36b0230", "<dev string:x249>");
+function debug_enemy_ent() {
+  dvar = getdvarstring(#"debug_stealthenemy", "<dev string:x249>");
   return int(dvar);
 }
 
 function function_579409ff() {
-  dvar = getdvarstring(#"hash_447f76d8e8bca45a", "<dev string:x249>");
+  dvar = getdvarstring(#"debug_stealthally", "<dev string:x249>");
   return int(dvar);
 }
 
 function function_467590e0() {
-  dvar = getdvarstring(#"hash_41f17bf6a4d5df10", "<dev string:x49>");
+  dvar = getdvarstring(#"debug_stealth_fov", "<dev string:x49>");
   return int(dvar);
 }
 
 function function_bc93e0c7() {
-  dvar = getdvarstring(#"hash_5edfe6f0786c6c47", "<dev string:x49>");
+  dvar = getdvarstring(#"debug_stealth_chat", "<dev string:x49>");
   return int(dvar);
 }
 
 function function_5c17f559() {
-  dvar = getdvarstring(#"hash_6ec105f47827e22a", "<dev string:x49>");
+  dvar = getdvarstring(#"debug_stealth_smartobjects", "<dev string:x49>");
   return int(dvar);
 }
 
 function function_57295e02() {
-  dvar = getdvarstring(#"hash_85ac7cbf1863d36", "<dev string:x49>");
+  dvar = getdvarstring(#"debug_stealth_regions", "<dev string:x49>");
   return int(dvar);
 }
 
@@ -778,7 +778,7 @@ function draw_axis(origin, angles, length) {
   line(origin - right, origin + right, (0, 0, 1), 1);
 }
 
-function function_613009e2() {
+function debug_smart_objects() {
   if(!isDefined(level.smartobjectpoints)) {
     return;
   }
@@ -817,7 +817,7 @@ function function_613009e2() {
       print3d(obj.origin - (0, 0, 20), "<dev string:x495>" + obj.nextusetime - gettime(), color, 1, 0.3, 1);
     }
 
-    print3d(obj.origin - (0, 0, 28), "<dev string:x4a3>" + obj.var_dd0284ce, color, 1, 0.3, 1);
+    print3d(obj.origin - (0, 0, 28), "<dev string:x4a3>" + obj.script_valid_demeanor, color, 1, 0.3, 1);
 
     if(isDefined(obj.var_2edb5d76) && canuse) {
       r = sqrt(obj.var_2edb5d76);
@@ -831,7 +831,7 @@ function function_613009e2() {
   }
 }
 
-function function_6a467cff() {
+function debug_stealth_regions() {
   var_331da3eb = function_57295e02();
 
   if(var_331da3eb == 0) {

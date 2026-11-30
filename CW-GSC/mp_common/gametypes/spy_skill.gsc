@@ -46,18 +46,18 @@ function function_30e98aee() {
   foreach(index, bundle_name in level.var_21bbed05) {
     var_748b77e9 = getscriptbundle(bundle_name);
     var_df565943 = spawnStruct();
-    var_df565943.var_256f0fd3 = isDefined(var_748b77e9.var_256f0fd3) ? var_748b77e9.var_256f0fd3 : 0;
+    var_df565943.skilllevel = isDefined(var_748b77e9.skilllevel) ? var_748b77e9.skilllevel : 0;
     var_df565943.keyslot = isDefined(var_748b77e9.keyslot) ? var_748b77e9.keyslot : "";
     var_df565943.var_3ae94a37 = isDefined(var_748b77e9.var_3ae94a37) ? var_748b77e9.var_3ae94a37 : 0;
 
     if(isstring(var_748b77e9.var_d8ed7f46) && var_748b77e9.var_d8ed7f46 != "") {
-      var_df565943.var_d8ed7f46 = function_8764fdff(var_748b77e9.var_d8ed7f46, 3, var_df565943.var_256f0fd3, var_df565943.var_3ae94a37, var_df565943.keyslot);
+      var_df565943.var_d8ed7f46 = function_8764fdff(var_748b77e9.var_d8ed7f46, 3, var_df565943.skilllevel, var_df565943.var_3ae94a37, var_df565943.keyslot);
     }
 
     var_df565943.var_c95c96b3 = isDefined(var_748b77e9.var_c95c96b3) ? var_748b77e9.var_c95c96b3 : 0;
 
     if(isstring(var_748b77e9.var_2d627fdd) && var_748b77e9.var_2d627fdd != "") {
-      var_df565943.var_2d627fdd = function_8764fdff(var_748b77e9.var_2d627fdd, 1, var_df565943.var_256f0fd3, var_df565943.var_c95c96b3, var_df565943.keyslot);
+      var_df565943.var_2d627fdd = function_8764fdff(var_748b77e9.var_2d627fdd, 1, var_df565943.skilllevel, var_df565943.var_c95c96b3, var_df565943.keyslot);
     }
 
     level.var_1c6fe905[index] = var_df565943;
@@ -102,46 +102,46 @@ function function_30e98aee() {
 }
 
 function private function_8764fdff(var_952fc2b4, role, var_229cbfe0, var_8bf10510, var_6cf359b7) {
-  var_6669664 = getscriptbundle(var_952fc2b4);
-  assert(isDefined(var_6669664));
+  skillbundle = getscriptbundle(var_952fc2b4);
+  assert(isDefined(skillbundle));
   skill = spawnStruct();
   skill.role = role;
-  skill.var_ada67e63 = isDefined(var_6669664.var_a99abf33) ? var_6669664.var_a99abf33 : "";
-  skill.id = isDefined(var_6669664.var_e1bfe02c) ? var_6669664.var_e1bfe02c : 0;
+  skill.var_ada67e63 = isDefined(skillbundle.var_a99abf33) ? skillbundle.var_a99abf33 : "";
+  skill.id = isDefined(skillbundle.var_e1bfe02c) ? skillbundle.var_e1bfe02c : 0;
   skill.credit = var_8bf10510;
   skill.var_df565943 = var_229cbfe0;
-  skill.cooldown = isDefined(var_6669664.cooldown) ? var_6669664.cooldown : 0;
-  skill.var_3e32dc53 = isDefined(var_6669664.validtime) ? var_6669664.validtime : 0;
-  skill.var_501386ad = isDefined(var_6669664.casttime) ? var_6669664.casttime : 0;
-  skill.var_2f423d19 = isDefined(var_6669664.var_65bbf236) ? var_6669664.var_65bbf236 : "";
-  skill.var_b33aa4ce = isDefined(var_6669664.var_aefe2d36) ? var_6669664.var_aefe2d36 : "";
-  skill.var_29abb77f = isDefined(var_6669664.var_14c09096) ? var_6669664.var_14c09096 : "";
-  skill.var_6b0570b = isDefined(var_6669664.var_e5aec172) ? var_6669664.var_e5aec172 : "";
-  skill.var_b1a0bb67 = isDefined(var_6669664.var_9a31299) ? var_6669664.var_9a31299 : "";
-  skill.var_2c445a1c = isDefined(var_6669664.var_3367532b) ? var_6669664.var_3367532b : 0;
-  skill.var_79cb1fe2 = isDefined(var_6669664.var_3fcd829a) ? var_6669664.var_3fcd829a : 0;
+  skill.cooldown = isDefined(skillbundle.cooldown) ? skillbundle.cooldown : 0;
+  skill.var_3e32dc53 = isDefined(skillbundle.validtime) ? skillbundle.validtime : 0;
+  skill.var_501386ad = isDefined(skillbundle.casttime) ? skillbundle.casttime : 0;
+  skill.var_2f423d19 = isDefined(skillbundle.var_65bbf236) ? skillbundle.var_65bbf236 : "";
+  skill.var_b33aa4ce = isDefined(skillbundle.var_aefe2d36) ? skillbundle.var_aefe2d36 : "";
+  skill.var_29abb77f = isDefined(skillbundle.var_14c09096) ? skillbundle.var_14c09096 : "";
+  skill.var_6b0570b = isDefined(skillbundle.var_e5aec172) ? skillbundle.var_e5aec172 : "";
+  skill.var_b1a0bb67 = isDefined(skillbundle.var_9a31299) ? skillbundle.var_9a31299 : "";
+  skill.var_2c445a1c = isDefined(skillbundle.var_3367532b) ? skillbundle.var_3367532b : 0;
+  skill.var_79cb1fe2 = isDefined(skillbundle.var_3fcd829a) ? skillbundle.var_3fcd829a : 0;
   skill.var_5fcde6a8 = var_6cf359b7;
-  customparams = isDefined(var_6669664.customparams) ? var_6669664.customparams : "";
+  customparams = isDefined(skillbundle.customparams) ? skillbundle.customparams : "";
 
   if(customparams != "") {
     skill.params = strtok(customparams, "|");
   }
 
-  perks = isDefined(var_6669664.perks) ? var_6669664.perks : "";
+  perks = isDefined(skillbundle.perks) ? skillbundle.perks : "";
 
   if(perks != "") {
     skill.perks = strtok(perks, "|");
   }
 
-  if(isstring(var_6669664.scorestreak)) {
-    skill.scorestreak = getscriptbundle(var_6669664.scorestreak);
+  if(isstring(skillbundle.scorestreak)) {
+    skill.scorestreak = getscriptbundle(skillbundle.scorestreak);
 
     if(isDefined(skill.scorestreak.kstype)) {
       killstreaks::function_94c74046(skill.scorestreak.kstype);
     }
   }
 
-  skill.weapon = var_6669664.weapon;
+  skill.weapon = skillbundle.weapon;
   println("<dev string:x38>" + role + "<dev string:x5b>" + skill.var_ada67e63);
   function_204a5e6d(skill.role, skill, skill.var_ada67e63);
   return skill;
@@ -982,8 +982,8 @@ function function_c82e22aa(skill) {
   }
 
   weaponindex = getitemindexfromref(skill.weapon.name);
-  self luinotifyevent(#"hash_14ebcb39234f4126", 1, weaponindex);
-  self function_6bf621ea(#"hash_14ebcb39234f4126", 2, self getentitynumber(), weaponindex);
+  self luinotifyevent(#"field_upgrade_received", 1, weaponindex);
+  self function_6bf621ea(#"field_upgrade_received", 2, self getentitynumber(), weaponindex);
   self playsoundtoplayer(#"hash_55f9d99ffab775e1", self);
 }
 

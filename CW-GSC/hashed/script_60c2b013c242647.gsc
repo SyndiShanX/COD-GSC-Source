@@ -33,7 +33,7 @@
 
 function function_922745a1(player) {
   self endon(#"death");
-  self endon(#"hash_1e744934a54fe4bc");
+  self endon(#"sprinkler_done");
   player endon(#"disconnect");
   weapon = getweapon("zombietron_sprinkler_grenade");
   top = self.origin + (0, 0, 32);
@@ -87,7 +87,7 @@ function function_d275f769(player, origin) {
     player waittilltimeout(timeout, #"disconnect");
   }
 
-  sprinkler notify(#"hash_1e744934a54fe4bc");
+  sprinkler notify(#"sprinkler_done");
   sprinkler doa_fx::turnofffx("sprinkler_active");
   wait 2;
   sprinkler namespace_e32bb68::function_3a59ec34("evt_doa_pickup_sprinkler_takeoff");

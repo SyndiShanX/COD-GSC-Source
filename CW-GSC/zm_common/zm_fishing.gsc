@@ -40,7 +40,7 @@ function postinit() {
     level thread function_a225198d(mapdestinations[0]);
   }
 
-  callback::add_callback(#"hash_3065435e3005a796", &function_ff1fe53a);
+  callback::add_callback(#"on_mimic_player_grab_start", &on_mimic_player_grab_start);
   callback::on_item_pickup(&on_item_pickup);
 }
 
@@ -70,8 +70,8 @@ function function_29307fae(struct) {
     var_16129dba clientfield::set("set_compass_icon", 1);
     var_1dfa9e6 = content_manager::spawn_script_model(spawn_struct, undefined);
     var_1dfa9e6 playLoopSound(#"hash_30a2fa81c37f5aff");
-    assert(isDefined(spawn_struct.contentgroups[#"hash_a8d2c2c21149a79"]), "<dev string:x56>");
-    var_c4b6fa2d = spawn_struct.contentgroups[#"hash_a8d2c2c21149a79"];
+    assert(isDefined(spawn_struct.contentgroups[#"fishing_bob"]), "<dev string:x56>");
+    var_c4b6fa2d = spawn_struct.contentgroups[#"fishing_bob"];
     var_cf8192ca = content_manager::spawn_script_model(var_c4b6fa2d[0], #"p9_zm_out_fishing_01_bobber", 0);
     assert(isDefined(spawn_struct.contentgroups[#"hash_61b2fec1f617bb75"]), "<dev string:x87>");
     var_df283c09 = spawn_struct.contentgroups[#"hash_61b2fec1f617bb75"];
@@ -511,7 +511,7 @@ function function_eaa298d9() {
   self deletedelay();
 }
 
-function function_ff1fe53a(params) {
+function on_mimic_player_grab_start(params) {
   if(!isPlayer(params.player) || !params.player function_15049d95()) {
     return;
   }

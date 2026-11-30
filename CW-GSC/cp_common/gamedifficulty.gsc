@@ -688,15 +688,15 @@ function function_23dcd1f6(player, eattacker, einflictor, idamage, weapon, shitl
 function function_4ba867b() {
   setdiffstructarrays();
   var_938ce325 = level.s_game_difficulty[level.gameskill].player_laststandbleedouttime;
-  var_4cfdf1fc = level.s_game_difficulty[level.gameskill].var_949c9924;
+  var_4cfdf1fc = level.s_game_difficulty[level.gameskill].player_laststandrevivehealth;
   var_22e7a516 = level.s_game_difficulty[level.gameskill].player_laststandsuicidedelay;
   var_33682ca0 = level.s_game_difficulty[level.gameskill].var_58500288;
   var_fd9d63a8 = level.s_game_difficulty[level.gameskill].player_respawndelay;
   var_dd639ef7 = level.s_game_difficulty[level.gameskill].var_1bc10f3a;
-  var_8c4f976a = level.s_game_difficulty[level.gameskill].var_c5c20d41;
+  var_8c4f976a = level.s_game_difficulty[level.gameskill].player_respawnpenalty;
   var_88dcf868 = level.s_game_difficulty[level.gameskill].var_4ca741c2;
   var_8f59489c = level.s_game_difficulty[level.gameskill].var_e3e8d3a1;
-  var_880dfe56 = level.s_game_difficulty[level.gameskill].var_7b55ea2b;
+  var_880dfe56 = level.s_game_difficulty[level.gameskill].specialist_respawndelay;
   setDvar(#"player_laststandbleedouttime", var_938ce325);
   setDvar(#"player_laststandrevivehealth", var_4cfdf1fc);
   setDvar(#"player_laststandsuicidedelay", var_22e7a516);

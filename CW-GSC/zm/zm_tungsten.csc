@@ -57,7 +57,7 @@ function event_handler[level_init] main(eventstruct) {
   clientfield::register("toplayer", "" + #"hash_69dc133e22a2769f", 28000, 1, "int", &function_6b66a9a3, 0, 0);
   clientfield::register("toplayer", "" + #"hash_4cb4c776a64a6cca", 28000, getminbitcountfornum(5), "int", &function_fd7a1df2, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_27556b053ce9a6a2", 1, 1, "counter", &function_53c1bf22, 0, 0);
-  clientfield::register("toplayer", "" + #"hash_d4826b65faa9efb", 28000, 1, "int", &function_996f5d0f, 0, 0);
+  clientfield::register("toplayer", "" + #"radiation_player_fx", 28000, 1, "int", &radiation_player_fx, 0, 0);
   clientfield::register("toplayer", "" + #"hash_4c2c37e44f9d6cf4", 28000, 2, "int", &function_10537d85, 0, 0);
   clientfield::register("toplayer", "" + #"music_underscore", 1, getminbitcountfornum(4), "int", &zm_tungsten_audio::function_2f3017ad, 0, 0);
   clientfield::register("toplayer", "" + #"pstfx_sprite_rain_loop", 28000, getminbitcountfornum(2), "int", &pstfx_sprite_rain_loop, 0, 0);
@@ -69,7 +69,7 @@ function event_handler[level_init] main(eventstruct) {
   clientfield::register("world", "" + #"hash_6ecd61d493349ec0", 28000, getminbitcountfornum(2), "int", &function_1d123acd, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_431b27e4b133e650", 28000, 1, "int", &function_5bc9772e, 0, 0);
   clientfield::register("world", "" + #"hash_1fb207d10fbe27ce", 28000, 1, "int", &function_51ee271b, 0, 0);
-  clientfield::register("world", "" + #"hash_5a36f05cbdf2580", 28000, getminbitcountfornum(12), "int", &zm_tungsten_audio::function_933f292d, 0, 0);
+  clientfield::register("world", "" + #"tungsten_audio", 28000, getminbitcountfornum(12), "int", &zm_tungsten_audio::function_933f292d, 0, 0);
   clientfield::register("allplayers", "" + #"hash_3198b85c253e79d4", 28000, 1, "int", &function_5414ee31, 0, 0);
   clientfield::register("actor", "" + #"hash_3e4641a9ea00d061", 28000, 1, "int", &function_eff937db, 0, 0);
   clientfield::register("world", "" + #"SetPBGExposureBank", 28000, 1, "int", &SetPBGExposureBank, 0, 0);
@@ -165,7 +165,7 @@ function function_f2b7289d(localclientnum, oldval, newval, bnewent, binitialsnap
 
     foreach(var_4b07d80a in var_92c5226e) {
       var_4b07d80a.var_cc1c5020 = util::spawn_model(fieldname, var_4b07d80a.model, var_4b07d80a.origin, var_4b07d80a.angles);
-      var_4b07d80a.var_cc1c5020.var_fc558e74 = "platinum_zipline_obj";
+      var_4b07d80a.var_cc1c5020.pingable_targetname = "platinum_zipline_obj";
       var_4b07d80a.var_cc1c5020 pingable();
     }
   }
@@ -177,7 +177,7 @@ function function_61297264(localclientnum, oldval, newval, bnewent, binitialsnap
 
     foreach(var_4b07d80a in var_e303ba30) {
       var_4b07d80a.var_cc1c5020 = util::spawn_model(fieldname, var_4b07d80a.model, var_4b07d80a.origin, var_4b07d80a.angles);
-      var_4b07d80a.var_cc1c5020.var_fc558e74 = "platinum_rappel_obj";
+      var_4b07d80a.var_cc1c5020.pingable_targetname = "platinum_rappel_obj";
       var_4b07d80a.var_cc1c5020 pingable();
     }
   }
@@ -297,7 +297,7 @@ function function_f524c7a5(localclientnum, var_3f79908d) {
   }
 }
 
-function function_996f5d0f(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
+function radiation_player_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
   self endon(#"death");
   self util::waittill_dobj(fieldname);
 

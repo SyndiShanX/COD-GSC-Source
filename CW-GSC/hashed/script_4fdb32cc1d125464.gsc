@@ -339,7 +339,7 @@ function function_77668431() {
   level.player disableweapons();
   level.player enableinvulnerability();
   level.player val::set("exfil", "disable_aim_assist", 1);
-  setDvar(#"hash_3d9a09e7ecea2271", 0);
+  setDvar(#"cg_viewmotion_spring_enable", 0);
   snd::client_msg("exfil_car_enter");
   level.lazar stopanimScripted();
   level.escape_vehicle stopanimScripted();
@@ -353,7 +353,7 @@ function function_77668431() {
   level thread function_585f1d81();
   level thread function_796d7c74();
   thread namespace_353d803e::function_a645cbed();
-  level thread function_8c7969b4();
+  level thread tunnel_explosion();
   level thread scene::play("scene_kgb_exfil_end", level.var_fb380007);
   namespace_353d803e::music("deactivate_15.0_car", 16);
   level.player districts::function_930f8c81(["kgb_hq_front_04", "kgb_hq_elevator", "kgb_hq_armory_wing", "kgb_hq_second_floor"]);
@@ -363,7 +363,7 @@ function function_77668431() {
   level.player districts::function_930f8c81(["kgb_hq_east_wing", "kgb_hq_intersection"]);
   level waittill(#"hash_7a44c000d09533e7");
   level.player setlowready(1);
-  level waittill(#"hash_32dbcf7fa66b685f");
+  level waittill(#"mission_end");
   level.player lui::screen_fade_out(2.5, "black");
   wait 1;
   level flag::set("aslt_exfil_escape_complete");
@@ -416,7 +416,7 @@ function function_a9ab5a76(params) {
   self show();
   self setvisibletoall();
   level.player playgestureviewmodel(#"hash_766e9121b19084f0", undefined, 1, 0.2, undefined, 1, 1);
-  level waittill(#"hash_5dd780085338cc6");
+  level waittill(#"hide_fakeplayer");
   self hide();
   self setinvisibletoall();
 }
@@ -455,8 +455,8 @@ function function_f08e1bcc() {
   self ai::set_behavior_attribute("useGrenades", 0);
 }
 
-function function_8c7969b4() {
-  level waittill(#"hash_58d4258e0144099f");
+function tunnel_explosion() {
+  level waittill(#"tunnel_explosion");
   level thread function_c6a312d7();
   exploder::exploder("exfil_escape_tunnel_grenade");
   screenshake((-996.097, -157.255, 380.125), 3, 2, 3, 1.5, 0.4, -1, 0, 5, 2.1, 0.8, 2);

@@ -361,7 +361,7 @@ function function_8fdfe5e4(weapon, item, var_d97184db, rarity = #"white", clipsi
     var_908f65ca = item.var_908f65ca;
     var_f879230e = self function_8cbd254d(weapon);
     var_c5bee8b6 = self function_ade49959(weapon);
-    var_51fbc989 = getcamoindex(var_c5bee8b6);
+    n_current_index = getcamoindex(var_c5bee8b6);
 
     if(isDefined(point.itementry.random_attachments)) {
       new_weapon = item_spawn_groups_util::function_67456242(point.itementry);
@@ -485,8 +485,8 @@ function function_8fdfe5e4(weapon, item, var_d97184db, rarity = #"white", clipsi
           if(isDefined(paplv) && isweapon(currentweapon)) {
             self item_inventory::function_d92c6b5b(currentweapon, undefined, paplv);
           }
-        } else if(isDefined(var_51fbc989) && isweapon(currentweapon)) {
-          self setcamo(currentweapon, var_51fbc989);
+        } else if(isDefined(n_current_index) && isweapon(currentweapon)) {
+          self setcamo(currentweapon, n_current_index);
         } else if(isDefined(paplv) && isweapon(currentweapon)) {
           self item_inventory::function_d92c6b5b(currentweapon, undefined, paplv);
         }
@@ -647,7 +647,7 @@ function function_17e9ed37(rarity = #"white", clipsize, var_9839b3b1, var_7fa2b5
   if(isDefined(weapon) && isDefined(weapon.rootweapon)) {
     item = self item_inventory::function_230ceec4(weapon);
     weaponoptions = self function_ade49959(weapon);
-    var_51fbc989 = getcamoindex(weaponoptions);
+    n_current_index = getcamoindex(weaponoptions);
 
     if(isDefined(item)) {
       if(is_true(item.isloadoutweapon) && rarity === #"orange") {
@@ -736,8 +736,8 @@ function function_17e9ed37(rarity = #"white", clipsize, var_9839b3b1, var_7fa2b5
         dropweapon = item_inventory::function_9d102bbd(point, var_bd31d7b2, 1);
         currentweapon = self item_inventory::function_6f73f57d(point.var_627c698b.rootweapon.name, var_5c695210);
 
-        if(isDefined(var_51fbc989) && isDefined(currentweapon) && isPlayer(self)) {
-          self setcamo(currentweapon, var_51fbc989);
+        if(isDefined(n_current_index) && isDefined(currentweapon) && isPlayer(self)) {
+          self setcamo(currentweapon, n_current_index);
         }
 
         var_ec0c35ac = item_inventory::function_230ceec4(currentweapon);
@@ -3422,7 +3422,7 @@ function function_106ff01d(item) {
 
   if(isDefined(var_4657c1e0.var_e91aba42)) {
     var_e91aba42 = var_4657c1e0.var_e91aba42;
-    var_c3317960 = gibserverutils::function_de4d9d(currentweapon, var_e91aba42);
+    dismembermenttype = gibserverutils::function_de4d9d(currentweapon, var_e91aba42);
   }
 
   if(self item_inventory::function_4d426f94(currentweapon) || self killstreaks::is_killstreak_weapon(currentweapon)) {
@@ -3465,8 +3465,8 @@ function function_106ff01d(item) {
     case #"brainrot_item_sr":
       if(is_wonder_weapon(currentweapon)) {
         return false;
-      } else if(isDefined(var_c3317960)) {
-        if(function_d2b370d7("ammomod_brainrot", var_c3317960)) {
+      } else if(isDefined(dismembermenttype)) {
+        if(function_d2b370d7("ammomod_brainrot", dismembermenttype)) {
           return false;
         } else if(isDefined(var_4657c1e0.aat) && zm_aat::function_296cde87(var_4657c1e0.aat) === "ammomod_brainrot") {
           return false;
@@ -3479,8 +3479,8 @@ function function_106ff01d(item) {
     case #"cryofreeze_item_sr":
       if(is_wonder_weapon(currentweapon)) {
         return false;
-      } else if(isDefined(var_c3317960)) {
-        if(function_d2b370d7("ammomod_cryofreeze", var_c3317960)) {
+      } else if(isDefined(dismembermenttype)) {
+        if(function_d2b370d7("ammomod_cryofreeze", dismembermenttype)) {
           return false;
         } else if(isDefined(var_4657c1e0.aat) && zm_aat::function_296cde87(var_4657c1e0.aat) === "ammomod_cryofreeze") {
           return false;
@@ -3493,8 +3493,8 @@ function function_106ff01d(item) {
     case #"deadwire_item_sr":
       if(is_wonder_weapon(currentweapon)) {
         return false;
-      } else if(isDefined(var_c3317960)) {
-        if(function_d2b370d7("ammomod_deadwire", var_c3317960)) {
+      } else if(isDefined(dismembermenttype)) {
+        if(function_d2b370d7("ammomod_deadwire", dismembermenttype)) {
           return false;
         } else if(isDefined(var_4657c1e0.aat) && zm_aat::function_296cde87(var_4657c1e0.aat) === "ammomod_deadwire") {
           return false;
@@ -3507,8 +3507,8 @@ function function_106ff01d(item) {
     case #"napalmburst_item_sr":
       if(is_wonder_weapon(currentweapon)) {
         return false;
-      } else if(isDefined(var_c3317960)) {
-        if(function_d2b370d7("ammomod_napalmburst", var_c3317960)) {
+      } else if(isDefined(dismembermenttype)) {
+        if(function_d2b370d7("ammomod_napalmburst", dismembermenttype)) {
           return false;
         } else if(isDefined(var_4657c1e0.aat) && zm_aat::function_296cde87(var_4657c1e0.aat) === "ammomod_napalmburst") {
           return false;
@@ -3521,8 +3521,8 @@ function function_106ff01d(item) {
     case #"shatterblast_item_sr":
       if(is_wonder_weapon(currentweapon)) {
         return false;
-      } else if(isDefined(var_c3317960)) {
-        if(function_d2b370d7("ammomod_shatterblast", var_c3317960)) {
+      } else if(isDefined(dismembermenttype)) {
+        if(function_d2b370d7("ammomod_shatterblast", dismembermenttype)) {
           return false;
         } else if(isDefined(var_4657c1e0.aat) && zm_aat::function_296cde87(var_4657c1e0.aat) === "ammomod_shatterblast") {
           return false;
@@ -3667,7 +3667,7 @@ function function_52b3c7ca(weapon, item, var_b2e08916, clipsize, var_9839b3b1, v
           waitframe(1);
         }
 
-        var_c3317960 = gibserverutils::function_de4d9d(blueprint_weapon, var_e91aba42);
+        dismembermenttype = gibserverutils::function_de4d9d(blueprint_weapon, var_e91aba42);
         var_a6d31447 = undefined;
 
         foreach(inventory_item in self.inventory.items) {
@@ -3678,7 +3678,7 @@ function function_52b3c7ca(weapon, item, var_b2e08916, clipsize, var_9839b3b1, v
         }
 
         if(isDefined(var_a6d31447)) {
-          if(!function_d2b370d7(aat_name, var_c3317960)) {
+          if(!function_d2b370d7(aat_name, dismembermenttype)) {
             self function_37e9e0cb(point, newweapon, aat_name, 0);
             var_a6d31447.aat = aat_name;
           }
@@ -3804,11 +3804,11 @@ function function_137f88c6(var_a0abda6 = #"resource", var_9a8a7d26 = 0) {
   return rarity;
 }
 
-function function_d2b370d7(aat_name, var_c3317960) {
+function function_d2b370d7(aat_name, dismembermenttype) {
   var_4f0c684c = zm_aat::function_296cde87(aat_name);
 
-  if(isDefined(var_c3317960)) {
-    switch (var_c3317960) {
+  if(isDefined(dismembermenttype)) {
+    switch (dismembermenttype) {
       case 1:
         if(var_4f0c684c != "ammomod_cryofreeze") {
           return true;
@@ -3861,7 +3861,7 @@ function private function_9b75e4aa() {
     response = waitresult.response;
     intval = waitresult.intpayload;
 
-    if(menu == #"hash_622989972bff8eae" && response == #"hash_f501dc3a5854d86") {
+    if(menu == #"hash_622989972bff8eae" && response == #"applyblueprint") {
       self thread apply_blueprint(intval);
       continue;
     }

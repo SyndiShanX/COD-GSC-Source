@@ -113,9 +113,9 @@ function private preinit() {
   default_value("push_player", 0);
   register("pre_load_ghost", 1, "$self", &function_2be6e08d, "$value");
   default_value("pre_load_ghost", 0);
-  register("skip_death", 1, "$self", &function_2d53d03d, "$value");
+  register("skip_death", 1, "$self", &set_skip_death, "$value");
   default_value("skip_death", 0);
-  register("skip_scene_death", 1, "$self", &function_2014cd50, "$value");
+  register("skip_scene_death", 1, "$self", &set_skip_scene_death, "$value");
   default_value("skip_scene_death", 0);
 
   level thread debug_values();
@@ -126,7 +126,7 @@ function private preinit() {
   validate("<dev string:x8f>", "<dev string:x46>", &ishidden);
 }
 
-function register(str_name, var_3509ed3e, call_on = "$self", func, ...) {
+function register(str_name, default_set_value, call_on = "$self", func, ...) {
   if(!isDefined(level.values)) {
     level.values = [];
   }
@@ -142,7 +142,7 @@ function register(str_name, var_3509ed3e, call_on = "$self", func, ...) {
   s_value.str_name = str_name;
   s_value.call_on = call_on;
   s_value.func = func;
-  s_value.var_3509ed3e = var_3509ed3e;
+  s_value.default_set_value = default_set_value;
   s_value.a_args = vararg;
   level.values[str_name] = s_value;
 }
@@ -186,7 +186,7 @@ function link(str_name, var_8e7e7e96, func) {
 function set(str_id, str_name, value) {
   if(assert_registered(str_name)) {
     if(!isDefined(value)) {
-      value = level.values[str_name].var_3509ed3e;
+      value = level.values[str_name].default_set_value;
     }
 
     _push_value(str_id, str_name, value);
@@ -574,11 +574,11 @@ function private set_goal_radius(val) {
   self.goalradius = 2048;
 }
 
-function private function_2d53d03d(b_value = 1) {
+function private set_skip_death(b_value = 1) {
   self.skipdeath = b_value ? 1 : 0;
 }
 
-function private function_2014cd50(b_value = 1) {
+function private set_skip_scene_death(b_value = 1) {
   self.skipscenedeath = b_value ? 1 : undefined;
 }
 

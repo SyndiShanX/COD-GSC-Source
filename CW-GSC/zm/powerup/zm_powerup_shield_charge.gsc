@@ -19,7 +19,7 @@ function private preinit() {
   zm_powerups::register_powerup("shield_charge", &grab_shield_charge);
 
   if(zm_powerups::function_cc33adc8()) {
-    zm_powerups::add_zombie_powerup("shield_charge", "p8_wz_armor_scrap", #"hash_3f5e4aa38f9aeba5", &func_drop_when_players_own, 1, 0, 0);
+    zm_powerups::add_zombie_powerup("shield_charge", "p8_wz_armor_scrap", #"zombie/powerup_shield_charge", &func_drop_when_players_own, 1, 0, 0);
     zm_powerups::function_59f7f2c6("shield_charge", #"hash_6c72c13078ae03d7", #"hash_3d58d22b97f9c9b4", #"hash_53f81d6d588b9984");
     zm_powerups::powerup_set_statless_powerup("shield_charge");
   }

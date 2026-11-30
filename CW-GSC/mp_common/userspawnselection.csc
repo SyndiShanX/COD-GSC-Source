@@ -25,18 +25,18 @@ function private preinit() {
 function setupclientfields() {
   for(index = 0; index < 20; index++) {
     basename = "spawngroupStatus_" + index + "_";
-    clientfield::function_5b7d846d(basename + "visStatus", #"hash_5e10ae8c08eeb04b", [hash(isDefined(index) ? "" + index : ""), #"visstatus"], 1, 1, "int", undefined, 0, 1);
-    clientfield::function_5b7d846d(basename + "useStatus", #"hash_5e10ae8c08eeb04b", [hash(isDefined(index) ? "" + index : ""), #"usestatus"], 1, 1, "int", undefined, 0, 1);
-    clientfield::function_5b7d846d(basename + "team", #"hash_5e10ae8c08eeb04b", [hash(isDefined(index) ? "" + index : ""), #"team"], 1, 2, "int", undefined, 0, 1);
+    clientfield::function_5b7d846d(basename + "visStatus", #"spawn_group_status", [hash(isDefined(index) ? "" + index : ""), #"visstatus"], 1, 1, "int", undefined, 0, 1);
+    clientfield::function_5b7d846d(basename + "useStatus", #"spawn_group_status", [hash(isDefined(index) ? "" + index : ""), #"usestatus"], 1, 1, "int", undefined, 0, 1);
+    clientfield::function_5b7d846d(basename + "team", #"spawn_group_status", [hash(isDefined(index) ? "" + index : ""), #"team"], 1, 2, "int", undefined, 0, 1);
   }
 
   clientfield::register_clientuimodel("hudItems.showSpawnSelect", #"hud_items", #"showspawnselect", 1, 1, "int", undefined, 0, 0);
   clientfield::register_clientuimodel("hudItems.killcamActive", #"hud_items", #"killcamactive", 1, 1, "int", undefined, 0, 0);
-  clientfield::function_5b7d846d("hideautospawnoption", #"hash_5e10ae8c08eeb04b", #"hideautospawnoption", 1, 1, "int", undefined, 0, 0);
+  clientfield::function_5b7d846d("hideautospawnoption", #"spawn_group_status", #"hideautospawnoption", 1, 1, "int", undefined, 0, 0);
 }
 
 function private setupstaticmodelfieldsforspawngroup(spawngroup) {
-  basemodel = getuimodel(function_5f72e972(#"hash_5e10ae8c08eeb04b"), isDefined(spawngroup.uiindex) ? "" + spawngroup.uiindex : "");
+  basemodel = getuimodel(function_5f72e972(#"spawn_group_status"), isDefined(spawngroup.uiindex) ? "" + spawngroup.uiindex : "");
   spawngroupname = "";
 
   if(isDefined(spawngroup.ui_label)) {

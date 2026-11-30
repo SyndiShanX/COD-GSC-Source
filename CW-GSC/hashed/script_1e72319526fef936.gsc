@@ -20,10 +20,10 @@
 #using scripts\zm_common\zm_powerups;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_7ec6ae9f;
+#namespace phase_rift;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2ff0859bce056c66", &preinit, undefined, undefined, #"content_manager");
+  system::register(#"phase_rift", &preinit, undefined, undefined, #"content_manager");
 }
 
 function private preinit() {
@@ -35,14 +35,14 @@ function private preinit() {
     return;
   }
 
-  content_manager::register_script(#"hash_2ff0859bce056c66", &function_ea2db6a9);
+  content_manager::register_script(#"phase_rift", &function_ea2db6a9);
   clientfield::register("allplayers", "phase_rift_player_fx", 1, 2, "int");
   clientfield::register("toplayer", "" + #"hash_1b01e37683714902", 1, 1, "int");
   callback::add_callback(#"on_host_migration_end", &function_16ee428c);
 }
 
 function function_ea2db6a9(instance) {
-  var_d4f4d124 = isDefined(instance.contentgroups[#"hash_1381b446e6ab7a37"]) ? instance.contentgroups[#"hash_1381b446e6ab7a37"] : [];
+  var_d4f4d124 = isDefined(instance.contentgroups[#"rift_loc"]) ? instance.contentgroups[#"rift_loc"] : [];
   instance.a_s_teleports = isDefined(instance.contentgroups[#"teleport"]) ? instance.contentgroups[#"teleport"] : [];
   instance.a_triggers = [];
   v_offset = (0, 0, -32);
@@ -142,11 +142,11 @@ function function_1c5803d9(eventstruct) {
     }
   }
 
-  if(!isPlayer(player) || !isDefined(var_2b357ce9) || !isDefined(s_teleport) || var_2b357ce9 flag::get(#"hash_3492e2db103df124") || player flag::get(#"hash_9f062ac608bb7e4")) {
+  if(!isPlayer(player) || !isDefined(var_2b357ce9) || !isDefined(s_teleport) || var_2b357ce9 flag::get(#"rift_in_use") || player flag::get(#"hash_9f062ac608bb7e4")) {
     return;
   }
 
-  var_2b357ce9 thread flag::set_for_time(0.5, #"hash_3492e2db103df124");
+  var_2b357ce9 thread flag::set_for_time(0.5, #"rift_in_use");
 
   if(!isDefined(s_teleport.v_launch)) {
     s_teleport.v_launch = (1250, 0, 300);
@@ -157,7 +157,7 @@ function function_1c5803d9(eventstruct) {
 
   if(isDefined(vehicle)) {
     vehicle hide();
-    vehicle val::set(#"hash_2ff0859bce056c66", "takedamage", 0);
+    vehicle val::set(#"phase_rift", "takedamage", 0);
     player.var_e1fd941b = vehicle;
   }
 
@@ -176,11 +176,11 @@ function private function_dda69211(player, vehicle, var_2b357ce9) {
     }
 
     player flag::set(#"hash_9f062ac608bb7e4");
-    player val::set(#"hash_2ff0859bce056c66", "takedamage", 0);
-    player val::set(#"hash_2ff0859bce056c66", "allow_crouch", 0);
-    player val::set(#"hash_2ff0859bce056c66", "allow_prone", 0);
-    player val::set(#"hash_2ff0859bce056c66", "allow_stand", 1);
-    player val::set(#"hash_2ff0859bce056c66", "freezecontrols_allowlook", 1);
+    player val::set(#"phase_rift", "takedamage", 0);
+    player val::set(#"phase_rift", "allow_crouch", 0);
+    player val::set(#"phase_rift", "allow_prone", 0);
+    player val::set(#"phase_rift", "allow_stand", 1);
+    player val::set(#"phase_rift", "freezecontrols_allowlook", 1);
     player player_free_fall::allow_player_basejumping(0);
     player clientfield::set("phase_rift_player_fx", 1);
 
@@ -212,7 +212,7 @@ function private function_dda69211(player, vehicle, var_2b357ce9) {
       player clientfield::set_to_player("" + #"hash_1b01e37683714902", 1);
     }
 
-    player namespace_dbb31ff3::function_7b3dca17(self);
+    player sr_teleport::function_7b3dca17(self);
 
     if(is_true(var_2b357ce9.var_40803981)) {
       player clientfield::set_to_player("" + #"hash_1b01e37683714902", 0);
@@ -244,13 +244,13 @@ function private function_dda69211(player, vehicle, var_2b357ce9) {
 
     if(isDefined(player)) {
       player.var_e1fd941b = undefined;
-      player val::reset_all(#"hash_2ff0859bce056c66");
+      player val::reset_all(#"phase_rift");
       player flag::clear(#"hash_9f062ac608bb7e4");
       player player_free_fall::allow_player_basejumping(1);
     }
 
     if(isDefined(vehicle)) {
-      vehicle val::reset_all(#"hash_2ff0859bce056c66");
+      vehicle val::reset_all(#"phase_rift");
       vehicle makevehicleusable();
       vehicle.is_teleporting = undefined;
     }
@@ -264,16 +264,16 @@ function private function_dda69211(player, vehicle, var_2b357ce9) {
 }
 
 function function_a41c43bd(var_2b357ce9, mdl_portal, vehicle) {
-  if(self flag::get(#"hash_39816ba0141eb30c")) {
+  if(self flag::get(#"rift_triggered")) {
     return;
   }
 
-  self flag::set(#"hash_39816ba0141eb30c");
-  mdl_portal flag::set(#"hash_5c79c9319298891a");
-  var_f49d0155 = isDefined(self.instance.contentgroups[#"hash_1381b446e6ab7a37"]) ? self.instance.contentgroups[#"hash_1381b446e6ab7a37"] : [];
+  self flag::set(#"rift_triggered");
+  mdl_portal flag::set(#"rift_used");
+  var_f49d0155 = isDefined(self.instance.contentgroups[#"rift_loc"]) ? self.instance.contentgroups[#"rift_loc"] : [];
 
   foreach(var_4db48fec in var_f49d0155) {
-    if(!var_4db48fec flag::get(#"hash_5c79c9319298891a")) {
+    if(!var_4db48fec flag::get(#"rift_used")) {
       var_dfe9b4d8 = 1;
       break;
     }
@@ -286,7 +286,7 @@ function function_a41c43bd(var_2b357ce9, mdl_portal, vehicle) {
   }
 
   s_teleport = mdl_portal.s_teleport;
-  v_powerup = namespace_77bd50da::rotate_vector(s_teleport.v_launch / 35, s_teleport.angles[1]) + s_teleport.origin;
+  v_powerup = sr_utils::rotate_vector(s_teleport.v_launch / 35, s_teleport.angles[1]) + s_teleport.origin;
   powerup = util::spawn_model("tag_origin", v_powerup);
 
   if(isDefined(powerup)) {

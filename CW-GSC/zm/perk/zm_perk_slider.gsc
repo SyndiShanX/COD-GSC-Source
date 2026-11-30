@@ -61,7 +61,7 @@ function function_1781c013() {
   level.machine_assets[#"talent_phdslider"].weapon = getweapon("zombie_perk_bottle_slider");
   level.machine_assets[#"talent_phdslider"].off_model = "p9_sur_machine_phd_slider";
   level.machine_assets[#"talent_phdslider"].on_model = "p9_sur_machine_phd_slider";
-  level.machine_assets[#"talent_phdslider"].power_on_callback = &function_c60d9d72;
+  level.machine_assets[#"talent_phdslider"].power_on_callback = &perk_machine_power_on;
 }
 
 function function_5ba17a72() {
@@ -75,7 +75,7 @@ function function_5ba17a72() {
 
 function function_90f58801(state) {}
 
-function function_c60d9d72() {
+function perk_machine_power_on() {
   level endon(#"end_game");
   self.use_func = &function_5fd3f2ba;
   self clientfield::set("phd_slider_machine_rob_poweron", 1);

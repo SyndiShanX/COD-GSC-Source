@@ -194,7 +194,7 @@ function function_74581093() {
     return;
   }
 
-  level waittill(#"hash_7676a54c41c55288");
+  level waittill(#"phone_picked_up");
   wait 0.4;
   self.nofacialfiller = 1;
   self dialogue::queue("vox_cp_stkt_11075_edda_hello_33");

@@ -324,7 +324,7 @@ function function_7ec99c76() {
 function private function_2d1a3809() {
   level endon(#"end_game");
   self endon(#"death");
-  self waittilltimeout(1, #"hash_200053f79d3c5c19");
+  self waittilltimeout(1, #"split_intro_start");
 
   if(isDefined(self.intro_anim)) {
     anim_length = getanimlength(self.intro_anim);
@@ -1524,11 +1524,11 @@ function private function_a56050b0() {
   self setModel("tag_origin");
   waitframe(1);
   self clientfield::set("radiation_bomb_trail_fx_clientfield", 1);
-  s_waitresult = self waittill(#"death", #"projectile_impact_explode", #"explode", #"hash_38b24dfa52842786");
+  s_waitresult = self waittill(#"death", #"projectile_impact_explode", #"explode", #"grenade_dissipate");
 
   if(s_waitresult._notify == "death") {
     self deletedelay();
-    s_waitresult = self waittilltimeout(float(function_60d95f53()) / 1000, #"projectile_impact_explode", #"explode", #"hash_38b24dfa52842786");
+    s_waitresult = self waittilltimeout(float(function_60d95f53()) / 1000, #"projectile_impact_explode", #"explode", #"grenade_dissipate");
 
     if(s_waitresult._notify == "timeout") {
       return;
@@ -1895,7 +1895,7 @@ function private function_3c494a14() {
 
   self.intro_anim = animation;
   self.var_188c5348 = waitresult.var_188c5348;
-  self notify(#"hash_200053f79d3c5c19");
+  self notify(#"split_intro_start");
   self animcustom(&split_intro_run, &split_intro_end, "split_intro_run", "split_intro_end");
 }
 
@@ -2377,7 +2377,7 @@ function private function_3e6b7dd4(enemy, var_eab3f54a, canseeenemy) {
         }
       }
 
-      namespace_e292b080::zombieupdategoal(goal);
+      sr_behavior::zombieupdategoal(goal);
     } else {
       self setgoal(goal);
     }
@@ -2590,11 +2590,11 @@ function function_13f6d246(entity) {}
 function function_e37d4e19(entity) {}
 
 function private function_2a30b3a3(n_duration) {
-  self endon(#"hash_362dfacc3f97bf98", #"hash_39f4b987812e1540", #"death", #"entitydeleted");
+  self endon(#"cower_done", #"hash_39f4b987812e1540", #"death", #"entitydeleted");
   function_c01f9453();
   wait n_duration;
   self.ai.var_a49798e7 = 0;
-  self notify(#"hash_362dfacc3f97bf98");
+  self notify(#"cower_done");
 }
 
 function function_67a0e9a2(var_2fa3c4c9, location) {

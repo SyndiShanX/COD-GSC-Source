@@ -509,7 +509,7 @@ function function_d47abb5c() {
         continue;
       }
 
-      level notify(#"hash_1b742a7f8c54967a");
+      level notify(#"player_left_pond");
       player.var_2be73089 = 0;
     }
 
@@ -518,7 +518,7 @@ function function_d47abb5c() {
 }
 
 function function_ccd8d6e0(isheavy) {
-  level endon(#"hash_1816c9d692edb10e", #"dark_side_timeout", #"hash_1b742a7f8c54967a");
+  level endon(#"hash_1816c9d692edb10e", #"dark_side_timeout", #"player_left_pond");
   player = self;
   wait 0.65;
 
@@ -1247,7 +1247,7 @@ function function_1c448218(a_ents) {
   level endon(#"hash_30ec56bfd9c6963c");
 
   while(true) {
-    level waittill(#"hash_6e5b817445ec5478");
+    level waittill(#"fwd_anim_played");
 
     if(self.script_noteworthy === "move_forward") {
       if(isDefined(a_ents[#"hash_a324132b6899fbe"])) {
@@ -1315,7 +1315,7 @@ function function_3aa5d141() {
 
   for(var_9f1ef22d = 3; var_9f1ef22d > 0; var_9f1ef22d--) {
     self thread scene::play("aib_t9_cust_zm_silver_easter_egg_single_zombie_1", str_state);
-    level waittill(#"hash_6e5b817445ec5478");
+    level waittill(#"fwd_anim_played");
     waitframe(1);
   }
 

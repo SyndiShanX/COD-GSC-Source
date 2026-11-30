@@ -51,9 +51,9 @@ function private registerbehaviorscriptfunctions() {
   assert(isscriptfunctionptr(&function_f557fb8b));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1226ab372ff4dc13", &function_f557fb8b);
   assert(isscriptfunctionptr(&function_865ea8e6));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2ff118c59ed4bd9e", &function_865ea8e6);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"returnrunning", &function_865ea8e6);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_78488585a31af367", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"returnfailure", &function_8f12f910);
   assert(isscriptfunctionptr(&recentlysawenemy));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"recentlysawenemy", &recentlysawenemy);
   assert(isscriptfunctionptr(&shouldbeaggressive));
@@ -73,9 +73,9 @@ function private registerbehaviorscriptfunctions() {
   assert(isscriptfunctionptr(&shouldstopmoving));
   behaviorstatemachine::registerbsmscriptapiinternal(#"shouldstopmoving", &shouldstopmoving);
   assert(isscriptfunctionptr(&function_abb9c007));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_750c8220e46d9ba", &function_abb9c007);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"reactmoving", &function_abb9c007);
   assert(isscriptfunctionptr(&function_abb9c007));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_750c8220e46d9ba", &function_abb9c007);
+  behaviorstatemachine::registerbsmscriptapiinternal(#"reactmoving", &function_abb9c007);
   assert(isscriptfunctionptr(&choosebestcovernodeasap));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"choosebestcovernodeasap", &choosebestcovernodeasap);
   assert(isscriptfunctionptr(&function_c1ac838a));
@@ -88,8 +88,8 @@ function private registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_28725784491067a5", &function_4755155f);
   assert(iscodefunctionptr(&btapi_refillammo));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"btapi_refillammoifneededservice", &btapi_refillammo);
-  assert(isscriptfunctionptr(&function_43a090a8));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2b72d392931b3fe0", &function_43a090a8);
+  assert(isscriptfunctionptr(&reloadstart));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"reloadstart", &reloadstart);
   assert(isscriptfunctionptr(&reloadterminate));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"reloadterminate", &reloadterminate);
   assert(isscriptfunctionptr(&function_a7abd081));
@@ -100,8 +100,8 @@ function private registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"isfrustrated", &isfrustrated);
   assert(isscriptfunctionptr(&function_22766ccd));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_7a7ca1fd075b9349", &function_22766ccd);
-  assert(isscriptfunctionptr(&function_d116f6b4));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_40e03ac97f371cb1", &function_d116f6b4);
+  assert(isscriptfunctionptr(&isfixednode));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"isfixednode", &isfixednode);
   assert(iscodefunctionptr(&btapi_updatefrustrationlevel));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"btapi_updatefrustrationlevel", &btapi_updatefrustrationlevel);
   assert(isscriptfunctionptr(&islastknownenemypositionapproachable));
@@ -251,25 +251,25 @@ function function_7a62f47d() {
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_30483c99fb320ecb", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_5d5935e442748f9e", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"ifstealthfriendly", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2b4b5597da9bc2f8", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"ifstealthneutral", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_8374ad58022a136", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealthfriendly_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_652e009b8323c31b", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealthenemy_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_enemy_updateeveryframe", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_65e89f484bba20bb", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_14f8e3d6eda75d6a", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_doidle", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_458e9a34b803db29", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_doidle_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_7ed5e6ee9b115c2a", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_doidle_terminate", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_77e5c00cfcf7002e", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_idle_lookaround", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_5d73de1aab3eb35d", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
@@ -277,15 +277,15 @@ function function_7a62f47d() {
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_shouldinvestigate", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6431cd50d65a767c", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_investigate_updateeveryframe", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_31b933dc0e7c5c84", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_investigate_move", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1e0ad4032a3da41f", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_investigate_move_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1c37119295b3cc48", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_investigate_move_terminate", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6a892d952d9c58b7", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_investigate_targetedlookaround", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_247b034a88a7e3b", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
@@ -295,49 +295,49 @@ function function_7a62f47d() {
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_shouldhunt", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1432a729e25120ac", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_move", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_4691e67cad7d9b37", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_move_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6c20630dac281d70", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_move_terminate", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_7c50b51a79eba680", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_delay", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1a2cb215f0adfdab", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_a287df3d9435b4c", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_4429fadb560937b5", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_shouldhunker", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_4d4262f789528f48", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_shouldhunkerdelay", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6623ac05b3e89d2", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_hunker_service", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_c3501ebe051547e", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_hunker_update", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_633bd00a4c6c070d", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_38670b1f6bfc60d6", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_219ee8817462ba75", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_isincover", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_56707481883cec89", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_hunker_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_72041acc7d1e9e99", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_shouldcoverexpose", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_a1c1fb228689f9c", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_coverexpose", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_fef2a96c4de38c7", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_coverexpose_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_3cb50e01a7d9b2e0", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_coverexpose_terminate", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_7faa7f08cbd182e0", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_getbsmstate", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2792d75a8b597397", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_hunt_active_terminate", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealth_neutral_updateeveryframe", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_15db81c49c83357e", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"stealthneutral_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"ifshoulddosmartobject", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
@@ -345,9 +345,9 @@ function function_7a62f47d() {
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"dosmartobject_init", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_792be4bd91e1c9e2", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"dosmartobject_terminate", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_4ab3a0d2b8ce1d48", &function_8f12f910);
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"gotosmartobject", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_3fb32d4ff7ddb9f7", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
@@ -375,7 +375,7 @@ function function_7a62f47d() {
   assert(isscriptfunctionptr(&function_865ea8e6));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_28aa53308dae6714", &function_865ea8e6);
   assert(isscriptfunctionptr(&function_8f12f910));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_77e5c00cfcf7002e", &function_8f12f910);
+  behaviorstatemachine::registerbsmscriptapiinternal(#"stealth_idle_lookaround", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_5d73de1aab3eb35d", &function_8f12f910);
   assert(isscriptfunctionptr(&function_8f12f910));
@@ -789,14 +789,14 @@ function function_8493bd6a() {
 }
 
 function function_7f1ff852() {
-  var_c6e68bb4 = self.prevnode;
+  nodetouse = self.prevnode;
 
   if(isDefined(self.node) && distancesquared(self.origin, self.node.origin) < sqr(24)) {
-    var_c6e68bb4 = self.node;
+    nodetouse = self.node;
   }
 
-  if(isDefined(var_c6e68bb4)) {
-    if(isinarray(getvalidcoverpeekouts(var_c6e68bb4), "over")) {
+  if(isDefined(nodetouse)) {
+    if(isinarray(getvalidcoverpeekouts(nodetouse), "over")) {
       return "YES";
     }
   }
@@ -1513,7 +1513,7 @@ function islastknownenemypositionapproachable(entity) {
   return false;
 }
 
-function function_d116f6b4(entity) {
+function isfixednode(entity) {
   return is_true(entity.fixednode);
 }
 
@@ -1534,7 +1534,7 @@ function tryadvancingonlastknownpositionbehavior(entity) {
 }
 
 function function_15b9bbef(entity) {
-  if(function_d116f6b4(entity) || entity.goalforced) {
+  if(isfixednode(entity) || entity.goalforced) {
     return false;
   }
 
@@ -2021,7 +2021,7 @@ function private function_4755155f(entity) {
   btapi_trackcoverparamsservice(entity);
 }
 
-function function_43a090a8(entity) {
+function reloadstart(entity) {
   entity.ai.reloading = 1;
 }
 
@@ -2582,11 +2582,11 @@ function function_c104a10e(entity) {
     return false;
   }
 
-  if(!is_true(entity.node.var_f0a93b8d)) {
+  if(!is_true(entity.node.script_slopedeath)) {
     return false;
   }
 
-  if(isDefined(entity.node.var_b8179184) && randomint(100) > int(100 * entity.node.var_b8179184)) {
+  if(isDefined(entity.node.script_slopedeathchance) && randomint(100) > int(100 * entity.node.script_slopedeathchance)) {
     return false;
   }
 

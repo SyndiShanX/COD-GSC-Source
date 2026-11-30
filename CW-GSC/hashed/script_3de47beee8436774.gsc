@@ -403,7 +403,7 @@ function function_19288a46() {
   level util::delay(0.65, undefined, &namespace_b7cfe907::pstfx_teleport, 0, 2.5);
   level util::delay(0.65, undefined, &snd::client_msg, #"hash_4a41082a1d97f925");
   armada_audio::music("4.0_chopper_combat", 0.65);
-  snd::client_msg(#"hash_3d8cbffebe7b249f");
+  snd::client_msg(#"flyin_fadein");
   self clientfield::set("" + #"hash_4ddf67f7aa0f6884", 1);
   self thread scene::play(#"hash_40dd76ac89c3fdb5", a_ents);
   self setanim(#"hash_30cafb59b2924e48");
@@ -461,7 +461,7 @@ function function_97a20289() {
   a_ents[#"buddy"] = level.buddy;
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"copilot"] = level.copilot;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level scene::init(#"hash_32b809763b13c282", a_ents);
 }
 
@@ -515,7 +515,7 @@ function function_6acbfbb1(b_starting = 0) {
   a_ents[#"buddy"] = level.buddy;
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"copilot"] = level.copilot;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   a_ents[#"actor 1"] = level.var_35f6b1e0;
   a_ents[#"actor 2"] = level.var_841a4e26;
   a_ents[#"prop 1"] = self namespace_b7cfe907::function_ca2b95a();
@@ -550,7 +550,7 @@ function function_4ca07f70(a_ents) {
 
 function function_15739fec() {
   self endon(#"death");
-  self waittill(#"hash_280a21704e38e3d8");
+  self waittill(#"landing_scene_done");
   self.drivepath = 1;
   self setspeed(40, 10, 5);
   self vehicle::get_on_and_go_path(getvehiclenode("mortar_chopper_landing_exit_spline", "targetname"));
@@ -1784,7 +1784,7 @@ function function_e12e064f() {
       self.skipdeath = 1;
       self.var_b0587b14 = 1;
       self thread scene::play(#"hash_28a87063776ee7d0", "death", self);
-      self waittill(#"hash_2491f09933c1ede5");
+      self waittill(#"physicsexplosion");
       physicsexplosionsphere(self.origin, 300, 0, 0.5, 0, 0);
       return;
     }
@@ -2327,7 +2327,7 @@ function function_cd1dcfed(ents) {
 
   if(isDefined(var_fe4a8480)) {
     var_fe4a8480 endon(#"death");
-    level waittill(#"hash_71953685356f645f");
+    level waittill(#"hide_dossier");
     var_fe4a8480 hide();
   }
 
@@ -2542,7 +2542,7 @@ function function_58771ad7() {
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"copilot"] = level.copilot;
   a_ents[#"buddy"] = level.buddy;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   a_ents[#"player"] = level.player;
   a_ents[#"vip"] = level.vip;
   a_ents[#"gunner"] = level.gunner;
@@ -2589,7 +2589,7 @@ function function_e9339cdf() {
   if(!level flag::get(#"hash_53c7d32dc75bd3ea")) {
     a_ents = [];
     a_ents[#"gunner"] = level.gunner;
-    a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+    a_ents[#"playerchopper"] = level.var_7466d419;
     level.var_7466d419 thread scene::play(#"hash_51fd44b722fb5b2d", a_ents);
     level flag::set(#"hash_53c7d32dc75bd3ea");
   }
@@ -2617,7 +2617,7 @@ function function_c09e7d39() {
 function function_9290ebb3() {
   a_ents = [];
   a_ents[#"player"] = level.player;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level.var_7466d419 thread function_f89fbd1e();
   level.var_7466d419 scene::play(#"hash_4535fa2b00f13577", a_ents);
   level.player hide();

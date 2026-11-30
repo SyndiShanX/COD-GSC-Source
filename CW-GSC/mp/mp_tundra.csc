@@ -36,21 +36,21 @@ function function_c0895679() {
   self endon("13856eaf7eccacc0");
 
   while(true) {
-    level waittill(#"hash_1dd09886b0c5cbb1");
+    level waittill(#"binoculars_on");
     a_players = getlocalplayers();
 
     foreach(player in a_players) {
-      if(!player postfx::function_556665f2(#"hash_139bff4e9ef99e2d")) {
-        player postfx::playpostfxbundle(#"hash_139bff4e9ef99e2d");
+      if(!player postfx::function_556665f2(#"pstfx_binoculars")) {
+        player postfx::playpostfxbundle(#"pstfx_binoculars");
       }
     }
 
-    level waittill(#"hash_6f2413de6002b1cd");
+    level waittill(#"binoculars_off");
     a_players = getlocalplayers();
 
     foreach(player in a_players) {
-      if(player postfx::function_556665f2(#"hash_139bff4e9ef99e2d")) {
-        player postfx::stoppostfxbundle(#"hash_139bff4e9ef99e2d");
+      if(player postfx::function_556665f2(#"pstfx_binoculars")) {
+        player postfx::stoppostfxbundle(#"pstfx_binoculars");
       }
     }
   }

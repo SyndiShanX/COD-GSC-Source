@@ -72,11 +72,11 @@ function init() {
 
 function dark_aether_active(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   if(bwastimejump) {
-    level notify(#"hash_22f24a373548473d");
+    level notify(#"dark_aether_on");
     return;
   }
 
-  level notify(#"hash_29e046cf89ba2659");
+  level notify(#"dark_aether_off");
 }
 
 function terminal_on(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
@@ -224,11 +224,11 @@ function private power_on() {
 }
 
 function private function_58e1770() {
-  level waittill(#"hash_22f24a373548473d");
+  level waittill(#"dark_aether_on");
 }
 
 function private function_644c666() {
-  level waittill(#"hash_29e046cf89ba2659");
+  level waittill(#"dark_aether_off");
 }
 
 function private function_13508757() {
@@ -238,7 +238,7 @@ function private function_13508757() {
 
 function private function_41575406() {
   while(true) {
-    level waittill(#"hash_29e046cf89ba2659");
+    level waittill(#"dark_aether_off");
 
     if(!level clientfield::get("center_zone_lights_off")) {
       break;

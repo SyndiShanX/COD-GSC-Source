@@ -122,7 +122,7 @@ function private function_1f3281d9() {
   bot_action::register_weapon(#"ring_of_fire_3", &function_66e1fe37, &function_de73a533);
   bot_action::register_weapon(#"ring_of_fire_4", &function_66e1fe37, &function_de73a533);
   bot_action::register_weapon(#"ring_of_fire_5", &function_66e1fe37, &function_de73a533);
-  bot_action::register_weapon(#"hash_55569355da0f0f68", &function_66e1fe37, &function_de73a533);
+  bot_action::register_weapon(#"frenzied_guard", &function_66e1fe37, &function_de73a533);
   bot_action::register_weapon(#"hash_43e326396554e18c", &function_66e1fe37, &function_de73a533);
   bot_action::register_weapon(#"hash_43e329396554e6a5", &function_66e1fe37, &function_de73a533);
   bot_action::register_weapon(#"hash_43e328396554e4f2", &function_66e1fe37, &function_de73a533);
@@ -2117,7 +2117,7 @@ function private function_411e397e() {
   }
 
   if(isDefined(self.enemy) && self.bot.lastenemy !== self.enemy) {
-    self.bot.var_d70788cb = undefined;
+    self.bot.shootdelay = undefined;
     self.bot.shoottime = undefined;
     self.bot.var_32d8dabe = undefined;
   }
@@ -2138,7 +2138,7 @@ function private function_411e397e() {
     self function_e1e3b64c(1);
   }
 
-  delaytime = isDefined(self.bot.difficulty.var_d70788cb) ? self.bot.difficulty.var_d70788cb : 0;
+  delaytime = isDefined(self.bot.difficulty.shootdelay) ? self.bot.difficulty.shootdelay : 0;
   var_8a2cf681 = self function_7067eabd();
 
   if(var_8a2cf681 >= 2.5 || !(self.bot.enemydist <= var_8a2cf681 * 500)) {
@@ -2146,7 +2146,7 @@ function private function_411e397e() {
   }
 
   totaltime = delaytime + shoottime;
-  self.bot.var_d70788cb = gettime() + int(delaytime * 1000);
+  self.bot.shootdelay = gettime() + int(delaytime * 1000);
   self.bot.shoottime = gettime() + int(totaltime * 1000);
 }
 
@@ -2155,7 +2155,7 @@ function private function_d8b388a6() {
     return true;
   }
 
-  return (!isDefined(self.bot.var_d70788cb) || self.bot.var_d70788cb <= gettime()) && !(!isDefined(self.bot.shoottime) || self.bot.shoottime <= gettime());
+  return (!isDefined(self.bot.shootdelay) || self.bot.shootdelay <= gettime()) && !(!isDefined(self.bot.shoottime) || self.bot.shoottime <= gettime());
 }
 
 function private function_e1e3b64c(currentweapon) {

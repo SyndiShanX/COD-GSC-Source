@@ -29,7 +29,7 @@ function private preinit() {
 }
 
 function function_7e51ac0f() {
-  return level.var_197c8eb1;
+  return level.b_field_upgrade_used;
 }
 
 function hero_weapon_power(e_player) {
@@ -45,7 +45,7 @@ function hero_weapon_power(e_player) {
     n_current_count = player.inventory.items[12].count;
 
     if(n_current_count < player.var_c9448182) {
-      player namespace_1b527536::function_6457e4cd(player.var_87f72f8);
+      player zm_field_upgrades::function_6457e4cd(player.var_87f72f8);
       n_current_count = player.inventory.items[12].count;
 
       if(n_current_count == player.var_c9448182) {

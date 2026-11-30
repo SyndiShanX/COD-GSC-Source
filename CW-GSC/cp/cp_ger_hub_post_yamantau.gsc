@@ -124,14 +124,14 @@ function function_1bc95f5c() {
 }
 
 function function_91258c81() {
-  level.adler waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.adler waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   level flag::set("adler_sub_tree");
   level dialog_tree::function_21780fc5(level.var_7256f687, self.var_ba1eee16.var_30dc5656);
   level.var_7256f687 thread dialog_tree::run(level.adler);
 }
 
 function function_70185d79() {
-  level.adler waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.adler waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   level.adler.var_ba1eee16.s_tree thread dialog_tree::run(level.adler);
 }
 
@@ -194,14 +194,14 @@ function function_62d9689d() {
 }
 
 function function_42091602() {
-  level.park waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.park waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   level flag::set("ask_about_parks_scar");
   level dialog_tree::function_21780fc5(level.var_b91aa91b, self.var_ba1eee16.var_30dc5656);
   level.var_b91aa91b thread dialog_tree::run(level.park);
 }
 
 function function_93672bfc() {
-  level.park waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.park waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   level.park.var_ba1eee16.s_tree thread dialog_tree::run(level.park);
 }
 
@@ -235,7 +235,7 @@ function function_db46f2d7() {
   self.var_ba1eee16.s_tree = dialog_tree::new_tree(&function_53d6abef, &function_bac07041, 1, 1, self.var_ba1eee16.var_f2190d3d);
   self.var_ba1eee16.s_tree dialog_tree::add_option(#"hash_fae37590b46fe81", undefined, "dt_1a", "waiting_idle");
 
-  if(level.player namespace_70eba6e6::function_b6a02677() != 3) {
+  if(level.player personnel_profile::function_b6a02677() != 3) {
     self.var_ba1eee16.s_tree dialog_tree::add_option(#"hash_fae34590b46f968", undefined, "dt_1b", "waiting_idle");
   } else {
     self.var_ba1eee16.s_tree dialog_tree::add_option(#"hash_fae34590b46f968", undefined, ["dt_1b", "dt_1b_if_kgb"], "waiting_idle", 1, "lazar_question", undefined, &function_708ca96d);
@@ -275,13 +275,13 @@ function function_bac07041() {
 
 function function_708ca96d() {
   level.var_cbf98853 = 1;
-  level.lazar waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.lazar waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   level dialog_tree::function_21780fc5(level.var_b91aa91b, self.var_ba1eee16.var_30dc5656);
   level.var_ba909cc8 thread dialog_tree::run(level.lazar);
 }
 
 function function_67105bb3() {
-  level.lazar waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.lazar waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   level.lazar.var_ba1eee16.s_tree thread dialog_tree::run(level.lazar);
 }
 

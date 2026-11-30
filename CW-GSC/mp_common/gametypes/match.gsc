@@ -185,7 +185,7 @@ function function_10cd0ad() {
 
   highestkillcount = undefined;
   lowestdeathcount = undefined;
-  var_578c6319 = [];
+  potentialwinners = [];
 
   foreach(team in teamkeys) {
     killcount = totalkills[team];
@@ -197,16 +197,16 @@ function function_10cd0ad() {
 
   foreach(team in teamkeys) {
     if(totalkills[team] == highestkillcount) {
-      var_578c6319[var_578c6319.size] = team;
+      potentialwinners[potentialwinners.size] = team;
     }
   }
 
-  if(var_578c6319.size == 1) {
-    return var_578c6319[0];
+  if(potentialwinners.size == 1) {
+    return potentialwinners[0];
   }
 
-  if(var_578c6319.size > 0) {
-    foreach(team in var_578c6319) {
+  if(potentialwinners.size > 0) {
+    foreach(team in potentialwinners) {
       deathcount = totaldeaths[team];
 
       if(!isDefined(lowestdeathcount) || deathcount < lowestdeathcount) {
@@ -214,17 +214,17 @@ function function_10cd0ad() {
       }
     }
 
-    foreach(i, team in var_578c6319) {
+    foreach(i, team in potentialwinners) {
       if(totaldeaths[team] != lowestdeathcount) {
-        var_578c6319[i] = #"hash_14ed42bb8a61e1e2";
+        potentialwinners[i] = #"hash_14ed42bb8a61e1e2";
       }
     }
 
-    arrayremovevalue(var_578c6319, #"hash_14ed42bb8a61e1e2");
+    arrayremovevalue(potentialwinners, #"hash_14ed42bb8a61e1e2");
 
-    if(var_578c6319.size > 0) {
-      winnerindex = randomint(var_578c6319.size);
-      return var_578c6319[winnerindex];
+    if(potentialwinners.size > 0) {
+      winnerindex = randomint(potentialwinners.size);
+      return potentialwinners[winnerindex];
     }
   }
 

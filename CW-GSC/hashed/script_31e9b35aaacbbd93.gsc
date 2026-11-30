@@ -81,7 +81,7 @@ function private _objective(objective) {
       snd::client_msg("triton_off");
       break;
     case #"no_game":
-    case #"hash_6e531fb9475df744":
+    case #"dev_no_script":
       break;
     default:
 
@@ -93,7 +93,7 @@ function private _objective(objective) {
 
 function xhair() {
   self endon(#"death");
-  self endon(#"hash_2caeecd393c68946");
+  self endon(#"kill_xhair");
 
   while(isDefined(self) && isDefined(self.origin) && isDefined(self.angles)) {
     snd::debugcrosshair(self.origin, 24, self.angles, (1, 1, 1), 1, 0, 1);

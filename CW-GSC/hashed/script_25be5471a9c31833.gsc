@@ -52,7 +52,7 @@ function finalize() {}
 
 function function_1532e0b6() {
   foreach(location in level.contentmanager.locations) {
-    function_999594fe(location.contentgroups[#"hash_158cc8ce18ad2dbc"], #"hash_5c11dcd882aa848a", #"p7_zm_vending_jugg", #"hash_47d7a8105237c88", function_cce40d6d(#"hash_47d7a8105237c88"));
+    function_999594fe(location.contentgroups[#"hash_158cc8ce18ad2dbc"], #"hash_5c11dcd882aa848a", #"p7_zm_vending_jugg", #"talent_juggernog", function_cce40d6d(#"talent_juggernog"));
     function_999594fe(location.contentgroups[#"hash_7ee78beca217d7fe"], #"hash_249eb4d334db41f4", #"p7_zm_vending_revive", #"talent_quickrevive", function_cce40d6d(#"talent_quickrevive"));
     function_999594fe(location.contentgroups[#"hash_560082c9da5ef68e"], #"hash_5a2711fd4875c104", #"p7_zm_vending_sleight", #"talent_speedcola", function_cce40d6d(#"talent_speedcola"));
     function_999594fe(location.contentgroups[#"hash_6e55d13f9423215a"], #"hash_56e1ed93d9ce235c", #"p7_zm_vending_doubletap2", #"talent_doubletap", function_cce40d6d(#"talent_doubletap"));
@@ -122,7 +122,7 @@ function spawn_perk_machine(struct, var_a0f07ebc, modelname, hint_string, var_c0
   trigger.var_a0f07ebc = var_a0f07ebc;
   trigger.var_c024c2e0 = var_c024c2e0;
   trigger.var_87abc3a0 = cost;
-  trigger.var_3e85f6dd = struct;
+  trigger.contentstruct = struct;
   trigger.modelname = modelname;
   scriptmodel.trigger = trigger;
 
@@ -136,7 +136,7 @@ function spawn_perk_machine(struct, var_a0f07ebc, modelname, hint_string, var_c0
   if(!var_1b39aebe) {
     if(modelname == #"p9_fxanim_zm_gp_wunderfizz_on_xmodel" || modelname == #"p9_fxanim_zm_gp_wunderfizz_on_low_xmodel") {
       struct thread function_dc1b3863(scriptmodel);
-      scriptmodel thread namespace_791d0451::function_c5fb4741(1);
+      scriptmodel thread sr_perks::function_c5fb4741(1);
       return;
     }
 
@@ -150,9 +150,9 @@ function wait_for_power(var_386a4480) {
   level flag::wait_till("power_on");
   self.power_on = 1;
 
-  if(isDefined(self.modelname) && isDefined(self.scriptmodel) && isDefined(var_386a4480) && isDefined(self.var_3e85f6dd)) {
-    self.var_3e85f6dd thread function_dc1b3863(self.scriptmodel, 0);
-    self.scriptmodel thread namespace_791d0451::function_c5fb4741(1);
+  if(isDefined(self.modelname) && isDefined(self.scriptmodel) && isDefined(var_386a4480) && isDefined(self.contentstruct)) {
+    self.contentstruct thread function_dc1b3863(self.scriptmodel, 0);
+    self.scriptmodel thread sr_perks::function_c5fb4741(1);
     self setHintString(var_386a4480);
   }
 }
@@ -223,13 +223,13 @@ function function_472f16d8(eventstruct) {
       return;
     }
 
-    var_11868f5d = player namespace_791d0451::function_b852953c(var_c024c2e0);
+    var_11868f5d = player sr_perks::function_b852953c(var_c024c2e0);
     var_3069fe3 = player zm_score::can_player_purchase(var_87abc3a0);
 
-    if(var_3069fe3 && !player namespace_791d0451::function_56cedda7(var_11868f5d)) {
+    if(var_3069fe3 && !player sr_perks::function_56cedda7(var_11868f5d)) {
       player playsoundtoplayer(#"hash_70f9bc3fce59c959", player);
       player zm_score::minus_to_player_score(var_87abc3a0);
-      player namespace_791d0451::function_3fecad82(var_11868f5d, 1, 2);
+      player sr_perks::function_3fecad82(var_11868f5d, 1, 2);
       return;
     }
 
@@ -283,7 +283,7 @@ function function_5d21ed88(var_82e23366) {
     foreach(var_24303d72 in level.var_c723ac75) {
       foreach(var_afe18f6f in var_24303d72) {
         if(var_afe18f6f == name_hash) {
-          return namespace_791d0451::function_1b16bd84(var_24303d72[0], var_8c590502);
+          return sr_perks::function_1b16bd84(var_24303d72[0], var_8c590502);
         }
       }
     }
@@ -341,7 +341,7 @@ function function_4513f006(machine, trigger) {
             return;
           }
 
-          var_87abc3a0 = self namespace_791d0451::function_4c5d2b62();
+          var_87abc3a0 = self sr_perks::function_4c5d2b62();
 
           if(!isDefined(var_87abc3a0)) {
             var_87abc3a0 = 0;
@@ -349,14 +349,14 @@ function function_4513f006(machine, trigger) {
 
           var_3069fe3 = self zm_score::can_player_purchase(var_87abc3a0);
 
-          if(isDefined(talent) && var_3069fe3 && !self namespace_791d0451::function_56cedda7(talent)) {
-            if(namespace_791d0451::function_cc0055e9(talent)) {
+          if(isDefined(talent) && var_3069fe3 && !self sr_perks::function_56cedda7(talent)) {
+            if(sr_perks::function_cc0055e9(talent)) {
               self playRumbleOnEntity(#"zm_interact_rumble");
               self zm_score::minus_to_player_score(var_87abc3a0);
-              self namespace_791d0451::function_3fecad82(talent, 1, 2);
+              self sr_perks::function_3fecad82(talent, 1, 2);
 
               if(isDefined(machine)) {
-                machine thread namespace_791d0451::function_3e9d8a8e(talent);
+                machine thread sr_perks::function_3e9d8a8e(talent);
                 machine thread scene::play(#"p9_fxanim_zm_gp_wunderfizz_bundle", machine);
               }
             } else {

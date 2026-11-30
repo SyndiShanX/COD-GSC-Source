@@ -38,7 +38,7 @@ function preinit() {
     dynent.maxhealth = dynent.health;
   }
 
-  doors = function_f3e164a9(#"hash_4d1fb8524fdfd254");
+  doors = function_f3e164a9(#"interactable_door");
 
   if(isDefined(doors) && doors.size > 0) {
     level thread function_92f2f8cf(doors);
@@ -113,7 +113,7 @@ function function_160e40a2() {
               continue;
             }
 
-            if(dynent.script_noteworthy !== #"hash_4d1fb8524fdfd254") {
+            if(dynent.script_noteworthy !== #"interactable_door") {
               continue;
             }
 

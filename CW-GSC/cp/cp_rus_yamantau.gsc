@@ -49,7 +49,7 @@ function event_handler[level_init] main(eventstruct) {
 function preload() {
   level.disablestattracking = 1;
   level flag::set("no_corpse_pickup ");
-  level.overrideactordamage = &namespace_8af9269b::function_a8b4a98e;
+  level.overrideactordamage = &cp_zipline::function_a8b4a98e;
   level.var_8b7cb19c = &hms_util::function_8b7cb19c;
   callback::on_ai_spawned(&ai_cold_breath);
   callback::on_spawned(&function_2675a176);
@@ -219,16 +219,16 @@ function postload() {
 }
 
 function function_bdb2b948() {
-  level thread namespace_8af9269b::function_1acebbc0("zipline_mountain_tutorial", undefined, 0.8, undefined, 1, undefined, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_mountain_tutorial_jump", undefined, undefined, undefined, undefined, undefined, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_satcom", 0.5, 0.7, undefined, undefined, undefined, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_catwalks", 0.7, undefined, undefined, undefined, 1, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_excavation_1", undefined, undefined, undefined, undefined, undefined, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_excavation_4", undefined, undefined, undefined, undefined, undefined, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_excavation_5", undefined, undefined, undefined, undefined, undefined, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_excavation_6", undefined, undefined, undefined, undefined, undefined, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_excavation_7", undefined, undefined, undefined, undefined, undefined, 1, "snow");
-  level thread namespace_8af9269b::function_1acebbc0("zipline_server_1", undefined, undefined, undefined, undefined, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_mountain_tutorial", undefined, 0.8, undefined, 1, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_mountain_tutorial_jump", undefined, undefined, undefined, undefined, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_satcom", 0.5, 0.7, undefined, undefined, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_catwalks", 0.7, undefined, undefined, undefined, 1, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_excavation_1", undefined, undefined, undefined, undefined, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_excavation_4", undefined, undefined, undefined, undefined, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_excavation_5", undefined, undefined, undefined, undefined, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_excavation_6", undefined, undefined, undefined, undefined, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_excavation_7", undefined, undefined, undefined, undefined, undefined, 1, "snow");
+  level thread cp_zipline::function_1acebbc0("zipline_server_1", undefined, undefined, undefined, undefined, undefined, 1, "snow");
 }
 
 function private function_37fa595() {

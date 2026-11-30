@@ -471,7 +471,7 @@ function logplayermapnotification(notificationtype, player = getPlayers()[0]) {
   var_2084f739.originy = playerposition[1];
   var_2084f739.originz = playerposition[2];
   var_2084f739.angleyaw = playeryaw;
-  function_92d1707f(#"hash_a2e7d42c6175a49", var_2084f739);
+  function_92d1707f(#"dlog_event_cp_notifications", var_2084f739);
 }
 
 function function_7977c093(scriptbundle, selection, player) {

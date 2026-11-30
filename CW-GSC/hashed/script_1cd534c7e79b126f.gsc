@@ -60,7 +60,7 @@ function spawn_callback(s_instance) {
     level.var_8d314fbb = &actor_damage_override;
   }
 
-  level callback::add_callback(#"hash_594217387367ebb4", &function_a221b3a, s_instance);
+  level callback::add_callback(#"on_exfil_start", &function_a221b3a, s_instance);
   s_instance flag::clear("eater_spawning");
   s_instance flag::clear("eater_leaving");
   s_instance flag::clear("complete");
@@ -77,7 +77,7 @@ function spawn_callback(s_instance) {
   s_instance.mdl_dragon = s_instance.var_934133c0.scene_ents[#"dragon_head"];
   s_instance.mdl_dragon hide();
   s_instance.mdl_dragon notsolid();
-  var_3bb47a83 = s_instance.contentgroups[#"hash_4d27846c8a4b01a1"][0];
+  var_3bb47a83 = s_instance.contentgroups[#"set_dressing"][0];
   s_instance.mdl_rocket = content_manager::spawn_script_model(var_3bb47a83, #"p9_fxanim_sv_dragon_console_mod", 1);
   s_instance.mdl_rocket disconnectPaths();
   s_instance.mdl_rocket clientfield::set("soul_capture_timer", 1);
@@ -533,15 +533,15 @@ function function_acf692e() {
       s_spawn = var_2eb61c8a[0];
       arrayremoveindex(var_2eb61c8a, 0);
       v_spawn = s_spawn.origin;
-      var_4bf95f4c = namespace_679a22ba::function_ca209564(str_list, var_6443acc);
+      s_spawn_info = namespace_679a22ba::function_ca209564(str_list, var_6443acc);
 
-      if(!isDefined(var_4bf95f4c) || !isDefined(v_spawn)) {
+      if(!isDefined(s_spawn_info) || !isDefined(v_spawn)) {
         var_6443acc = namespace_679a22ba::function_77be8a83(str_list);
         var_2eb61c8a = arraycopy(self.spawn_points);
         continue;
       }
 
-      ai_rusher = namespace_85745671::function_9d3ad056(var_4bf95f4c.aitype_name, v_spawn, (0, randomfloat(360), 0), "soul_capture_zombie");
+      ai_rusher = namespace_85745671::function_9d3ad056(s_spawn_info.aitype_name, v_spawn, (0, randomfloat(360), 0), "soul_capture_zombie");
 
       if(isDefined(ai_rusher)) {
         if(!isDefined(self.a_ai_zombies)) {
@@ -897,7 +897,7 @@ function function_b2c1743d(ai_zombie) {
   }
 }
 
-function function_a221b3a(var_273eefec) {
+function function_a221b3a(callbackevent) {
   mdl_rocket = self.mdl_rocket;
 
   if(!isDefined(mdl_rocket) || self flag::get("active")) {

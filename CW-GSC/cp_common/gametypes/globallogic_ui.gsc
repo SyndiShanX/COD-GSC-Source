@@ -951,7 +951,7 @@ function function_75788ef4(var_22323d67) {
 
   if(isDefined(prompts)) {
     foreach(prompt in prompts) {
-      namespace_c8e236da::function_ebf737f8(prompt.prompt);
+      promptlist::addprompt(prompt.prompt);
     }
   }
 
@@ -972,7 +972,7 @@ function function_75788ef4(var_22323d67) {
 }
 
 function function_2793ce76(var_22323d67) {
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
 }
 
 function function_909d9a15(player) {

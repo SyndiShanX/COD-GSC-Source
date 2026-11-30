@@ -681,11 +681,11 @@ function spawn_manager_wait() {
 }
 
 function function_42a4d0d8(spawner) {
-  if(!isDefined(spawner.var_3717c478)) {
+  if(!isDefined(spawner.sm_player_safety_dist)) {
     return true;
   }
 
-  radius = isDefined(spawner.var_3717c478) ? spawner.var_3717c478 : 0;
+  radius = isDefined(spawner.sm_player_safety_dist) ? spawner.sm_player_safety_dist : 0;
   players = getPlayers();
 
   if(!isDefined(players) || players.size == 0) {
@@ -693,7 +693,7 @@ function function_42a4d0d8(spawner) {
   }
 
   foreach(player in players) {
-    if(distancesquared(spawner.origin, player.origin) <= sqr(spawner.var_3717c478)) {
+    if(distancesquared(spawner.origin, player.origin) <= sqr(spawner.sm_player_safety_dist)) {
       return false;
     }
   }

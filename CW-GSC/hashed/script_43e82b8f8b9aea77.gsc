@@ -181,7 +181,7 @@ function function_3c3aa82c() {
 
 function function_ab329090(str_shotname) {
   level thread scene::play(level.str_scene_name, str_shotname, level.var_58ccee4);
-  level waittill(#"hash_77c12f83fb0438ea");
+  level waittill(#"notify_start_fade");
   level thread namespace_31c67f6d::pstfx_teleport(1, 1, 1, undefined, 1);
   wait 1;
   level scene::stop();
@@ -262,9 +262,9 @@ function function_82ab6677() {
 
 function function_f406d0f4() {
   level.player val::set("intro_player_anim", "takedamage", 1);
-  level waittill(#"hash_5f328340bea67520");
+  level waittill(#"notify_do_damage");
   level.player dodamage(20, level.player.origin + (0, 0, 60));
-  level waittill(#"hash_5f328340bea67520");
+  level waittill(#"notify_do_damage");
   level.player dodamage(20, level.player.origin + (0, 0, 60));
 }
 
@@ -398,7 +398,7 @@ function function_d60a1c78(plane) {
 }
 
 function function_5dd4ff85() {
-  level waittill(#"hash_59132013626fbab6");
+  level waittill(#"enemy4_start");
   level thread scene::play("scene_tkd_hit3_intro_overlook_enemy4", "overlook_shot");
 }
 
@@ -446,13 +446,13 @@ function function_3c0e1eab() {
 }
 
 function function_1af4ad41() {
-  level waittill(#"hash_77c12f83fb0438ea");
+  level waittill(#"notify_start_fade");
   level thread namespace_31c67f6d::pstfx_teleport(0.25, 1, 1, undefined, 1);
 }
 
 function function_b96d7941() {
   wait 1;
-  level.player thread namespace_70eba6e6::function_5a4cb86d(0, 0);
+  level.player thread personnel_profile::function_5a4cb86d(0, 0);
   wait 0.25;
   function_80996e77();
   level thread namespace_31c67f6d::pstfx_teleport("white_screen_over", 1, 1, undefined, 1);
@@ -481,7 +481,7 @@ function function_4af4a400() {
 
 function function_40dc24e2() {
   thread function_d8f4275c();
-  level waittill(#"hash_77c12f83fb0438ea");
+  level waittill(#"notify_start_fade");
 }
 
 function function_d8f4275c() {
@@ -521,7 +521,7 @@ function function_96eb5464() {
 }
 
 function function_495d14d2() {
-  level waittill(#"hash_77c12f83fb0438ea");
+  level waittill(#"notify_start_fade");
   level thread namespace_31c67f6d::pstfx_teleport("white_screen_over", 1, 1, undefined, 1);
   wait 1;
   level.adler scene::stop();
@@ -538,7 +538,7 @@ function function_558f09c7() {}
 
 function function_8c6c6957() {
   thread function_a5852747();
-  level waittill(#"hash_77c12f83fb0438ea");
+  level waittill(#"notify_start_fade");
   level thread namespace_4ed3ce47::function_85d1dd20();
   level thread namespace_31c67f6d::pstfx_teleport("white_screen_over", 1, 1, undefined, 1);
   wait 0.25;
@@ -555,7 +555,7 @@ function function_a5852747() {
 
 function function_855165f7() {
   thread function_ab7cf798();
-  level waittill(#"hash_77c12f83fb0438ea");
+  level waittill(#"notify_start_fade");
   level thread namespace_31c67f6d::pstfx_teleport("white_screen_over", 1, 1, undefined, 1);
   wait 0.25;
   wait 1;

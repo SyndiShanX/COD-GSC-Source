@@ -82,8 +82,8 @@ function private initzombiebehaviorsandasm() {
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_4ba5bc2aba9e7670", &function_a716a3af);
   assert(isscriptfunctionptr(&function_ce53cb2e));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_27d8ceabf090b1aa", &function_ce53cb2e);
-  assert(isscriptfunctionptr(&function_30373e53));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2d1a9c2809fc0d28", &function_30373e53);
+  assert(isscriptfunctionptr(&zombiestumblefinish));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"zombiestumblefinish", &zombiestumblefinish);
   assert(isscriptfunctionptr(&function_1b8c9407));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_4136381d29600bc", &function_1b8c9407);
   assert(isscriptfunctionptr(&function_ecba5a44));
@@ -140,8 +140,8 @@ function private initzombiebehaviorsandasm() {
   behaviorstatemachine::registerbsmscriptapiinternal(#"zombiemoveactionstart", &function_a82068d7);
   assert(isscriptfunctionptr(&function_626edd6b));
   behaviorstatemachine::registerbsmscriptapiinternal(#"zombiemoveactionupdate", &function_626edd6b);
-  assert(isscriptfunctionptr(&function_71f7975f));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_5544244cbada6a61", &function_71f7975f);
+  assert(isscriptfunctionptr(&zombieshouldexplode));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"zombieshouldexplode", &zombieshouldexplode);
   animationstatenetwork::registernotetrackhandlerfunction("explode", &function_85a1a8d4);
   animationstatenetwork::registernotetrackhandlerfunction("zombie_melee", &zombienotetrackmeleefire);
   animationstatenetwork::registernotetrackhandlerfunction("crushed", &zombienotetrackcrushfire);
@@ -283,7 +283,7 @@ function private function_ce53cb2e(entity) {
   return 0;
 }
 
-function private function_30373e53(entity) {
+function private zombiestumblefinish(entity) {
   entity.stumble = 0;
   entity.var_b1c7a59d = gettime() + 5000;
   entity.var_eabe8c08 = gettime() + 1000;
@@ -1538,7 +1538,7 @@ function function_fbdc2cc4(entity, asmstatename) {
   return 4;
 }
 
-function function_71f7975f(entity) {
+function zombieshouldexplode(entity) {
   if(is_true(self.var_78f17f6b)) {
     if(isDefined(entity.favoriteenemy) && distance(entity.favoriteenemy.origin, entity.origin) < 64) {
       return true;

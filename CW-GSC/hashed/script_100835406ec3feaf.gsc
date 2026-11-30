@@ -14,7 +14,7 @@
 
 function function_f8a8ff3f() {
   clientfield::register("scriptmover", "" + #"hash_1fc683b0af884f6b", 24000, 1, "int");
-  clientfield::register("toplayer", "" + #"hash_6d58634b9c00e983", 24000, 1, "int");
+  clientfield::register("toplayer", "" + #"toggle_blacklight", 24000, 1, "int");
   clientfield::register("scriptmover", "" + #"highlight_dial", 24000, 4, "int");
   level.var_ea51eeb9 = {};
   level.var_ea51eeb9 thread function_756f46cf();
@@ -135,7 +135,7 @@ function function_8b40c670(e_trigger) {
   self.var_eddb113e = 1;
   var_ba127c46 = self.var_19f4406e;
   self.var_19f4406e = 0;
-  self flag::set(#"hash_2d6980738132f263");
+  self flag::set(#"manual_flashlight_toggle");
   self val::set(#"dial_lock", "disable_weapons", 1);
   self val::set(#"dial_lock", "allow_jump", 0);
   self val::set(#"dial_lock", "allow_stand", 0);
@@ -213,7 +213,7 @@ function function_8b40c670(e_trigger) {
 
   if(var_ba127c46 != 0) {
     self.var_19f4406e = var_ba127c46;
-    self flag::set(#"hash_2d6980738132f263");
+    self flag::set(#"manual_flashlight_toggle");
   }
 
   self.var_eddb113e = undefined;
@@ -276,10 +276,10 @@ function function_9fa3d0d(index) {
 
   if(player.blacklight) {
     player.var_19f4406e = 2;
-    player flag::set(#"hash_2d6980738132f263");
+    player flag::set(#"manual_flashlight_toggle");
     return;
   }
 
   player.var_19f4406e = 0;
-  player flag::set(#"hash_2d6980738132f263");
+  player flag::set(#"manual_flashlight_toggle");
 }

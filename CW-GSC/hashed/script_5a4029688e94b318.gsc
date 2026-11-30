@@ -396,7 +396,7 @@ function function_24b65377(str_objective) {
       if(!level flag::get("flg_apc_ride_apc_destroyed")) {
         var_59c98490[#"apc"] = level.vh_escape_apc;
         var_59c98490[#"hash_612be37238f9b689"] = level.var_170f6d3b;
-        var_59c98490[#"hash_612be07238f9b170"] = level.var_de187b4e;
+        var_59c98490[#"enemy_apc2"] = level.var_de187b4e;
         var_59c98490[#"car1"] = level.var_9bdc49b5;
         var_59c98490[#"car2"] = level.var_8d81ad00;
         var_59c98490[#"car3"] = level.var_8237966c;
@@ -440,7 +440,7 @@ function function_c137b56e(var_1d966281 = #"damage") {
     case #"hash_3513ed862f9af2bd":
       level scene::stop(#"scene_amk_7020_apc_townsquare");
       break;
-    case #"hash_3003875db1c127f6":
+    case #"mall_scripted":
       level scene::stop(#"scene_amk_7050_apc_mall");
       break;
     default:
@@ -512,7 +512,7 @@ function function_60d7a2c1(e_trigger) {
   level.player endon(#"death");
   self endon(#"death");
   level endon(#"flg_apc_ride_end");
-  var_6aece548 = getweapon(#"hash_35678e052f645998");
+  missile_weapon = getweapon(#"hash_35678e052f645998");
 
   while(true) {
     waitresult = self waittill(#"damage");
@@ -521,7 +521,7 @@ function function_60d7a2c1(e_trigger) {
     weapon = waitresult.weapon;
     method = waitresult.mod;
 
-    if(weapon == var_6aece548 && damage > 2) {
+    if(weapon == missile_weapon && damage > 2) {
       e_trigger notify(#"delete");
       self dodamage(damage * 200, self.origin);
       physicsexplosionsphere(self.origin, 80, 10, 3);
@@ -778,7 +778,7 @@ function function_8e8eaada() {
     self util::magic_bullet_shield();
     level thread namespace_fc3e8cb::function_7898ea4c("uber");
     waitframe(1);
-    level function_c137b56e(#"hash_3003875db1c127f6");
+    level function_c137b56e(#"mall_scripted");
   }
 }
 
@@ -1017,7 +1017,7 @@ function function_1d7bde5c() {
 function function_c126946c() {
   self endon(#"death");
   level endon(#"flg_apc_ride_end");
-  var_6aece548 = getweapon(#"hash_35678e052f645998");
+  missile_weapon = getweapon(#"hash_35678e052f645998");
 
   while(true) {
     waitresult = self waittill(#"damage");
@@ -1026,7 +1026,7 @@ function function_c126946c() {
     weapon = waitresult.weapon;
     method = waitresult.mod;
 
-    if(weapon == var_6aece548 && damage > 5) {
+    if(weapon == missile_weapon && damage > 5) {
       self dodamage(damage * 2, self.origin);
     }
 

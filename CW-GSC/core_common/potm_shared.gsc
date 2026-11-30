@@ -376,7 +376,7 @@ function function_f909006c(currentevent) {
           }
 
           luinotifyevent(#"score_event", 4, label, score, combatefficiencyscore, eventindex);
-        } else if(var_e0aa3530.bookmarkname == #"hash_4aa652796cc3e19") {
+        } else if(var_e0aa3530.bookmarkname == #"score_event_killstreak") {
           label = var_e0aa3530.eventdata.label;
           score = var_e0aa3530.eventdata.score;
           tier = var_e0aa3530.eventdata.tier;
@@ -393,7 +393,7 @@ function function_f909006c(currentevent) {
             tier = 0;
           }
 
-          luinotifyevent(#"hash_4aa652796cc3e19", 3, label, score, tier);
+          luinotifyevent(#"score_event_killstreak", 3, label, score, tier);
         }
 
         array::pop(var_dcbc5c97, index, 0);
@@ -643,17 +643,17 @@ function private function_60211cf4(sequence) {
         }
 
         if(isDefined(sequence.var_50c26ba) && sequence.var_50c26ba > 0) {
-          var_fa042c40 = sequence.var_50c26ba;
-          println("<dev string:xca>" + var_fa042c40 + "<dev string:xc5>");
+          targetentitynumber = sequence.var_50c26ba;
+          println("<dev string:xca>" + targetentitynumber + "<dev string:xc5>");
         } else if(isDefined(sequence.inflictorentnum)) {
-          var_fa042c40 = sequence.inflictorentnum;
-          println("<dev string:xdc>" + var_fa042c40 + "<dev string:xc5>");
+          targetentitynumber = sequence.inflictorentnum;
+          println("<dev string:xdc>" + targetentitynumber + "<dev string:xc5>");
         } else {
           println("<dev string:xf1>");
-          var_fa042c40 = 0;
+          targetentitynumber = 0;
         }
 
-        player function_705598e4(cmd, sequence.infoindex, sequence.var_9806ad5a, cameraindex, sequence.params.events[cameraindex].postfxtype, goto_btapi_refillammoifneededservice, var_fa042c40);
+        player function_705598e4(cmd, sequence.infoindex, sequence.var_9806ad5a, cameraindex, sequence.params.events[cameraindex].postfxtype, goto_btapi_refillammoifneededservice, targetentitynumber);
       }
 
       game.var_142de1de = 0;
@@ -1759,7 +1759,7 @@ function private function_cbc0ec1c(bookmark, preparinginformation) {
 }
 
 function private function_d832ee94(preparinginformation, bookmark) {
-  if(bookmark.bookmarkname != #"medal" && bookmark.bookmarkname != #"score_event" && bookmark.bookmarkname != #"hash_4aa652796cc3e19") {
+  if(bookmark.bookmarkname != #"medal" && bookmark.bookmarkname != #"score_event" && bookmark.bookmarkname != #"score_event_killstreak") {
     return;
   }
 

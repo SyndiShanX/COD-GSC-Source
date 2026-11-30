@@ -59,7 +59,7 @@ function start(str_objective) {
 
 function function_7633f53d() {
   level.adler endon(#"death");
-  level.adler waittill(#"hash_224ded9a34613b7b");
+  level.adler waittill(#"spawn_prompt");
   level flag::set("train_adler_ready");
 }
 
@@ -220,7 +220,7 @@ function function_c4ede77b() {
 
 function function_e9812a44(a_ents, str_shot) {
   if(str_shot == "init") {
-    var_3064b024 = a_ents[#"hash_475ee55621b83ca0"];
+    var_3064b024 = a_ents[#"jprop"];
     cig = util::spawn_model(#"ndy_cigarette_01", var_3064b024.origin);
     cig linkTo(var_3064b024, "j_prop_1", (0, 0, 0), (0, 0, 0));
     return;
@@ -233,7 +233,7 @@ function function_e9812a44(a_ents, str_shot) {
 function function_6c744934(a_ents) {
   level.ref_ent = util::spawn_model("tag_origin");
   player = getPlayers()[0];
-  level.ref_ent linkTo(a_ents[#"hash_475ee55621b83ca0"], "j_prop_1", (0, 0, 0), (0, 0, 0));
+  level.ref_ent linkTo(a_ents[#"jprop"], "j_prop_1", (0, 0, 0), (0, 0, 0));
   player playersetgroundreferenceent(level.ref_ent);
 }
 
@@ -244,8 +244,8 @@ function function_63886603(a_ents, str_shot) {
     level.var_4c282d2a = function_e1e726bd(a_ents[#"hash_3714d2a27221e1d8"], "train_car_01_door_02_r", "train_car_01_door_02_l");
   }
 
-  if(isDefined(a_ents[#"hash_3714d5a27221e6f1"]) && str_shot !== "lazar_close_behind") {
-    level.var_e0b9564e = function_e1e726bd(a_ents[#"hash_3714d5a27221e6f1"], "train_car_02_door_01_l", "train_car_02_door_01_r");
+  if(isDefined(a_ents[#"train_door_02"]) && str_shot !== "lazar_close_behind") {
+    level.train_door_02 = function_e1e726bd(a_ents[#"train_door_02"], "train_car_02_door_01_l", "train_car_02_door_01_r");
   }
 }
 
@@ -296,8 +296,8 @@ function function_48b8f4be() {
     level.var_4c282d2a delete();
   }
 
-  if(isDefined(level.var_e0b9564e)) {
-    level.var_e0b9564e delete();
+  if(isDefined(level.train_door_02)) {
+    level.train_door_02 delete();
   }
 
   if(isDefined(level.var_eefbf2d3)) {
@@ -566,9 +566,9 @@ function function_adb5d442(a_ents) {
     level.var_efd78e86 linkTo(a_ents[#"cigarette"], "j_prop_1", (0, 0, 0), (0, 0, 0));
   }
 
-  if(isDefined(a_ents[#"hash_7cae62e63be0e49a"])) {
+  if(isDefined(a_ents[#"umbrella01"])) {
     level.var_82bdfa96 = util::spawn_model("par_umbrella_closed_01_85");
-    level.var_82bdfa96 linkTo(a_ents[#"hash_7cae62e63be0e49a"], "j_prop_1", (0, 0, 0), (0, 0, 0));
+    level.var_82bdfa96 linkTo(a_ents[#"umbrella01"], "j_prop_1", (0, 0, 0), (0, 0, 0));
   }
 
   if(isDefined(a_ents[#"briefcase"])) {
@@ -582,19 +582,19 @@ function function_adb5d442(a_ents) {
 }
 
 function function_49848b62(a_ents) {
-  if(isDefined(a_ents[#"hash_4829d5e6aa02c3ca"])) {
-    a_ents[#"hash_4829d5e6aa02c3ca"] setModel(#"hash_2d23880c67fba2af");
-    a_ents[#"hash_4829d5e6aa02c3ca"].script_objective = "train";
+  if(isDefined(a_ents[#"lady01"])) {
+    a_ents[#"lady01"] setModel(#"hash_2d23880c67fba2af");
+    a_ents[#"lady01"].script_objective = "train";
   }
 
-  if(isDefined(a_ents[#"hash_4829d4e6aa02c217"])) {
-    a_ents[#"hash_4829d4e6aa02c217"] setModel(#"hash_2d23890c67fba462");
-    a_ents[#"hash_4829d4e6aa02c217"].script_objective = "train";
+  if(isDefined(a_ents[#"lady02"])) {
+    a_ents[#"lady02"] setModel(#"hash_2d23890c67fba462");
+    a_ents[#"lady02"].script_objective = "train";
   }
 
-  if(isDefined(a_ents[#"hash_4829d3e6aa02c064"])) {
-    a_ents[#"hash_4829d3e6aa02c064"] setModel(#"hash_2d238a0c67fba615");
-    a_ents[#"hash_4829d3e6aa02c064"].script_objective = "train";
+  if(isDefined(a_ents[#"lady03"])) {
+    a_ents[#"lady03"] setModel(#"hash_2d238a0c67fba615");
+    a_ents[#"lady03"].script_objective = "train";
   }
 
   if(isDefined(a_ents[#"guy01"])) {
@@ -619,14 +619,14 @@ function function_49848b62(a_ents) {
     a_ents[#"guy04"].script_objective = "train";
   }
 
-  if(isDefined(a_ents[#"hash_70031b227822b2af"])) {
-    a_ents[#"hash_70031b227822b2af"] setModel(#"hash_d8bd6d6d2845f34");
-    a_ents[#"hash_70031b227822b2af"].script_objective = "train";
+  if(isDefined(a_ents[#"guy05"])) {
+    a_ents[#"guy05"] setModel(#"hash_d8bd6d6d2845f34");
+    a_ents[#"guy05"].script_objective = "train";
   }
 
-  if(isDefined(a_ents[#"hash_70031c227822b462"])) {
-    a_ents[#"hash_70031c227822b462"] setModel(#"hash_d8bd9d6d284644d");
-    a_ents[#"hash_70031c227822b462"].script_objective = "train";
+  if(isDefined(a_ents[#"guy06"])) {
+    a_ents[#"guy06"] setModel(#"hash_d8bd9d6d284644d");
+    a_ents[#"guy06"].script_objective = "train";
   }
 
   if(isDefined(a_ents[#"guy07"])) {
@@ -635,10 +635,10 @@ function function_49848b62(a_ents) {
     a_ents[#"guy07"].script_objective = "train";
   }
 
-  if(isDefined(a_ents[#"hash_70031e227822b7c8"])) {
-    level.var_662b1b35 = a_ents[#"hash_70031e227822b7c8"];
-    a_ents[#"hash_70031e227822b7c8"] setModel(#"hash_d8bcbd6d2844c83");
-    a_ents[#"hash_70031e227822b7c8"].script_objective = "train";
+  if(isDefined(a_ents[#"guy08"])) {
+    level.var_662b1b35 = a_ents[#"guy08"];
+    a_ents[#"guy08"] setModel(#"hash_d8bcbd6d2844c83");
+    a_ents[#"guy08"].script_objective = "train";
   }
 
   if(isDefined(a_ents[#"guy09"])) {

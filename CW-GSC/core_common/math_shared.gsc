@@ -74,13 +74,13 @@ function expand_maxs(maxs, point) {
 }
 
 function function_fe4f9da3(point, center, half_size, forward_angles) {
-  var_812741a5 = point - center;
+  dir_to_point = point - center;
   result = center;
   var_11288466 = anglestoaxis(forward_angles);
   axis_vecs = [var_11288466.forward, var_11288466.right, var_11288466.up];
 
   for(i = 0; i <= 2; i++) {
-    dist = vectordot(axis_vecs[i], var_812741a5);
+    dist = vectordot(axis_vecs[i], dir_to_point);
     dist = clamp(dist, half_size[i] * -1, half_size[i]);
     result += dist * axis_vecs[i];
   }

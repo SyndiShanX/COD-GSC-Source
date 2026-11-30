@@ -36,7 +36,7 @@ function autoexec opt_in() {
 
 function event_handler[level_init] main(eventstruct) {
   clientfield::register_clientuimodel("player_lives", #"zm_hud", #"player_lives", 1, 2, "int", undefined, 0, 0);
-  clientfield::register("toplayer", "" + #"hash_697cae64fbcf81f8", 1, 1, "int", &function_6c117bd1, 0, 0);
+  clientfield::register("toplayer", "" + #"minimap_firebase", 1, 1, "int", &minimap_firebase, 0, 0);
   clientfield::register("world", "" + #"hash_7d7dcebcb0511b14", 1, 1, "int", &function_84e68eed, 0, 0);
   clientfield::register("world", "" + #"hash_5368b2aa337a0ec3", 16000, 2, "int", &function_36f11a86, 0, 0);
   clientfield::register("world", "" + #"hash_4c60439fcb3b4056", 16000, 1, "int", &function_d03c22c, 0, 0);
@@ -89,7 +89,7 @@ function setup_personality_character_exerts() {
   level.exert_sounds[4][#"meleeswipesoundplayer"] = "vox_plr_4_exert_punch_give";
 }
 
-function function_6c117bd1(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
+function minimap_firebase(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
   if(bwasdemojump) {
     function_f58e42ae(fieldname, 1);
     return;
@@ -98,7 +98,7 @@ function function_6c117bd1(localclientnum, oldval, newval, bnewent, binitialsnap
   function_f58e42ae(fieldname, 0);
 }
 
-function function_4fd00e1f(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function control_flashlight(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   self endon(#"death");
   self util::waittill_dobj(fieldname);
 

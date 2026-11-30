@@ -32,11 +32,11 @@
 function event_handler[level_init] main(eventstruct) {
   clientfield::register("actor", "" + #"hash_74382f598f4de051", 1, 1, "counter");
   clientfield::register("actor", "" + #"hash_b74182bd1e44a44", 1, 1, "int");
-  clientfield::register("actor", "" + #"hash_435db79c304e12a5", 1, 1, "counter");
+  clientfield::register("actor", "" + #"hvt_shockwave", 1, 1, "counter");
   clientfield::register("actor", "" + #"hash_3049a409503be8a0", 1, 1, "int");
-  clientfield::register("actor", "" + #"hash_4460e5ee368004ed", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_60e4230d63925ac1", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_6d05bbcab1912e5a", 1, 1, "int");
+  clientfield::register("actor", "" + #"hvt_summon", 1, 1, "int");
+  clientfield::register("scriptmover", "" + #"hvt_beam", 1, 1, "int");
+  clientfield::register("scriptmover", "" + #"hvt_trail", 1, 1, "int");
   clientfield::register("world", "" + #"console_stream", 1, 1, "int");
   objective_manager::register_script(#"kill_hvt", &spawn_func, &start_callback, #"hunt", #"hash_59cd8f2a488c0201", #"hash_23331c459fc1fe23", 5, #"hash_5a76d5e2fa7e03c0");
 }
@@ -186,7 +186,7 @@ function function_8b062964() {
 
   wait 1;
   self flag::set(#"summon");
-  self flag::wait_till(#"hash_16039744026b126d");
+  self flag::wait_till(#"hvt_spawn");
   level namespace_7589cf5c::play_vo("objectiveKillHVTFiringSequence5");
   wait 1;
   level namespace_7589cf5c::play_vo("objectiveKillHVTStart");
@@ -770,8 +770,8 @@ function private function_cf54aadd(var_f5064815, s_instance, var_e905c444) {
   self.spawn_points = [];
   self.spawn_radius = self.radius;
   self.spawn_height = 64;
-  self.var_783fc5e = 64;
-  self.spawn_points = namespace_85745671::function_e4791424(self.origin, self.var_783fc5e, self.spawn_height, self.spawn_radius, int(self.spawn_radius * 0.5), 0, 1, 0);
+  self.num_spawn_points = 64;
+  self.spawn_points = namespace_85745671::function_e4791424(self.origin, self.num_spawn_points, self.spawn_height, self.spawn_radius, int(self.spawn_radius * 0.5), 0, 1, 0);
 
   if(isDefined(self.spawn_points)) {
     var_2eb61c8a = arraycopy(self.spawn_points);
@@ -862,7 +862,7 @@ function zombie_attack(var_f5064815, var_e905c444) {
 }
 
 function private function_dd27cb14(var_f5064815, s_instance, a_s_spawnpts) {
-  level.var_1f73a372 endon(#"death", #"hash_316bee96eded77ba");
+  level.var_1f73a372 endon(#"death", #"rushers_done");
   s_instance endon(#"complete");
   self.n_spawned = 0;
 
@@ -895,8 +895,8 @@ function private function_dd27cb14(var_f5064815, s_instance, a_s_spawnpts) {
 
       s_spawnpt.spawn_radius = s_spawnpt.radius;
       s_spawnpt.spawn_height = 64;
-      s_spawnpt.var_783fc5e = n_to_spawn;
-      spawn_points = namespace_85745671::function_e4791424(s_spawnpt.origin, s_spawnpt.var_783fc5e, s_spawnpt.spawn_height, s_spawnpt.spawn_radius, undefined, undefined, 1, 0);
+      s_spawnpt.num_spawn_points = n_to_spawn;
+      spawn_points = namespace_85745671::function_e4791424(s_spawnpt.origin, s_spawnpt.num_spawn_points, s_spawnpt.spawn_height, s_spawnpt.spawn_radius, undefined, undefined, 1, 0);
 
       if(isDefined(spawn_points) && spawn_points.size > 0) {
         s_instance.spawn_points = arraycombine(s_instance.spawn_points, spawn_points);
@@ -942,7 +942,7 @@ function private function_dd27cb14(var_f5064815, s_instance, a_s_spawnpts) {
         ai_rusher thread function_a810bd2f();
 
         if(self.n_spawned >= n_to_spawn) {
-          level.var_1f73a372 notify(#"hash_316bee96eded77ba");
+          level.var_1f73a372 notify(#"rushers_done");
         }
 
         if(i + 1 < n_to_spawn) {
@@ -1095,7 +1095,7 @@ function function_72213470(s_instance) {
   }
 
   if(isDefined(self.mdl_trail)) {
-    self.mdl_trail clientfield::set("" + #"hash_6d05bbcab1912e5a", 0);
+    self.mdl_trail clientfield::set("" + #"hvt_trail", 0);
   }
 
   s_instance.var_8d0c68a3 = self.origin;
@@ -1152,7 +1152,7 @@ function private function_15bda870(s_spawn, var_109708e0, s_instance) {
   level clientfield::set("" + #"console_stream", 0);
 
   if(isDefined(self.mdl_portal)) {
-    self.mdl_portal clientfield::set("" + #"hash_60e4230d63925ac1", 1);
+    self.mdl_portal clientfield::set("" + #"hvt_beam", 1);
     self.mdl_portal thread clear_vehicles(s_instance);
     players = getPlayers();
 
@@ -1165,7 +1165,7 @@ function private function_15bda870(s_spawn, var_109708e0, s_instance) {
     wait 6;
   }
 
-  s_instance flag::set(#"hash_16039744026b126d");
+  s_instance flag::set(#"hvt_spawn");
   level.var_1f73a372 = namespace_85745671::function_9d3ad056(str_aitype, v_spawn, v_angles, "hvt");
   wait 0.1;
 
@@ -1203,7 +1203,7 @@ function private function_15bda870(s_spawn, var_109708e0, s_instance) {
   }
 
   if(isDefined(self.mdl_portal)) {
-    self.mdl_portal clientfield::set("" + #"hash_60e4230d63925ac1", 0);
+    self.mdl_portal clientfield::set("" + #"hvt_beam", 0);
     wait 1;
   }
 
@@ -1255,7 +1255,7 @@ function private function_15bda870(s_spawn, var_109708e0, s_instance) {
 
       v_death = level.var_1f73a372.origin;
       self notify(#"stop_rushers");
-      s_instance notify(#"hash_48d9d9fc84d8cd16");
+      s_instance notify(#"hvt_down");
     }
 
     if(level.var_1f73a372.aitype === #"hash_acac3fe7a341329") {
@@ -1316,7 +1316,7 @@ function function_c51cc257(instance) {
 
 function function_4f35b892() {
   if(isDefined(level.var_1f73a372)) {
-    level.var_1f73a372 clientfield::increment("" + #"hash_435db79c304e12a5");
+    level.var_1f73a372 clientfield::increment("" + #"hvt_shockwave");
   }
 
   wait 0.1;
@@ -1655,7 +1655,7 @@ function function_45965a1(s_instance, var_f5064815, var_109708e0, var_e905c444) 
 function function_314cd1eb() {
   self notify("582d7d953344e565");
   self endon("582d7d953344e565");
-  self endon(#"death", #"reinforce", #"hash_2ab0071e6f1bd0b1");
+  self endon(#"death", #"reinforce", #"hvt_teleport");
   n_threshold = int(self.n_max * 0.5);
 
   while(!isDefined(level.n_spawned) || level.n_spawned <= n_threshold) {
@@ -1754,7 +1754,7 @@ function private function_90591f67(var_f5064815, var_109708e0, s_instance) {
   var_f5064815 notify(#"stop_rushers");
   self val::set("hvt_teleport_ignoreall", "ignoreall", 1);
   self flag::set(#"pause_awareness");
-  self notify(#"hash_2ab0071e6f1bd0b1");
+  self notify(#"hvt_teleport");
   self.keepclaimednode = 0;
   self.favoriteenemy = undefined;
   self.var_6324ed63 = undefined;
@@ -1793,7 +1793,7 @@ function private function_90591f67(var_f5064815, var_109708e0, s_instance) {
   wait 2;
   self clientfield::set("" + #"hash_b74182bd1e44a44", 0);
   wait 0.25;
-  self clientfield::increment("" + #"hash_435db79c304e12a5");
+  self clientfield::increment("" + #"hvt_shockwave");
   wait 0.1;
   self function_7db7fcd5(s_instance);
 
@@ -1819,7 +1819,7 @@ function private function_90591f67(var_f5064815, var_109708e0, s_instance) {
       var_9656bbdd = struct::get(var_bd04a254.target);
 
       if(isDefined(self.mdl_trail)) {
-        self.mdl_trail clientfield::set("" + #"hash_6d05bbcab1912e5a", 1);
+        self.mdl_trail clientfield::set("" + #"hvt_trail", 1);
       }
 
       wait 2;
@@ -1874,7 +1874,7 @@ function function_c90d3dcf() {
 
 function function_42fbf5d9(s_dest, s_instance, var_f5064815) {
   level.var_1f73a372 endon(#"death");
-  self clientfield::set("" + #"hash_6d05bbcab1912e5a", 1);
+  self clientfield::set("" + #"hvt_trail", 1);
   wait 1;
 
   if(isDefined(self)) {
@@ -2438,7 +2438,7 @@ function private function_c9a44b0b(v_point) {
 }
 
 function private function_a810bd2f() {
-  self endon(#"death", #"hash_2ab0071e6f1bd0b1");
+  self endon(#"death", #"hvt_teleport");
   self callback::function_d8abfc3d(#"hash_4afe635f36531659", &function_fd68cae4);
   player = awareness::function_d7fedde2(self);
   awareness::function_e732359c(1, self.origin, 512, self, {

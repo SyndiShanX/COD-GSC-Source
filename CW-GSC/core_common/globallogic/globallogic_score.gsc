@@ -380,7 +380,7 @@ function function_24d66e59(inflictor, meansofdeath, victim, attacker, weapon, va
 
         switch (scoreevents.assistscoreevent) {
           case #"hash_24b1201b633590c4":
-          case #"hash_55c0e2f8f8f4f342":
+          case #"concussion_grenade_assist":
             if(isDefined(level.var_b7bc3c75.var_e2298731)) {
               effect.var_4b22e697[[level.var_b7bc3c75.var_e2298731]]();
             }

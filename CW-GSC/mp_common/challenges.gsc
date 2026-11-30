@@ -3519,7 +3519,7 @@ function challengegameendmp(data) {
   var_172b2a9d = 0;
 
   if(var_f5d9e583 < 3) {
-    player contracts::player_contract_event(#"hash_32ed5d2b274397c1");
+    player contracts::player_contract_event(#"place_top3");
 
     if(level.hardcoremode) {
       player stats::function_dad108fa(#"hash_4551622490fb634f", 1);
@@ -3905,7 +3905,7 @@ function function_82bb78f7(weapon, victim) {
   }
 
   if(isDefined(victim.var_1318544a)) {
-    victim.var_1318544a.var_60cb0c39 = 1;
+    victim.var_1318544a.isobjectivekill = 1;
   }
 
   if(!isDefined(self.pers[#"hash_44e8177631c77116"])) {

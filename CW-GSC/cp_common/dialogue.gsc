@@ -12,7 +12,7 @@
 #namespace dialogue;
 
 function queue(alias, timeout, var_bcc3bb15) {
-  if(getdvarint(#"hash_c994d2af0329db3", 0) != 0) {
+  if(getdvarint(#"debug_dialogue", 0) != 0) {
     var_88f2fd1a = function_9119c373(alias, "<dev string:x38>");
 
     if(isstring(var_88f2fd1a) && var_88f2fd1a != "<dev string:x43>") {
@@ -47,7 +47,7 @@ function function_47b06180() {
 }
 
 function radio(alias, timeout, var_1ccdc84c, var_bcc3bb15) {
-  if(getdvarint(#"hash_c994d2af0329db3", 0) != 0) {
+  if(getdvarint(#"debug_dialogue", 0) != 0) {
     var_88f2fd1a = function_9119c373(alias, "<dev string:x38>");
 
     if(isstring(var_88f2fd1a) && var_88f2fd1a != "<dev string:x87>") {

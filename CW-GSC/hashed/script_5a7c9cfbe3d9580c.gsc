@@ -726,10 +726,10 @@ function function_3886e509(a_ents) {
 }
 
 function function_408ba1f0() {
-  namespace_c8e236da::function_ebf737f8(#"hash_2404b7b62786fa93");
-  namespace_c8e236da::function_ebf737f8(#"hash_2404b8b62786fc46");
+  promptlist::addprompt(#"hash_2404b7b62786fa93");
+  promptlist::addprompt(#"hash_2404b8b62786fc46");
   level flag::wait_till("stop_bunker_puzzle_room_hint");
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
 }
 
 function check_input(struct) {
@@ -1538,12 +1538,12 @@ function bunker_room_final() {
   wait 0.25;
   level flag::set("flag_clear_teleport_fx");
   level thread lui::screen_fade_in(0.5, "white");
-  level waittill(#"hash_4758bbe70ecd6191");
+  level waittill(#"flash_transition");
   wait 0.5;
   level thread namespace_d9b153b9::pstfx_teleport(1, 1, "bunker3");
   wait 0.75;
   level flag::set("flag_clear_teleport_fx");
-  level waittill(#"hash_4758bbe70ecd6191");
+  level waittill(#"flash_transition");
   wait 0.4;
   level thread namespace_d9b153b9::pstfx_teleport(1, 1, "bunker4");
   wait 0.75;
@@ -1860,8 +1860,8 @@ function function_aad550cf(number) {
 
     if(number == "6") {
       teleport = struct::get("long_hall_player_teleport", "targetname");
-      var_48587765 = level.player getplayerangles();
-      new_angles = (var_48587765[0], var_48587765[1] + 180, var_48587765[2]);
+      player_view_angles = level.player getplayerangles();
+      new_angles = (player_view_angles[0], player_view_angles[1] + 180, player_view_angles[2]);
       level.player setOrigin(teleport.origin);
       level.player setplayerangles(new_angles);
       level flag::set("lab_hallway_teleport_into_lab");

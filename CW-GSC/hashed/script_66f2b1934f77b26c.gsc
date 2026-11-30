@@ -232,7 +232,7 @@ function function_664460fb(e_player) {
   level endon(#"end_game");
   level flag::set(#"in_dark_side");
   level.var_31a08449 = e_player;
-  level.var_31a08449 val::set(#"hash_5b2ef46b6d99d81b", "freezecontrols", 1);
+  level.var_31a08449 val::set(#"bunny_freeze", "freezecontrols", 1);
   playSoundAtPosition(#"evt_bunny_rush", (0, 0, 0));
   level thread function_b6fef4c2();
   level flag::set(#"hash_49e515cdcf4bb8db");
@@ -247,7 +247,7 @@ function function_664460fb(e_player) {
   wait 0.5;
 
   if(isDefined(level.var_31a08449)) {
-    level.var_31a08449 val::reset(#"hash_5b2ef46b6d99d81b", "freezecontrols");
+    level.var_31a08449 val::reset(#"bunny_freeze", "freezecontrols");
   }
 
   if(!function_919df79f()) {
@@ -276,7 +276,7 @@ function function_b6fef4c2() {
 }
 
 function function_10108818(a_ents) {
-  ent = a_ents[#"hash_26c68883043990a6"];
+  ent = a_ents[#"dark_bunny"];
   mdl_align = util::spawn_model("tag_origin", ent.origin, ent.angles);
   ent linkTo(mdl_align);
 
@@ -439,7 +439,7 @@ function function_b23d16b9() {
 }
 
 function function_ea2f5d05(a_ents) {
-  ent = a_ents[#"hash_26c68883043990a6"];
+  ent = a_ents[#"dark_bunny"];
   mdl_align = util::spawn_model("tag_origin", ent.origin, ent.angles);
   ent linkTo(mdl_align);
   mdl_align bobbing((0, 0, 1), randomfloatrange(5, 20), randomfloatrange(3, 6));
@@ -924,7 +924,7 @@ function function_1cfdff7(arrow, var_aeaa1097) {
 }
 
 function function_afb809d7(var_a276c861) {
-  level endon(#"end_game", #"hash_75f28a624e35884c");
+  level endon(#"end_game", #"monkey_bomb_finished");
   level.var_b1b99545 = 0;
   level.var_3d1077ef = ["zone_chopper_gunner3", "zone_napalm_strike2", "zone_artillery_strike2"];
   callback::on_ai_killed(&function_e5a2222e);
@@ -1020,7 +1020,7 @@ function function_e5a2222e(params) {
 
 function function_a7f8da0d(var_a276c861, var_19e802fa) {
   if(var_a276c861 || var_19e802fa) {
-    level notify(#"hash_75f28a624e35884c");
+    level notify(#"monkey_bomb_finished");
   }
 }
 

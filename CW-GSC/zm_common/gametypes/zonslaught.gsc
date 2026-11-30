@@ -266,7 +266,7 @@ function function_37d98bb7(entity) {
   }
 
   entity.var_9d5d92ac = 1;
-  entity zm_laststand::function_3d685b5f(0);
+  entity zm_laststand::set_self_revive_count(0);
   entity val::set(#"oob", "takedamage", 1);
   entity.var_39c78617 = 1;
   entity notify(#"instakill_player");
@@ -755,7 +755,7 @@ function function_e88957df(var_a0168ed5 = 0) {
       }
 
       if(getDvar(#"hash_74029e8a77818e59", 0) == 1) {
-        self zm_stats::increment_challenge_stat(#"hash_203f53d43e7b5525", undefined, 1);
+        self zm_stats::increment_challenge_stat(#"onslaught_awards", undefined, 1);
       }
     }
 
@@ -850,7 +850,7 @@ function function_e88957df(var_a0168ed5 = 0) {
       }
 
       if(getDvar(#"hash_74029e8a77818e59", 0) == 1) {
-        self zm_stats::increment_challenge_stat(#"hash_203f53d43e7b5525", undefined, 1);
+        self zm_stats::increment_challenge_stat(#"onslaught_awards", undefined, 1);
       }
     }
 
@@ -945,7 +945,7 @@ function function_e88957df(var_a0168ed5 = 0) {
       }
 
       if(getDvar(#"hash_74029e8a77818e59", 0) == 1) {
-        self zm_stats::increment_challenge_stat(#"hash_203f53d43e7b5525", undefined, 1);
+        self zm_stats::increment_challenge_stat(#"onslaught_awards", undefined, 1);
       }
 
       self zm_stats::increment_global_stat(#"hash_926b4857266e7a2");
@@ -1085,12 +1085,12 @@ function function_82ca1565(spawnpoint, gametype) {
       return is_true(spawnpoint.war_zone_3);
     case #"war_zone_4":
       return is_true(spawnpoint.war_zone_4);
-    case #"hash_35b3b60f0a291417":
-      return is_true(spawnpoint.var_3cb82e5e);
-    case #"hash_450dd6aacc69e524":
-      return is_true(spawnpoint.var_d8e690f8);
-    case #"hash_42f07692f7d48364":
-      return is_true(spawnpoint.var_3d72e6da);
+    case #"tdm_12v12":
+      return is_true(spawnpoint.tdm_12v12);
+    case #"dom_12v12":
+      return is_true(spawnpoint.dom_12v12);
+    case #"koth_12v12":
+      return is_true(spawnpoint.koth_12v12);
     default:
       assertmsg("<dev string:x7d>" + gametype + "<dev string:x8c>" + spawnpoint.origin[0] + "<dev string:xb8>" + spawnpoint.origin[1] + "<dev string:xc0>" + spawnpoint.origin[2]);
       break;

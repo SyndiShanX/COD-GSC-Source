@@ -23,13 +23,13 @@ function preinit() {
   clientfield::register("allplayers", "outsidetile", 1, 1, "int", undefined, 0, 0);
   clientfield::register("world", "tile_id", 1, 6, "int", &function_ec0b7087, 1, 0);
 
-  if(!is_true(getgametypesetting(#"hash_59854c1f30538261"))) {
+  if(!is_true(getgametypesetting(#"srfogofwar"))) {
     return;
   }
 
   level.var_7bd7bdc8 = [1: #"hash_6a04f899ab555f22", 2: #"hash_2964f82e2c05c8b8", 3: #"hash_54da2f2da5752d99"];
   level.var_6e62d281 = #"hash_289962ed0e76921d";
-  var_ac22a760 = struct::get_array(#"hash_3460aae6bb799a99", "content_key");
+  var_ac22a760 = struct::get_array(#"content_fow", "content_key");
 
   for(index = 1; index <= var_ac22a760.size; index++) {
     var_ac22a760[index - 1].id = index;
@@ -68,7 +68,7 @@ function function_a380fe5(localclientnum, oldval, newval, bnewent, binitialsnap,
 }
 
 function function_ec0b7087(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
-  var_ac22a760 = struct::get_array(#"hash_3460aae6bb799a99", "content_key");
+  var_ac22a760 = struct::get_array(#"content_fow", "content_key");
 
   foreach(var_ea0ed69c in var_ac22a760) {
     var_f6b2bc6f = getEnt(fieldname, var_ea0ed69c.targetname, "target");

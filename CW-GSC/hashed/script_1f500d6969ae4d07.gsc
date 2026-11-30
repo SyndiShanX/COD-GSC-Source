@@ -7,10 +7,10 @@
 #using scripts\core_common\callbacks_shared;
 #using scripts\core_common\system_shared;
 
-#namespace namespace_ecee8af;
+#namespace hms_debug;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_1176c65c6cb322ff", undefined, &init_postload, undefined, undefined);
+  system::register(#"hms_debug", undefined, &init_postload, undefined, undefined);
 }
 
 function private init_postload() {}

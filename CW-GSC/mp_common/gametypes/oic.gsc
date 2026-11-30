@@ -96,14 +96,14 @@ function weaponsetup() {
     return;
   }
 
-  var_c669d611 = isDefined(loadouts.var_4509f8e) ? loadouts.var_4509f8e : [];
+  weaponlists = isDefined(loadouts.var_4509f8e) ? loadouts.var_4509f8e : [];
 
-  if(var_c669d611.size == 0) {
+  if(weaponlists.size == 0) {
     assertmsg("<dev string:x52>");
     return;
   }
 
-  tiers = isDefined(var_c669d611[0].tiers) ? var_c669d611[0].tiers : [];
+  tiers = isDefined(weaponlists[0].tiers) ? weaponlists[0].tiers : [];
 
   if(tiers.size == 0) {
     assertmsg("<dev string:x84>");

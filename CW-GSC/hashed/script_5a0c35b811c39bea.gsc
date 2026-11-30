@@ -57,7 +57,7 @@ function private function_f34df3c() {
   blackboard::createblackboardforentity(self);
   ai::createinterfaceforentity(self);
   self callback::function_d8abfc3d(#"hash_10ab46b52df7967a", &namespace_85745671::function_5cb3181e);
-  self.var_8f78592b = &namespace_e292b080::zombieshouldmelee;
+  self.var_8f78592b = &sr_behavior::zombieshouldmelee;
   self.cant_move_cb = &function_9c573bc6;
   self.var_31a789c0 = 1;
   self.var_1c0eb62a = 180;

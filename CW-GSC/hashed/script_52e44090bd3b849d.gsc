@@ -257,7 +257,7 @@ function function_ead2bec4(flag, array) {
 
   foreach(agent in array) {
     if(isDefined(agent)) {
-      agent.var_9d17efa5 = 1;
+      agent.spawner_script_accuracy = 1;
       agent.perfectaim = 1;
     }
   }
@@ -302,7 +302,7 @@ function trailer_park_combat() {
     level.woods ai::force_goal(getnode("woods_wait_jump", "targetname"), 1);
     level.woods ai::look_at(level.player);
     level.woods val::reset(#"exfil", "ignoreall");
-    level notify(#"hash_68bdbae19e27e719");
+    level notify(#"woods_waiting");
   }
 
   level flag::wait_till("player_on_gas_station");
@@ -444,7 +444,7 @@ function function_978c193() {
   level dialogue::radio("vox_cp_chao_03200_chp1_highwayssurroun_76");
   level flag::wait_till("gas_station_clear");
   level.woods dialogue::queue("vox_cp_chao_03200_wood_letsgomasonusea_f6");
-  level waittill(#"hash_68bdbae19e27e719");
+  level waittill(#"woods_waiting");
   var_1ce174cd = [];
   var_1ce174cd[0] = "vox_cp_chao_03200_wood_upheremason_f4";
   var_1ce174cd[1] = "vox_cp_chao_03200_wood_heyyoucomingorw_80";

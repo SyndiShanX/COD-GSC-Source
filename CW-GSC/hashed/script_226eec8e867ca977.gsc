@@ -279,7 +279,7 @@ function function_b98fe7eb() {
   self endon(#"death");
 
   for(log = 0; true; log = !log) {
-    self waittill(#"hash_4460cb197033d052");
+    self waittill(#"woosh_log");
     self namespace_e32bb68::function_3a59ec34("evt_doa_hazard_flogger_whoosh_" + log);
   }
 }

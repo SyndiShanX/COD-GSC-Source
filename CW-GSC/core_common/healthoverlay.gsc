@@ -546,7 +546,7 @@ function private function_b506b922() {
 
   while(true) {
     profilestart();
-    var_677a3e37 = getdvarint(#"hash_4371c604abfbb2eb", 0) > 0;
+    var_677a3e37 = getdvarint(#"noautoheal", 0) > 0;
     var_1556c25 = getlevelframenumber();
     now = gettime();
 

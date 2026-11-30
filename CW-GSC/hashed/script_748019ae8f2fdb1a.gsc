@@ -491,8 +491,8 @@ function function_42fbf5d9(var_956ca580, s_dest) {
 
   var_956ca580 linkTo(teleport_ent);
 
-  if(teleport_ent clientfield::is_registered("" + #"hash_6d05bbcab1912e5a")) {
-    teleport_ent clientfield::set("" + #"hash_6d05bbcab1912e5a", 1);
+  if(teleport_ent clientfield::is_registered("" + #"hvt_trail")) {
+    teleport_ent clientfield::set("" + #"hvt_trail", 1);
   }
 
   wait 1;
@@ -575,8 +575,8 @@ function function_313a13db() {
   wait 1;
 
   if(isDefined(self)) {
-    if(self clientfield::is_registered("" + #"hash_6d05bbcab1912e5a")) {
-      self clientfield::set("" + #"hash_6d05bbcab1912e5a", 0);
+    if(self clientfield::is_registered("" + #"hvt_trail")) {
+      self clientfield::set("" + #"hvt_trail", 0);
     }
 
     self delete();

@@ -121,13 +121,13 @@ function function_5b2f0c51(localclientnum, oldval, newval, bnewent, binitialsnap
   rootmodel = function_1df4c3b0(fieldname, #"hash_2ea8961f59d263ac");
 
   if(isDefined(rootmodel)) {
-    var_8cde191 = getuimodel(rootmodel, #"hash_7c6ed19dcbb33bcb");
+    var_8cde191 = getuimodel(rootmodel, #"roundreached");
 
     if(isDefined(var_8cde191)) {
       setuimodelvalue(var_8cde191, bwastimejump);
     }
 
-    var_2c531ea2 = getuimodel(rootmodel, #"hash_6c6869e61a797192");
+    var_2c531ea2 = getuimodel(rootmodel, #"wavescompleted");
 
     if(isDefined(var_2c531ea2)) {
       setuimodelvalue(var_2c531ea2, bwastimejump);

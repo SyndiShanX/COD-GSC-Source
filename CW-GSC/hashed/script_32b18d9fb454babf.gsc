@@ -51,7 +51,7 @@ function private function_64a75da7() {
     level flag::wait_till(#"all_players_spawned");
 
     if(!isDefined(level.contentmanager.var_c4181ea)) {
-      level namespace_73df937d::spawn_safehouse(level.contentmanager.var_5f2429b1);
+      level sr_safehouse::spawn_safehouse(level.contentmanager.var_5f2429b1);
 
       foreach(player in getPlayers()) {
         player setOrigin(level.contentmanager.var_c4181ea.origin);
@@ -79,7 +79,7 @@ function function_314d6e9b(destination) {
   level endon(#"game_ended");
   level flag::wait_till_clear(#"hash_2ae96d681e4ea79f");
   level flag::wait_till_timeout(30, #"spawn_safehouse");
-  level thread namespace_73df937d::spawn_safehouse(destination);
+  level thread sr_safehouse::spawn_safehouse(destination);
   level flag::clear(#"spawn_safehouse");
   level waittill(#"safehouse_claimed");
 }
@@ -89,7 +89,7 @@ function function_a3205267(destination) {
   level thread namespace_ce1f29cc::function_6b885d72(destination);
   level thread function_cef826da(destination);
 
-  if(is_true(getgametypesetting(#"hash_59854c1f30538261"))) {
+  if(is_true(getgametypesetting(#"srfogofwar"))) {
     namespace_d0ab5955::function_d4dec4e8(destination);
   }
 
@@ -97,7 +97,7 @@ function function_a3205267(destination) {
 }
 
 function function_62a42ce(destination) {
-  level thread namespace_e51c1e80::spawn_vehicles(destination);
+  level thread sr_vehicles::spawn_vehicles(destination);
   function_f169181c(destination);
   namespace_957938f0::function_4317fa79(destination);
   namespace_f0b43eb5::function_2b436554(destination);
@@ -111,7 +111,7 @@ function function_74c76da9(destination) {
   level thread namespace_ce1f29cc::deactivate_hotzones(destination);
   namespace_d0ab5955::function_f1ad7968(destination);
   zm_utility_zsurvival::function_7c97e961(level.star_rating + 1);
-  level thread namespace_e51c1e80::function_c772bd2c(destination);
+  level thread sr_vehicles::function_c772bd2c(destination);
 }
 
 function private function_cef826da(destination) {
@@ -198,7 +198,7 @@ function private function_f169181c(destination) {
   function_66855ea6(destination, #"demented_echo");
   function_66855ea6(destination, #"upgrade_machines");
   function_66855ea6(destination, #"radio_tuning");
-  function_66855ea6(destination, #"hash_2ff0859bce056c66");
+  function_66855ea6(destination, #"phase_rift");
   function_66855ea6(destination, #"orb_follow");
 }
 
@@ -207,14 +207,14 @@ function private function_66855ea6(destination, str_type) {
 
   while(var_df4a4d76.size) {
     location = array::function_a3b0f814(var_df4a4d76);
-    var_97aab885 = location.instances[str_type];
+    s_world_event = location.instances[str_type];
 
-    if(isDefined(var_97aab885)) {
+    if(isDefined(s_world_event)) {
       b_can_spawn = 1;
 
       if(!getdvarint(#"hash_730311c63805303a", 0)) {
-        if(isDefined(var_97aab885.var_501bc8c9)) {
-          var_2685dd6d = strtok(var_97aab885.var_501bc8c9, ", ");
+        if(isDefined(s_world_event.var_501bc8c9)) {
+          var_2685dd6d = strtok(s_world_event.var_501bc8c9, ", ");
 
           foreach(var_a2593226 in var_2685dd6d) {
             if(level.contentmanager.var_1fcbdf50 === var_a2593226) {
@@ -226,7 +226,7 @@ function private function_66855ea6(destination, str_type) {
       }
 
       if(b_can_spawn) {
-        content_manager::spawn_instance(var_97aab885);
+        content_manager::spawn_instance(s_world_event);
       }
 
       if(getdvarint(#"hash_730311c63805303a", 0)) {
@@ -740,7 +740,7 @@ function function_63b54d8c() {
     if(isDefined(level.contentmanager.var_9614b1d2[#"hunt"])) {
       arrayremovevalue(level.contentmanager.var_9614b1d2[#"hunt"].list, #"hunt_steiner");
       arrayremovevalue(level.contentmanager.var_9614b1d2[#"hunt"].list, #"hunt_mechz");
-      arrayremovevalue(level.contentmanager.var_9614b1d2[#"hunt"].list, #"hash_7ecff86523884e12");
+      arrayremovevalue(level.contentmanager.var_9614b1d2[#"hunt"].list, #"hunt_abom");
       arrayinsert(level.contentmanager.var_9614b1d2[#"hunt"].list, #"hunt_steiner", randomintrangeinclusive(1, level.contentmanager.var_9614b1d2[#"hunt"].list.size));
     }
   }

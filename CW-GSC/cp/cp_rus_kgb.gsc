@@ -232,9 +232,9 @@ function function_69e3b754(var_e11cdcc2, outfit = "kgb_officer_exfil", var_7aefd
     self perks::perk_setperk("specialty_fastads");
     self perks::perk_setperk("specialty_fastweaponswitch");
     self util::blend_movespeedscale(0.75, 1);
-    self val::set(#"hash_21a54a8e9cb54363", "allow_jump", 0);
-    self val::set(#"hash_21a54a8e9cb54363", "allow_prone", 0);
-    self val::set(#"hash_21a54a8e9cb54363", "allow_mantle", 0);
+    self val::set(#"armored_up", "allow_jump", 0);
+    self val::set(#"armored_up", "allow_prone", 0);
+    self val::set(#"armored_up", "allow_mantle", 0);
     self allowslide(0);
   }
 

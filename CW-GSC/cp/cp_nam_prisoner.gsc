@@ -123,7 +123,7 @@ function event_handler[level_init] main(eventstruct) {
   level namespace_d9b153b9::function_feb24b1d();
   level namespace_d9b153b9::function_d20966e6();
 
-  level thread namespace_8af9269b::function_1acebbc0("trigger_zipline_bridge", undefined, undefined, undefined, undefined, undefined, 1);
+  level thread cp_zipline::function_1acebbc0("trigger_zipline_bridge", undefined, undefined, undefined, undefined, undefined, 1);
   level thread namespace_d9b153b9::function_ad9087cb();
   level thread namespace_d9b153b9::function_7ad4f5cb();
   level flag::wait_till("game_start");
@@ -701,7 +701,7 @@ function on_player_connect() {
 
 function function_48737ebb() {
   var_1584d516 = self player_decision::function_1c4fb6d4();
-  level.gender = self namespace_70eba6e6::function_33bf99f8(1);
+  level.gender = self personnel_profile::function_33bf99f8(1);
 
   var_9a7b5d79 = getdvarint(#"hash_4dd19684bf68597b", -1);
 
@@ -1065,7 +1065,7 @@ function function_767a5911() {
       level function_e5c19f38(1, "dev_bridge_path");
       break;
     case #"path_end_1":
-    case #"hash_57932fa2a5147f7d":
+    case #"dev_caves":
       if(!isDefined(level.var_731c10af.var_d8a772da)) {
         level.var_731c10af.var_d8a772da = "caves";
       }
@@ -1557,14 +1557,14 @@ function function_e14708f(str_objective, b_starting) {
 }
 
 function function_e0f175e2(a_ents) {
-  var_12ad454a = a_ents[#"hash_28ae04489b451200"];
-  var_27a03f = a_ents[#"hash_28ae07489b451719"];
+  tech1 = a_ents[#"tech1"];
+  tech2 = a_ents[#"tech2"];
 
-  if(isDefined(var_12ad454a)) {
-    var_12ad454a thread namespace_d9b153b9::function_b0ea272(undefined, "<dev string:x87b>");
+  if(isDefined(tech1)) {
+    tech1 thread namespace_d9b153b9::function_b0ea272(undefined, "<dev string:x87b>");
   }
 
-  if(isDefined(var_27a03f)) {
-    var_27a03f thread namespace_d9b153b9::function_b0ea272(undefined, "<dev string:x897>");
+  if(isDefined(tech2)) {
+    tech2 thread namespace_d9b153b9::function_b0ea272(undefined, "<dev string:x897>");
   }
 }

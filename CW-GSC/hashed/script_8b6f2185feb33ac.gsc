@@ -57,7 +57,7 @@ function function_46ae3e19() {
   self waittill(#"hash_39fbe9dbd19f01ae");
   level flag::set("flg_survey_fade_in");
   self function_a9cee9e2();
-  self val::reset(#"hash_4e0de8df528281e0", "freezecontrols");
+  self val::reset(#"survey_equipment", "freezecontrols");
   self thread function_46496018();
   self thread function_f02410a6();
   self.var_eb71bc34 = gettime();
@@ -75,7 +75,7 @@ function function_46ae3e19() {
     #var_d69de23d: gettime() - self.var_eb71bc34
   });
   level.player notify(#"remove_survey_equipment_exit_hint");
-  self val::set(#"hash_4e0de8df528281e0", "freezecontrols", 1);
+  self val::set(#"survey_equipment", "freezecontrols", 1);
   self function_86617714();
   self function_425703b5();
   level flag::set("survey_equipment_completed");
@@ -84,21 +84,21 @@ function function_46ae3e19() {
 
 function function_903e9054() {
   self.var_2a9c750 = 1;
-  self val::set(#"hash_4e0de8df528281e0", "freezecontrols", 1);
-  self val::set(#"hash_4e0de8df528281e0", "disable_weapons", 1);
-  self val::set(#"hash_4e0de8df528281e0", "disable_offhand_weapons", 1);
-  self val::set(#"hash_4e0de8df528281e0", "disable_weapon_cycling", 1);
-  self val::set(#"hash_4e0de8df528281e0", "allow_jump", 0);
-  self val::set(#"hash_4e0de8df528281e0", "allow_crouch", 0);
-  self val::set(#"hash_4e0de8df528281e0", "allow_prone", 0);
-  self val::set(#"hash_4e0de8df528281e0", "allow_melee", 0);
-  self val::set(#"hash_4e0de8df528281e0", "allow_ads", 0);
-  self val::set(#"hash_4e0de8df528281e0", "allowdeath", 0);
-  self val::set(#"hash_4e0de8df528281e0", "show_weapon_hud", 0);
+  self val::set(#"survey_equipment", "freezecontrols", 1);
+  self val::set(#"survey_equipment", "disable_weapons", 1);
+  self val::set(#"survey_equipment", "disable_offhand_weapons", 1);
+  self val::set(#"survey_equipment", "disable_weapon_cycling", 1);
+  self val::set(#"survey_equipment", "allow_jump", 0);
+  self val::set(#"survey_equipment", "allow_crouch", 0);
+  self val::set(#"survey_equipment", "allow_prone", 0);
+  self val::set(#"survey_equipment", "allow_melee", 0);
+  self val::set(#"survey_equipment", "allow_ads", 0);
+  self val::set(#"survey_equipment", "allowdeath", 0);
+  self val::set(#"survey_equipment", "show_weapon_hud", 0);
 }
 
 function function_425703b5() {
-  self val::reset_all(#"hash_4e0de8df528281e0");
+  self val::reset_all(#"survey_equipment");
   self.var_2a9c750 = 0;
 }
 

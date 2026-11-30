@@ -344,8 +344,8 @@ function function_e5d9dcfc(var_163bd9fc, var_27e17d47) {
     return (var_2ac75b4e > var_7cc2a3a1);
   }
 
-  if(var_163bd9fc.var_5b345137 != var_27e17d47.var_5b345137) {
-    return (var_163bd9fc.var_5b345137 > var_27e17d47.var_5b345137);
+  if(var_163bd9fc.current_lap != var_27e17d47.current_lap) {
+    return (var_163bd9fc.current_lap > var_27e17d47.current_lap);
   }
 
   var_1ba29af7 = level.var_181464da.racetrack.checkpoints;
@@ -415,7 +415,7 @@ function function_8a2eb37() {
 
         debugstar(var_55935bba.last_pos, 10, v_color);
         n_player = e_vehicle.owner getentnum();
-        var_38811eba = e_vehicle.var_5b345137 + "<dev string:xee>" + 3;
+        var_38811eba = e_vehicle.current_lap + "<dev string:xee>" + 3;
         var_9ac6b2ac = "<dev string:xf3>" + n_player + "<dev string:xfe>" + i + 1 + "<dev string:xee>" + n_total + "<dev string:x10b>" + var_38811eba;
         var_f5eb67b0 = sqrt(var_55935bba.dist_to_next);
         var_ba0b397c = "<dev string:x114>" + var_55935bba.node.index + "<dev string:x123>" + var_f5eb67b0;
@@ -492,12 +492,12 @@ function function_290d0461(var_ce9da91e) {
 
   if(var_ce9da91e.node === var_638ed7d7.checkpoints[self.next_checkpoint] && var_ce9da91e.var_1a4cb070 < 1600) {
     if(self.next_checkpoint == 0) {
-      if(self.var_5b345137 < 3) {
-        self.var_5b345137++;
+      if(self.current_lap < 3) {
+        self.current_lap++;
 
         if(isDefined(self.owner)) {
           self.owner playsoundtoplayer(#"zmb_tung_sq_gp_lap_complete", self.owner);
-          level.var_252ba2b0 zm_tungsten_grandprix::function_307daa91(self.owner, self.var_5b345137);
+          level.var_252ba2b0 zm_tungsten_grandprix::function_307daa91(self.owner, self.current_lap);
         }
       } else {
         self flag::set(#"reach_goal");
@@ -519,7 +519,7 @@ function function_290d0461(var_ce9da91e) {
     }
 
     level notify(#"hash_4847149e99d2b54", {
-      #vehicle: self, #checkpoint: self.next_checkpoint, #lap: self.var_5b345137
+      #vehicle: self, #checkpoint: self.next_checkpoint, #lap: self.current_lap
     });
     assert(var_638ed7d7.checkpoints.size > 1);
     self.next_checkpoint = (self.next_checkpoint + 1) % var_638ed7d7.checkpoints.size;
@@ -538,7 +538,7 @@ function function_3dd87730(var_ff4491b2) {
   self.var_2ab8445c = [];
   self.var_8307a35a = undefined;
   self.var_4290ff97 = undefined;
-  self.var_5b345137 = 0;
+  self.current_lap = 0;
   self.next_checkpoint = 0;
   self function_dc6e31a(self.next_checkpoint);
   self clientfield::set("" + #"hash_24b93fe5f3d174f8", var_ff4491b2.teammateindex);
@@ -2367,10 +2367,10 @@ function function_6f4c3279() {
   wait 2;
 
   foreach(perk in level.a_str_vapors) {
-    var_11868f5d = self namespace_791d0451::function_b852953c(perk);
+    var_11868f5d = self sr_perks::function_b852953c(perk);
 
     if(!isinarray(self.var_7341f980, perk)) {
-      self namespace_791d0451::function_3fecad82(var_11868f5d);
+      self sr_perks::function_3fecad82(var_11868f5d);
     }
   }
 
@@ -2839,16 +2839,16 @@ function cmd(cmd) {
     case #"start_defend":
       level thread function_ef77607f();
       break;
-    case #"hash_247aab3abf6e12d0":
+    case #"get_bunny":
       level flag::set(#"hash_60a7df7afef780c8");
       break;
     case #"give_reward":
       foreach(player in function_a1ef346b()) {
         foreach(perk in level.a_str_vapors) {
-          var_11868f5d = player namespace_791d0451::function_b852953c(perk);
+          var_11868f5d = player sr_perks::function_b852953c(perk);
 
           if(!isinarray(player.var_7341f980, var_11868f5d)) {
-            player namespace_791d0451::function_3fecad82(var_11868f5d);
+            player sr_perks::function_3fecad82(var_11868f5d);
           }
         }
       }

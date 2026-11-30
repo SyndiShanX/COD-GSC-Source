@@ -24,7 +24,7 @@ function private function_966d6664() {
   self.var_4ca92b57 = 20;
   self.var_d6691161 = 175;
   self.var_5d662124 = 2;
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_4fc75987);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_4fc75987);
   self player_vehicle::function_cc30c4bb(#"hash_22c22a196fd2cc77", 6);
 }
 

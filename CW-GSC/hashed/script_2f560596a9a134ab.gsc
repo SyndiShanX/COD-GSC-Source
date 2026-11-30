@@ -131,7 +131,7 @@ function function_123bcbcf() {
       a_str_rewards = array(#"carpenter", #"double_points", #"extra_life", #"weapon", #"equipment", #"scrap", #"essence");
       a_players = getPlayers();
 
-      if(a_players.size > 1 || is_true(self.var_82464dfe) || self.var_3703202a >= 1 || self zm_laststand::function_618fd37e() >= 1) {
+      if(a_players.size > 1 || is_true(self.var_82464dfe) || self.var_3703202a >= 1 || self zm_laststand::get_self_revive_count() >= 1) {
         arrayremovevalue(a_str_rewards, #"extra_life");
       }
 
@@ -258,7 +258,7 @@ function function_123bcbcf() {
 
       a_players = getPlayers();
 
-      if(a_players.size > 1 || is_true(self.var_17d719b9) || self.var_3703202a >= 2 || self zm_laststand::function_618fd37e() >= 1) {
+      if(a_players.size > 1 || is_true(self.var_17d719b9) || self.var_3703202a >= 2 || self zm_laststand::get_self_revive_count() >= 1) {
         arrayremovevalue(a_str_rewards, #"extra_life");
       }
 
@@ -370,7 +370,7 @@ function function_d36fb590(var_aa4f9213, var_6c9485fc, n_fx_type = 3) {
     self thread function_29e6dc49(0, n_fx_type);
   }
 
-  var_8b84b3ce = self.var_642ed51a.var_f693bf0b.origin;
+  v_spawn_loc = self.var_642ed51a.var_f693bf0b.origin;
   v_spawn_angles = self.var_642ed51a.var_f693bf0b.angles;
   var_24a867e4 = function_ed4a5d52(var_6c9485fc);
 
@@ -379,10 +379,10 @@ function function_d36fb590(var_aa4f9213, var_6c9485fc, n_fx_type = 3) {
   }
 
   if(var_24a867e4 === #"p9_lat_equipment_bag_first_aid_lrg") {
-    var_8b84b3ce += (0, 0, -8);
+    v_spawn_loc += (0, 0, -8);
   }
 
-  mdl_reward = util::spawn_model(var_24a867e4, var_8b84b3ce, v_spawn_angles);
+  mdl_reward = util::spawn_model(var_24a867e4, v_spawn_loc, v_spawn_angles);
   self.var_642ed51a.var_f693bf0b clientfield::set("" + #"reward_fx", 1);
   self.var_642ed51a.var_f92a5f81 = mdl_reward;
   mdl_reward playSound(#"zmb_powerup_default_spawn");
@@ -392,8 +392,8 @@ function function_d36fb590(var_aa4f9213, var_6c9485fc, n_fx_type = 3) {
 
   if(is_true(b_give_reward)) {
     if(var_6c9485fc == "self_revive") {
-      if(self zm_laststand::function_618fd37e() < 1) {
-        self zm_laststand::function_3a00302e();
+      if(self zm_laststand::get_self_revive_count() < 1) {
+        self zm_laststand::increment_self_revive_count();
         self playSound(#"zmb_powerup_default_grabbed");
       }
     } else {
@@ -1019,10 +1019,10 @@ function function_7dc3dfdb(var_6c9485fc = 0) {
     self thread function_29e6dc49(0, var_6c9485fc);
   }
 
-  var_8b84b3ce = self.var_642ed51a.var_f693bf0b.origin;
+  v_spawn_loc = self.var_642ed51a.var_f693bf0b.origin;
   v_spawn_angles = self.var_642ed51a.var_f693bf0b.angles;
   v_forward = anglesToForward(v_spawn_angles);
-  mdl_reward = util::spawn_model("p8_zm_powerup_aat", var_8b84b3ce, v_spawn_angles);
+  mdl_reward = util::spawn_model("p8_zm_powerup_aat", v_spawn_loc, v_spawn_angles);
   self.var_642ed51a.var_f693bf0b clientfield::set("" + #"reward_fx", 1);
   self.var_642ed51a.var_f92a5f81 = mdl_reward;
   b_taken = self function_dcda5d87(mdl_reward, 1, 1);
@@ -1061,10 +1061,10 @@ function give_perk_reward(var_16c042b8, var_6c9485fc = 10) {
     self thread function_29e6dc49(0, var_6c9485fc);
   }
 
-  var_8b84b3ce = self.var_642ed51a.var_f693bf0b.origin + (0, 0, -4);
+  v_spawn_loc = self.var_642ed51a.var_f693bf0b.origin + (0, 0, -4);
   v_spawn_angles = self.var_642ed51a.var_f693bf0b.angles;
   var_242c6a7b = zm_perks::get_perk_weapon_model(var_16c042b8);
-  mdl_reward = util::spawn_model(var_242c6a7b, var_8b84b3ce, v_spawn_angles);
+  mdl_reward = util::spawn_model(var_242c6a7b, v_spawn_loc, v_spawn_angles);
   self.var_642ed51a.var_f693bf0b clientfield::set("" + #"reward_fx", 1);
   self.var_642ed51a.var_f92a5f81 = mdl_reward;
   self thread function_545834dc(var_16c042b8);
@@ -1082,7 +1082,7 @@ function function_c2e444e6(str_type = #"essence", n_amount, var_b492d948, var_6c
     self thread function_29e6dc49(0, var_6c9485fc);
   }
 
-  var_8b84b3ce = self.var_642ed51a.var_f693bf0b.origin;
+  v_spawn_loc = self.var_642ed51a.var_f693bf0b.origin;
   v_spawn_angles = self.var_642ed51a.var_f693bf0b.angles;
 
   if(str_type === #"essence") {
@@ -1100,7 +1100,7 @@ function function_c2e444e6(str_type = #"essence", n_amount, var_b492d948, var_6c
       n_scale = 0.65;
     }
 
-    var_8b84b3ce += (0, 0, -10);
+    v_spawn_loc += (0, 0, -10);
   } else {
     if(isDefined(var_b492d948)) {
       str_model = #"p9_sur_junk_parts_rare";
@@ -1128,17 +1128,17 @@ function function_c2e444e6(str_type = #"essence", n_amount, var_b492d948, var_6c
           str_rarity = #"rare";
         }
       } else {
-        var_8b84b3ce += (0, 0, -10);
+        v_spawn_loc += (0, 0, -10);
         n_scale = 0.85;
       }
     }
 
-    var_8b84b3ce += (0, 0, -10);
+    v_spawn_loc += (0, 0, -10);
   }
 
   if(var_10ad9538) {
     var_814059b6 = function_83132977(str_item_name);
-    mdl_reward = util::spawn_model(var_814059b6.str_model, var_8b84b3ce, v_spawn_angles);
+    mdl_reward = util::spawn_model(var_814059b6.str_model, v_spawn_loc, v_spawn_angles);
 
     if(mdl_reward clientfield::is_registered("perk_death_perception_item_marked_for_rob")) {
       mdl_reward clientfield::set("perk_death_perception_item_marked_for_rob", 1);
@@ -1154,7 +1154,7 @@ function function_c2e444e6(str_type = #"essence", n_amount, var_b492d948, var_6c
       mdl_reward zm_utility::function_36eb0acc(isDefined(str_rarity) ? str_rarity : var_814059b6.rarity);
     }
   } else {
-    mdl_reward = util::spawn_model(str_model, var_8b84b3ce, v_spawn_angles);
+    mdl_reward = util::spawn_model(str_model, v_spawn_loc, v_spawn_angles);
 
     if(mdl_reward clientfield::is_registered("perk_death_perception_item_marked_for_rob")) {
       mdl_reward clientfield::set("perk_death_perception_item_marked_for_rob", 1);
@@ -1524,10 +1524,10 @@ function function_6c62f074(var_9e09931e) {
   }
 }
 
-function function_ae58bd73(var_8b84b3ce) {
+function function_ae58bd73(v_spawn_loc) {
   self endon(#"death");
   v_angles = self.var_642ed51a.var_f693bf0b.angles;
-  mdl_reward = util::spawn_model("p8_zm_powerup_aat", var_8b84b3ce, v_angles);
+  mdl_reward = util::spawn_model("p8_zm_powerup_aat", v_spawn_loc, v_angles);
   mdl_reward playSound(#"hash_e3e5f7c83015171");
   mdl_reward playLoopSound(#"hash_2adfa98b79668366");
   v_forward = anglesToForward(v_angles);
@@ -1538,7 +1538,7 @@ function function_ae58bd73(var_8b84b3ce) {
     random_index = randomint(var_cb7582a6.size);
     var_bbefa45e = var_cb7582a6[random_index];
     v_loc = var_bbefa45e.origin;
-    n_power = length(var_8b84b3ce - v_loc);
+    n_power = length(v_spawn_loc - v_loc);
 
     if(n_power != 0) {
       break;
@@ -1558,7 +1558,7 @@ function function_ae58bd73(var_8b84b3ce) {
   }
 }
 
-function function_445c5623(var_aa4f9213, var_8b84b3ce, reward_terminal) {
+function function_445c5623(var_aa4f9213, v_spawn_loc, reward_terminal) {
   v_angles = reward_terminal.var_f693bf0b.angles;
   var_80f6fcee = reward_terminal.var_e3345cac.origin;
   var_24a867e4 = function_ed4a5d52(var_aa4f9213);
@@ -1567,7 +1567,7 @@ function function_445c5623(var_aa4f9213, var_8b84b3ce, reward_terminal) {
     return;
   }
 
-  mdl_reward = util::spawn_model(var_24a867e4, var_8b84b3ce, v_angles);
+  mdl_reward = util::spawn_model(var_24a867e4, v_spawn_loc, v_angles);
   mdl_reward.var_f0de9b92 = var_aa4f9213;
   mdl_reward playSound(#"hash_e3e5f7c83015171");
   mdl_reward playLoopSound(#"hash_2adfa98b79668366");
@@ -1610,7 +1610,7 @@ function function_445c5623(var_aa4f9213, var_8b84b3ce, reward_terminal) {
 
   if(isPlayer(e_player)) {
     if(var_aa4f9213 == "self_revive") {
-      e_player zm_laststand::function_3a00302e();
+      e_player zm_laststand::increment_self_revive_count();
     } else {
       mdl_reward[[level._custom_powerups[var_aa4f9213].grab_powerup]](e_player);
       level thread zm_vo::function_8abe0568(var_aa4f9213);

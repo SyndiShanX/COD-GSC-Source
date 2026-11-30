@@ -79,7 +79,7 @@ function function_945def6e(str_skipto, b_starting) {
     level thread namespace_722cc932::function_dda1c23b(1);
   }
 
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level scene::play(#"armada_crash_start", a_ents);
   objectives::complete(#"nuke_return");
   skipto::objective_completed(str_skipto);
@@ -103,11 +103,11 @@ function function_9eecfef5(name, starting, direct, player) {
   namespace_722cc932::function_6829238d(0);
 
   if(isDefined(level.vip)) {
-    level.vip val::reset(#"hash_3bb822ac59ad80", "take_weapons");
+    level.vip val::reset(#"nuke_take_weapons", "take_weapons");
   }
 
   if(isDefined(level.buddy)) {
-    level.buddy val::reset(#"hash_3bb822ac59ad80", "take_weapons");
+    level.buddy val::reset(#"nuke_take_weapons", "take_weapons");
   }
 
   level clientfield::set("" + #"hash_4ee03d623b77b0c2", 0);
@@ -134,11 +134,11 @@ function function_9eecfef5(name, starting, direct, player) {
 function function_6ac5ef82() {
   level flag::wait_till(#"all_players_spawned");
   level.player setmovespeedscale(0.6);
-  level.player val::set(#"hash_296522f55a840af7", "allow_sprint", 0);
+  level.player val::set(#"armada_last_stand", "allow_sprint", 0);
   level clientfield::set("" + #"hash_7dc38a630ed68eb3", 1);
   level waittill(#"hash_73a21eed3846c3a9");
   level.player setmovespeedscale(1);
-  level.player val::reset(#"hash_296522f55a840af7", "allow_sprint");
+  level.player val::reset(#"armada_last_stand", "allow_sprint");
   level clientfield::set("" + #"hash_7dc38a630ed68eb3", 0);
 }
 
@@ -440,7 +440,7 @@ function function_e8d36b28() {
 
 function sndfadeout() {
   level waittill(#"sndfadeout");
-  snd::client_msg(#"hash_3dfb68a565cdf08");
+  snd::client_msg(#"levelendfadeout");
 }
 
 function delete_ai() {

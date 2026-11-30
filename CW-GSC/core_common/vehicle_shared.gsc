@@ -2766,10 +2766,10 @@ function function_2798ed66() {
     var_2d292ec2 = getnodearray(self.script_vehiclecovernode, "script_vehiclecovernode");
 
     foreach(node in var_2d292ec2) {
-      assert(isDefined(node.var_f3da2b27), "<dev string:x3b8>" + node.origin + "<dev string:x3d7>");
+      assert(isDefined(node.script_vehiclecovernodetag), "<dev string:x3b8>" + node.origin + "<dev string:x3d7>");
       array::add(self.var_77b06e7a, node, 0);
-      tag_origin = self gettagorigin(node.var_f3da2b27);
-      tag_angles = self gettagangles(node.var_f3da2b27);
+      tag_origin = self gettagorigin(node.script_vehiclecovernodetag);
+      tag_angles = self gettagangles(node.script_vehiclecovernodetag);
       function_24ece0fc(node, self, tag_origin, tag_angles);
       setenablenode(node, 0);
     }
@@ -3480,7 +3480,7 @@ function function_93844822(e_player, b_skip_scene, b_enter = 1) {
     }
 
     if(isDefined(str_scene) && str_scene != "") {
-      self notify(#"hash_376d57a458a131df");
+      self notify(#"vehicle_scene_start");
       a_ents = array(e_player);
 
       if(scene::get_vehicle_count(str_scene) > 0) {

@@ -20,7 +20,7 @@ function preinit() {
   level register_state(#"capture", &function_bcd00fa7, &capture_start, &function_423ecbc1);
   level register_state(#"defend", &defend_ready, &defend_start, &function_72084729);
   level register_state(#"chase_enemy", &function_7c479af0, &function_6790cfd3, &function_63b3aa81);
-  level register_state(#"hash_2fc0534d4a96a7ea", &function_199c516, &function_36d63786, &function_91d9d948);
+  level register_state(#"skirmish_enemy", &function_199c516, &function_36d63786, &function_91d9d948);
   level register_state(#"camp", &function_c5686e54, &camp_start, &function_17d77980);
   level register_state(#"patrol", &function_82c1a3e9, &patrol_start, &patrol_think);
 
@@ -539,9 +539,9 @@ function private function_ca06456b(start, end, bounds, var_cdea01dc) {
   var_16eedbee = var_315d734c > 500;
   var_22405e9b = var_57a5b0 - var_6d229307;
   var_ccb07583 = length(var_22405e9b);
-  var_f8c9ffb2 = vectortoangles(var_22405e9b);
-  var_beaef07d = anglesToForward(var_f8c9ffb2);
-  middleright = anglestoright(var_f8c9ffb2);
+  middleangles = vectortoangles(var_22405e9b);
+  var_beaef07d = anglesToForward(middleangles);
+  middleright = anglestoright(middleangles);
 
   shouldrecord = self bot::should_record(#"hash_bb5c278818b000b");
 

@@ -37,7 +37,7 @@
 
 function event_handler[level_init] main(eventstruct) {
   clientfield::register("scriptmover", "" + #"portal", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_2a7da9a87ecef87b", 1, 1, "int");
+  clientfield::register("scriptmover", "" + #"portal_rift", 1, 1, "int");
   clientfield::register("scriptmover", "" + #"payload_teleport", 1, 2, "int");
   clientfield::register("toplayer", "" + #"portal_blur", 1, 1, "int");
   clientfield::register("scriptmover", "" + #"portal_shockwave", 1, 1, "counter");
@@ -116,7 +116,7 @@ function init(instance) {
   }
 
   if(isDefined(instance.contentgroups[#"collision_platform"])) {
-    var_111c92a8 = content_manager::function_cfa4f1a0(instance.contentgroups[#"collision_platform"], #"collision_payload_platform", 0);
+    var_111c92a8 = content_manager::spawn_script_models(instance.contentgroups[#"collision_platform"], #"collision_payload_platform", 0);
 
     foreach(mdl_collision in var_111c92a8) {
       mdl_collision ghost();
@@ -871,7 +871,7 @@ function function_c9b143b(var_edf7d1ed) {
   self.var_f16db373 playrumblelooponentity(#"hash_1903f70fddbadc53");
   wait 7.5;
   self.var_f16db373 stoprumble(#"hash_1903f70fddbadc53");
-  self.var_f16db373 clientfield::set("" + #"hash_2a7da9a87ecef87b", 0);
+  self.var_f16db373 clientfield::set("" + #"portal_rift", 0);
   wait 3;
   self.var_f16db373 moveTo(self.var_fa6b9965[var_edf7d1ed].origin, 0.05);
 }
@@ -881,13 +881,13 @@ function function_4ef90aaa() {
   self.var_b8ca9d7 endon(#"death");
   self.var_f16db373 endon(#"death");
   self.var_b8ca9d7 waittill(#"scan");
-  self.var_f16db373 clientfield::set("" + #"hash_2a7da9a87ecef87b", 1);
+  self.var_f16db373 clientfield::set("" + #"portal_rift", 1);
 }
 
 function function_1c8e1b20() {
   self endon(#"objective_ended");
   self.var_b8ca9d7 endon(#"death");
-  self.var_b8ca9d7 waittill(#"hash_193c92bb1c6df0e7");
+  self.var_b8ca9d7 waittill(#"rift_done");
 
   if(isDefined(self.var_f16db373)) {
     self.var_f16db373 delete();

@@ -38,8 +38,8 @@ function init() {
 }
 
 function function_174651ce(bird) {
-  bird notify(#"hash_44f0d6121a2adcc6");
-  bird endon(#"hash_44f0d6121a2adcc6");
+  bird notify(#"chickenidle");
+  bird endon(#"chickenidle");
   bird endon(#"death");
   bird useanimtree("generic");
   curanim = "a_chicken_react_up_down";

@@ -341,9 +341,9 @@ function function_68b23c42() {
 }
 
 function function_9d4c8e23() {
-  var_d466316d = vehicle::simple_spawn_and_drive("sniper_tankgroup1");
+  tankgroup = vehicle::simple_spawn_and_drive("sniper_tankgroup1");
   wait 30;
-  var_d466316d[0] kill();
+  tankgroup[0] kill();
 }
 
 function function_982d757f() {

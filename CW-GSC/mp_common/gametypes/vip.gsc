@@ -244,7 +244,7 @@ function onplayerkilled(einflictor, attacker, idamage, smeansofdeath, weapon, vd
         elapsedtime = gettime() - var_fc3bc855;
 
         if(elapsedtime < int(5 * 1000)) {
-          scoreevents::processscoreevent(#"hash_d188ac13cbd4780", psoffsettime, self);
+          scoreevents::processscoreevent(#"vip_defended", psoffsettime, self);
           psoffsettime contracts::increment_contract(#"hash_75904ce2cfeff35");
         }
       }
@@ -347,7 +347,7 @@ function function_89d3faf4(var_f4a4fc64, objectivename) {
 
   if(true) {
     var_8e875f24 function_ca777d9a();
-    var_8e875f24.useweapon = getweapon(#"hash_52ea38778c7d2fb3");
+    var_8e875f24.useweapon = getweapon(#"vip_harness");
     var_8e875f24.var_dddda5d8 = 1;
     var_8e875f24.dontlinkplayertotrigger = 1;
     var_8e875f24 gameobjects::function_8f776dd0(1);
@@ -457,7 +457,7 @@ function function_bf315481(player) {
   }
 
   var_8e875f24 = self;
-  scoreevents::processscoreevent(#"hash_4c886461e6f6d07", player);
+  scoreevents::processscoreevent(#"vip_exfil", player);
   player.pers[#"objectives"]++;
   player.objectives = player.pers[#"objectives"];
   player globallogic_score::incpersstat(#"objectivescore", 1, 0, 1);
@@ -782,7 +782,7 @@ function function_95ab03ff(primary, primaryattachments, secondary, secondaryatta
 
 function function_fa62642c(var_8b0bfce9, var_5c25da5) {
   self.var_cefe369d = self.pers[#"fieldupgrades"][#"ammo"];
-  self.var_bb8ead86 = self.pers[#"fieldupgrades"][#"hash_67e7b008344d0e5e"];
+  self.var_bb8ead86 = self.pers[#"fieldupgrades"][#"elapsedcooldown"];
   self.var_67db95b2 = self.pers[#"fieldupgrades"][#"cooldownweapon"];
   self function_1025145d();
   self giveweapon(var_8b0bfce9);
@@ -798,14 +798,14 @@ function function_fa62642c(var_8b0bfce9, var_5c25da5) {
 
 function function_1025145d() {
   self.pers[#"fieldupgrades"][#"ammo"] = 0;
-  self.pers[#"fieldupgrades"][#"hash_67e7b008344d0e5e"] = 0;
+  self.pers[#"fieldupgrades"][#"elapsedcooldown"] = 0;
   self.pers[#"fieldupgrades"][#"cooldownweapon"] = undefined;
-  self notify(#"hash_50ce27022d3b38c");
+  self notify(#"field_upgrade_cooldown");
 }
 
 function function_ba08018d() {
   self.pers[#"fieldupgrades"][#"ammo"] = self.var_cefe369d;
-  self.pers[#"fieldupgrades"][#"hash_67e7b008344d0e5e"] = self.var_bb8ead86;
+  self.pers[#"fieldupgrades"][#"elapsedcooldown"] = self.var_bb8ead86;
   self.pers[#"fieldupgrades"][#"cooldownweapon"] = self.var_67db95b2;
 }
 
@@ -1214,16 +1214,16 @@ function function_77192ec(helicopter, destination) {
   var_f1705e15 rotateTo((0, helicopter.angles[1], 0), movetime, 0.15, 0.15);
   var_f1705e15 moveTo(destination, movetime, 0, 0);
   wait movetime;
-  var_3d6ff184 = helicopter.origin;
+  newdestination = helicopter.origin;
   var_736a6d8f = 10;
   var_4cc352d9 = 71;
   forward = anglesToForward(helicopter.angles);
   forward = (forward[0], forward[1], 0);
-  var_3d6ff184 += forward * var_736a6d8f;
+  newdestination += forward * var_736a6d8f;
   right = anglestoright(helicopter.angles);
   right = (right[0], right[1], 0);
-  var_3d6ff184 += right * var_4cc352d9;
-  var_f1705e15 moveTo(var_3d6ff184, movetime, 0, 0.2);
+  newdestination += right * var_4cc352d9;
+  var_f1705e15 moveTo(newdestination, movetime, 0, 0.2);
   wait movetime;
   helicopter notify(#"hash_2dc51722de7dcdb5");
 }

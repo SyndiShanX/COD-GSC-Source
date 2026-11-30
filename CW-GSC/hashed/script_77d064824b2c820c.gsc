@@ -246,7 +246,7 @@ function function_63c5e2dc(var_f487c534) {
 
   if(notetracks.size) {
     foreach(notetrack in notetracks) {
-      if(notetrack[1] == #"hash_2eff926bcf50d924" && notetrack[2] != #"end") {
+      if(notetrack[1] == #"facade_bullet" && notetrack[2] != #"end") {
         v_tag_origin = var_f487c534 gettagorigin(notetrack[2]);
         a_targets[a_targets.size] = v_tag_origin;
       }
@@ -277,7 +277,7 @@ function function_8cc9e7c2(var_43182387 = 0) {
   }
 
   while(true) {
-    return_val = var_f487c534 waittill(#"hash_2eff926bcf50d924");
+    return_val = var_f487c534 waittill(#"facade_bullet");
 
     if(return_val.tag_name === #"end") {
       break;

@@ -201,7 +201,7 @@ function function_619efcd8() {
 }
 
 function function_45a92388() {
-  level endon(#"hash_5dfc215255b7bf4");
+  level endon(#"cancel_ac130");
   level endon(#"ac130_support_used");
   level thread function_d78fcf75();
   level flag::wait_till("ac130_allowed");
@@ -329,7 +329,7 @@ function indicative() {
 }
 
 function function_29758311() {
-  level endon(#"hash_5dfc215255b7bf4");
+  level endon(#"cancel_ac130");
   level endon(#"flag_evac_exfil_ready");
   level flag::wait_till("ac130_allowed");
   self notifyonplayercommand("ac130_support", "+actionslot 3");
@@ -358,7 +358,7 @@ function function_29758311() {
     level flag::set("evac_start_next_wave");
   }
 
-  level.player val::set(#"hash_7645d8013148a52a", "takedamage", 0);
+  level.player val::set(#"god_ac130", "takedamage", 0);
   level.player thread function_9c5feec7(weap);
   namespace_8bcd067b::function_1c110d7a(level.player getorigin(), 8000);
   self killstreaks::give("ac130");
@@ -366,7 +366,7 @@ function function_29758311() {
 
   if(isDefined(weap)) {}
 
-  ret = self waittill(#"gunner_left", #"hash_b7f6494fbf8dd9d");
+  ret = self waittill(#"gunner_left", #"killstreak_failed");
 }
 
 function function_f0b82c4a(org) {
@@ -389,7 +389,7 @@ function function_9c5feec7(weap) {
     var_a80e07df = level.ac130.killstreak_duration / 1000 + 2;
   }
 
-  self waittilltimeout(var_a80e07df, #"gunner_left", #"hash_b7f6494fbf8dd9d");
+  self waittilltimeout(var_a80e07df, #"gunner_left", #"killstreak_failed");
 
   if(getaiteamarray("axis").size < 7) {
     level flag::set("evac_start_next_wave");
@@ -398,7 +398,7 @@ function function_9c5feec7(weap) {
   }
 
   wait 2;
-  level.player val::reset(#"hash_7645d8013148a52a", "takedamage");
+  level.player val::reset(#"god_ac130", "takedamage");
 
   if(isDefined(weap)) {
     wait 4;

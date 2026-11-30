@@ -11,13 +11,13 @@ function autoexec ignore_systems() {
   system::ignore(#"lmg_rules");
   system::ignore(#"annihilator_rules");
   system::ignore(#"flamethrower_rules");
-  system::ignore(#"hash_7bd5e0fb2a57c52f");
-  system::ignore(#"hash_4713d315c3e40cdc");
+  system::ignore(#"napalm_strike_rules");
+  system::ignore(#"sr_vehicles");
   system::ignore(#"animation_debug");
   system::ignore(#"awareness");
   system::ignore(#"archetype_avogadro");
-  system::ignore(#"hash_2f2eba883d5db256");
-  system::ignore(#"hash_7776caebba9c5d5a");
+  system::ignore(#"archetype_soa");
+  system::ignore(#"archetype_abom");
   system::ignore(#"ac130");
   system::ignore(#"recon_car");
   system::ignore(#"land_mine");
@@ -29,7 +29,7 @@ function autoexec ignore_systems() {
   system::ignore(#"ability_gadgets");
   system::ignore(#"ability_player");
   system::ignore(#"activecamo");
-  system::ignore(#"hash_64a2c698e44452a3");
+  system::ignore(#"ai_clusters");
   system::ignore(#"hash_68f737a6647aee3f");
   system::ignore(#"ai_interactables");
   system::ignore(#"ai_squads");
@@ -108,7 +108,7 @@ function autoexec ignore_systems() {
   system::ignore(#"challenges_shared");
   system::ignore(#"chopper_gunner");
   system::ignore(#"colors");
-  system::ignore(#"hash_19a39574bfda1b56");
+  system::ignore(#"collectible_inspect");
   system::ignore(#"counteruav");
   system::ignore(#"demo");
   system::ignore(#"draft");
@@ -171,8 +171,8 @@ function autoexec ignore_systems() {
   system::ignore(#"hash_5cb28995c23c44a");
   system::ignore(#"hash_5c9db1b706c2571");
   system::ignore(#"hash_2bb3180ae90516b3");
-  system::ignore(#"hash_2d064899850813e2");
-  system::ignore(#"hash_5f664b2f64605e81");
+  system::ignore(#"sr_perks");
+  system::ignore(#"sr_util");
   system::ignore(#"siegebot_mp");
   system::ignore(#"hash_57d1b71f57332413");
   system::ignore(#"straferun");
@@ -213,7 +213,7 @@ function autoexec ignore_systems() {
   system::ignore(#"dev_class");
   system::ignore(#"cymbal_monkey");
   system::ignore(#"objective_manager");
-  system::ignore(#"hash_5ff56dba9074b0b4");
+  system::ignore(#"sr_safehouse");
   system::ignore(#"zm_audio");
   system::ignore(#"hash_5bcba15330839867");
   system::ignore(#"zm_destination_manager");
@@ -221,7 +221,7 @@ function autoexec ignore_systems() {
   system::ignore(#"zm");
   system::ignore(#"zm_devqui");
   system::ignore(#"zm_load");
-  system::ignore(#"hash_13a43d760497b54d");
+  system::ignore(#"zm_field_upgrades");
   system::ignore(#"zm_perk_staminup");
   system::ignore(#"contracts");
   system::ignore(#"hash_794c3bb2e36b3278");
@@ -229,8 +229,8 @@ function autoexec ignore_systems() {
   system::ignore(#"planner_zm_squad_utility");
   system::ignore(#"zm_characters");
   system::ignore(#"gestures");
-  system::ignore(#"hash_1f8830cd01b39f8f");
-  system::ignore(#"hash_7b30b3878fc15536");
+  system::ignore(#"sr_behavior");
+  system::ignore(#"sr_utils");
   system::ignore(#"hash_74761c506cae8855");
   system::ignore(#"warmachine");
   system::ignore(#"flamethrower");
@@ -248,7 +248,7 @@ function autoexec ignore_systems() {
   system::ignore(#"zm_ai_raz");
   system::ignore(#"zm_ai_soa");
   system::ignore(#"zm_ai_abom");
-  system::ignore(#"hash_50d62958d724dac2");
+  system::ignore(#"zm_ammo_cache");
   system::ignore(#"zm_aoe");
   system::ignore(#"zm_armor");
   system::ignore(#"zm_attachments");
@@ -319,7 +319,7 @@ function autoexec ignore_systems() {
   system::ignore(#"zm_bgb_wall_to_wall_clearance");
   system::ignore(#"zm_blockers");
   system::ignore(#"zm_bot");
-  system::ignore(#"hash_6d3c5317001d4fc6");
+  system::ignore(#"zm_bot_soak_test");
   system::ignore(#"zm_callings");
   system::ignore(#"zm_camos");
   system::ignore(#"zm_challenges");
@@ -330,7 +330,7 @@ function autoexec ignore_systems() {
   system::ignore(#"zm_equipment");
   system::ignore(#"zm_escape_util");
   system::ignore(#"zm_faction_buffs");
-  system::ignore(#"hash_13a43d760497b54d");
+  system::ignore(#"zm_field_upgrades");
   system::ignore(#"hash_62a392bb15b68ccd");
   system::ignore(#"hash_36a2cb0be45d9374");
   system::ignore(#"hash_2e174447c1bc5bd6");

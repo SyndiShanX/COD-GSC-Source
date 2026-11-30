@@ -520,8 +520,8 @@ function function_5425f45d() {
     center = death_circle::function_b980b4ca();
     radius = death_circle::function_f8dae197() * 0.5;
     angle = 0;
-    var_180a7b48 = self namespace_b9471dc1::function_ec7cfdb();
-    portal = level.warp_portal_vehicles[var_180a7b48];
+    portalindex = self namespace_b9471dc1::function_ec7cfdb();
+    portal = level.warp_portal_vehicles[portalindex];
 
     if(isDefined(portal) && isDefined(portal.angle_step)) {
       angle = isDefined(portal.angle_step) ? portal.angle_step : 0;
@@ -648,7 +648,7 @@ function function_9536aa3d() {
   foreach(lucky in var_269add6e) {
     spawn_point = rotatepoint((radius, 0, 0), (0, randomint(360), 0));
     lucky setOrigin(center + spawn_point + (0, 0, 20000));
-    lucky player_free_fall::function_7705a7fc(2, 0);
+    lucky player_free_fall::start_free_fall(2, 0);
   }
 }
 

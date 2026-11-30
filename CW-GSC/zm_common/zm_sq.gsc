@@ -228,7 +228,7 @@ function private run_step(ee, step, var_5ea5c94d) {
 
   ee.started = 1;
   step.started = 1;
-  self thread function_3f795dc3(ee, step, var_5ea5c94d);
+  self thread run_step_setup(ee, step, var_5ea5c94d);
 
   if(!step.completed) {
     waitresult = self waittill(step.var_e788cdd7 + "_setup_completed", step.var_e788cdd7 + "_ended_early");
@@ -335,7 +335,7 @@ function private run_step(ee, step, var_5ea5c94d) {
   }
 }
 
-function private function_3f795dc3(ee, step, var_5ea5c94d) {
+function private run_step_setup(ee, step, var_5ea5c94d) {
   if(isentity(self)) {
     self endon(#"death");
     self endon(#"disconnect");

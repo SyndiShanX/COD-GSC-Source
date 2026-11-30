@@ -81,7 +81,7 @@ function function_db44861a() {
   if(isDefined(level.var_a74423a9) == 0) {
     wait 8;
     wait 41;
-    level waittill(#"hash_23f29d4743d9c8b5");
+    level waittill(#"backoutside");
     wait 12;
     level flag::wait_till("at_escape_car");
     level.var_1bf78f11 = undefined;

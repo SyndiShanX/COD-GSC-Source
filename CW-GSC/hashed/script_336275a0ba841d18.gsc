@@ -223,19 +223,19 @@ function function_2ce126c4() {
   level._effect[#"boss_appear"] = "zm_ai/fx8_avo_elec_teleport_appear";
   level._effect[#"orb_nuke"] = "zombie/fx9_onslaught_orb_nuke";
 
-  if(getdvarint(#"hash_61dfb5be7263ab36", 0) == 1) {
+  if(getdvarint(#"onslaught_debug", 0) == 1) {
     level.var_2b37d0dd = 1;
     level.var_e5a890d7 = 0;
     level.var_bc79322a = 0;
     level.var_bc0b4b46 = 1;
   }
 
-  if(getdvarint(#"hash_61dfb5be7263ab36", 0) == 2) {
+  if(getdvarint(#"onslaught_debug", 0) == 2) {
     level.var_e5a890d7 = 1;
     level.var_9725eb4a = 1;
   }
 
-  if(getdvarint(#"hash_61dfb5be7263ab36", 0) == 3) {
+  if(getdvarint(#"onslaught_debug", 0) == 3) {
     level.var_e5a890d7 = 1;
     level.var_58c95941 = 1;
   }
@@ -274,7 +274,7 @@ function function_d6923f19() {
   level endon(#"end_game");
   array::thread_all(getPlayers(), &function_d3379a31);
   level zm_vo::function_7622cb70(#"matchstart", 3.5);
-  level waittill(#"hash_221bff60f501cbaf");
+  level waittill(#"onslaught_ai_killed");
   level thread zm_vo::function_7622cb70(#"hash_7ca80ff4ecb29f8e", 1);
   level waittill(#"hash_7cd8474c6919310b");
 
@@ -869,7 +869,7 @@ function function_d6ad49c2(params) {
     self clientfield::set("orb_soul_capture_fx", 1);
   }
 
-  level notify(#"hash_221bff60f501cbaf");
+  level notify(#"onslaught_ai_killed");
 }
 
 function function_e75baa3f() {
@@ -1298,7 +1298,7 @@ function function_ea32773(waitresult) {
     player val::set(#"gameobjects", "freezecontrols");
     player val::set(#"gameobjects", "disable_weapons");
     player thread function_2617d862();
-    player val::set(#"hash_1a2b2a0d9b36043b", "show_hud", 0);
+    player val::set(#"onslaught_end_game", "show_hud", 0);
     player thread function_cf4e42ea();
   }
 }

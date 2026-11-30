@@ -39,95 +39,95 @@ function init(name) {
 
   level.var_e1daf6fe[0] = [];
   level.var_e1daf6fe[1] = array({
-    #var_fef51edb: "room_1_exit_1024x1024", #orientation: 3
+    #tile_name: "room_1_exit_1024x1024", #orientation: 3
   });
   level.var_e1daf6fe[2] = array({
-    #var_fef51edb: "room_1_exit_1024x1024", #orientation: 2
+    #tile_name: "room_1_exit_1024x1024", #orientation: 2
   });
   level.var_e1daf6fe[4] = array({
-    #var_fef51edb: "room_1_exit_1024x1024", #orientation: 1
+    #tile_name: "room_1_exit_1024x1024", #orientation: 1
   });
   level.var_e1daf6fe[8] = array({
-    #var_fef51edb: "room_1_exit_1024x1024", #orientation: 0
+    #tile_name: "room_1_exit_1024x1024", #orientation: 0
   });
   level.var_e1daf6fe[10] = array({
-    #var_fef51edb: "room_2i_exit_1024x1024", #orientation: 0
+    #tile_name: "room_2i_exit_1024x1024", #orientation: 0
   });
   level.var_e1daf6fe[5] = array({
-    #var_fef51edb: "room_2i_exit_1024x1024", #orientation: 1
+    #tile_name: "room_2i_exit_1024x1024", #orientation: 1
   });
   level.var_e1daf6fe[9] = array({
-    #var_fef51edb: "room_2l_exit_1024x1024", #orientation: 3
+    #tile_name: "room_2l_exit_1024x1024", #orientation: 3
   });
   level.var_e1daf6fe[3] = array({
-    #var_fef51edb: "room_2l_exit_1024x1024", #orientation: 2
+    #tile_name: "room_2l_exit_1024x1024", #orientation: 2
   });
   level.var_e1daf6fe[6] = array({
-    #var_fef51edb: "room_2l_exit_1024x1024", #orientation: 1
+    #tile_name: "room_2l_exit_1024x1024", #orientation: 1
   });
   level.var_e1daf6fe[12] = array({
-    #var_fef51edb: "room_2l_exit_1024x1024", #orientation: 0
+    #tile_name: "room_2l_exit_1024x1024", #orientation: 0
   });
   level.var_e1daf6fe[11] = array({
-    #var_fef51edb: "room_3_exit_1024x1024", #orientation: 3
+    #tile_name: "room_3_exit_1024x1024", #orientation: 3
   });
   level.var_e1daf6fe[7] = array({
-    #var_fef51edb: "room_3_exit_1024x1024", #orientation: 2
+    #tile_name: "room_3_exit_1024x1024", #orientation: 2
   });
   level.var_e1daf6fe[14] = array({
-    #var_fef51edb: "room_3_exit_1024x1024", #orientation: 1
+    #tile_name: "room_3_exit_1024x1024", #orientation: 1
   });
   level.var_e1daf6fe[13] = array({
-    #var_fef51edb: "room_3_exit_1024x1024", #orientation: 0
+    #tile_name: "room_3_exit_1024x1024", #orientation: 0
   });
   level.var_e1daf6fe[15] = array({
-    #var_fef51edb: "room_4_exit_1024x1024", #orientation: 0
+    #tile_name: "room_4_exit_1024x1024", #orientation: 0
   });
   level.var_86fb599e[0] = [];
   level.var_86fb599e[1] = array({
-    #var_fef51edb: "hall_1_exit_1024x1024", #orientation: 3
+    #tile_name: "hall_1_exit_1024x1024", #orientation: 3
   });
   level.var_86fb599e[2] = array({
-    #var_fef51edb: "hall_1_exit_1024x1024", #orientation: 2
+    #tile_name: "hall_1_exit_1024x1024", #orientation: 2
   });
   level.var_86fb599e[4] = array({
-    #var_fef51edb: "hall_1_exit_1024x1024", #orientation: 1
+    #tile_name: "hall_1_exit_1024x1024", #orientation: 1
   });
   level.var_86fb599e[8] = array({
-    #var_fef51edb: "hall_1_exit_1024x1024", #orientation: 0
+    #tile_name: "hall_1_exit_1024x1024", #orientation: 0
   });
   level.var_86fb599e[10] = array({
-    #var_fef51edb: "hall_2i_exit_1024x1024", #orientation: 0
+    #tile_name: "hall_2i_exit_1024x1024", #orientation: 0
   });
   level.var_86fb599e[5] = array({
-    #var_fef51edb: "hall_2i_exit_1024x1024", #orientation: 1
+    #tile_name: "hall_2i_exit_1024x1024", #orientation: 1
   });
   level.var_86fb599e[9] = array({
-    #var_fef51edb: "hall_2l_exit_1024x1024", #orientation: 3
+    #tile_name: "hall_2l_exit_1024x1024", #orientation: 3
   });
   level.var_86fb599e[3] = array({
-    #var_fef51edb: "hall_2l_exit_1024x1024", #orientation: 2
+    #tile_name: "hall_2l_exit_1024x1024", #orientation: 2
   });
   level.var_86fb599e[6] = array({
-    #var_fef51edb: "hall_2l_exit_1024x1024", #orientation: 1
+    #tile_name: "hall_2l_exit_1024x1024", #orientation: 1
   });
   level.var_86fb599e[12] = array({
-    #var_fef51edb: "hall_2l_exit_1024x1024", #orientation: 0
+    #tile_name: "hall_2l_exit_1024x1024", #orientation: 0
   });
   level.var_86fb599e[11] = array({
-    #var_fef51edb: "hall_3_exit_1024x1024", #orientation: 3
+    #tile_name: "hall_3_exit_1024x1024", #orientation: 3
   });
   level.var_86fb599e[7] = array({
-    #var_fef51edb: "hall_3_exit_1024x1024", #orientation: 2
+    #tile_name: "hall_3_exit_1024x1024", #orientation: 2
   });
   level.var_86fb599e[14] = array({
-    #var_fef51edb: "hall_3_exit_1024x1024", #orientation: 1
+    #tile_name: "hall_3_exit_1024x1024", #orientation: 1
   });
   level.var_86fb599e[13] = array({
-    #var_fef51edb: "hall_3_exit_1024x1024", #orientation: 0
+    #tile_name: "hall_3_exit_1024x1024", #orientation: 0
   });
   level.var_86fb599e[15] = array({
-    #var_fef51edb: "hall_4_exit_1024x1024", #orientation: 0
+    #tile_name: "hall_4_exit_1024x1024", #orientation: 0
   });
 }
 
@@ -250,12 +250,12 @@ function private function_fd269801(var_ac850bbc) {
 
       if(child.height == 1) {
         var_c3031858 = function_3be17ddc(child.exits, 2, 0);
-        child.room = namespace_f27a9d0d::function_eaad15e2(level.var_49329074, var_c3031858.var_fef51edb, function_5a8d487e(cur, child, var_c3031858));
+        child.room = namespace_f27a9d0d::function_eaad15e2(level.var_49329074, var_c3031858.tile_name, function_5a8d487e(cur, child, var_c3031858));
         child.room.var_dbb4ff9a = level.var_49329074;
         level.var_ee250665 = child.room;
       } else {
         attach_tag = cur.room namespace_f27a9d0d::function_5165998("id", function_968ec9e9(cur, child, var_cbb28d5));
-        child.room = namespace_f27a9d0d::function_eaad15e2(attach_tag, var_c3031858.var_fef51edb, function_5a8d487e(cur, child, var_c3031858));
+        child.room = namespace_f27a9d0d::function_eaad15e2(attach_tag, var_c3031858.tile_name, function_5a8d487e(cur, child, var_c3031858));
         child.room.var_dbb4ff9a = attach_tag;
       }
 

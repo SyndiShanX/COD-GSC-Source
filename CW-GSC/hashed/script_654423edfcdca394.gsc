@@ -38,11 +38,11 @@
 #namespace namespace_b2add33c;
 
 function event_handler[level_init] main(eventstruct) {
-  clientfield::register("scriptmover", "" + #"hash_699685336205339b", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_1cf7ea5253c0a857", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_2833af7211f19903", 1, 2, "int");
-  clientfield::register("scriptmover", "" + #"hash_7434dc21c6d7b515", 1, 2, "int");
-  clientfield::register("vehicle", "" + #"hash_2c70ab0c21e69749", 1, 1, "int");
+  clientfield::register("scriptmover", "" + #"harvester_critical", 1, 1, "int");
+  clientfield::register("scriptmover", "" + #"harvester_full", 1, 1, "int");
+  clientfield::register("scriptmover", "" + #"harvester_extract", 1, 2, "int");
+  clientfield::register("scriptmover", "" + #"aether_vortex", 1, 2, "int");
+  clientfield::register("vehicle", "" + #"aether_emp", 1, 1, "int");
   objective_manager::register_script(#"transport", &function_36718adf, &function_692bb7f7, #"transport", #"hash_57444f3eab1982a9", #"hash_6837e26094ac7578", 12, #"hash_47c06f652921c96f");
 }
 
@@ -51,12 +51,12 @@ function function_36718adf(instance) {
   instance.var_32686fb7 = instance.contentgroups[#"hash_6163619ad4621a74"][0];
   instance.var_c88cb786 = instance.contentgroups[#"spawnpt_1"];
   instance.var_b64812fd = instance.contentgroups[#"spawnpt_2"];
-  instance.var_c30ec716 = instance.contentgroups[#"hash_3873fe8f95c20cd1"];
-  instance.var_f9d4b491 = instance.contentgroups[#"hash_3873fb8f95c207b8"];
+  instance.var_c30ec716 = instance.contentgroups[#"horde_1"];
+  instance.var_f9d4b491 = instance.contentgroups[#"horde_2"];
   instance.var_c7f8f5a6 = instance.contentgroups[#"spawnpt_final"];
   instance.var_d8633066 = instance.contentgroups[#"harvester"];
-  instance.var_ba46398 = instance.contentgroups[#"hash_3b6657037c39a33"];
-  instance.var_37ea0cc = instance.contentgroups[#"hash_32f62e13bc497cb0"];
+  instance.var_ba46398 = instance.contentgroups[#"harvester_base"];
+  instance.var_37ea0cc = instance.contentgroups[#"harvester_arm"];
   instance.var_5ed8d9e6 = instance.contentgroups[#"truck"][0];
   instance.var_4f021309 = instance.contentgroups[#"platform"][0];
   instance.var_25ad512b = instance.contentgroups[#"deposit"][0];
@@ -277,7 +277,7 @@ function function_ff03229a(instance) {
 }
 
 function truck_setup(instance) {
-  self function_9e96f231(#"hash_4ee5da60349253ff");
+  self function_9e96f231(#"sv_requiem");
   self.var_c62824cc = self.health;
   self thread function_c3b172e1(instance);
   self thread function_ff03229a(instance);
@@ -852,8 +852,8 @@ function function_f2659c3a(instance) {
   self function_a7ccc673(1);
   wait 2.5;
   self thread function_deefa538(1);
-  self flag::wait_till(#"hash_199da05489df8b42");
-  self flag::clear(#"hash_199da05489df8b42");
+  self flag::wait_till(#"horde_done");
+  self flag::clear(#"horde_done");
   self thread function_fcfd2a3(1);
   self thread function_494fde88();
   wait 2;
@@ -867,7 +867,7 @@ function function_f2659c3a(instance) {
   wait 0.5;
   self.vh_truck notify(#"transport_enable");
   self.vh_truck thread function_6e3b7f88(self);
-  self.var_6135d9ba clientfield::set("" + #"hash_7434dc21c6d7b515", 0);
+  self.var_6135d9ba clientfield::set("" + #"aether_vortex", 0);
   self.var_6135d9ba.var_776aca17 clientfield::increment("" + #"canister_shockwave");
   self.var_6135d9ba function_545164ce();
   zm_utility::function_bc5a54a8(self.var_6135d9ba.n_objective_id);
@@ -902,7 +902,7 @@ function function_f2659c3a(instance) {
   wait 0.5;
   self.vh_truck notify(#"transport_enable");
   self.vh_truck thread function_6e3b7f88(self);
-  self.var_a8e6692e clientfield::set("" + #"hash_7434dc21c6d7b515", 0);
+  self.var_a8e6692e clientfield::set("" + #"aether_vortex", 0);
   self.var_a8e6692e.var_776aca17 clientfield::increment("" + #"canister_shockwave");
   self.var_a8e6692e function_545164ce();
   zm_utility::function_bc5a54a8(self.var_a8e6692e.n_objective_id);
@@ -914,7 +914,7 @@ function function_f2659c3a(instance) {
 
   self flag::set(#"countdown");
   function_3ef1d58a(self, 3);
-  self thread function_4b0ba39d();
+  self thread harvester_full();
   self thread function_8346a72c();
   self thread function_dd90167d();
   self thread function_2c8b441b();
@@ -952,11 +952,11 @@ function function_7864688c(n_index) {
   self flag::clear(#"vortex_gone");
 }
 
-function function_4b0ba39d() {
+function harvester_full() {
   self endon(#"objective_ended");
 
   foreach(var_b3fb5814 in self.var_da3c0f01) {
-    var_b3fb5814 clientfield::set("" + #"hash_1cf7ea5253c0a857", 1);
+    var_b3fb5814 clientfield::set("" + #"harvester_full", 1);
   }
 }
 
@@ -986,7 +986,7 @@ function function_2c8b441b() {
 }
 
 function function_a7ccc673(n_index) {
-  self endon(#"objective_ended", #"hash_67ce5bb73581bdbe");
+  self endon(#"objective_ended", #"harvester_inrange");
   self.vh_truck endon(#"death");
 
   if(n_index == 1) {
@@ -999,7 +999,7 @@ function function_a7ccc673(n_index) {
     foreach(harvester in self.var_da3c0f01) {
       if(distance2dsquared(self.mdl_vortex.origin, harvester.origin) <= 640000) {
         self thread function_913f0e5a();
-        self notify(#"hash_67ce5bb73581bdbe");
+        self notify(#"harvester_inrange");
         break;
       }
     }
@@ -1033,7 +1033,7 @@ function function_913f0e5a() {
     self.vh_truck thread function_de1bcd72(self);
   }
 
-  self.mdl_vortex.var_776aca17 clientfield::set("" + #"hash_bd6060c10031f98", 0);
+  self.mdl_vortex.var_776aca17 clientfield::set("" + #"aether_aoe", 0);
   self thread function_7bde6917();
   self thread function_9458dd64();
   self.vh_truck flag::clear(#"truck_approach");
@@ -1046,7 +1046,7 @@ function function_913f0e5a() {
 
 function function_1ab4264a(instance, n_index) {
   self.var_776aca17 = util::spawn_model("tag_origin", self.origin + (0, 0, 100));
-  self.var_776aca17 clientfield::set("" + #"hash_bd6060c10031f98", 1);
+  self.var_776aca17 clientfield::set("" + #"aether_aoe", 1);
 
   if(n_index == 1) {
     var_291fc0f7 = instance.var_c8c31c6e;
@@ -1056,7 +1056,7 @@ function function_1ab4264a(instance, n_index) {
 
   self thread function_11e6d414(instance);
   function_3ef1d58a(instance, n_index);
-  self clientfield::set("" + #"hash_7434dc21c6d7b515", 1);
+  self clientfield::set("" + #"aether_vortex", 1);
   self.str_obj = #"hash_20fe9adfca116abb";
   self.n_objective_id = zm_utility::function_f5a222a8(self.str_obj, self);
   self.mdl_clip = content_manager::spawn_script_model(var_291fc0f7, "collision_player_cylinder_192");
@@ -1136,12 +1136,12 @@ function function_55904a22(instance, var_617b7cef) {
   self endon(#"death");
 
   if(isDefined(self) && var_617b7cef) {
-    self clientfield::set_to_player("" + #"hash_bd79b6ca5ca6bc0", 1);
+    self clientfield::set_to_player("" + #"aether_perimeter", 1);
     return;
   }
 
   if(isDefined(self)) {
-    self clientfield::set_to_player("" + #"hash_bd79b6ca5ca6bc0", 0);
+    self clientfield::set_to_player("" + #"aether_perimeter", 0);
   }
 }
 
@@ -1164,7 +1164,7 @@ function function_8ec2f88a() {
 }
 
 function function_deefa538(n_index) {
-  self endon(#"objective_ended", #"hash_199da05489df8b42");
+  self endon(#"objective_ended", #"horde_done");
   self thread function_acb29231();
   n_spawns = function_e97e2683();
   self.n_spawns = 0;
@@ -1235,7 +1235,7 @@ function function_deefa538(n_index) {
         self.n_spawns++;
 
         if(self.n_spawns >= n_spawns) {
-          self flag::set(#"hash_199da05489df8b42");
+          self flag::set(#"horde_done");
         }
       }
     }
@@ -1245,9 +1245,9 @@ function function_deefa538(n_index) {
 }
 
 function function_acb29231() {
-  self endon(#"objective_ended", #"hash_199da05489df8b42");
+  self endon(#"objective_ended", #"horde_done");
   wait 7;
-  self flag::set(#"hash_199da05489df8b42");
+  self flag::set(#"horde_done");
 }
 
 function truck_approach(instance, var_d8f8912, var_e7201bd1) {
@@ -1302,10 +1302,10 @@ function function_6828193b() {
       continue;
     }
 
-    var_b3fb5814 clientfield::set("" + #"hash_1cf7ea5253c0a857", 0);
+    var_b3fb5814 clientfield::set("" + #"harvester_full", 0);
 
     if(!is_true(var_b3fb5814.mdl_canister.b_pickedup)) {
-      var_b3fb5814 clientfield::set("" + #"hash_699685336205339b", 1);
+      var_b3fb5814 clientfield::set("" + #"harvester_critical", 1);
     }
   }
 
@@ -1645,7 +1645,7 @@ function function_9458dd64() {
   }
 
   wait self.var_1d61d338;
-  self.mdl_vortex clientfield::set("" + #"hash_7434dc21c6d7b515", 2);
+  self.mdl_vortex clientfield::set("" + #"aether_vortex", 2);
 
   if(isDefined(self.vh_truck)) {
     self.vh_truck namespace_7589cf5c::function_ac709d66(self, #"hash_72716702801db7c7");
@@ -1700,7 +1700,7 @@ function transport_enable() {
   self endon(#"death");
 
   if(isDefined(self)) {
-    self clientfield::set("" + #"hash_2c70ab0c21e69749", 0);
+    self clientfield::set("" + #"aether_emp", 0);
     self clientfield::set("stunned", 0);
     self vehicle_ai::emp_startup_fx();
     self vehicle::toggle_emp_fx(0);
@@ -1801,7 +1801,7 @@ function turn_off() {
 function function_990585f(params) {
   self endon(#"death");
   self thread function_80cfa679();
-  self clientfield::set("" + #"hash_2c70ab0c21e69749", 1);
+  self clientfield::set("" + #"aether_emp", 1);
   self setspeedimmediate(0);
   self setbrake(1);
   playrumbleonposition("sr_transmitter_impact", self.origin);
@@ -1904,13 +1904,13 @@ function function_31fe5df1(instance) {
   while(true) {
     instance flag::wait_till(#"harvest_start");
     self playrumblelooponentity("sr_machinery_rumble");
-    self clientfield::set("" + #"hash_2833af7211f19903", self.n_id + 1);
+    self clientfield::set("" + #"harvester_extract", self.n_id + 1);
     wait 0.1;
     instance flag::clear(#"harvest_start");
     instance flag::wait_till(#"harvest_done");
     wait 0.1;
     self stoprumble("sr_machinery_rumble");
-    self clientfield::set("" + #"hash_2833af7211f19903", 0);
+    self clientfield::set("" + #"harvester_extract", 0);
     instance flag::clear(#"harvest_done");
   }
 }
@@ -2029,12 +2029,12 @@ function function_57d4f7c0(instance) {
       instance.var_cfa9ae84++;
 
       if(isDefined(self.var_b3fb5814)) {
-        if(self.var_b3fb5814 clientfield::get("" + #"hash_1cf7ea5253c0a857")) {
-          self.var_b3fb5814 clientfield::set("" + #"hash_1cf7ea5253c0a857", 0);
+        if(self.var_b3fb5814 clientfield::get("" + #"harvester_full")) {
+          self.var_b3fb5814 clientfield::set("" + #"harvester_full", 0);
         }
 
-        if(self.var_b3fb5814 clientfield::get("" + #"hash_699685336205339b")) {
-          self.var_b3fb5814 clientfield::set("" + #"hash_699685336205339b", 0);
+        if(self.var_b3fb5814 clientfield::get("" + #"harvester_critical")) {
+          self.var_b3fb5814 clientfield::set("" + #"harvester_critical", 0);
         }
       }
 
@@ -2189,7 +2189,7 @@ function function_94e78240(params) {
     level.zm_hint_text zm_hint_text::close(self);
   }
 
-  self namespace_1b527536::function_460882e2(0);
+  self zm_field_upgrades::function_460882e2(0);
 
   if(isDefined(self.var_67aa3392)) {
     self.var_67aa3392.var_5b5d9768 = 0;
@@ -2204,7 +2204,7 @@ function function_1a58f438() {
     level.zm_hint_text zm_hint_text::close(self);
   }
 
-  self thread namespace_1b527536::function_69303ed3();
+  self thread zm_field_upgrades::function_69303ed3();
 }
 
 function field_upgrade_charge(instance) {
@@ -2214,18 +2214,18 @@ function field_upgrade_charge(instance) {
   if(!is_true(self.var_67aa3392.var_a325551c)) {
     self.var_67aa3392.var_a325551c = 1;
     self.var_67aa3392.var_5b5d9768 = 6;
-    namespace_1b527536::function_7281de4d(#"field_upgrade_canister_item_sr", &function_94e78240, #"hash_60cb3fd3716d711e", #"ui_icon_zm_field_upgrade_canister", 1, 6, 1);
+    zm_field_upgrades::function_7281de4d(#"field_upgrade_canister_item_sr", &function_94e78240, #"hash_60cb3fd3716d711e", #"ui_icon_zm_field_upgrade_canister", 1, 6, 1);
     return;
   }
 
   var_5b5d9768 = isDefined(self.var_67aa3392.var_5b5d9768) ? self.var_67aa3392.var_5b5d9768 : 0;
 
   if(var_5b5d9768 >= 6) {
-    namespace_1b527536::function_7281de4d(#"field_upgrade_canister_item_sr", &function_94e78240, #"hash_60cb3fd3716d711e", #"ui_icon_zm_field_upgrade_canister", 1, 6, 1);
+    zm_field_upgrades::function_7281de4d(#"field_upgrade_canister_item_sr", &function_94e78240, #"hash_60cb3fd3716d711e", #"ui_icon_zm_field_upgrade_canister", 1, 6, 1);
     return;
   }
 
-  namespace_1b527536::function_7281de4d(#"field_upgrade_canister_item_sr", &function_94e78240, #"hash_60cb3fd3716d711e", #"ui_icon_zm_field_upgrade_canister", 1, 6, 0);
+  zm_field_upgrades::function_7281de4d(#"field_upgrade_canister_item_sr", &function_94e78240, #"hash_60cb3fd3716d711e", #"ui_icon_zm_field_upgrade_canister", 1, 6, 0);
   self.var_8da24ed0 = var_5b5d9768;
   progress = self.var_8da24ed0 / self.var_fc8023b4;
   self clientfield::set_player_uimodel("hud_items.ammoCooldowns.fieldUpgrade", progress);
@@ -2364,9 +2364,9 @@ function function_b61cfe16(player) {
   }
 }
 
-function function_98139c38(player, var_8de6cf73) {
+function function_98139c38(player, n_max_health_percent) {
   self.var_320199e9 = &function_320199e9;
-  self.var_15bd646a = var_8de6cf73;
+  self.var_15bd646a = n_max_health_percent;
   self.e_attacker = player;
 }
 
@@ -2386,7 +2386,7 @@ function function_320199e9() {
 }
 
 function private function_7fb7c83c(weaponname) {
-  inarray = isinarray(level.var_1b527536, weaponname);
+  inarray = isinarray(level.zm_field_upgrades, weaponname);
   return inarray;
 }
 

@@ -208,11 +208,11 @@ function function_61c7a808(str_objective) {
     level thread scene::init("scene_pri_intro_long", level.var_209e1b2d);
     level thread scene::play("scene_pri_intro_long", level.var_209e1b2d);
     level thread function_cb906385("intro_long_magicbullet_start_struct", "intro_long_magicbullet_end_struct");
-    getPlayers()[0] waittill(#"hash_46b49ecf80181c56");
+    getPlayers()[0] waittill(#"look_down_first");
     level notify(#"hash_336c5048dcf6d064");
     level thread function_cb906385("intro_long_magicbullet_start_struct", "intro_long_magicbullet_end_2_struct");
     level thread function_274673a1();
-    getPlayers()[0] waittill(#"hash_193b7066aa5e7141");
+    getPlayers()[0] waittill(#"look_up_start");
     level notify(#"hash_518acb5c9f4114da");
     level thread function_cb906385("intro_long_magicbullet_start_struct", "intro_long_magicbullet_end_struct");
     level thread scene::play("scene_pri_intro_vc_attack");
@@ -221,7 +221,7 @@ function function_61c7a808(str_objective) {
     level thread util::delay(0.8, undefined, &function_96e425c7, "intro_long_anim_magicgrenade3");
     level thread util::delay(1.2, undefined, &function_96e425c7, "intro_long_anim_magicgrenade1");
     level thread util::delay(2, undefined, &function_96e425c7, "intro_long_anim_magicgrenade2");
-    getPlayers()[0] waittill(#"hash_5887ded86e911c44");
+    getPlayers()[0] waittill(#"look_down_second");
     level thread function_cb906385("intro_long_magicbullet_start_struct", "intro_long_magicbullet_end_2_struct");
     getPlayers()[0] waittill(#"player_on_ground");
     level.player val::set("intro_player_anim", "takedamage", 1);
@@ -326,7 +326,7 @@ function function_5029d8b7() {
 
 function function_5e6ccf87() {
   level.player endon(#"death");
-  level.player waittill(#"hash_6380b27ad07b8f85");
+  level.player waittill(#"start_rumble");
   level.player playrumblelooponentity(#"buzz_high");
   level.player waittill(#"stop_rumble");
   level.player stoprumble(#"buzz_high");
@@ -341,7 +341,7 @@ function function_5e71243b() {
     weapon hide();
   }
 
-  level waittill(#"hash_43adf39eda87fda2");
+  level waittill(#"link_weapon");
   org = getEnt("ally_drop_weapon_org", "targetname");
   org linkTo(level.var_2d5aba86, "tag_weapon_right", (0, 0, 0), (0, 0, 0));
   level.var_2d5aba86 waittillmatch({
@@ -359,7 +359,7 @@ function function_274673a1() {
   wait 0.05;
   level.var_274673a1 setrotorspeed(1);
   level.var_274673a1.ignoreme = 1;
-  getPlayers()[0] waittill(#"hash_193b7066aa5e7141");
+  getPlayers()[0] waittill(#"look_up_start");
   var_ee768162 = spawner::simple_spawn("rice_paddies_heli_flyby_riders", &function_2c05ec2d);
   nd_path = getvehiclenode("intro_heli_flyby_start_path", "targetname");
   level.var_274673a1 thread vehicle::get_on_and_go_path(nd_path);
@@ -415,11 +415,11 @@ function function_96e425c7(struct_targetname) {
 function function_cc5291ff(a_ents) {
   level.var_c90d21e1 = a_ents[#"rice_paddies_intro_heli"];
   level.var_6c3ab26f = a_ents[#"wounded_guy"];
-  level.var_b517b599 = a_ents[#"hash_32bf1e4d7ae150d1"];
-  level.var_ebf4a352 = a_ents[#"hash_32bf1b4d7ae14bb8"];
+  level.var_b517b599 = a_ents[#"pilot_1"];
+  level.var_ebf4a352 = a_ents[#"pilot_2"];
   level.var_b918d422 = a_ents[#"dead_guy"];
-  level.var_2d5aba86 = a_ents[#"hash_3a4fbd4603e2ae1d"];
-  level.var_80c622e = a_ents[#"hash_3be12fabbc392116"];
+  level.var_2d5aba86 = a_ents[#"soldier_1"];
+  level.var_80c622e = a_ents[#"intro_enemy"];
   level.var_e2e84654 = a_ents[#"dguy"];
 
   if(isDefined(level.var_80c622e)) {
@@ -1779,7 +1779,7 @@ function function_880ec83e() {
 }
 
 function function_5453a202() {
-  if(isDefined(getDvar(#"hash_7c47b0df779cebb2")) && getDvar(#"hash_7c47b0df779cebb2") != 0) {
+  if(isDefined(getDvar(#"no_adlers")) && getDvar(#"no_adlers") != 0) {
     return;
   }
 

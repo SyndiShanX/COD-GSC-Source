@@ -263,9 +263,9 @@ function private function_3f63e44f(item) {
     weapons = self getweaponslist();
 
     foreach(weapon in weapons) {
-      var_16f12c31 = item_world_util::function_3531b9ba(weapon.name);
+      scorestreakitem = item_world_util::function_3531b9ba(weapon.name);
 
-      if(isDefined(var_16f12c31) && self getweaponammostock(weapon) > 0) {
+      if(isDefined(scorestreakitem) && self getweaponammostock(weapon) > 0) {
         return 0;
       }
     }
@@ -324,7 +324,7 @@ function private function_bf46e093(item, player, networkid, itemid, itemcount, i
   }
 
   if(!isDefined(itemamount.var_96c3af63)) {
-    itemamount luinotifyevent(#"hash_6b67aa04e378d681", 1, 14);
+    itemamount luinotifyevent(#"game_update_notification", 1, 14);
     itemamount.var_96c3af63 = 1;
   }
 
@@ -449,11 +449,11 @@ function function_bf88f2fd(player1, player2) {
 
 function function_610d3790(einflictor, victim, idamage, weapon) {
   var_d9e4d6db = is_true(weapon.var_c83d0859) || is_true(weapon.var_1eaa0d81) || is_true(self.var_c83d0859) || is_true(self.var_1eaa0d81);
-  var_531e2363 = isDefined(weapon.laststandparams.var_60cb0c39) && weapon.laststandparams.var_60cb0c39;
+  var_531e2363 = isDefined(weapon.laststandparams.isobjectivekill) && weapon.laststandparams.isobjectivekill;
 
   if(var_d9e4d6db || var_531e2363 || function_bf88f2fd(self, weapon)) {
     if(isDefined(weapon.var_1318544a)) {
-      weapon.var_1318544a.var_60cb0c39 = 1;
+      weapon.var_1318544a.isobjectivekill = 1;
     }
 
     self.pers[#"objectiveekia"]++;
@@ -859,7 +859,7 @@ function function_5757c66f() {
       continue;
     }
 
-    if(bomb.var_6956912d == var_2a0f16b1) {
+    if(bomb.script_objective_set == var_2a0f16b1) {
       level.var_2f418a15[level.var_2f418a15.size] = bomb;
       var_2e89cb0a++;
     }
@@ -927,8 +927,8 @@ function function_18b08e66() {
   }
 
   foreach(bomb in level.dirtybombs) {
-    if(!isDefined(level.var_d83e193a[bomb.var_6956912d])) {
-      level.var_d83e193a[bomb.var_6956912d] = bomb.var_6956912d;
+    if(!isDefined(level.var_d83e193a[bomb.script_objective_set])) {
+      level.var_d83e193a[bomb.script_objective_set] = bomb.script_objective_set;
     }
   }
 }
@@ -1321,7 +1321,7 @@ function function_3b72c4b2(player) {
 
       foreach(var_7b66d20c in players) {
         if(!isDefined(var_7b66d20c.var_b0a8d09c) && isalive(var_7b66d20c)) {
-          var_7b66d20c luinotifyevent(#"hash_6b67aa04e378d681", 1, 15);
+          var_7b66d20c luinotifyevent(#"game_update_notification", 1, 15);
           var_7b66d20c.var_b0a8d09c = 1;
         }
       }
@@ -1782,7 +1782,7 @@ function function_75a48e71(bomb) {
 }
 
 function function_dc70ca08() {
-  self endon(#"hash_51134d620e14f47b");
+  self endon(#"manually_detonated");
   level endon(#"game_ended");
 
   if(level.var_451f847f == 0) {
@@ -1800,7 +1800,7 @@ function function_dc70ca08() {
 }
 
 function function_2eeb579c() {
-  self endon(#"hash_51134d620e14f47b");
+  self endon(#"manually_detonated");
   level endon(#"game_ended");
 
   if(level.var_d86d5820 == 0) {
@@ -1871,7 +1871,7 @@ function function_5c0f763b(player) {
     return;
   }
 
-  self notify(#"hash_51134d620e14f47b");
+  self notify(#"manually_detonated");
   level function_28039abb();
   scoreevents::processscoreevent(#"hash_179603173879ec50", player);
   player contracts::increment_contract(#"hash_3864353f04a134d8");
@@ -2020,7 +2020,7 @@ function function_1283ff24(player) {
 
   if(isDefined(self.objectiveid)) {
     objective_setgamemodeflags(self.objectiveid, 1);
-    objective_setteam(self.objectiveid, isDefined(player.team) ? player.team : #"hash_34db99d80fb3607f");
+    objective_setteam(self.objectiveid, isDefined(player.team) ? player.team : #"team100");
     objective_setprogress(self.objectiveid, 0);
   }
 
@@ -2221,7 +2221,7 @@ function function_c0e544cc(params) {
     wait 1;
   }
 
-  player luinotifyevent(#"hash_6b67aa04e378d681", 1, 13);
+  player luinotifyevent(#"game_update_notification", 1, 13);
 }
 
 function function_b7821ed9(var_b77770ba) {

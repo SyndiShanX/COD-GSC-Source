@@ -140,7 +140,7 @@ function function_93e7ee52(challengetype = 0, name) {
 
         if(isDefined(pickup)) {
           pickup.origin = loot.origin;
-          pickup notify(#"hash_2a866f50cc161ca8");
+          pickup notify(#"stoptimeout");
 
           if(isDefined(pickup.glowfx) && pickup.glowfx !== "glow_yellow") {
             util::wait_network_frame();

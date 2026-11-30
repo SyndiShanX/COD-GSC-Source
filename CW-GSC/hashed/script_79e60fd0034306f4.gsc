@@ -296,28 +296,28 @@ function function_3eeef9bb() {
 
 function function_f23b762a() {
   level flag::set("kill_greta");
-  level.var_375ea1c1 waittill(#"hash_12324459eb2bc76d");
+  level.var_375ea1c1 waittill(#"dialog_tree_scene_response_complete");
   level.var_58759087 thread dialog_tree::run(level.var_375ea1c1, undefined, undefined, undefined, 1);
 }
 
 function function_e31e5b0e() {
-  level.var_375ea1c1 waittill(#"hash_12324459eb2bc76d");
+  level.var_375ea1c1 waittill(#"dialog_tree_scene_response_complete");
   level.var_4a3df400 thread dialog_tree::run(level.var_375ea1c1, undefined, undefined, undefined, 1);
 }
 
 function function_1a6949a3() {
-  level.var_375ea1c1 waittill(#"hash_12324459eb2bc76d");
+  level.var_375ea1c1 waittill(#"dialog_tree_scene_response_complete");
   level.var_cb1375a9 thread dialog_tree::run(level.var_375ea1c1, undefined, undefined, undefined, 1);
 }
 
 function function_acd56d69() {
-  level.var_375ea1c1 waittill(#"hash_12324459eb2bc76d");
+  level.var_375ea1c1 waittill(#"dialog_tree_scene_response_complete");
   waitframe(1);
   level thread warehouse_dialog_end_a();
 }
 
 function function_971341e5() {
-  level.var_375ea1c1 waittill(#"hash_12324459eb2bc76d");
+  level.var_375ea1c1 waittill(#"dialog_tree_scene_response_complete");
   waitframe(1);
   level warehouse_dialog_end_a();
 }
@@ -521,7 +521,7 @@ function main(str_objective, b_starting) {
   level thread function_2f72365();
   level flag::wait_till("flag_warehouse_outro_door");
   skipto::objective_completed("warehouse");
-  getPlayers()[0] namespace_6cecf2d8::function_9fa1a484();
+  getPlayers()[0] action_body_shield::function_9fa1a484();
 }
 
 function function_ad178f3f() {
@@ -923,7 +923,7 @@ function function_6aa51edd() {
 }
 
 function function_e5745445(a_ents) {
-  var_1257242b = a_ents[#"hash_760f1b010a2507d9"];
+  var_1257242b = a_ents[#"vgun"];
   level flag::wait_till("flag_warehouse_outro_volkov_killed");
   var_1257242b physicslaunch(var_1257242b.origin, (0.2, 0.2, 1));
 }

@@ -749,7 +749,7 @@ function register_system(ssysname, cbfunc) {
   level._systemstates[ssysname].callback = cbfunc;
 }
 
-function private event_handler[security_watcher] function_9a464797(eventstruct) {
+function private event_handler[security_watcher] security_watcher_thread(eventstruct) {
   level endon(eventstruct.var_e81ce538);
   wait randomintrange(10, 30);
   println("<dev string:x1d3>" + eventstruct.var_e81ce538);

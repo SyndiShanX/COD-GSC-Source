@@ -55,14 +55,14 @@ function private get_max_yaw(var_b6cc4c20) {
   var_533884d6 = math::sign(self.m_s_bundle.door_swing_angle);
 
   if(var_b6cc4c20) {
-    if(isDefined(self.var_a2f96f78.var_bed36372)) {
-      assert(self.var_a2f96f78.var_bed36372 > 0, "<dev string:x38>" + self.m_e_door.origin + "<dev string:x4b>");
-      self.var_15695d13 = self.var_a2f96f78.var_bed36372 * var_533884d6;
+    if(isDefined(self.var_a2f96f78.script_door_forward_amount)) {
+      assert(self.var_a2f96f78.script_door_forward_amount > 0, "<dev string:x38>" + self.m_e_door.origin + "<dev string:x4b>");
+      self.var_15695d13 = self.var_a2f96f78.script_door_forward_amount * var_533884d6;
       return;
     }
-  } else if(isDefined(self.var_a2f96f78.var_f3a85f58)) {
-    assert(self.var_a2f96f78.var_f3a85f58 > 0, "<dev string:x38>" + self.m_e_door.origin + "<dev string:x95>");
-    self.var_ca91d615 = self.var_a2f96f78.var_f3a85f58 * var_533884d6 * -1;
+  } else if(isDefined(self.var_a2f96f78.script_door_reverse_amount)) {
+    assert(self.var_a2f96f78.script_door_reverse_amount > 0, "<dev string:x38>" + self.m_e_door.origin + "<dev string:x95>");
+    self.var_ca91d615 = self.var_a2f96f78.script_door_reverse_amount * var_533884d6 * -1;
     return;
   }
 
@@ -235,7 +235,7 @@ function monitor_door_push(delay) {
     return;
   }
 
-  self endon(#"hash_6162e3d94ad294c7");
+  self endon(#"stop_push_open");
   self.m_e_door notify(#"door_closing");
   self.m_e_door endon(#"entitydeleted");
 
@@ -256,12 +256,12 @@ function monitor_door_push(delay) {
       self push_door(pushent, 0);
     } else if(is_true(self.isplayingpushsound)) {
       self.isplayingpushsound = 0;
-      self notify(#"hash_751895912b6e081d");
+      self notify(#"stop_door_creak");
     }
 
     if(self flag::get("open") == 0) {
       [[self]] - > function_f657b618(1);
-      self notify(#"hash_6162e3d94ad294c7");
+      self notify(#"stop_push_open");
     }
 
     waitframe(1);
@@ -354,7 +354,7 @@ function push_door(e_who, var_5991aa24) {
     var_cd167873 = self function_c152a0ca(pushent);
 
     if(!isDefined(var_cd167873)) {
-      self notify(#"hash_751895912b6e081d");
+      self notify(#"stop_door_creak");
       return;
     }
   } else {
@@ -409,7 +409,7 @@ function push_door(e_who, var_5991aa24) {
     }
   } else if(is_true(self.isplayingpushsound)) {
     self.isplayingpushsound = 0;
-    self notify(#"hash_751895912b6e081d");
+    self notify(#"stop_door_creak");
   }
 
   if(var_5991aa24 || var_9ae92efb) {
@@ -451,7 +451,7 @@ function push_door(e_who, var_5991aa24) {
 
   if(var_12d56c89.var_672b7d83 == "closed") {
     [[self]] - > close();
-    self notify(#"hash_6162e3d94ad294c7");
+    self notify(#"stop_push_open");
   } else if(var_12d56c89.var_672b7d83 == "open_completely" || var_12d56c89.var_672b7d83 == "open_completely_reverse") {
     self flag::set("door_fully_open");
     [[self]] - > update_use_message();
@@ -459,7 +459,7 @@ function push_door(e_who, var_5991aa24) {
     [[self]] - > function_f584b243(1);
 
     if(false) {
-      self notify(#"hash_6162e3d94ad294c7");
+      self notify(#"stop_push_open");
     }
   } else {
     if(self flag::get("door_fully_open")) {
@@ -558,7 +558,7 @@ function private try_push_sound() {
 
 function private door_creak_sound(scale_volume, scale_time) {
   self.m_e_door endon(#"entitydeleted");
-  self notify(#"hash_751ece30abc106fd");
+  self notify(#"stop stopping door creak");
   alias = self.m_s_bundle.var_69358708;
 
   if(!isDefined(alias)) {
@@ -567,7 +567,7 @@ function private door_creak_sound(scale_volume, scale_time) {
 
   if(isentity(self.m_e_door) && isDefined(alias) && soundexists(alias)) {
     self.m_e_door playLoopSound(alias);
-    self waittill(#"hash_751895912b6e081d", #"hash_6162e3d94ad294c7");
+    self waittill(#"stop_door_creak", #"stop_push_open");
     self thread door_creak_sound_stop();
   }
 }
@@ -577,7 +577,7 @@ function private door_creak_sound_stop() {
     self.m_e_door endon(#"entitydeleted");
   }
 
-  self endon(#"hash_751ece30abc106fd");
+  self endon(#"stop stopping door creak");
   wait 0.55;
 
   if(isDefined(self.m_e_door)) {

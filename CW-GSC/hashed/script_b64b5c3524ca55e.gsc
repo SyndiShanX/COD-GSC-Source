@@ -233,7 +233,7 @@ function function_ec198408(b_skipped, var_19e802fa) {
   level.var_ea32773 = var_75a7d6.var_7b123964;
   util::setclientsysstate("platMusUnlock", "unlockShatter");
   music::setmusicstate("endfight_outro");
-  level clientfield::set("" + #"hash_2a93d12c263f2d68", 6);
+  level clientfield::set("" + #"platinum_audio", 6);
   zm_sq::objective_complete(#"corrupted");
   level notify(#"hash_7c60044f6a90f7f5");
   level notify(#"hash_3f335a51cee1c293");
@@ -524,7 +524,7 @@ function function_79ae7b73() {
   function_ff441bfb(var_75a7d6, #"lab");
   level thread namespace_99d0d95e::function_8f85d169(1);
   var_75a7d6.var_2a940370 = 0;
-  level clientfield::set("" + #"hash_2a93d12c263f2d68", 5);
+  level clientfield::set("" + #"platinum_audio", 5);
   level clientfield::set("" + #"hash_74c14ea3fcc781ea", 2);
   e_volume = getEnt("portal_damage_volume", "script_noteworthy");
 
@@ -583,7 +583,7 @@ function function_79ae7b73() {
   var_75a7d6.n_max_spawns = n_max_spawns;
   var_75a7d6.var_6359299f = [];
   var_75a7d6.var_b53352fa = 0;
-  var_75a7d6.var_25a3af6b = [#"hash_24f8b14e0d7981e2", #"hash_56100f3e34a790d", #"apartment_roof"];
+  var_75a7d6.var_25a3af6b = [#"american_sector", #"hash_56100f3e34a790d", #"apartment_roof"];
   var_75a7d6.s_boss = function_2954a39(var_75a7d6, #"lab", 1);
   s_boss = var_75a7d6.s_boss;
   var_75a7d6.var_b39864d6 = util::spawn_model(#"hash_381fb9506ce008a0");
@@ -627,17 +627,17 @@ function function_79ae7b73() {
   level flag::set(#"hash_5fff608f0c23a53f");
   level flag::set(#"hash_14ac8b5a5e403984");
   level.var_43fb4347 = "sprint";
-  var_75a7d6 flag::increment(#"hash_1e2734204ab845a2");
+  var_75a7d6 flag::increment(#"pause_adds");
   level thread function_51be2da(var_75a7d6);
   var_75a7d6 flag::set(#"mechz_disabled");
   var_75a7d6 flag::set(#"tempest_disabled");
-  var_75a7d6 flag::set(#"hash_88667c18a4cff07");
+  var_75a7d6 flag::set(#"raz_disabled");
   level thread function_5c1c7b14(var_75a7d6);
   level thread function_60c68651(var_75a7d6);
   level thread function_c0c7140f(var_75a7d6);
   var_75a7d6.var_b689f2ee[#"vampirism"] = 0;
-  var_75a7d6.var_b689f2ee[#"hash_6a3f96f46648766d"] = 0;
-  var_75a7d6.var_b689f2ee[#"hash_477a7859bae6c69c"] = 0;
+  var_75a7d6.var_b689f2ee[#"aether_blast"] = 0;
+  var_75a7d6.var_b689f2ee[#"aether_shards"] = 0;
   var_75a7d6.var_b689f2ee[#"tormentors"] = 0;
   var_75a7d6 flag::set(#"hash_3948a1aa982807f2");
   var_75a7d6 flag::set(#"hash_2d61f4f9fee67c9a");
@@ -801,27 +801,27 @@ function function_51be2da(var_75a7d6) {
     wait 0.5;
   }
 
-  var_75a7d6 flag::decrement(#"hash_1e2734204ab845a2");
+  var_75a7d6 flag::decrement(#"pause_adds");
 }
 
 function function_60c68651(var_75a7d6) {
   var_75a7d6.var_a6d734ec = [];
 
-  foreach(str_id in [#"vampirism", #"hash_6a3f96f46648766d", #"hash_477a7859bae6c69c", #"tormentors", #"hash_60af5025b12d8632", #"player_teleport", #"new_stage", #"damage_light", #"damage_medium", #"throw", #"laugh_short", #"laugh_long", #"roar", #"no"]) {
+  foreach(str_id in [#"vampirism", #"aether_blast", #"aether_shards", #"tormentors", #"vampirism_fail", #"player_teleport", #"new_stage", #"damage_light", #"damage_medium", #"throw", #"laugh_short", #"laugh_long", #"roar", #"no"]) {
     switch (str_id) {
       case #"tormentors":
         a_str_vo = [#"hash_51ad5c339f77cd75", #"hash_51ad59339f77c85c", #"hash_51ad5a339f77ca0f", #"hash_51ad57339f77c4f6", #"hash_51ad58339f77c6a9"];
         break;
-      case #"hash_6a3f96f46648766d":
+      case #"aether_blast":
         a_str_vo = [#"hash_3c8f024226212542", #"hash_3c8f01422621238f", #"hash_3c8f0042262121dc", #"hash_3c8eff4226212029", #"hash_3c8efe4226211e76"];
         break;
-      case #"hash_477a7859bae6c69c":
+      case #"aether_shards":
         a_str_vo = [#"hash_73b5f09f00741c93", #"hash_73b5f19f00741e46", #"hash_73b5f29f00741ff9", #"hash_73b5f39f007421ac", #"hash_73b5f49f0074235f"];
         break;
       case #"vampirism":
         a_str_vo = [#"hash_16cba1f9b1bbbd44", #"hash_16cba4f9b1bbc25d", #"hash_16cba3f9b1bbc0aa", #"hash_16cb9ef9b1bbb82b", #"hash_16cb9df9b1bbb678"];
         break;
-      case #"hash_60af5025b12d8632":
+      case #"vampirism_fail":
         a_str_vo = [#"hash_e6c5cf563e1288f", #"hash_e6c5df563e12a42", #"hash_e6c5ef563e12bf5", #"hash_e6c57f563e12010", #"hash_e6c58f563e121c3"];
         break;
       case #"player_teleport":
@@ -1279,9 +1279,9 @@ function shield_break(var_75a7d6) {
     }
 
     function_1798a522(var_75a7d6);
-    var_75a7d6 flag::increment(#"hash_1e2734204ab845a2");
+    var_75a7d6 flag::increment(#"pause_adds");
     var_75a7d6 flag::wait_till_any_timeout(10, [#"transition", #"teleport"]);
-    var_75a7d6 flag::decrement(#"hash_1e2734204ab845a2");
+    var_75a7d6 flag::decrement(#"pause_adds");
 
     if(!var_75a7d6 flag::get_any([#"transition", #"teleport"])) {
       function_38e49607(var_75a7d6, 1);
@@ -1450,7 +1450,7 @@ function get_weapon_damage(inflictor, attacker, damage, flags, meansofdeath, wea
     damage += var_fd72ea28;
   }
 
-  damage = namespace_1b527536::actor_damage_override(inflictor, attacker, damage, flags, meansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, psoffsettime, boneindex, surfacetype);
+  damage = zm_field_upgrades::actor_damage_override(inflictor, attacker, damage, flags, meansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, psoffsettime, boneindex, surfacetype);
 
   if(is_wonder_weapon(weapon)) {
     damage *= 0.3;
@@ -1531,7 +1531,7 @@ function function_ff441bfb(var_75a7d6, str_loc) {
   }
 
   switch (str_loc) {
-    case #"hash_24f8b14e0d7981e2":
+    case #"american_sector":
       level clientfield::set("" + #"hash_4b15b3ade2772206", 1);
       break;
     case #"hash_56100f3e34a790d":
@@ -1632,7 +1632,7 @@ function function_5c1c7b14(var_75a7d6) {
   while(true) {
     n_ai = getaicount();
 
-    if(!var_75a7d6 flag::get(#"hash_1e2734204ab845a2") && n_ai < getailimit() && n_ai < level.zombie_ai_limit && n_ai < var_75a7d6.n_max_spawns) {
+    if(!var_75a7d6 flag::get(#"pause_adds") && n_ai < getailimit() && n_ai < level.zombie_ai_limit && n_ai < var_75a7d6.n_max_spawns) {
       var_949e9e59 = function_544d0383(var_75a7d6);
 
       if(isstruct(var_949e9e59)) {
@@ -1734,7 +1734,7 @@ function function_a831c582(str_ai) {
       }
 
       return {
-        #str_flag: #"hash_25f8eaaceeb93d67", #n_time: n_time
+        #str_flag: #"disciple_disabled", #n_time: n_time
       };
     case #"tempest":
       switch (n_players) {
@@ -1772,7 +1772,7 @@ function function_a831c582(str_ai) {
       }
 
       return {
-        #str_flag: #"hash_88667c18a4cff07", #n_time: n_time
+        #str_flag: #"raz_disabled", #n_time: n_time
       };
   }
 }
@@ -2035,14 +2035,14 @@ function function_73ef29bf(var_75a7d6, var_9161d39c = #"", var_b6ada9ed = 0) {
   }
 
   if(var_9161d39c != #"") {
-    var_75a7d6 flag::set(#"hash_53f03da53102f4ff");
+    var_75a7d6 flag::set(#"vampirism_enabled");
     var_75a7d6 flag::set(#"hash_3948a1aa982807f2");
     var_75a7d6 flag::set(#"hash_2d61f4f9fee67c9a");
   }
 
-  if(var_75a7d6 flag::get(#"hash_53f03da53102f4ff") && !var_75a7d6 flag::get_any([#"hash_39316cd070ab8069", #"shield_down"]) && math::cointoss(100) && var_75a7d6.var_3f956940 <= var_75a7d6.n_threshold - var_75a7d6.var_63b86490) {
+  if(var_75a7d6 flag::get(#"vampirism_enabled") && !var_75a7d6 flag::get_any([#"cooldown_vampirism", #"shield_down"]) && math::cointoss(100) && var_75a7d6.var_3f956940 <= var_75a7d6.n_threshold - var_75a7d6.var_63b86490) {
     if(var_9161d39c != #"vampirism" || var_75a7d6.var_b689f2ee[#"vampirism"] < 0) {
-      var_75a7d6 flag::set(#"hash_39316cd070ab8069");
+      var_75a7d6 flag::set(#"cooldown_vampirism");
       level thread function_a094b1fc(var_75a7d6);
 
       if(var_9161d39c == #"vampirism") {
@@ -2055,31 +2055,31 @@ function function_73ef29bf(var_75a7d6, var_9161d39c = #"", var_b6ada9ed = 0) {
 
   var_75a7d6.var_b689f2ee[#"vampirism"] = 0;
 
-  if(var_75a7d6 flag::get(#"hash_61acfc7a3e200ce3") && var_75a7d6.str_loc !== #"hash_24f8b14e0d7981e2" && !var_75a7d6 flag::get(#"hash_3b3cca2339e6043d") && math::cointoss(75)) {
-    if(var_9161d39c != #"hash_6a3f96f46648766d" || var_75a7d6.var_b689f2ee[#"hash_6a3f96f46648766d"] < 0) {
+  if(var_75a7d6 flag::get(#"hash_61acfc7a3e200ce3") && var_75a7d6.str_loc !== #"american_sector" && !var_75a7d6 flag::get(#"hash_3b3cca2339e6043d") && math::cointoss(75)) {
+    if(var_9161d39c != #"aether_blast" || var_75a7d6.var_b689f2ee[#"aether_blast"] < 0) {
       var_75a7d6 flag::set(#"hash_3b3cca2339e6043d");
       level thread function_101fd34c(var_75a7d6);
 
-      if(var_9161d39c == #"hash_6a3f96f46648766d") {
-        var_75a7d6.var_b689f2ee[#"hash_6a3f96f46648766d"]++;
+      if(var_9161d39c == #"aether_blast") {
+        var_75a7d6.var_b689f2ee[#"aether_blast"]++;
       }
 
       return;
     }
   }
 
-  var_75a7d6.var_b689f2ee[#"hash_6a3f96f46648766d"] = 0;
+  var_75a7d6.var_b689f2ee[#"aether_blast"] = 0;
 
   if(var_75a7d6 flag::get(#"hash_3948a1aa982807f2") && !var_75a7d6 flag::get(#"hash_137c7612417b56ec") && math::cointoss(75)) {
-    if(var_9161d39c != #"hash_477a7859bae6c69c" || var_75a7d6.var_b689f2ee[#"hash_477a7859bae6c69c"] < 1) {
+    if(var_9161d39c != #"aether_shards" || var_75a7d6.var_b689f2ee[#"aether_shards"] < 1) {
       e_target = function_975a5a48(var_75a7d6);
 
       if(isPlayer(e_target)) {
         var_75a7d6 flag::set(#"hash_137c7612417b56ec");
         level thread function_5e042438(var_75a7d6, e_target);
 
-        if(var_9161d39c == #"hash_477a7859bae6c69c") {
-          var_75a7d6.var_b689f2ee[#"hash_477a7859bae6c69c"]++;
+        if(var_9161d39c == #"aether_shards") {
+          var_75a7d6.var_b689f2ee[#"aether_shards"]++;
         }
 
         return;
@@ -2087,7 +2087,7 @@ function function_73ef29bf(var_75a7d6, var_9161d39c = #"", var_b6ada9ed = 0) {
     }
   }
 
-  var_75a7d6.var_b689f2ee[#"hash_477a7859bae6c69c"] = 0;
+  var_75a7d6.var_b689f2ee[#"aether_shards"] = 0;
 
   if(var_75a7d6 flag::get(#"hash_2d61f4f9fee67c9a") && !var_75a7d6 flag::get(#"hash_5b18d00f994c17a4") && math::cointoss(100)) {
     if(var_9161d39c != #"tormentors" || var_75a7d6.var_b689f2ee[#"tormentors"] < 0) {
@@ -2140,7 +2140,7 @@ function function_84f9cc2e(var_75a7d6, str_flag = #"", n_cooldown = 0) {
 function function_1db59d97(var_75a7d6) {
   level endon(#"end_game");
   var_75a7d6 flag::set(#"transition");
-  var_75a7d6 flag::increment(#"hash_1e2734204ab845a2");
+  var_75a7d6 flag::increment(#"pause_adds");
   var_a12bf98c = var_75a7d6.var_a12bf98c;
   function_761d8ea1(var_75a7d6, var_a12bf98c, 1);
   var_75a7d6 notify(#"shield_delete");
@@ -2187,7 +2187,7 @@ function function_1db59d97(var_75a7d6) {
   }
 
   var_75a7d6 flag::set(#"transitioned");
-  var_75a7d6 flag::decrement(#"hash_1e2734204ab845a2");
+  var_75a7d6 flag::decrement(#"pause_adds");
   var_75a7d6 flag::clear(#"hash_137c7612417b56ec");
   var_75a7d6 flag::clear(#"hash_5b18d00f994c17a4");
   level thread function_73ef29bf(var_75a7d6, #"transition");
@@ -2242,12 +2242,12 @@ function function_4f440b0(var_75a7d6, var_7ca1e76e = 0) {
 function function_b2871ce6(var_75a7d6) {
   level endon(#"end_game");
   var_75a7d6 flag::set(#"teleport");
-  var_75a7d6 flag::increment(#"hash_1e2734204ab845a2");
+  var_75a7d6 flag::increment(#"pause_adds");
   var_75a7d6.var_2a940370++;
   var_a12bf98c = var_75a7d6.var_a12bf98c;
   function_761d8ea1(var_75a7d6, var_a12bf98c, 1);
   music::setmusicstate("endfight_between_waves");
-  level clientfield::set("" + #"hash_2a93d12c263f2d68", 6);
+  level clientfield::set("" + #"platinum_audio", 6);
   var_75a7d6 notify(#"shield_delete");
   mdl_shield = var_75a7d6.mdl_shield;
 
@@ -2339,7 +2339,7 @@ function function_b2871ce6(var_75a7d6) {
 
   switch (var_75a7d6.var_b53352fa) {
     case 1:
-      var_75a7d6 flag::set(#"hash_53f03da53102f4ff");
+      var_75a7d6 flag::set(#"vampirism_enabled");
       var_75a7d6 flag::set(#"hash_3948a1aa982807f2");
       var_75a7d6 flag::set(#"hash_61acfc7a3e200ce3");
       var_75a7d6 flag::set(#"hash_2d61f4f9fee67c9a");
@@ -2412,11 +2412,11 @@ function function_b2871ce6(var_75a7d6) {
   switch (str_loc) {
     default:
       var_75a7d6 flag::clear(#"tempest_disabled");
-      var_75a7d6 flag::set(#"hash_88667c18a4cff07");
+      var_75a7d6 flag::set(#"raz_disabled");
       break;
     case #"hash_56100f3e34a790d":
       var_75a7d6 flag::set(#"tempest_disabled");
-      var_75a7d6 flag::clear(#"hash_88667c18a4cff07");
+      var_75a7d6 flag::clear(#"raz_disabled");
       break;
   }
 
@@ -2428,7 +2428,7 @@ function function_b2871ce6(var_75a7d6) {
     music::setmusicstate("endfight_wave_1");
   }
 
-  level clientfield::set("" + #"hash_2a93d12c263f2d68", 5);
+  level clientfield::set("" + #"platinum_audio", 5);
   n_wait = 1;
 
   if(b_teleporting) {
@@ -2588,7 +2588,7 @@ function function_6c1ea28c(var_75a7d6) {
   level endon(#"end_game");
   var_75a7d6 endon(#"defeated");
   var_75a7d6 waittilltimeout(15, #"next_battle");
-  var_75a7d6 flag::decrement(#"hash_1e2734204ab845a2");
+  var_75a7d6 flag::decrement(#"pause_adds");
 }
 
 function function_10ed1a0d(var_75a7d6, var_b39864d6) {
@@ -2771,10 +2771,10 @@ function function_a094b1fc(var_75a7d6) {
     function_1eaaceab(var_748cf9be);
   }
 
-  level thread function_84f9cc2e(var_75a7d6, #"hash_39316cd070ab8069", 120);
+  level thread function_84f9cc2e(var_75a7d6, #"cooldown_vampirism", 120);
 
   if(!var_75a7d6 flag::get(#"hash_5af51c7c3fde832e") && var_5059345b && !var_6f822da4) {
-    level thread function_f83c329c(var_75a7d6, #"hash_60af5025b12d8632");
+    level thread function_f83c329c(var_75a7d6, #"vampirism_fail");
   }
 
   var_dee0396e = "sit_vamp_out";
@@ -2890,7 +2890,7 @@ function function_101fd34c(var_75a7d6) {
   function_1798a522(var_75a7d6);
 
   if(!var_75a7d6 flag::get(#"hash_5af51c7c3fde832e")) {
-    level thread function_f83c329c(var_75a7d6, #"hash_6a3f96f46648766d");
+    level thread function_f83c329c(var_75a7d6, #"aether_blast");
   }
 
   foreach(e_player in getPlayers()) {
@@ -2955,7 +2955,7 @@ function function_101fd34c(var_75a7d6) {
   var_75a7d6 flag::clear(#"attacking");
   level thread function_50dded47(var_75a7d6);
   level thread function_e5dc0d0d(var_75a7d6);
-  level thread function_73ef29bf(var_75a7d6, #"hash_6a3f96f46648766d");
+  level thread function_73ef29bf(var_75a7d6, #"aether_blast");
 }
 
 function function_79af2068(var_75a7d6, var_b39864d6) {
@@ -3113,7 +3113,7 @@ function function_5e042438(var_75a7d6, e_target) {
   function_1798a522(var_75a7d6);
 
   if(!var_75a7d6 flag::get(#"hash_5af51c7c3fde832e")) {
-    level thread function_4e595107(var_75a7d6, #"hash_477a7859bae6c69c");
+    level thread function_4e595107(var_75a7d6, #"aether_shards");
   }
 
   var_b39864d6 playsoundontag(#"zmb_mq_boss_attack_crystal_start", "tag_eye");
@@ -3147,7 +3147,7 @@ function function_5e042438(var_75a7d6, e_target) {
   var_b39864d6 thread scene::play(#"hash_63636406a7a2326", var_ec892790, var_b39864d6);
   var_75a7d6 flag::clear(#"attacking");
   level thread function_e5dc0d0d(var_75a7d6);
-  level thread function_73ef29bf(var_75a7d6, #"hash_477a7859bae6c69c");
+  level thread function_73ef29bf(var_75a7d6, #"aether_shards");
 }
 
 function function_970fa9cd(var_75a7d6, var_b39864d6) {
@@ -3492,7 +3492,7 @@ function cmd(cmd) {
       level.var_cc4817d7 = undefined;
       break;
     case #"hash_264ec163f16c435b":
-      level notify(#"hash_38f29f9cb03586ea");
+      level notify(#"boss_fight_stage_complete");
       level notify(#"hash_3807e7b1086e4aa0");
       break;
     default:

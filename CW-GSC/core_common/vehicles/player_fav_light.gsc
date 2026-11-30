@@ -20,9 +20,9 @@ function private preinit() {
 }
 
 function private function_6e6e0d52() {
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_1d4618ca);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_1d4618ca);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &function_79f2b4cf);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &function_c4c18caf);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &function_c4c18caf);
   self.var_d6691161 = 200;
   self.var_5002d77c = 0.6;
   self vehicle::toggle_control_bone_group(2, 1);

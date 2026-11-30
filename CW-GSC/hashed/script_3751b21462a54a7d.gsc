@@ -21,10 +21,10 @@
 #using scripts\zm_common\zm_stats;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_791d0451;
+#namespace sr_perks;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2d064899850813e2", &preinit, &postinit, undefined, undefined);
+  system::register(#"sr_perks", &preinit, &postinit, undefined, undefined);
 }
 
 function preinit() {
@@ -35,14 +35,14 @@ function preinit() {
   level.var_c0f77370 = &function_c0f77370;
 
   level.var_c723ac75 = [];
-  function_e854b81f(#"hash_47d7a8105237c88", #"hash_afdc97f440fbcec", #"hash_afdcc7f440fc205", #"hash_afdcb7f440fc052", #"hash_afdc67f440fb7d3", #"hash_afdc57f440fb620");
+  function_e854b81f(#"talent_juggernog", #"hash_afdc97f440fbcec", #"hash_afdcc7f440fc205", #"hash_afdcb7f440fc052", #"hash_afdc67f440fb7d3", #"hash_afdc57f440fb620");
   function_e854b81f(#"talent_quickrevive", #"hash_504b41f717f8931a", #"hash_504b40f717f89167", #"hash_504b3ff717f88fb4", #"hash_504b3ef717f88e01", #"hash_504b3df717f88c4e");
   function_e854b81f(#"talent_speedcola", #"hash_520b5db0216b778a", #"hash_520b5cb0216b75d7", #"hash_520b5bb0216b7424", #"hash_520b5ab0216b7271", #"hash_520b59b0216b70be");
   function_e854b81f(#"talent_doubletap", #"talent_doubletap", #"talent_doubletap", #"talent_doubletap", #"talent_doubletap", #"talent_doubletap");
   function_e854b81f(#"talent_deadshot", #"hash_1f95b48e4a49df4a", #"hash_1f95b38e4a49dd97", #"hash_1f95b28e4a49dbe4", #"hash_1f95b18e4a49da31", #"hash_1f95b08e4a49d87e");
   function_e854b81f(#"talent_staminup", #"hash_17ccbaee64daa05b", #"hash_17ccbbee64daa20e", #"hash_17ccbcee64daa3c1", #"hash_17ccbdee64daa574", #"hash_17ccbeee64daa727");
   function_e854b81f(#"talent_elemental_pop", #"talent_elemental_pop_1", #"talent_elemental_pop_2", #"talent_elemental_pop_3", #"talent_elemental_pop_4", #"talent_elemental_pop_5");
-  function_e854b81f(#"hash_38c08136902fd553", #"hash_59dbecf72baaa96f", #"hash_59dbedf72baaab22", #"hash_59dbeef72baaacd5", #"hash_59dbe7f72baaa0f0", #"hash_59dbe8f72baaa2a3");
+  function_e854b81f(#"talent_tombstone", #"hash_59dbecf72baaa96f", #"hash_59dbedf72baaab22", #"hash_59dbeef72baaacd5", #"hash_59dbe7f72baaa0f0", #"hash_59dbe8f72baaa2a3");
   function_e854b81f(#"talent_mulekick", #"talent_mulekick_1", #"talent_mulekick_2", #"talent_mulekick_3", #"talent_mulekick_4", #"talent_mulekick_5");
   function_e854b81f(#"talent_deathperception", #"talent_deathperception_1", #"talent_deathperception_2", #"talent_deathperception_3", #"talent_deathperception_4", #"talent_deathperception_5");
   function_e854b81f(#"talent_phdslider", #"talent_phdslider_1", #"talent_phdslider_2", #"talent_phdslider_3", #"talent_phdslider_4", #"talent_phdslider_5");
@@ -345,14 +345,14 @@ function function_3fecad82(talent, var_6e2cc6cb = 1, var_96b5aff5 = #"") {
       }
 
       break;
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
     case #"hash_afdc57f440fb620":
     case #"hash_afdc67f440fb7d3":
     case #"hash_afdc97f440fbcec":
     case #"hash_afdcb7f440fc052":
     case #"hash_afdcc7f440fc205":
       if(var_6e2cc6cb) {
-        self perk_give_bottle_begin(#"hash_47d7a8105237c88");
+        self perk_give_bottle_begin(#"talent_juggernog");
       }
 
       healthoverlay::function_d2880c8f();
@@ -379,14 +379,14 @@ function function_3fecad82(talent, var_6e2cc6cb = 1, var_96b5aff5 = #"") {
       }
 
       break;
-    case #"hash_38c08136902fd553":
+    case #"talent_tombstone":
     case #"hash_59dbe8f72baaa2a3":
     case #"hash_59dbecf72baaa96f":
     case #"hash_59dbedf72baaab22":
     case #"hash_59dbeef72baaacd5":
     case #"hash_59dbe7f72baaa0f0":
       if(var_6e2cc6cb) {
-        self perk_give_bottle_begin(#"hash_38c08136902fd553");
+        self perk_give_bottle_begin(#"talent_tombstone");
       }
 
       break;
@@ -448,7 +448,7 @@ function private function_b4083162(talent, var_96b5aff5) {
         source = #"wonderfizz";
         break;
       default:
-        source = #"hash_a6101af5e5d2384";
+        source = #"perk machine";
         break;
     }
 
@@ -486,7 +486,7 @@ function get_perk_weapon(str_perk) {
     case #"talent_doubletap":
       weapon = getweapon(#"zombie_perk_bottle_doubletap");
       return weapon;
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
       weapon = getweapon(#"zombie_perk_bottle_jugg");
       return weapon;
     case #"talent_staminup":
@@ -495,7 +495,7 @@ function get_perk_weapon(str_perk) {
     case #"talent_elemental_pop":
       weapon = getweapon(#"zombie_perk_bottle_elemental_pop");
       return weapon;
-    case #"hash_38c08136902fd553":
+    case #"talent_tombstone":
       weapon = getweapon(#"zombie_perk_bottle_tombstone");
       return weapon;
     case #"talent_mulekick":
@@ -686,7 +686,7 @@ function function_3e9d8a8e(var_11868f5d) {
   str_alias = undefined;
 
   switch (var_11868f5d) {
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
     case #"hash_afdc57f440fb620":
     case #"hash_afdc67f440fb7d3":
     case #"hash_afdc97f440fbcec":
@@ -747,7 +747,7 @@ function function_3e9d8a8e(var_11868f5d) {
     case #"hash_59dbedf72baaab22":
     case #"hash_59dbeef72baaacd5":
     case #"hash_59dbe7f72baaa0f0":
-    case #"hash_38c08136902fd553":
+    case #"talent_tombstone":
       str_alias = #"mus_perks_tombstone_sting";
       break;
     case #"talent_mulekick_5":
@@ -795,7 +795,7 @@ function function_cc0055e9(talent) {
   }
 
   switch (talent) {
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
     case #"hash_afdc57f440fb620":
     case #"hash_afdc67f440fb7d3":
     case #"hash_afdc97f440fbcec":
@@ -873,7 +873,7 @@ function function_cc0055e9(talent) {
     case #"hash_59dbedf72baaab22":
     case #"hash_59dbeef72baaacd5":
     case #"hash_59dbe7f72baaa0f0":
-    case #"hash_38c08136902fd553":
+    case #"talent_tombstone":
       if(!is_true(getgametypesetting(#"hash_21f347fcb9fbef2a"))) {
         return false;
       }
@@ -930,10 +930,10 @@ function function_c0f77370() {
   adddebugcommand("<dev string:x223>" + hashtostring(#"talent_quickrevive") + "<dev string:x8e>");
   adddebugcommand("<dev string:x26d>" + hashtostring(#"talent_speedcola") + "<dev string:x8e>");
   adddebugcommand("<dev string:x2b3>" + hashtostring(#"talent_deadshot") + "<dev string:x8e>");
-  adddebugcommand("<dev string:x2f7>" + hashtostring(#"hash_47d7a8105237c88") + "<dev string:x8e>");
+  adddebugcommand("<dev string:x2f7>" + hashtostring(#"talent_juggernog") + "<dev string:x8e>");
   adddebugcommand("<dev string:x33c>" + hashtostring(#"talent_staminup") + "<dev string:x8e>");
   adddebugcommand("<dev string:x380>" + hashtostring(#"talent_elemental_pop") + "<dev string:x8e>");
-  adddebugcommand("<dev string:x3c9>" + hashtostring(#"hash_38c08136902fd553") + "<dev string:x8e>");
+  adddebugcommand("<dev string:x3c9>" + hashtostring(#"talent_tombstone") + "<dev string:x8e>");
   adddebugcommand("<dev string:x40e>" + hashtostring(#"talent_mulekick") + "<dev string:x8e>");
   adddebugcommand("<dev string:x453>" + hashtostring(#"talent_deathperception") + "<dev string:x8e>");
   adddebugcommand("<dev string:x49f>" + hashtostring(#"talent_phdslider") + "<dev string:x8e>");

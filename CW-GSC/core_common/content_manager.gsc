@@ -66,7 +66,7 @@ function function_4485ab6d(key, value) {
   return function_7b8e26b3(level.contentmanager.registeredscripts, value, key);
 }
 
-function function_31e8da78(destination, content_category) {
+function get_content_instance(destination, content_category) {
   locations = array::randomize(get_children(destination));
 
   for(i = 0; i < locations.size; i++) {
@@ -205,7 +205,7 @@ function spawn_instance(instance) {
   function_130f0da3(instance);
 }
 
-function function_1c78a45d(instance) {
+function can_spawn_instance(instance) {
   assert(isstruct(instance));
   assert(instance.variantname == #"content_instance");
   assert(isstring(instance.content_script_name) || ishash(instance.content_script_name));
@@ -294,18 +294,18 @@ function function_22e120bc(struct, usecallback, hintstring, var_e0355bdc, n_widt
   return usetrigger;
 }
 
-function function_cfa4f1a0(contentstructs, modelname, var_bfbc537c = 0, pingable = 1) {
+function spawn_script_models(contentstructs, modelname, cutnavmesh = 0, pingable = 1) {
   models = [];
 
   foreach(struct in contentstructs) {
-    model = spawn_script_model(struct, modelname, var_bfbc537c, pingable);
+    model = spawn_script_model(struct, modelname, cutnavmesh, pingable);
     models[models.size] = model;
   }
 
   return models;
 }
 
-function spawn_script_model(struct, modelname, var_bfbc537c = 0, pingable = 1) {
+function spawn_script_model(struct, modelname, cutnavmesh = 0, pingable = 1) {
   model = util::spawn_model(modelname, struct.origin, struct.angles);
 
   if(isDefined(struct.targetname)) {
@@ -316,7 +316,7 @@ function spawn_script_model(struct, modelname, var_bfbc537c = 0, pingable = 1) {
     model.script_noteworthy = struct.script_noteworthy;
   }
 
-  if(var_bfbc537c) {
+  if(cutnavmesh) {
     model disconnectPaths();
   }
 
@@ -507,7 +507,7 @@ function private init_devgui() {
   }
 
   level thread debug_draw();
-  level thread function_b3843ca7();
+  level thread devgui_spawn_instance();
 }
 
 function devgui_path(...) {
@@ -526,7 +526,7 @@ function devgui_path(...) {
   return path;
 }
 
-function private function_b3843ca7() {
+function private devgui_spawn_instance() {
   while(true) {
     setDvar(#"hash_6d5a45dcdc3af9b5", "<dev string:x197>");
     waitframe(1);
@@ -571,7 +571,7 @@ function private function_b3843ca7() {
 
 function private debug_draw() {
   while(true) {
-    if(getdvarint(#"hash_55e098bf3549b14d", 0)) {
+    if(getdvarint(#"content_manager_debug_draw", 0)) {
       foreach(destination in level.contentmanager.destinations) {
         draw_destination(destination);
       }

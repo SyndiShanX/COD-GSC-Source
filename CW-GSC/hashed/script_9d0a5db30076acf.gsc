@@ -8,10 +8,10 @@
 #using scripts\core_common\clientfield_shared;
 #using scripts\core_common\system_shared;
 
-#namespace namespace_4ea0b0e1;
+#namespace return_to_combat;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_3092c343f49326ae", &_preload, undefined, undefined, undefined);
+  system::register(#"return_to_combat", &_preload, undefined, undefined, undefined);
 }
 
 function private _preload() {

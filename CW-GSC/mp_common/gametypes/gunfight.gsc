@@ -79,7 +79,7 @@ function event_handler[gametype_init] main(eventstruct) {
   spawning::function_adbbb58a(&spawning::function_c24e290c);
 
   if(!isDefined(game.var_96a8ff4a)) {
-    bundle_index = isDefined(getgametypesetting(#"hash_3b05ecbff72f1065")) ? getgametypesetting(#"hash_3b05ecbff72f1065") : 0;
+    bundle_index = isDefined(getgametypesetting(#"gunfightloadoutindex")) ? getgametypesetting(#"gunfightloadoutindex") : 0;
     var_92d79c8a = getscriptbundle("gunfightloadoutlist");
     bundle_name = isDefined(var_92d79c8a.var_d6f55369[bundle_index].loadout) ? var_92d79c8a.var_d6f55369[bundle_index].loadout : "mp_gunfight_loadout_default";
     var_cbf8cb48 = getscriptbundle(bundle_name);
@@ -203,19 +203,19 @@ function function_86513cd0() {
 
 function private function_1f551f49() {
   self endon(#"disconnect");
-  var_838bcdf8 = isDefined(game.var_96a8ff4a[game.var_b6beb735].primary) ? getitemindexfromref(game.var_96a8ff4a[game.var_b6beb735].primary) : -1;
-  var_91a71f65 = isDefined(game.var_96a8ff4a[game.var_b6beb735].secondary) ? getitemindexfromref(game.var_96a8ff4a[game.var_b6beb735].secondary) : -1;
+  primaryitem = isDefined(game.var_96a8ff4a[game.var_b6beb735].primary) ? getitemindexfromref(game.var_96a8ff4a[game.var_b6beb735].primary) : -1;
+  secondaryitem = isDefined(game.var_96a8ff4a[game.var_b6beb735].secondary) ? getitemindexfromref(game.var_96a8ff4a[game.var_b6beb735].secondary) : -1;
   var_26b5c8ef = isDefined(game.var_96a8ff4a[game.var_b6beb735].var_26b5c8ef) ? game.var_96a8ff4a[game.var_b6beb735].var_26b5c8ef : -1;
   var_4c0d0c4b = isDefined(game.var_96a8ff4a[game.var_b6beb735].var_4c0d0c4b) ? game.var_96a8ff4a[game.var_b6beb735].var_4c0d0c4b : -1;
-  var_fe58c446 = isDefined(game.var_96a8ff4a[game.var_b6beb735].secondarygrenade) ? getitemindexfromref(game.var_96a8ff4a[game.var_b6beb735].secondarygrenade) : -1;
-  var_312d49ec = isDefined(game.var_96a8ff4a[game.var_b6beb735].primarygrenade) ? getitemindexfromref(game.var_96a8ff4a[game.var_b6beb735].primarygrenade) : -1;
+  tacticalitem = isDefined(game.var_96a8ff4a[game.var_b6beb735].secondarygrenade) ? getitemindexfromref(game.var_96a8ff4a[game.var_b6beb735].secondarygrenade) : -1;
+  lethalitem = isDefined(game.var_96a8ff4a[game.var_b6beb735].primarygrenade) ? getitemindexfromref(game.var_96a8ff4a[game.var_b6beb735].primarygrenade) : -1;
 
   while(util::isfirstround() && !level flag::get(#"hud_initialized") || isDefined(self) && self clientfield::get_player_uimodel("closeLoadingMovie") == 0) {
     wait 0.1;
   }
 
   if(isDefined(self)) {
-    self luinotifyevent(#"hash_76e8cddd9789122c", 6, var_838bcdf8, var_26b5c8ef + 1, var_91a71f65, var_4c0d0c4b + 1, var_fe58c446, var_312d49ec);
+    self luinotifyevent(#"hash_76e8cddd9789122c", 6, primaryitem, var_26b5c8ef + 1, secondaryitem, var_4c0d0c4b + 1, tacticalitem, lethalitem);
   }
 }
 
@@ -545,7 +545,7 @@ function giveweapons(loadout) {
     self loadout::function_442539("specialgrenade", var_ad731691);
   }
 
-  self val::set(#"hash_63c98741ae5048e3", "disable_weapon_pickup", 1);
+  self val::set(#"gunfight_weapons", "disable_weapon_pickup", 1);
 }
 
 function givetalents(talents, var_1c89585f, var_285151c1) {
@@ -773,7 +773,7 @@ function onzonecapture(sentient) {
   if(isDefined(self.users[team]) && isDefined(self.users[team].touching.players)) {
     foreach(struct in self.users[team].touching.players) {
       var_41313ace = struct.player;
-      scoreevents::processscoreevent(#"hash_18a50932842f1689", var_41313ace);
+      scoreevents::processscoreevent(#"gunfight_capture_point", var_41313ace);
     }
   }
 
@@ -808,22 +808,22 @@ function function_c4915ac() {
   }
 
   var_3a22d07b = 0;
-  var_f6718d9a = 0;
+  axis_health = 0;
 
   foreach(player in getPlayers(#"allies")) {
     var_3a22d07b += player.health;
   }
 
   foreach(player in getPlayers(#"axis")) {
-    var_f6718d9a += player.health;
+    axis_health += player.health;
   }
 
-  if(var_3a22d07b > var_f6718d9a) {
+  if(var_3a22d07b > axis_health) {
     endround(#"allies", 1);
     return;
   }
 
-  if(var_3a22d07b < var_f6718d9a) {
+  if(var_3a22d07b < axis_health) {
     endround(#"axis", 1);
     return;
   }
@@ -888,9 +888,9 @@ function private function_3e53e79d(team, deadteam) {
   }
 
   waittillframeend();
-  var_fbd29ffa = isDefined(level.var_12491923[deadteam]) ? level.var_12491923[deadteam] : 0;
+  numkillsneeded = isDefined(level.var_12491923[deadteam]) ? level.var_12491923[deadteam] : 0;
 
-  if(var_fbd29ffa <= 1) {
+  if(numkillsneeded <= 1) {
     return;
   }
 
@@ -904,7 +904,7 @@ function private function_3e53e79d(team, deadteam) {
       totalkills += isDefined(player.var_9b890e79) ? player.var_9b890e79 : 0;
     }
 
-    if(totalkills >= var_fbd29ffa) {
+    if(totalkills >= numkillsneeded) {
       foreach(player in aliveplayers) {
         scoreevents::processscoreevent(#"hash_74e8afe823d11240", player);
       }
@@ -912,7 +912,7 @@ function private function_3e53e79d(team, deadteam) {
   }
 
   foreach(player in getPlayers(team)) {
-    if(isDefined(player.var_9b890e79) && player.var_9b890e79 >= var_fbd29ffa) {
+    if(isDefined(player.var_9b890e79) && player.var_9b890e79 >= numkillsneeded) {
       scoreevents::processscoreevent(#"hash_3519e5bb7cacb1a7", player);
       player stats::function_cc215323(#"hash_75477f88c5551f60", 1);
     }
@@ -940,14 +940,14 @@ function function_a481300e() {
 
   while(true) {
     var_3a22d07b = 0;
-    var_f6718d9a = 0;
+    axis_health = 0;
 
     foreach(player in getPlayers(#"allies")) {
       var_3a22d07b += player.health;
     }
 
     foreach(player in getPlayers(#"axis")) {
-      var_f6718d9a += player.health;
+      axis_health += player.health;
     }
 
     wait dur;

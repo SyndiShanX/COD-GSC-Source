@@ -59,7 +59,7 @@ function function_66c8033b(instance) {
   instance.n_obj_id = zm_utility::function_f5a222a8(#"hash_4ca0447c67516315", instance.var_8b241b32);
   mdl_start callback::function_d8abfc3d(#"hash_5f0caa4b2d44fedf", &function_4c9f2ecc);
   instance flag::wait_till(#"cleanup");
-  level thread namespace_9b972177::function_16bede30();
+  level thread sr_music::function_16bede30();
 
   if(isDefined(instance.n_obj_id)) {
     zm_utility::function_bc5a54a8(instance.n_obj_id);
@@ -280,7 +280,7 @@ function function_fc37bb4f(str_type) {
 function function_68aac628(instance, str_musicstate) {
   if(!isDefined(instance.current_music_state) || instance.current_music_state != str_musicstate) {
     instance.current_music_state = str_musicstate;
-    level namespace_9b972177::function_9a65b730(str_musicstate);
+    level sr_music::function_9a65b730(str_musicstate);
   }
 }
 

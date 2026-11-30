@@ -311,12 +311,12 @@ function private function_a1434496(team, player, result) {
 
     if(isDefined(stimshot)) {
       var_70aa8c50 = player hasweapon(stimshot);
-      var_e6f54cba = 0;
+      initialammo = 0;
 
       if(var_70aa8c50) {
-        var_e6f54cba = player getweaponammoclip(stimshot);
+        initialammo = player getweaponammoclip(stimshot);
 
-        if(var_e6f54cba == 0) {
+        if(initialammo == 0) {
           player setweaponammoclip(stimshot, 1);
         }
       } else {
@@ -343,12 +343,12 @@ function private function_a1434496(team, player, result) {
       }
 
       if(var_70aa8c50) {
-        if(var_e6f54cba > 0) {
+        if(initialammo > 0) {
           if(!player hasweapon(stimshot)) {
             player giveweapon(stimshot);
           }
 
-          player setweaponammoclip(stimshot, var_e6f54cba);
+          player setweaponammoclip(stimshot, initialammo);
         } else {
           player takeweapon(stimshot);
         }
@@ -423,7 +423,7 @@ function function_134ae768() {
 
 function function_e6d37a78(destroyedbyenemy, var_7497ba51 = 1) {
   self notify(#"end_damage_watcher");
-  self.var_ab0875aa = 1;
+  self.isbeingdestroyed = 1;
 
   if(isDefined(self.var_1ba7e28e) && self.var_1ba7e28e) {
     return;

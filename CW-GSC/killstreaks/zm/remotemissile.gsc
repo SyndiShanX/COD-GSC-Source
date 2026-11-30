@@ -19,7 +19,7 @@ function private autoexec __init__system__() {
 }
 
 function private preinit() {
-  clientfield::register("world", "" + #"hash_59ec82b1a72deb72", 1, 1, "int");
+  clientfield::register("world", "" + #"remotemissile_streaming", 1, 1, "int");
   clientfield::register("toplayer", "" + #"remotemissile_fov", 6000, 1, "int");
   clientfield::register("toplayer", "" + #"hash_4241f7b51f8c144", 8000, 1, "int");
   init_shared("killstreak_remote_missile" + "_zm", &function_ea3ce28b);
@@ -69,7 +69,7 @@ function function_f7599440(on) {
   }
 
   if(on) {
-    clientfield::set("" + #"hash_59ec82b1a72deb72", 1);
+    clientfield::set("" + #"remotemissile_streaming", 1);
     level.var_15ebb842++;
     return;
   }
@@ -77,7 +77,7 @@ function function_f7599440(on) {
   level.var_15ebb842--;
 
   if(level.var_15ebb842 <= 0) {
-    clientfield::set("" + #"hash_59ec82b1a72deb72", 0);
+    clientfield::set("" + #"remotemissile_streaming", 0);
     level.var_15ebb842 = undefined;
   }
 }

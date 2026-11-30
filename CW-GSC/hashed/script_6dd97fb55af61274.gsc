@@ -43,7 +43,7 @@ function function_ce3b36df() {
   self.var_b3c613a7 = [1, 1.5, 1.5, 2, 2];
   self.var_414bc881 = 1;
   self.var_97ca51c7 = 2;
-  self.melee_distance_check = &namespace_e292b080::function_e8983bf3;
+  self.melee_distance_check = &sr_behavior::function_e8983bf3;
   playFX("zombie/fx_portal_keeper_spawn_burst_zod_zmb", self.origin, anglesToForward((0, 0, 0)), anglestoup((0, 0, 0)));
 }
 

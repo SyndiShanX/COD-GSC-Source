@@ -754,9 +754,9 @@ function private function_d10d1a39(membership, edge, var_b17324f2) {
   } else if(isDefined(membership.end)) {
     var_b17324f2[membership.end][edge.starti] = 1;
   } else {
-    var_a8af105 = [];
-    var_a8af105[edge.starti] = 1;
-    var_a8af105[edge.aizm] = 1;
+    newset = [];
+    newset[edge.starti] = 1;
+    newset[edge.aizm] = 1;
 
     if(!isDefined(var_b17324f2)) {
       var_b17324f2 = [];
@@ -764,7 +764,7 @@ function private function_d10d1a39(membership, edge, var_b17324f2) {
       var_b17324f2 = array(var_b17324f2);
     }
 
-    var_b17324f2[var_b17324f2.size] = var_a8af105;
+    var_b17324f2[var_b17324f2.size] = newset;
   }
 
   return var_b17324f2;
@@ -924,12 +924,12 @@ function private function_94306783(var_e5a03c2d, height) {
     height = 0;
   }
 
-  var_fcf998ca = (1, 0, 0);
+  circlecolor = (1, 0, 0);
   startcolor = (1, 1, 0);
 
   while(true) {
     foreach(node in var_e5a03c2d) {
-      color = var_fcf998ca;
+      color = circlecolor;
 
       if(node.var_4e8e65e4 === 0) {
         color = startcolor;

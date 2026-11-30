@@ -23,8 +23,8 @@ function private function_9941dc42() {
   self setmovingplatformenabled(1, 0);
   self.var_93dc9da9 = "veh_zodiac_wall_imp";
   callback::function_d8abfc3d(#"hash_80ab24b716412e1", &function_a41bd019);
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_a5838bb7);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &function_6d4de854);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_a5838bb7);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &function_6d4de854);
 }
 
 function private function_6d4de854(params) {}

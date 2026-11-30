@@ -148,7 +148,7 @@ function function_ef2758f9() {
     barrel.health = 99999;
     barrel linkTo(self, "j_head", (0, 0, 15), (90, 0, 0));
     barrel thread function_bd3de922(self);
-    barrel thread namespace_ec06fe4a::function_52afe5df(120);
+    barrel thread namespace_ec06fe4a::deletemedelay(120);
   }
 }
 
@@ -195,7 +195,7 @@ function function_711927a1(origin) {
     return;
   }
 
-  org thread namespace_ec06fe4a::function_52afe5df(3.4);
+  org thread namespace_ec06fe4a::deletemedelay(3.4);
   trap = {};
   trap.origin = origin + (0, 0, -100);
   trap.angles = (0, 0, 0);
@@ -229,7 +229,7 @@ function function_7b1377e8() {
   self.ignoreall = 1;
   self.var_c0bd8c06 = 1;
   self thread namespace_ec06fe4a::function_570729f0(10);
-  self waittilltimeout(4, #"hash_12b1eb419a23e3bd");
+  self waittilltimeout(4, #"is_despawned");
   level thread function_711927a1(self.origin);
 }
 
@@ -353,7 +353,7 @@ function function_a86c6bf8(einflictor, eattacker, idamage, idflags, smeansofdeat
     orb = namespace_ec06fe4a::spawnmodel(self.origin);
 
     if(isDefined(orb)) {
-      orb thread namespace_ec06fe4a::function_52afe5df(0.4);
+      orb thread namespace_ec06fe4a::deletemedelay(0.4);
       orb doa_fx::function_3ecfde67("shadow_die");
       orb namespace_e32bb68::function_3a59ec34("zmb_doa_ai_smokeman_death");
     }
@@ -454,7 +454,7 @@ function private function_4402c40a(entity) {
 function private function_6a3bcddc(entity) {
   entity namespace_ec06fe4a::function_8c808737();
   entity notsolid();
-  entity notify(#"hash_12b1eb419a23e3bd");
+  entity notify(#"is_despawned");
   entity.var_e5ad72a0 = undefined;
   return true;
 }

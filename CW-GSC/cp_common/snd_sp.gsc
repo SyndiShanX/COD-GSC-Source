@@ -507,8 +507,8 @@ function function_85642848(range, view, scale) {
 }
 
 function private function_4f2eaeca(range, view, scale) {
-  self endon(#"hash_123d75bd0aca2c20");
-  level endon(#"hash_6bc6a0427de83068");
+  self endon(#"stop_looking_sounds");
+  level endon(#"stop_all_looking_sounds");
   self endon(#"death");
 
   if(!isDefined(range)) {
@@ -549,8 +549,8 @@ function function_aa00de89(alias, position, range, view) {
 }
 
 function private function_ec6efa64(alias, position, range, view) {
-  self endon(#"hash_123d75bd0aca2c20");
-  level endon(#"hash_6bc6a0427de83068");
+  self endon(#"stop_looking_sounds");
+  level endon(#"stop_all_looking_sounds");
 
   if(!isDefined(range)) {
     range = 1000;
@@ -578,12 +578,12 @@ function function_518f6be7() {
     level.var_9c638f25 = [];
     level.var_9c638f25[#"linear_up"] = [0, 0.02, 0.045, 0.065, 0.09, 0.11, 0.135, 0.155, 0.18, 0.2];
     level.var_9c638f25[#"linear_down"] = [0.2, 0.18, 0.155, 0.135, 0.11, 0.09, 0.065, 0.045, 0.02, 0];
-    level.var_9c638f25[#"hash_4e2d52f3f0be7ff0"] = [0, 0.01, 0.019, 0.03, 0.049, 0.068, 0.102, 0.15, 0.229, 0.343];
-    level.var_9c638f25[#"hash_4f72d4357814b6ec"] = [0.343, 0.229, 0.15, 0.102, 0.068, 0.049, 0.03, 0.019, 0.01, 0];
-    level.var_9c638f25[#"hash_60fcd0938f1c15ad"] = [0, 0.051, 0.077, 0.094, 0.108, 0.118, 0.127, 0.135, 0.142, 0.148];
-    level.var_9c638f25[#"hash_515cc0964c4d5f65"] = [0.148, 0.142, 0.135, 0.127, 0.118, 0.108, 0.094, 0.077, 0.051, 0];
+    level.var_9c638f25[#"exponential_slow_up"] = [0, 0.01, 0.019, 0.03, 0.049, 0.068, 0.102, 0.15, 0.229, 0.343];
+    level.var_9c638f25[#"exponential_fast_down"] = [0.343, 0.229, 0.15, 0.102, 0.068, 0.049, 0.03, 0.019, 0.01, 0];
+    level.var_9c638f25[#"exponential_fast_up"] = [0, 0.051, 0.077, 0.094, 0.108, 0.118, 0.127, 0.135, 0.142, 0.148];
+    level.var_9c638f25[#"exponential_slow_down"] = [0.148, 0.142, 0.135, 0.127, 0.118, 0.108, 0.094, 0.077, 0.051, 0];
     level.var_9c638f25[#"bell"] = [0.003, 0.017, 0.057, 0.14, 0.283, 0.283, 0.14, 0.057, 0.017, 0.003];
-    level.var_9c638f25[#"hash_3a962d646a55e818"] = [0.283, 0.14, 0.057, 0.017, 0.003, 0.003, 0.017, 0.057, 0.14, 0.283];
+    level.var_9c638f25[#"inverted_bell"] = [0.283, 0.14, 0.057, 0.017, 0.003, 0.003, 0.017, 0.057, 0.14, 0.283];
   }
 }
 
@@ -951,7 +951,7 @@ function private function_be27bceb() {
   assert(isDefined(self) == 1);
 
   if(isDefined(self.var_3ce724aa) == 1) {
-    self waittill(#"hash_3a117b23d7bfa071");
+    self waittill(#"snd_stop_audiotimer");
 
     if(isDefined(self.var_3ce724aa.soundent) == 1) {
       self.var_3ce724aa.soundent delete();
@@ -983,7 +983,7 @@ function private function_250787e2(totaltime, tickalias, tockalias, pitchlo, pit
   }
 
   self thread function_be27bceb();
-  self endon(#"hash_3a117b23d7bfa071");
+  self endon(#"snd_stop_audiotimer");
 
   while(gettime() <= self.var_3ce724aa.endtime) {
     now = gettime();
@@ -1027,12 +1027,12 @@ function private function_250787e2(totaltime, tickalias, tockalias, pitchlo, pit
     self[[endcallback]]();
   }
 
-  self notify(#"hash_3a117b23d7bfa071");
+  self notify(#"snd_stop_audiotimer");
 }
 
 function function_68fc9c9b() {
   if(isDefined(self.var_3ce724aa) == 1) {
-    self notify(#"hash_3a117b23d7bfa071");
+    self notify(#"snd_stop_audiotimer");
   }
 }
 
@@ -1150,7 +1150,7 @@ function private function_b5c66198() {
   x = 960 - 96 * scale;
   y = 540 - 112 * scale;
   var_97b12dd2 = 16 * scale;
-  var_94de442b = (0.72974, 0.72974, 0.72974);
+  labelcolor = (0.72974, 0.72974, 0.72974);
 
   while(true) {
     yy = y;

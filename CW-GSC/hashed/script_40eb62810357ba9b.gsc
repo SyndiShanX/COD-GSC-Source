@@ -61,9 +61,9 @@ function function_8b038048() {
   namespace_250e9486::function_25b2c8a9();
   self.var_9329a57c = 0;
   self.health = 50000;
-  self.var_f979e699 = 350;
+  self.pointvalue = 350;
   self.doa.var_74e4ded8 = 1;
-  self.var_c7121c91 = 1;
+  self.ignorenuke = 1;
   self.var_4dcf6637 = 1;
   self.non_zombie = 1;
   self.no_gib = 1;

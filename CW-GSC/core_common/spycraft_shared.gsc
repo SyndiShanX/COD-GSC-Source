@@ -245,7 +245,7 @@ function function_dce89a3e(entityweapon, targetentity, var_288da8b5) {
 
   if(var_b1e8c44 !== var_288da8b5.connect_time) {
     targetentity.var_e2131267[playerentnum] = var_288da8b5.connect_time;
-    scoreevents::processscoreevent(#"hash_51f891de58ee2281", var_288da8b5, undefined, entityweapon);
+    scoreevents::processscoreevent(#"hacked_field_upgrade", var_288da8b5, undefined, entityweapon);
     var_288da8b5 contracts::increment_contract(#"hash_43530a1351ecbed6");
   }
 

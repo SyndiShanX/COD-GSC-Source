@@ -51,7 +51,7 @@ function init() {
   level.doa.var_90dc2431[#"hash_becfd114c1ec38e"] = [];
   level.doa.var_90dc2431[#"hash_2442260ffeb5bf65"] = [];
   level.doa.var_90dc2431[#"hash_72917f3d48e23fdb"] = [];
-  level.doa.var_90dc2431[#"hash_57d182822c6b17c6"] = [];
+  level.doa.var_90dc2431[#"killzone_active"] = [];
   level.doa.var_90dc2431[#"hash_4191d615ef0d015f"] = [];
   level.doa.var_90dc2431[#"hash_21763febab4e12ca"] = [];
 
@@ -143,8 +143,8 @@ function main() {
   }
 
   for(i = 0; i < 4; i++) {
-    if(isDefined(level.doa.var_90dc2431[#"hash_57d182822c6b17c6"][i])) {
-      level.doa.var_90dc2431[#"hash_57d182822c6b17c6"][i] function_54f185a();
+    if(isDefined(level.doa.var_90dc2431[#"killzone_active"][i])) {
+      level.doa.var_90dc2431[#"killzone_active"][i] function_54f185a();
     }
   }
 

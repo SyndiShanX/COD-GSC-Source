@@ -1800,7 +1800,7 @@ function function_4138a262() {
     return;
   }
 
-  level notify(#"hash_350a3e373494a400");
+  level notify(#"musroundstart");
 
   if(!isDefined(level.var_607bd5fb)) {
     level.var_607bd5fb = 0;

@@ -253,7 +253,7 @@ function function_14a55bfa() {
   angles = self.script_model gettagangles("tag_flash_lvl3_le");
   var_7ceb92b = self.velocity;
   var_c36bfa20 = self.velocity * 0.08;
-  var_ac885920 = is_true(self.var_5a546472) && !isDefined(level.doa.var_182fb75a);
+  addrandom = is_true(self.var_5a546472) && !isDefined(level.doa.var_182fb75a);
   minwait = isDefined(self.waittimemin) ? self.waittimemin : 5;
   maxwait = isDefined(self.waittimemin) ? self.waittimemin << 1 : 10;
 
@@ -269,7 +269,7 @@ function function_14a55bfa() {
       if(namespace_ec06fe4a::function_a8975c67(64)) {
         newangles = angles;
 
-        if(var_ac885920) {
+        if(addrandom) {
           newangles += (randomfloatrange(self.var_1a7efc31 * -1, self.var_1a7efc31), randomfloatrange(self.var_92bb507 * -1, self.var_92bb507), randomfloatrange(self.var_bf3fd288 * -1, self.var_bf3fd288));
         }
 

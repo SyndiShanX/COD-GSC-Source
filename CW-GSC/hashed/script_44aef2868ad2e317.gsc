@@ -903,13 +903,13 @@ function function_399a3c34() {
     }
   }
 
-  namespace_c8e236da::function_ebf737f8(#"hash_70a51dccafa85eb");
+  promptlist::addprompt(#"hash_70a51dccafa85eb");
 
   if(level flag::get("flag_tutorial_map_complete")) {
-    namespace_c8e236da::function_ebf737f8(#"hash_3895e110abdb2bea");
+    promptlist::addprompt(#"hash_3895e110abdb2bea");
   }
 
-  namespace_c8e236da::function_f7362969(#"hash_65ea56dc5ff42c5d", !level.player gamepadusedlast());
+  promptlist::function_f7362969(#"interactive_map_prompt", !level.player gamepadusedlast());
   level.player thread util::function_658a8750(4);
   waitframe(1);
   function_b2058d81(level.player);
@@ -1034,13 +1034,13 @@ function function_e59622fc() {
   }
 
   var_fe29c695 = struct::get("poison_chat", "targetname");
-  var_fe29c695 interactive_map::add_object(#"hash_2410c0d0b3566fc3", level.var_5fc836e5, 0, undefined);
+  var_fe29c695 interactive_map::add_object(#"tea_time", level.var_5fc836e5, 0, undefined);
 }
 
 function function_6f694325() {
   interactive_map::remove_object(#"poison");
   interactive_map::remove_object(#"secretary");
-  interactive_map::remove_object(#"hash_2410c0d0b3566fc3");
+  interactive_map::remove_object(#"tea_time");
 }
 
 function function_7d2cd5a4() {
@@ -1080,10 +1080,10 @@ function function_7d2cd5a4() {
   }
 
   if(!level flag::get("flag_got_spare_card")) {
-    var_31e7cd3f = struct::get("spare_card", "targetname");
-    var_31e7cd3f interactive_map::add_object(#"hash_201b7686113c8dc4", level.var_5fc836e5, 0, undefined);
-    var_31e7cd3f.var_d9b5c896 = #"hash_3d4102d1091b0ffa";
-    var_31e7cd3f.var_94ca2a30 = #"hash_6cf25d7e7198a0ca";
+    spare_key = struct::get("spare_card", "targetname");
+    spare_key interactive_map::add_object(#"spare_key", level.var_5fc836e5, 0, undefined);
+    spare_key.var_d9b5c896 = #"hash_3d4102d1091b0ffa";
+    spare_key.var_94ca2a30 = #"hash_6cf25d7e7198a0ca";
     return;
   }
 
@@ -1092,7 +1092,7 @@ function function_7d2cd5a4() {
 }
 
 function function_b2389c8a() {
-  interactive_map::remove_object(#"hash_201b7686113c8dc4");
+  interactive_map::remove_object(#"spare_key");
   interactive_map::remove_object(#"paperwork");
   interactive_map::remove_object(#"hash_1f5e5467a23eec9d");
   interactive_map::remove_object(#"hash_1f5e5367a23eeaea");
@@ -1108,7 +1108,7 @@ function function_3b6949e3() {
 
   if(level flag::get("flag_poi_records_file") && !level flag::get("flag_show_family_choice")) {
     records = struct::get("prisoner_chat", "targetname");
-    records interactive_map::add_object(#"hash_5ae419835c5428b4", level.var_5fc836e5, 0, undefined);
+    records interactive_map::add_object(#"prisoner_records", level.var_5fc836e5, 0, undefined);
     records.var_d9b5c896 = #"hash_6f8f144109d9ede5";
     records.var_94ca2a30 = #"hash_31b9cc13fef9b4ef";
     return;
@@ -1126,13 +1126,13 @@ function function_3b6949e3() {
     return;
   }
 
-  level.general interactive_map::add_object(#"hash_5e264266f6f71bf2", level.var_5fc836e5, 0, undefined);
+  level.general interactive_map::add_object(#"general_dead", level.var_5fc836e5, 0, undefined);
 }
 
 function function_13467c6e() {
   interactive_map::remove_object(#"prisoner");
-  interactive_map::remove_object(#"hash_5ae419835c5428b4");
-  interactive_map::remove_object(#"hash_5e264266f6f71bf2");
+  interactive_map::remove_object(#"prisoner_records");
+  interactive_map::remove_object(#"general_dead");
   interactive_map::remove_object(#"hash_6aa2aec455594750");
 }
 
@@ -1191,8 +1191,8 @@ function function_3bd00673() {
   level.player endon(#"death");
   level.player unlink();
   interactive_map::close();
-  namespace_c8e236da::removelist();
-  namespace_c8e236da::function_f7362969(#"hash_65ea56dc5ff42c5d", 0);
+  promptlist::removelist();
+  promptlist::function_f7362969(#"interactive_map_prompt", 0);
   level.player thread util::function_ae1d1464(4, 0);
   level.player thread util::function_5b2f930e(4, #"uie_ui_hud_cp_actionslot_icon_map", "[{+actionslot 4;+map}]");
 }
@@ -1486,7 +1486,7 @@ function office_guys(str_skipto) {
 
   level.player endon(#"death");
   level.stealth.fnsetdisguised = &function_d2e50cd;
-  level.player.player_actions.enabled[#"hash_4ee54ef61a0301b2"] = 0;
+  level.player.player_actions.enabled[#"body_shield_kick"] = 0;
   level.player.player_actions.enabled[#"body_shield_grenade"] = 0;
   spawner::simple_spawn("kgb_hq_guard", &function_862e8bf9);
   namespace_979752dc::set_disguised(1);
@@ -2301,7 +2301,7 @@ function function_32b152c2() {
 function function_d6c85c51() {
   struct = struct::get("check_body", "targetname");
   struct util::create_cursor_hint(undefined, (0, 0, 0), #"hash_12aeefa638922fae", 64, undefined, &function_bda52e77, undefined, 128, undefined, 0, 1);
-  struct prompts::set_objective(#"hash_5e6b451a3d52cb04");
+  struct prompts::set_objective(#"bunker_key");
   level flag::wait_till("flag_keycard_acquired");
   struct util::remove_cursor_hint();
 }
@@ -2351,8 +2351,8 @@ function function_254d4a95() {
 
   while(true) {
     var_b99293cd = struct::get("struct_interrogation_open", "targetname");
-    var_b99293cd util::create_cursor_hint(undefined, (0, 0, 0), #"hash_1b2da47a0dd85d2d", 96, undefined, &function_46844241, undefined, undefined, 15, 0, 1, 0, &function_9b7b06c0);
-    level waittill(#"hash_45cc1be4c32503b7");
+    var_b99293cd util::create_cursor_hint(undefined, (0, 0, 0), #"hash_1b2da47a0dd85d2d", 96, undefined, &prisoner_door_open, undefined, undefined, 15, 0, 1, 0, &function_9b7b06c0);
+    level waittill(#"prisoner_door_open");
     var_b99293cd util::remove_cursor_hint();
     level flag::set("door_is_opened");
     level scene::play("scene_kgb_interrogation_room_door", "Open");
@@ -2362,8 +2362,8 @@ function function_254d4a95() {
     }
 
     var_50bc6cb5 = struct::get("struct_interrogation_close", "targetname");
-    var_50bc6cb5 util::create_cursor_hint(undefined, (0, 0, 0), #"hash_4142e9454fccf28f", 80, undefined, &function_bb965821, undefined, undefined, undefined, 0, 1, 0, &function_56284cd4);
-    level waittill(#"hash_111341e49472de91");
+    var_50bc6cb5 util::create_cursor_hint(undefined, (0, 0, 0), #"hash_4142e9454fccf28f", 80, undefined, &prisoner_door_close, undefined, undefined, undefined, 0, 1, 0, &function_56284cd4);
+    level waittill(#"prisoner_door_close");
     var_50bc6cb5 util::remove_cursor_hint();
     level flag::clear("door_is_closed");
 
@@ -2396,12 +2396,12 @@ function function_9e511069(a_ents) {
   door namespace_e77bf565::function_aa042bc7("interrogation", "door_plate_a", 72);
 }
 
-function function_bb965821(prompt_struct) {
-  level notify(#"hash_111341e49472de91");
+function prisoner_door_close(prompt_struct) {
+  level notify(#"prisoner_door_close");
 }
 
-function function_46844241(prompt_struct) {
-  level notify(#"hash_45cc1be4c32503b7");
+function prisoner_door_open(prompt_struct) {
+  level notify(#"prisoner_door_open");
 }
 
 function function_c1fe873f() {
@@ -2520,7 +2520,7 @@ function function_3170644c() {
 
   snd::client_msg(#"hash_df2f3038c7a4515");
   level scene::play("scene_kgb_influence_prisoner", "Dialogue_Intro_L");
-  level notify(#"hash_111341e49472de91");
+  level notify(#"prisoner_door_close");
   level thread scene::play("scene_kgb_influence_prisoner", "Dialogue_Loop");
 }
 
@@ -2561,7 +2561,7 @@ function function_3f0c6c34() {
   struct util::create_cursor_hint(undefined, undefined, #"hash_8210540516b78ab", 64, undefined, &function_9c0573b2, undefined, undefined, undefined, 0);
   struct prompts::set_objective("prisoner_persuasion");
   level flag::wait_till("flag_prisoner_complete");
-  level notify(#"hash_111341e49472de91");
+  level notify(#"prisoner_door_close");
   struct util::remove_cursor_hint();
   level flag::set("flag_poi_interrogation_wait");
   level.var_1b4de43[level.var_1b4de43.size] = "interrogation";
@@ -2938,7 +2938,7 @@ function swipe_card() {
   level.var_1b4de43[level.var_1b4de43.size] = "checkpoint";
   level notify(#"ping_map");
   struct util::create_cursor_hint(undefined, (0, 0, 0), #"hash_12aeefa638922fae", 64, undefined, &function_f17f515c, undefined, 96, undefined, 0, 1, 0);
-  struct prompts::set_objective(#"hash_5e6b451a3d52cb04");
+  struct prompts::set_objective(#"bunker_key");
   level flag::wait_till_any(["flag_frisk_key_swiped", "flag_keycard_acquired"]);
   struct util::remove_cursor_hint();
   waitframe(1);
@@ -3234,7 +3234,7 @@ function function_8839afce(pick) {
 }
 
 function function_cc8b4145() {
-  level endon(#"hash_69957c24329df643");
+  level endon(#"tea_scene_done");
   flag = "flag_charkov_turned";
   level flag::set(flag);
 
@@ -3283,7 +3283,7 @@ function function_6336c33f() {
   var_bddef49 dialog_tree::add_option(#"hash_71d14758321ea82a", undefined, undefined, undefined, 1);
   var_bddef49 dialog_tree::add_option(#"hash_71d14658321ea677", undefined, undefined, undefined, 1);
   choice = var_bddef49 dialog_tree::run();
-  level endon(#"hash_69957c24329df643");
+  level endon(#"tea_scene_done");
 
   if(!level.var_76a74dd5) {
     level scene::play("scene_kgb_poison_tea", "Confront");
@@ -3368,11 +3368,11 @@ function function_ce588e51() {
 }
 
 function function_8703e51a(struct) {
-  objectives::function_4eb5c04a(#"hash_5e6b451a3d52cb04", struct.origin);
-  objectives_ui::function_49dec5b(#"hash_5e6b451a3d52cb04", undefined, #"hash_2eb5dbaa39d9d66a");
+  objectives::function_4eb5c04a(#"bunker_key", struct.origin);
+  objectives_ui::function_49dec5b(#"bunker_key", undefined, #"hash_2eb5dbaa39d9d66a");
   level flag::set("bunker_key_placed_in_world");
   level flag::wait_till("flag_keycard_acquired");
-  objectives::complete(#"hash_5e6b451a3d52cb04");
+  objectives::complete(#"bunker_key");
 }
 
 function function_f9bc244e(prompt) {
@@ -4342,7 +4342,7 @@ function function_ca7fd487(origin) {
       }
 
       wait 1;
-      namespace_6fdcb0::function_838e9ba9();
+      combination_lock::function_838e9ba9();
       function_c9965ab9(0);
       level flag::set("flag_combination_correct");
       break;
@@ -4358,12 +4358,12 @@ function function_f5ee087c() {
   level.player endon(#"death");
   function_c9965ab9(1);
   namespace_e77bf565::function_f6eb250d("cinematicmotion_kgb_computer");
-  namespace_6fdcb0::function_912776e6(#"hash_1345b8c1d1ad23a9");
-  namespace_c8e236da::function_ebf737f8(#"hash_2c16a04fab0346fa");
-  namespace_c8e236da::function_ebf737f8(#"hash_87cb1efbc51f19b");
-  namespace_c8e236da::function_ebf737f8(#"hash_5c8c8fae13b36286");
-  namespace_c8e236da::function_ebf737f8(#"hash_68ecec68c06f225b");
-  namespace_c8e236da::function_ebf737f8(#"hash_7d0ad4e924d219af");
+  combination_lock::function_912776e6(#"hash_1345b8c1d1ad23a9");
+  promptlist::addprompt(#"hash_2c16a04fab0346fa");
+  promptlist::addprompt(#"hash_87cb1efbc51f19b");
+  promptlist::addprompt(#"hash_5c8c8fae13b36286");
+  promptlist::addprompt(#"hash_68ecec68c06f225b");
+  promptlist::addprompt(#"hash_7d0ad4e924d219af");
 
   while(true) {
     s_result = level.player waittill(#"exit", #"combination_correct");
@@ -4388,13 +4388,13 @@ function function_f5ee087c() {
   level.player notifyonplayercommand("show_itin", "+actionslot 4");
   level.player notifyonplayercommand("show_itin", "+map");
   level.player show();
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
 }
 
 function function_61f60c40() {
   self setstance("stand");
   self val::set(#"hash_2463ab97c65a943c", "freezecontrols", 1);
-  self val::set(#"hash_25ec54e9c679c85a", "show_hud", 0);
+  self val::set(#"combination_lock", "show_hud", 0);
   snd::play("evt_kgb_combo_lock_start");
   ins_restricted_area_locker_player_pos = struct::get("ins_restricted_area_locker_player_pos", "targetname");
   level.var_8deab66f = util::spawn_model("tag_origin", ins_restricted_area_locker_player_pos.origin, ins_restricted_area_locker_player_pos.angles);
@@ -4404,7 +4404,7 @@ function function_61f60c40() {
 }
 
 function function_a1af304b() {
-  self val::reset(#"hash_25ec54e9c679c85a", "show_hud");
+  self val::reset(#"combination_lock", "show_hud");
   self unlink();
 
   if(isentity(level.var_8deab66f)) {
@@ -4826,8 +4826,8 @@ function function_19064ad8() {
   level scene::init("scene_kgb_grab_forged_doc");
   level.var_1b4de43[level.var_1b4de43.size] = "checkpoint";
   level notify(#"ping_map");
-  objectives::function_4eb5c04a(#"hash_31de057f9d4529f0", struct.origin);
-  objectives::function_64eaa790(#"hash_31de057f9d4529f0", struct.origin, 240, 0);
+  objectives::function_4eb5c04a(#"fake_evidence", struct.origin);
+  objectives::function_64eaa790(#"fake_evidence", struct.origin, 240, 0);
   level thread function_4bccd512();
   struct waittill(#"trigger");
   level scene::play("scene_kgb_grab_forged_doc", "Grab");
@@ -4839,7 +4839,7 @@ function function_19064ad8() {
 
 function function_4bccd512() {
   level flag::wait_till_any(["has_false_intel", "flag_keycard_acquired"]);
-  objectives::complete(#"hash_31de057f9d4529f0", undefined, 0);
+  objectives::complete(#"fake_evidence", undefined, 0);
 }
 
 function function_ed39356a() {
@@ -5529,7 +5529,7 @@ function function_5536d46d() {
   level.player endon(#"death");
   level.player hint_tutorial::function_4c2d4fc4(#"hash_7538688156dd5b8b", #"hash_7f4b0f582eadb7c", 1);
   level.player hint_tutorial::pause();
-  level notify(#"hash_5f12484bb8ff1fdf");
+  level notify(#"start_scene_again");
 }
 
 function function_eab15e43(prompt_struct) {
@@ -5538,7 +5538,7 @@ function function_eab15e43(prompt_struct) {
   }
 
   level flag::set("flag_tutorial_map_complete");
-  namespace_c8e236da::function_ebf737f8(#"hash_3895e110abdb2bea");
+  promptlist::addprompt(#"hash_3895e110abdb2bea");
   door = struct::get("tutorial_door", "targetname");
   objectives::function_4eb5c04a(#"kgb_tutorial", door.origin);
   objectives_ui::function_49dec5b(#"kgb_tutorial", undefined, #"hash_37d2ed210df2f4d0");

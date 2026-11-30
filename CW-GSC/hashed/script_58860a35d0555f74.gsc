@@ -23,7 +23,7 @@
 #namespace namespace_1fd59e39;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7fd3c8de50685459", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_7fd3c8de50685459", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {
@@ -31,18 +31,18 @@ function private preinit() {
   level.var_f3346ffc = [];
   clientfield::register("allplayers", "" + #"hash_59400ab6cbfaec5d", 1, 1, "int");
   callback::on_spawned(&on_spawned);
-  namespace_1b527536::function_36e0540e(#"aether_shroud", 1, 45, "field_upgrade_aether_shroud_item_sr");
-  namespace_1b527536::function_36e0540e(#"aether_shroud_1", 1, 45, "field_upgrade_aether_shroud_1_item_sr");
-  namespace_1b527536::function_36e0540e(#"aether_shroud_2", 1, 45, "field_upgrade_aether_shroud_2_item_sr");
-  namespace_1b527536::function_36e0540e(#"aether_shroud_3", 1, 45, "field_upgrade_aether_shroud_3_item_sr");
-  namespace_1b527536::function_36e0540e(#"aether_shroud_4", 1, 45, "field_upgrade_aether_shroud_4_item_sr");
-  namespace_1b527536::function_36e0540e(#"aether_shroud_5", 2, 45, "field_upgrade_aether_shroud_5_item_sr");
-  namespace_1b527536::function_dbd391bf(#"aether_shroud", &function_84c43da8);
-  namespace_1b527536::function_dbd391bf(#"aether_shroud_1", &function_84c43da8);
-  namespace_1b527536::function_dbd391bf(#"aether_shroud_2", &function_84c43da8);
-  namespace_1b527536::function_dbd391bf(#"aether_shroud_3", &function_84c43da8);
-  namespace_1b527536::function_dbd391bf(#"aether_shroud_4", &function_84c43da8);
-  namespace_1b527536::function_dbd391bf(#"aether_shroud_5", &function_84c43da8);
+  zm_field_upgrades::function_36e0540e(#"aether_shroud", 1, 45, "field_upgrade_aether_shroud_item_sr");
+  zm_field_upgrades::function_36e0540e(#"aether_shroud_1", 1, 45, "field_upgrade_aether_shroud_1_item_sr");
+  zm_field_upgrades::function_36e0540e(#"aether_shroud_2", 1, 45, "field_upgrade_aether_shroud_2_item_sr");
+  zm_field_upgrades::function_36e0540e(#"aether_shroud_3", 1, 45, "field_upgrade_aether_shroud_3_item_sr");
+  zm_field_upgrades::function_36e0540e(#"aether_shroud_4", 1, 45, "field_upgrade_aether_shroud_4_item_sr");
+  zm_field_upgrades::function_36e0540e(#"aether_shroud_5", 2, 45, "field_upgrade_aether_shroud_5_item_sr");
+  zm_field_upgrades::function_dbd391bf(#"aether_shroud", &function_84c43da8);
+  zm_field_upgrades::function_dbd391bf(#"aether_shroud_1", &function_84c43da8);
+  zm_field_upgrades::function_dbd391bf(#"aether_shroud_2", &function_84c43da8);
+  zm_field_upgrades::function_dbd391bf(#"aether_shroud_3", &function_84c43da8);
+  zm_field_upgrades::function_dbd391bf(#"aether_shroud_4", &function_84c43da8);
+  zm_field_upgrades::function_dbd391bf(#"aether_shroud_5", &function_84c43da8);
   level.var_e163165b = [#"ww_ieu_electric_t9"];
 
   level thread function_e41cc86b();
@@ -125,8 +125,8 @@ function private function_83407b23(v_destination) {
     if(isstring(var_f740b763.var_faa5f280)) {
       var_5ea34012 = getEntArray(var_f740b763.var_faa5f280, "targetname");
 
-      foreach(var_9efd28d0 in var_5ea34012) {
-        if(istouching(v_destination, var_9efd28d0)) {
+      foreach(vol_banned in var_5ea34012) {
+        if(istouching(v_destination, vol_banned)) {
           return true;
         }
       }
@@ -167,7 +167,7 @@ function private function_e41cc86b() {
 }
 
 function on_spawned() {
-  self.var_b1164fd0 = undefined;
+  self.aether_shroud_active = undefined;
   self clientfield::set("" + #"hash_59400ab6cbfaec5d", 0);
   self val::reset(#"aether_shroud", "ignoreme");
 }
@@ -189,7 +189,7 @@ function private function_4473f9bb(currentweapon) {
 }
 
 function function_84c43da8(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   self flag::increment("zm_field_upgrade_in_use");
   weapon = params.weapon;
   currentweapon = self getcurrentweapon();
@@ -222,7 +222,7 @@ function function_84c43da8(params) {
         self player::fill_current_clip(1);
       }
 
-      self thread function_c5e5e928(500);
+      self thread aether_shroud_teleport(500);
       break;
     case #"aether_shroud_5":
     case #"aether_shroud_4":
@@ -232,15 +232,15 @@ function function_84c43da8(params) {
         self player::fill_current_clip(1);
       }
 
-      self thread function_c5e5e928(500);
-      self thread function_df6782a4(1.5, 8);
+      self thread aether_shroud_teleport(500);
+      self thread aether_shroud_speedup(1.5, 8);
       break;
   }
 }
 
 function function_ff022837(n_duration, weapon) {
   self endon(#"disconnect");
-  self.var_b1164fd0 = 1;
+  self.aether_shroud_active = 1;
   self clientfield::set("" + #"hash_59400ab6cbfaec5d", 1);
   self val::set(#"aether_shroud", "ignoreme", 1);
   s_waitresult = self waittilltimeout(n_duration, #"scene_igc_shot_started", #"player_downed", #"death");
@@ -258,12 +258,12 @@ function function_c8e90b89(str_notify, weapon) {
     self thread battlechatter::play_gadget_success(weapon);
   }
 
-  self.var_b1164fd0 = undefined;
+  self.aether_shroud_active = undefined;
   self clientfield::set("" + #"hash_59400ab6cbfaec5d", 0);
   self val::reset(#"aether_shroud", "ignoreme");
 }
 
-function function_c5e5e928(var_e14b4254) {
+function aether_shroud_teleport(n_distance_in_front) {
   if(is_true(self.var_1a4a768c)) {
     return;
   }
@@ -276,7 +276,7 @@ function function_c5e5e928(var_e14b4254) {
   a_v_points = [];
 
   for(i = 1; i <= 10; i++) {
-    var_92848b84 = i / 10 * var_e14b4254;
+    var_92848b84 = i / 10 * n_distance_in_front;
     v_point = self getplayercamerapos() + anglesToForward(v_angles) * var_92848b84;
     v_point = groundtrace(v_point + (0, 0, 8), v_point + (0, 0, -100000), 0, self)[#"position"];
 
@@ -335,9 +335,9 @@ function function_c5e5e928(var_e14b4254) {
     v_dir = (v_dir[0], v_dir[1], 1);
     v_dir = vectorNormalize(v_dir);
     self playSound(#"zmb_fieldup_aethershroud_teleport");
-    var_dcbe57af = self getvelocity();
-    n_length = length(var_dcbe57af);
-    var_7bfb3e25 = var_dcbe57af + v_dir * n_length;
+    n_current_velocity = self getvelocity();
+    n_length = length(n_current_velocity);
+    var_7bfb3e25 = n_current_velocity + v_dir * n_length;
     self dontinterpolate();
     self setOrigin(v_teleport);
     self setvelocity(var_7bfb3e25);
@@ -355,7 +355,7 @@ function private function_2e44fb9a(var_ab528fee) {
   return true;
 }
 
-function function_df6782a4(var_77d307ea, n_duration) {
+function aether_shroud_speedup(n_speed_increase, n_duration) {
   if(!isPlayer(self)) {
     return;
   }
@@ -363,7 +363,7 @@ function function_df6782a4(var_77d307ea, n_duration) {
   self notify("26e83eceea4db8d5");
   self endon("26e83eceea4db8d5");
   self endon(#"disconnect");
-  self val::set(#"aether_shroud", "move_speed_scale", var_77d307ea);
+  self val::set(#"aether_shroud", "move_speed_scale", n_speed_increase);
   self.var_11994308 = 1;
   self waittilltimeout(n_duration, #"scene_igc_shot_started");
   self val::reset(#"aether_shroud", "move_speed_scale");

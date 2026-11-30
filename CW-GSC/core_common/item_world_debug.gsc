@@ -1496,7 +1496,7 @@ function function_9cc59537() {
 
   level.players[0] endon(#"disconnect");
   gametype = util::get_game_type();
-  var_796ab805 = [];
+  items_dropped = [];
 
   while(true) {
     wait 1;
@@ -1513,21 +1513,21 @@ function function_9cc59537() {
         foreach(drop in item_spawn_drops) {
           if(isDefined(drop) && !is_true(drop.var_49d5e215)) {
             if(isDefined(drop.itementry.killstreak)) {
-              if(!isDefined(var_796ab805[drop.itementry.name])) {
-                var_796ab805[drop.itementry.name] = [];
-              } else if(!isarray(var_796ab805[drop.itementry.name])) {
-                var_796ab805[drop.itementry.name] = array(var_796ab805[drop.itementry.name]);
+              if(!isDefined(items_dropped[drop.itementry.name])) {
+                items_dropped[drop.itementry.name] = [];
+              } else if(!isarray(items_dropped[drop.itementry.name])) {
+                items_dropped[drop.itementry.name] = array(items_dropped[drop.itementry.name]);
               }
 
-              var_796ab805[drop.itementry.name][var_796ab805[drop.itementry.name].size] = drop.itementry.killstreak;
+              items_dropped[drop.itementry.name][items_dropped[drop.itementry.name].size] = drop.itementry.killstreak;
             } else if(isDefined(drop.itementry.name) && drop.itementry.name != "<dev string:x1098>") {
-              if(!isDefined(var_796ab805[drop.itementry.name])) {
-                var_796ab805[drop.itementry.name] = [];
-              } else if(!isarray(var_796ab805[drop.itementry.name])) {
-                var_796ab805[drop.itementry.name] = array(var_796ab805[drop.itementry.name]);
+              if(!isDefined(items_dropped[drop.itementry.name])) {
+                items_dropped[drop.itementry.name] = [];
+              } else if(!isarray(items_dropped[drop.itementry.name])) {
+                items_dropped[drop.itementry.name] = array(items_dropped[drop.itementry.name]);
               }
 
-              var_796ab805[drop.itementry.name][var_796ab805[drop.itementry.name].size] = drop.itementry.name;
+              items_dropped[drop.itementry.name][items_dropped[drop.itementry.name].size] = drop.itementry.name;
             }
 
             drop.var_49d5e215 = 1;
@@ -1536,7 +1536,7 @@ function function_9cc59537() {
 
         var_bd9acc19 = 150;
 
-        foreach(i, item_drop in var_796ab805) {
+        foreach(i, item_drop in items_dropped) {
           var_bd9acc19 += 24;
           var_6abd8aff = hashtostring(i) + "<dev string:x8f3>" + item_drop.size;
           debug2dtext((810, var_bd9acc19, 0), var_6abd8aff, (1, 1, 1), undefined, undefined, undefined, undefined, 8);
@@ -1608,14 +1608,14 @@ function function_9cc59537() {
 
           if(level.players[0] util::is_player_looking_at(point.origin, 0.6, 0)) {
             b_failed = 0;
-            var_47748885 = 28;
+            n_clearance = 28;
             var_c5330f11 = 32;
             v_color = (1, 0, 1);
 
             if(isDefined(itemlistbundle.itemlist[0])) {
               if(itemlistbundle.itemlist[0].itementry === "<dev string:x117c>" || itemlistbundle.itemlist[0].itementry === "<dev string:x1193>" || itemlistbundle.itemlist[0].itementry === "<dev string:x11a0>" || itemlistbundle.itemlist[0].itementry === "<dev string:x11ad>" || itemlistbundle.itemlist[0].itementry === "<dev string:x11ba>" || itemlistbundle.itemlist[0].itementry === "<dev string:x11c7>") {
                 v_color = (1, 1, 0);
-                var_47748885 = 4;
+                n_clearance = 4;
                 var_c5330f11 = 4;
               }
             } else {
@@ -1641,7 +1641,7 @@ function function_9cc59537() {
               }
             }
 
-            items = item_world::function_2e3efdda(point.origin, undefined, 1, var_47748885, -1, 1);
+            items = item_world::function_2e3efdda(point.origin, undefined, 1, n_clearance, -1, 1);
 
             if(items.size > 0) {
               v_color = (0, 1, 0);
@@ -1673,7 +1673,7 @@ function function_9cc59537() {
             if(isDefined(var_24b0b1ea)) {
               if(items.size > 0) {
                 var_abc7e003 = item_world::function_2e3efdda(point.origin, undefined, 20, var_24b0b1ea, -1, 1);
-                var_abc7e003 = arraysortclosest(var_abc7e003, point.origin, 10, var_47748885);
+                var_abc7e003 = arraysortclosest(var_abc7e003, point.origin, 10, n_clearance);
 
                 foreach(item_type in itemlistbundle.itemlist) {
                   foreach(var_d76a7255 in var_abc7e003) {
@@ -1703,7 +1703,7 @@ function function_9cc59537() {
               var_7cb887a8[3] = up + vectorscale(anglestoright(v_angles) * -1, n_width);
             } else {
               for(i = 0; i < 8; i++) {
-                var_7cb887a8[i] = up + vectorscale(anglesToForward(v_angles), var_47748885);
+                var_7cb887a8[i] = up + vectorscale(anglesToForward(v_angles), n_clearance);
                 v_angles += (0, var_3e832e74, 0);
               }
             }
@@ -1721,16 +1721,16 @@ function function_9cc59537() {
             }
 
             if(is_true(itemlistbundle.supplystash)) {
-              var_47748885 = n_depth;
+              n_clearance = n_depth;
 
               foreach(i, v_test in var_7cb887a8) {
                 if(i > 2) {
-                  var_47748885 = n_width;
+                  n_clearance = n_width;
                 }
 
                 a_trace = bulletTrace(point.origin + (0, 0, 12), v_test, 0, level.players[0]);
 
-                if(distancesquared(a_trace[#"position"], point.origin + (0, 0, 24)) < var_47748885 * var_47748885 - 20 && !isDefined(a_trace[#"dynent"]) || point.angles[0] > 30 || point.angles[0] < -30 || point.angles[2] < -30 || point.angles[2] > 30) {
+                if(distancesquared(a_trace[#"position"], point.origin + (0, 0, 24)) < n_clearance * n_clearance - 20 && !isDefined(a_trace[#"dynent"]) || point.angles[0] > 30 || point.angles[0] < -30 || point.angles[2] < -30 || point.angles[2] > 30) {
                   v_color = (1, 0, 0);
                   b_failed = 1;
 
@@ -1740,12 +1740,12 @@ function function_9cc59537() {
                 }
               }
 
-              var_47748885 = 9;
+              n_clearance = 9;
             } else {
               foreach(v_test in var_7cb887a8) {
                 a_trace = bulletTrace(up, v_test, 0, level.players[0]);
 
-                if(distancesquared(a_trace[#"position"], up) < var_47748885 * var_47748885 - 6 && !isDefined(a_trace[#"dynent"])) {
+                if(distancesquared(a_trace[#"position"], up) < n_clearance * n_clearance - 6 && !isDefined(a_trace[#"dynent"])) {
                   v_color = (1, 0, 0);
                   b_failed = 1;
 
@@ -1771,7 +1771,7 @@ function function_9cc59537() {
                 function_47351fa3(point.origin, v_angles, v_color, 8);
                 box(point.origin + vectorscale(anglestoup(v_angles), 16), (n_depth + 4, n_width, 16) * -1, (n_depth, n_width, 16), v_angles, v_color, 1, 0, 8);
               } else {
-                circle(point.origin, var_47748885, v_color, 0, 1, 8);
+                circle(point.origin, n_clearance, v_color, 0, 1, 8);
               }
 
               if(var_4b82457c < 512) {

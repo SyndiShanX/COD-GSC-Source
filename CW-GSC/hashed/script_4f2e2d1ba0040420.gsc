@@ -54,7 +54,7 @@ function function_42818ffd(instance) {
     foreach(i, player in getPlayers()) {
       player setOrigin(var_841d9acf[i].origin);
       player setplayerangles(var_841d9acf[i].angles);
-      player clientfield::set_to_player("" + #"hash_34af381c063f6611", 1);
+      player clientfield::set_to_player("" + #"map_scramble", 1);
     }
   }
 
@@ -125,7 +125,7 @@ function function_1e6004ec(instance) {
   var_e2062f3 = struct::get(#"hash_28db7b3821bf6879", "targetname");
   content_manager::spawn_instance(var_e2062f3);
   level notify(#"start_exfil");
-  var_f6fe9c95 = level.var_fdcaf3a6.contentgroups[#"hash_34875eecda90e973"][0];
+  var_f6fe9c95 = level.exfil_instance.contentgroups[#"hash_34875eecda90e973"][0];
   level thread function_fb4f1c11(instance);
   level thread function_31125f54();
   level flag::set(#"hash_178cddf0409be677");
@@ -201,7 +201,7 @@ function function_382aed42(instance) {
   var_51c3b2a8 = instance.contentgroups[#"spotlight_target"][0];
   level.var_117d5f10 thread function_6ebbb35b(var_51c3b2a8.origin);
   level flag::wait_till(#"hash_62c5f0040163a03b");
-  var_f6fe9c95 = level.var_fdcaf3a6.contentgroups[#"hash_34875eecda90e973"][0];
+  var_f6fe9c95 = level.exfil_instance.contentgroups[#"hash_34875eecda90e973"][0];
   level.var_117d5f10 thread function_6ebbb35b(var_f6fe9c95.origin);
   level flag::wait_till(#"hash_3bf08d8f0adeb2b5");
   level.var_117d5f10 thread function_6ebbb35b(level.var_570f49c5);

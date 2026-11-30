@@ -186,7 +186,7 @@ function update_hint_string(player) {
       self setHintString(#"zombie/perk_packapunch_free");
     }
   } else if(player function_8b1a219a()) {
-    self setHintString(#"hash_4b18cdd522ca58f7", current_cost);
+    self setHintString(#"zombie/perk_packapunch_keyboard", current_cost);
   } else {
     self setHintString(#"zombie/perk_packapunch", current_cost);
   }

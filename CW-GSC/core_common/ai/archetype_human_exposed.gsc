@@ -127,7 +127,7 @@ function private exposedshootterminate(entity) {
 
 function private exposedreloadinitialize(entity) {
   aiutility::keepclaimnode(entity);
-  aiutility::function_43a090a8(entity);
+  aiutility::reloadstart(entity);
 }
 
 function private exposedreloadterminate(entity) {

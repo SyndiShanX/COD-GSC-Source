@@ -2647,7 +2647,7 @@ function use_object_prox_think() {
         self clear_progress();
       }
 
-      if(self.mustmaintainclaim && self function_abb86400()) {
+      if(self.mustmaintainclaim && self is_owned()) {
         if(self function_b64fb43d() == 0) {
           self.inuse = 0;
 

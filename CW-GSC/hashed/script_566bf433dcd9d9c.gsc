@@ -106,7 +106,7 @@ function private opendooratreasonabletime() {
   self endon(#"death");
   door endon(#"death");
   doorcenter = self[[self.fngetdoorcenter]](door);
-  var_45047e1c = distance2dsquared(doorcenter, self.origin);
+  disttodoorsq = distance2dsquared(doorcenter, self.origin);
   opendist = 64;
 
   if(self.archetype == #"human" && self haspath()) {
@@ -121,8 +121,8 @@ function private opendooratreasonabletime() {
 
   opendistsq = sqr(opendist);
 
-  while(var_45047e1c > opendistsq) {
-    var_45047e1c = distance2dsquared(doorcenter, self.origin);
+  while(disttodoorsq > opendistsq) {
+    disttodoorsq = distance2dsquared(doorcenter, self.origin);
     waitframe(1);
   }
 

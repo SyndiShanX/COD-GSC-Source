@@ -117,10 +117,10 @@ function autoexec registerbehaviorscriptfunctions() {
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_69eb39facbba57d5", &function_7589776c);
   assert(isscriptfunctionptr(&function_39c609a4));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_7497a51aec712e8e", &function_39c609a4);
-  assert(isscriptfunctionptr(&function_95b175c0));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_4e3d1194b4da7cdd", &function_95b175c0);
-  assert(isscriptfunctionptr(&function_9948d7a));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_3339c9781a08f98f", &function_9948d7a);
+  assert(isscriptfunctionptr(&locomotionstairsendnavmesh));
+  behaviorstatemachine::registerbsmscriptapiinternal(#"locomotionstairsendnavmesh", &locomotionstairsendnavmesh);
+  assert(isscriptfunctionptr(&locomotionstairloopstartnavmesh));
+  behaviorstatemachine::registerbsmscriptapiinternal(#"locomotionstairloopstartnavmesh", &locomotionstairloopstartnavmesh);
   assert(isscriptfunctionptr(&delaymovement));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"delaymovement", &delaymovement);
   assert(isscriptfunctionptr(&delaymovement));
@@ -351,7 +351,7 @@ function private function_37ae0b11() {
   }
 
   dirtogoal = self.ai.var_4183a6fc.endpos - startorigin;
-  var_a0bb1f9c = self.ai.var_4183a6fc.startpos - startorigin;
+  dirtostart = self.ai.var_4183a6fc.startpos - startorigin;
   var_95c1be9 = (var_25f63bae[1], var_25f63bae[0] * -1, 0);
   dirtoorigin = startorigin - self.ai.var_4183a6fc.startpos;
   dot = vectordot(dirtoorigin, var_95c1be9);
@@ -383,12 +383,12 @@ function private function_37ae0b11() {
 
   if(isDefined(self.ai.var_4183a6fc.var_ba319abd)) {
     var_48a0209 = distance2dsquared(self.ai.var_4183a6fc.var_ba319abd, self.origin);
-    var_b0a0a668 = distance2dsquared(self.origin, self.ai.var_4183a6fc.startpos);
-    return min(var_48a0209, var_b0a0a668);
+    distancetostart = distance2dsquared(self.origin, self.ai.var_4183a6fc.startpos);
+    return min(var_48a0209, distancetostart);
   }
 
   self.ai.var_4183a6fc.var_ba319abd = undefined;
-  return length2dsquared(var_a0bb1f9c);
+  return length2dsquared(dirtostart);
 }
 
 function private function_7589776c(behaviortreeentity) {
@@ -463,7 +463,7 @@ function private function_118d27ad(behaviortreeentity) {
   return true;
 }
 
-function private function_9948d7a(behaviortreeentity) {
+function private locomotionstairloopstartnavmesh(behaviortreeentity) {
   behaviortreeentity.var_73e3e2aa = 1;
 
   if(!isDefined(behaviortreeentity getblackboardattribute("_staircase_state"))) {
@@ -502,7 +502,7 @@ function private function_39c609a4(behaviortreeentity) {
   return false;
 }
 
-function private function_95b175c0(behaviortreeentity) {
+function private locomotionstairsendnavmesh(behaviortreeentity) {
   behaviortreeentity.enableterrainik = isDefined(behaviortreeentity.ai.var_4183a6fc.var_2b01e722) ? behaviortreeentity.ai.var_4183a6fc.var_2b01e722 : 0;
   behaviortreeentity.ai.var_4183a6fc = undefined;
   behaviortreeentity.var_73e3e2aa = undefined;

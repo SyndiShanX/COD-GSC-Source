@@ -305,12 +305,12 @@ function function_eadf5d0b(var_fc34020f) {
   self globallogic_ui::function_9ed5232e("evidenceboard_review_suspect.maxSuspectsMarked", var_8f36ce4a >= 3);
   savegame::set_player_data(#"hash_470832ca3fa7ae83", var_a24e9150);
   player_decision::function_e0bd7f7a(var_ee4c6fdf);
-  scripted_widgets::function_73c9a490(#"hash_34f10865afcf9af7", 1);
+  scripted_widgets::set_focus(#"hash_34f10865afcf9af7", 1);
 }
 
 function function_2340e15a() {
   if(scripted_widgets::exists(#"hash_34f10865afcf9af7")) {
-    scripted_widgets::function_73c9a490(#"hash_34f10865afcf9af7", 0);
+    scripted_widgets::set_focus(#"hash_34f10865afcf9af7", 0);
     scripted_widgets::remove(#"hash_34f10865afcf9af7");
     var_ad588514 = 0;
     var_a24e9150 = savegame::get_player_data(#"hash_470832ca3fa7ae83");
@@ -434,12 +434,12 @@ function private function_78c0b36a(var_bd597cf5) {
     player dialogue::radio(var_bd597cf5[2].var_dcdae085, undefined, undefined, 1);
     scripted_widgets::function_9ade1d9b(#"hash_5fbe0a5a2e82c156", "audioWave", 0);
     wait 1;
-    namespace_c8e236da::removelist();
-    namespace_c8e236da::function_ebf737f8(#"hash_3893375dc8d4a2a2");
-    namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
+    promptlist::removelist();
+    promptlist::addprompt(#"hash_3893375dc8d4a2a2");
+    promptlist::addprompt(#"hash_70ea6473ebf66053");
     player waittill(#"ui_alt1");
-    namespace_c8e236da::removelist();
-    namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
+    promptlist::removelist();
+    promptlist::addprompt(#"hash_70ea6473ebf66053");
   }
 }
 

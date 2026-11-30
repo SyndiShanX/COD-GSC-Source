@@ -171,7 +171,7 @@ function onstartgametype() {
   setmatchflag("bomb_timer_b", 0);
   setclientnamemode("manual_change");
   level._effect[#"bombexplosion"] = #"hash_1811460fd925f1f8";
-  level._effect[#"hash_568509fa2561a75d"] = #"hash_4d29da75039cfce";
+  level._effect[#"bombsiteexplosion"] = #"hash_4d29da75039cfce";
   level.alwaysusestartspawns = 1;
 
   foreach(team, _ in level.teams) {
@@ -452,14 +452,14 @@ function private function_d9c14343(team, deadteam) {
   }
 
   waittillframeend();
-  var_fbd29ffa = isDefined(level.var_ee2324e4[deadteam]) ? level.var_ee2324e4[deadteam] : 0;
+  numkillsneeded = isDefined(level.var_ee2324e4[deadteam]) ? level.var_ee2324e4[deadteam] : 0;
 
-  if(var_fbd29ffa < 1) {
+  if(numkillsneeded < 1) {
     return;
   }
 
   foreach(player in getPlayers(team)) {
-    if(isDefined(player.var_badeb470) && player.var_badeb470 >= var_fbd29ffa) {
+    if(isDefined(player.var_badeb470) && player.var_badeb470 >= numkillsneeded) {
       scoreevents::processscoreevent(#"hash_262e6fe6640db556", player);
     }
   }
@@ -1056,7 +1056,7 @@ function bombplanted(destroyedobj, player) {
     var_e6397375 = anglesToForward(destroyedobj.visuals[0].angles);
     var_213527e2 = anglestoup(destroyedobj.visuals[0].angles);
     wait 0.1;
-    var_238e7468 = spawnfx(level._effect[#"hash_568509fa2561a75d"], var_d46e7070, var_e6397375, var_213527e2);
+    var_238e7468 = spawnfx(level._effect[#"bombsiteexplosion"], var_d46e7070, var_e6397375, var_213527e2);
     triggerfx(var_238e7468);
   }
 

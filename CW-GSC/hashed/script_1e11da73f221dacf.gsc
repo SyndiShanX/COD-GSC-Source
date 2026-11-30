@@ -73,13 +73,13 @@ function main(str_objective, b_starting) {
   level.park ai::set_behavior_attribute("disablelean", 0);
   level.park ai::set_behavior_attribute("vignette_mode", "off");
   level.park.pushable = 1;
-  level.park val::set(#"hash_5b20d1b59a41939d", "push_player", 0);
+  level.park val::set(#"church_allies", "push_player", 0);
   level.lazar.grenadeammo = 0;
   level.lazar ai::set_behavior_attribute("disablepeek", 0);
   level.lazar ai::set_behavior_attribute("disablelean", 0);
   level.lazar ai::set_behavior_attribute("vignette_mode", "off");
   level.lazar.pushable = 1;
-  level.lazar val::set(#"hash_5b20d1b59a41939d", "push_player", 0);
+  level.lazar val::set(#"church_allies", "push_player", 0);
   var_43444aae = getnode("park_initial_plaza_node", "targetname");
   var_724db48b = getnode("lazar_initial_plaza_node", "targetname");
   level.park setgoal(var_43444aae);
@@ -337,11 +337,11 @@ function function_1bdb683(volume_targetname, min_delay = 2, max_delay = 8) {
   self endon(#"death");
   level endon(#"flag_obj_plaza_done");
   wait randomfloatrange(min_delay, max_delay);
-  self val::set(#"hash_58e0e1db15cf1334", "ignoreall", 1);
+  self val::set(#"fallback_guys", "ignoreall", 1);
   fallback_vol = getEnt(volume_targetname, "targetname");
   self ai::force_goal(fallback_vol, 0);
   self waittill(#"goal");
-  self val::reset(#"hash_58e0e1db15cf1334", "ignoreall");
+  self val::reset(#"fallback_guys", "ignoreall");
 }
 
 function function_302b4058(volume_targetname, min_delay = 1, max_delay = 4, var_226603c5 = 0) {

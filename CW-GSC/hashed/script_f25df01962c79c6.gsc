@@ -346,7 +346,7 @@ function function_ac2a1e0f() {
     gem = doa_pickups::function_b8f6a8cd(undefined, spot, 1, 1, randomfloatrange(0.75, 2.2));
 
     if(isDefined(gem)) {
-      gem notify(#"hash_2a866f50cc161ca8");
+      gem notify(#"stoptimeout");
     }
   }
 }

@@ -682,9 +682,9 @@ function function_7a74dbfd(str_targetname) {
   return var_6a4c362c;
 }
 
-function function_bb42a4ce(str_side, var_3b3f5ecb) {
+function function_bb42a4ce(str_side, str_scene_bundle) {
   trigger::wait_till("red_door_trigger_" + str_side);
-  scene::play(var_3b3f5ecb);
+  scene::play(str_scene_bundle);
 }
 
 function function_bc3bedde() {

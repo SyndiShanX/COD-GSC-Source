@@ -145,7 +145,7 @@ function function_727ce85b(localclientnum, oldval, newval, bnewent, binitialsnap
     return;
   }
 
-  self.fakemodel notify(#"hash_2a866f50cc161ca8");
+  self.fakemodel notify(#"stoptimeout");
 }
 
 function pickuptimeout(timetowait) {
@@ -153,7 +153,7 @@ function pickuptimeout(timetowait) {
     return;
   }
 
-  self endon(#"death", #"hash_2a866f50cc161ca8");
+  self endon(#"death", #"stoptimeout");
   wait timetowait;
 
   for(i = 0; i < 40; i++) {
@@ -206,7 +206,7 @@ function function_3577c445(localclientnum, oldval, newval, bnewent, binitialsnap
   }
 
   self.fakemodel unlink();
-  self.fakemodel notify(#"hash_2a866f50cc161ca8");
+  self.fakemodel notify(#"stoptimeout");
   flipped = 0;
 
   foreach(localplayer in getlocalplayers()) {

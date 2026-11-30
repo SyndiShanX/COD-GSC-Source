@@ -35,12 +35,12 @@ class czm_game_over: cluielem {
       return;
     }
 
-    if(#"hash_4677c7e6d02d1a65" == state_name) {
+    if(#"successfulexfil" == state_name) {
       player clientfield::function_9bf78ef8(var_d5213cbb, var_bf9c8c95, "_state", 1);
       return;
     }
 
-    if(#"hash_5f1b73095bbb3a7a" == state_name) {
+    if(#"exfilfailed" == state_name) {
       player clientfield::function_9bf78ef8(var_d5213cbb, var_bf9c8c95, "_state", 2);
       return;
     }

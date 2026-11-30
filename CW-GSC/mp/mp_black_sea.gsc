@@ -30,7 +30,7 @@ function event_handler[level_init] main(eventstruct) {
   clientfield::register("vehicle", "" + #"hash_51d1d2a4c63ed960", 1, 1, "int");
   callback::on_vehicle_spawned(&on_vehicle_spawned);
   callback::on_game_playing(&on_game_playing);
-  namespace_66d6aa44::function_3f3466c9();
+  intro_cinematics::function_3f3466c9();
   killstreaks::function_257a5f13("straferun", 40);
   killstreaks::function_257a5f13("helicopter_comlink", 75);
   scene::function_497689f6("cin_mp_blacksea_intro_cia", "helicopter", "tag_probe_cabin", "prb_tn_us_heli_lg_cabin");

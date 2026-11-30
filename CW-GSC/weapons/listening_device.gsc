@@ -145,7 +145,7 @@ function function_8af865a6(attacker, callback_data) {
   if(isPlayer(callback_data) && callback_data != self.owner && callback_data.team != self.team) {
     callback_data challenges::destroyedequipment();
     callback_data challenges::function_24db0c33(undefined, self.weapon);
-    scoreevents::processscoreevent(#"hash_20263a44bc86ab70", callback_data);
+    scoreevents::processscoreevent(#"listening_device_shutdown", callback_data);
     self thread battlechatter::function_d2600afc(callback_data, self.owner, self.weapon);
     var_f3ab6571 = self.owner weaponobjects::function_8481fc06(self.weapon) > 1;
     self.owner thread globallogic_audio::function_6daffa93(self.weapon, var_f3ab6571);
@@ -418,7 +418,7 @@ function function_f38fc2a8(data) {
 
     if(var_48b7953.owner == attacker) {
       if(var_7a6cbc93[var_48b7953.owner getentitynumber()] !== 1) {
-        scoreevents::processscoreevent(#"hash_18522e88ad05a3b2", attacker, victim, var_52b5458f);
+        scoreevents::processscoreevent(#"listening_device_kill", attacker, victim, var_52b5458f);
         attacker contracts::increment_contract(#"hash_327ba388df6e6793");
         attacker stats::function_dad108fa(#"hash_13789554a310aa8f", 1);
         attacker stats::function_dad108fa(#"hash_13789354a310a729", 1);
@@ -457,7 +457,7 @@ function function_f38fc2a8(data) {
     }
 
     if(var_a07d912f && var_7f4e7212[var_48b7953.owner getentitynumber()] !== 1) {
-      scoreevents::processscoreevent(#"hash_573fdf319bb7b7d1", var_48b7953.owner, victim, var_52b5458f);
+      scoreevents::processscoreevent(#"listening_device_assist", var_48b7953.owner, victim, var_52b5458f);
       var_48b7953.owner stats::function_622feb0d(var_52b5458f.name, #"assists", 1);
 
       if(isDefined(level.var_b7bc3c75.var_e2298731)) {

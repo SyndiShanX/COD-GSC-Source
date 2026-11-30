@@ -15,7 +15,7 @@
 #namespace namespace_bf2d4e77;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_6be63b3e08b5ceb9", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_6be63b3e08b5ceb9", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {

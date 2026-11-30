@@ -10,7 +10,7 @@
 function function_e75318e9(var_c1c9cf07) {
   switch (var_c1c9cf07) {
     case #"talent_phdslider":
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
     case #"talent_quickrevive":
     case #"talent_speedcola":
     case #"talent_doubletap":
@@ -18,7 +18,7 @@ function function_e75318e9(var_c1c9cf07) {
     case #"talent_mulekick":
     case #"talent_deathperception":
     case #"talent_staminup":
-    case #"hash_38c08136902fd553":
+    case #"talent_tombstone":
     case #"talent_deadshot":
       return 0;
     case #"hash_59dbecf72baaa96f":
@@ -86,13 +86,13 @@ function function_e75318e9(var_c1c9cf07) {
 
 function function_cde018a9(var_c1c9cf07) {
   switch (var_c1c9cf07) {
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
     case #"hash_afdc57f440fb620":
     case #"hash_afdc67f440fb7d3":
     case #"hash_afdc97f440fbcec":
     case #"hash_afdcb7f440fc052":
     case #"hash_afdcc7f440fc205":
-      return #"hash_47d7a8105237c88";
+      return #"talent_juggernog";
     case #"hash_504b41f717f8931a":
     case #"talent_quickrevive":
     case #"hash_504b40f717f89167":
@@ -133,8 +133,8 @@ function function_cde018a9(var_c1c9cf07) {
     case #"hash_59dbe8f72baaa2a3":
     case #"hash_59dbedf72baaab22":
     case #"hash_59dbeef72baaacd5":
-    case #"hash_38c08136902fd553":
-      return #"hash_38c08136902fd553";
+    case #"talent_tombstone":
+      return #"talent_tombstone";
     case #"talent_mulekick":
     case #"talent_mulekick_5":
     case #"talent_mulekick_4":
@@ -164,7 +164,7 @@ function function_8b313976(var_c1c9cf07) {
   str_base = function_cde018a9(var_c1c9cf07);
 
   switch (str_base) {
-    case #"hash_47d7a8105237c88":
+    case #"talent_juggernog":
       return self function_71680faf(n_tier);
     case #"talent_quickrevive":
       return self function_8923370c(n_tier);
@@ -176,7 +176,7 @@ function function_8b313976(var_c1c9cf07) {
       return self function_3623f9d1(n_tier);
     case #"talent_elemental_pop":
       return self function_cd6787b(n_tier);
-    case #"hash_38c08136902fd553":
+    case #"talent_tombstone":
       return self function_33d837e4(n_tier);
     case #"talent_mulekick":
       return self function_30a8ed81(n_tier);
@@ -254,7 +254,7 @@ function function_33d837e4(n_level = 0) {
     return true;
   } else if(self hastalent(#"hash_59dbecf72baaa96f") && n_level <= 1) {
     return true;
-  } else if(self hastalent(#"hash_38c08136902fd553") && n_level == 0) {
+  } else if(self hastalent(#"talent_tombstone") && n_level == 0) {
     return true;
   }
 
@@ -362,7 +362,7 @@ function function_71680faf(n_level = 0) {
     return true;
   } else if(self hastalent(#"hash_afdc97f440fbcec") && n_level <= 1) {
     return true;
-  } else if(self hastalent(#"hash_47d7a8105237c88") && n_level == 0) {
+  } else if(self hastalent(#"talent_juggernog") && n_level == 0) {
     return true;
   }
 

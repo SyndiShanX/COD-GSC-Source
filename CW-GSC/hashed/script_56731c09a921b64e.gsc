@@ -3001,10 +3001,10 @@ function function_e518b5f8(copycat) {
   copycat endon(#"death");
 
   while(true) {
-    level waittill(#"hash_2e9ec9c0d937dcfd", #"scene_igc_shot_started", #"exfil_complete");
+    level waittill(#"hide_copycat", #"scene_igc_shot_started", #"exfil_complete");
     self clientfield::set_to_player("" + #"hash_713a0ba5968a3bde", 0);
     copycat thread scene::stop(#"p9_fxanim_ww_mega_barrel_fullauto_copycat_circle_bundle");
-    level waittill(#"hash_328354cda05a3914", #"hash_684b272680aa2ed");
+    level waittill(#"show_copycat", #"hash_684b272680aa2ed");
     self clientfield::set_to_player("" + #"hash_713a0ba5968a3bde", 1);
     copycat thread scene::play(#"p9_fxanim_ww_mega_barrel_fullauto_copycat_circle_bundle", copycat);
   }

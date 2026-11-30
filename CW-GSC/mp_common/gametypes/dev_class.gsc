@@ -89,7 +89,7 @@ function dev_cac_init() {
       case #"dpad_reticle":
         host thread dev_cac_dpad_think("<dev string:xa5>", &dev_cac_cycle_render_options, "<dev string:xa5>");
         break;
-      case #"hash_726874ce63e6471c":
+      case #"dpad_charm":
         host thread dev_cac_dpad_think("<dev string:xb0>", &dev_cac_cycle_render_options, "<dev string:xb0>");
         break;
       case #"hash_175b7e6688ef31a6":

@@ -50,7 +50,7 @@ function function_e4ea3f5f(localclientnum, oldval, newval, bnewent, binitialsnap
 
   foreach(teleporter in teleporters) {
     teleporter pingable();
-    teleporter.var_fc558e74 = "gold_teleporter";
+    teleporter.pingable_targetname = "gold_teleporter";
   }
 }
 

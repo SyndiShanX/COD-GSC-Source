@@ -33,7 +33,7 @@ function private preinit() {
     setDvar(#"hash_8351525729015ab", 0);
   }
 
-  level.var_7d3ed2bf = currentsessionmode() != 4 && (isDefined(getgametypesetting(#"hash_6e051e440a6c3b91")) ? getgametypesetting(#"hash_6e051e440a6c3b91") : 0);
+  level.var_7d3ed2bf = currentsessionmode() != 4 && (isDefined(getgametypesetting(#"prompttexte440a6c3b91")) ? getgametypesetting(#"prompttexte440a6c3b91") : 0);
   level.var_68de7e10 = 1;
   level thread function_c518cf71();
 }

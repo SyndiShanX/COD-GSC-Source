@@ -16,7 +16,7 @@ function private autoexec __init__system__() {
 function __init__() {
   if(currentsessionmode() != 4) {
     level.var_c58668ea = getgametypesetting(#"hash_5462586bdce0346e");
-    level.var_3312552 = getgametypesetting(#"hash_7cc354dd83013a47");
+    level.squadautofill = getgametypesetting(#"squadautofill");
   }
 
   level.var_704bcca1 = getgametypesetting(#"hash_3a4691a853585241");
@@ -229,7 +229,7 @@ function function_c70b26ea(squad = self function_4c9d66b1()) {
       }
 
       if(!isDefined(squad) || squad == #"none") {
-        if(level.var_3312552) {
+        if(level.squadautofill) {
           squad = function_f65acad1();
         }
       }

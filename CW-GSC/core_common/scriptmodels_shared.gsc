@@ -37,7 +37,7 @@ function private function_9abee270(model) {
     model util::make_sentient();
   }
 
-  if(is_true(model.var_5d16ec51)) {
+  if(is_true(model.script_pingable)) {
     model pingable();
   }
 

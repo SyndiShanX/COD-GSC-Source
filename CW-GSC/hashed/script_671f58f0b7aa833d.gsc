@@ -69,10 +69,10 @@ function private _on_player_spawned(localclientnum) {
 function private function_93945397(parms) {
   if(parms.value == 1) {
     setDvar(#"hash_1614a5a56768d221", 0);
-    level._fx.player val::set(#"hash_36c3761ec21ee4ac", "<dev string:x38>", 0);
-    level._fx.player val::set(#"hash_36c3761ec21ee4ac", "<dev string:x44>", 1);
-    level._fx.player val::set(#"hash_36c3761ec21ee4ac", "<dev string:x57>", 1);
-    level._fx.player val::set(#"hash_36c3761ec21ee4ac", "<dev string:x72>", 1);
+    level._fx.player val::set(#"ambientwar_vals", "<dev string:x38>", 0);
+    level._fx.player val::set(#"ambientwar_vals", "<dev string:x44>", 1);
+    level._fx.player val::set(#"ambientwar_vals", "<dev string:x57>", 1);
+    level._fx.player val::set(#"ambientwar_vals", "<dev string:x72>", 1);
     adddebugcommand("<dev string:x84>");
     adddebugcommand("<dev string:x95>");
     function_8af93a7();
@@ -81,13 +81,13 @@ function private function_93945397(parms) {
 
   function_263df0ea();
   adddebugcommand("<dev string:xa6>");
-  level._fx.player val::reset_all(#"hash_36c3761ec21ee4ac");
+  level._fx.player val::reset_all(#"ambientwar_vals");
 }
 
 function private function_8af93a7() {
-  scripted_widgets::create(#"hash_2f8c229e8241a3a0", #"hash_355d1782cf92b25");
+  scripted_widgets::create(#"uid_ambientwar", #"hash_355d1782cf92b25");
 
-  if(scripted_widgets::exists(#"hash_2f8c229e8241a3a0")) {
+  if(scripted_widgets::exists(#"uid_ambientwar")) {
     if(!isDefined(level._fx.ambientwar)) {
       level._fx.ambientwar = {};
     }
@@ -119,23 +119,23 @@ function private function_56e7d0e3() {
   level endon(#"hash_d28501bd896672c");
 
   while(true) {
-    if(scripted_widgets::exists(#"hash_2f8c229e8241a3a0")) {
+    if(scripted_widgets::exists(#"uid_ambientwar")) {
       for(i = 0; i < level._fx.ambientwar.var_bebc9d74; i++) {
-        scripted_widgets::function_7239e030(#"hash_2f8c229e8241a3a0", i);
+        scripted_widgets::function_7239e030(#"uid_ambientwar", i);
       }
 
       count = 0;
 
       foreach(entry in level._fx.ambientwar.data) {
-        scripted_widgets::set_count(#"hash_2f8c229e8241a3a0", count);
-        scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", count, "<dev string:xf4>", entry.var_c6bf081d);
-        scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", count, "<dev string:x105>", entry.is_active);
-        scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", count, "<dev string:x111>", entry.group_id);
-        scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", count, "<dev string:x11c>", entry.locations.size);
-        scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", count, "<dev string:x12d>", string(float(entry.distance.min), 1));
-        scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", count, "<dev string:x138>", string(float(entry.distance.max), 1));
-        scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", count, "<dev string:x143>", string(float(entry.delay.min), 1));
-        scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", count, "<dev string:x14f>", string(float(entry.delay.max), 1));
+        scripted_widgets::set_count(#"uid_ambientwar", count);
+        scripted_widgets::function_f2a9266(#"uid_ambientwar", count, "<dev string:xf4>", entry.var_c6bf081d);
+        scripted_widgets::function_f2a9266(#"uid_ambientwar", count, "<dev string:x105>", entry.is_active);
+        scripted_widgets::function_f2a9266(#"uid_ambientwar", count, "<dev string:x111>", entry.group_id);
+        scripted_widgets::function_f2a9266(#"uid_ambientwar", count, "<dev string:x11c>", entry.locations.size);
+        scripted_widgets::function_f2a9266(#"uid_ambientwar", count, "<dev string:x12d>", string(float(entry.distance.min), 1));
+        scripted_widgets::function_f2a9266(#"uid_ambientwar", count, "<dev string:x138>", string(float(entry.distance.max), 1));
+        scripted_widgets::function_f2a9266(#"uid_ambientwar", count, "<dev string:x143>", string(float(entry.delay.min), 1));
+        scripted_widgets::function_f2a9266(#"uid_ambientwar", count, "<dev string:x14f>", string(float(entry.delay.max), 1));
         count++;
       }
 
@@ -149,8 +149,8 @@ function private function_56e7d0e3() {
 function private function_263df0ea() {
   level notify(#"hash_d28501bd896672c");
 
-  if(scripted_widgets::exists(#"hash_2f8c229e8241a3a0")) {
-    scripted_widgets::remove(#"hash_2f8c229e8241a3a0");
+  if(scripted_widgets::exists(#"uid_ambientwar")) {
+    scripted_widgets::remove(#"uid_ambientwar");
   }
 }
 
@@ -211,7 +211,7 @@ function private function_d885deda(selection) {
 
   if(isDefined(level._fx.ambientwar.selection)) {
     level._fx.ambientwar.data[function_be6420e7(level._fx.ambientwar.selection)].var_c6bf081d = 0;
-    scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", level._fx.ambientwar.selection, "<dev string:xf4>", 0);
+    scripted_widgets::function_f2a9266(#"uid_ambientwar", level._fx.ambientwar.selection, "<dev string:xf4>", 0);
   }
 
   if(selection < 0) {
@@ -224,7 +224,7 @@ function private function_d885deda(selection) {
 
   snd::play("<dev string:x184>", level._fx.player);
   level._fx.ambientwar.data[function_be6420e7(selection)].var_c6bf081d = 1;
-  scripted_widgets::function_f2a9266(#"hash_2f8c229e8241a3a0", selection, "<dev string:xf4>", 1);
+  scripted_widgets::function_f2a9266(#"uid_ambientwar", selection, "<dev string:xf4>", 1);
   level._fx.ambientwar.selection = selection;
 }
 
@@ -245,7 +245,7 @@ function private function_2e225b16() {
         debugaxis(locations[i].origin, locations[i].angles, 16, 1, 0, 1);
 
         if(function_1913c46(locations[i])) {
-          circle(locations[i].origin, locations[i].var_c9dbde14, (1, 0.65, 0), 0, 1, 1);
+          circle(locations[i].origin, locations[i].vfx_ambientwar_check_ai_radius, (1, 0.65, 0), 0, 1, 1);
         }
 
         if(isDefined(level._fx.player.origin)) {
@@ -297,8 +297,8 @@ function private function_1913c46(location) {
 
   enemies = [];
 
-  if(isDefined(location.var_c9dbde14) && location.var_c9dbde14 > 0) {
-    enemies = level._fx.player getenemiesinradius(location.origin, location.var_c9dbde14);
+  if(isDefined(location.vfx_ambientwar_check_ai_radius) && location.vfx_ambientwar_check_ai_radius > 0) {
+    enemies = level._fx.player getenemiesinradius(location.origin, location.vfx_ambientwar_check_ai_radius);
   }
 
   return enemies.size < 0 ? 0 : 1;
@@ -317,7 +317,7 @@ function private _update(group_id) {
 
   if(!isDefined(effects) || effects.size <= 0) {
     for(i = 0; i < locations.size; i++) {
-      if(!isDefined(locations[i].var_b17f3758)) {
+      if(!isDefined(locations[i].vfx_ambientwar_fx_override)) {
         arrayremoveindex(effects, i, 1);
       }
     }
@@ -334,8 +334,8 @@ function private _update(group_id) {
     ai_present = function_1913c46(rand_loc);
 
     if(is_true(on_screen) && is_true(in_range) && is_false(ai_present)) {
-      if(isDefined(rand_loc.var_b17f3758) && rand_loc.var_b17f3758 != "") {
-        effect = rand_loc.var_b17f3758;
+      if(isDefined(rand_loc.vfx_ambientwar_fx_override) && rand_loc.vfx_ambientwar_fx_override != "") {
+        effect = rand_loc.vfx_ambientwar_fx_override;
       } else {
         effect = effects[randomintrange(0, effects.size)];
       }
@@ -347,7 +347,7 @@ function private _update(group_id) {
           display_time = getdvarfloat(#"hash_79ddea850d94a804", 0.5) / float(function_60d95f53()) / 1000;
           start = rand_loc.origin + (0, 0, 20);
           end = rand_loc.origin + (0, 0, 100);
-          str = isDefined(rand_loc.var_b17f3758) ? "<dev string:x1b6>" + effect : effect;
+          str = isDefined(rand_loc.vfx_ambientwar_fx_override) ? "<dev string:x1b6>" + effect : effect;
           line(start, end, (1, 0.65, 0), 1, 0, int(display_time));
           print3d(end, str, (1, 1, 1), 1, 0.5, int(display_time), 0);
         }

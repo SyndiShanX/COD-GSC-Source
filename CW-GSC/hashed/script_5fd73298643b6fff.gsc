@@ -587,7 +587,7 @@ function function_c1976ea5() {
     }
   }
 
-  callback::function_74872db6(&function_36ba4b03);
+  callback::on_round_begin(&function_36ba4b03);
 }
 
 function function_b9e3761a() {
@@ -599,7 +599,7 @@ function function_b9e3761a() {
     level.var_df4c24cd = level.round_number + randomintrangeinclusive(10, 11);
   }
 
-  callback::function_74872db6(&function_36ba4b03);
+  callback::on_round_begin(&function_36ba4b03);
 
   if(level.var_98232a38 < 2) {
     iprintlnbold("<dev string:x51>" + level.var_9614e521);
@@ -1449,23 +1449,23 @@ function function_22918b17(var_f57c3dea) {
   };
 
   while(true) {
-    var_7e46a1cf = zm_ai_raz::spawn_single(1, s_spawn);
+    ai_mangler = zm_ai_raz::spawn_single(1, s_spawn);
 
-    if(isDefined(var_7e46a1cf)) {
+    if(isDefined(ai_mangler)) {
       break;
     }
 
     waitframe(1);
   }
 
-  var_7e46a1cf callback::function_d8abfc3d(#"on_ai_killed", &function_ad7719a7);
+  ai_mangler callback::function_d8abfc3d(#"on_ai_killed", &function_ad7719a7);
   level.zombie_total = int(max(0, level.zombie_total - 1 - 4));
-  var_7e46a1cf.var_126d7bef = 1;
-  var_7e46a1cf.ignore_round_spawn_failsafe = 1;
-  var_7e46a1cf.b_ignore_cleanup = 1;
-  var_7e46a1cf.no_powerups = 1;
+  ai_mangler.var_126d7bef = 1;
+  ai_mangler.ignore_round_spawn_failsafe = 1;
+  ai_mangler.b_ignore_cleanup = 1;
+  ai_mangler.no_powerups = 1;
   s_spawn struct::delete();
-  return var_7e46a1cf;
+  return ai_mangler;
 }
 
 function function_cb795a64(var_f57c3dea) {
@@ -1552,13 +1552,13 @@ function function_892960f5(var_f57c3dea, var_d1d2d9e2 = 0) {
   }
 
   self val::set(#"assault_rounds", "ignoreall", 1);
-  var_36740c32 = struct::get_array(var_f57c3dea.target);
+  a_s_goals = struct::get_array(var_f57c3dea.target);
 
-  if(!isarray(var_36740c32)) {
+  if(!isarray(a_s_goals)) {
     return;
   }
 
-  s_goal = array::random(var_36740c32);
+  s_goal = array::random(a_s_goals);
   self thread function_1f1d18a();
   var_32f76af8 = level.var_c1369554;
 
@@ -1601,8 +1601,8 @@ function function_892960f5(var_f57c3dea, var_d1d2d9e2 = 0) {
       }
     }
 
-    var_36740c32 = struct::get_array(s_goal.target);
-    s_goal = array::random(var_36740c32);
+    a_s_goals = struct::get_array(s_goal.target);
+    s_goal = array::random(a_s_goals);
   }
 
   self notify(#"hash_1105b1fbcce65662");

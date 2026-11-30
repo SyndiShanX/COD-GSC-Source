@@ -218,16 +218,16 @@ function private function_7bf9c38f(reinserting) {
 
   speed /= circleindex;
   self unlink();
-  var_180a7b48 = self function_ec7cfdb();
+  portalindex = self function_ec7cfdb();
 
   if(getdvarint(#"hash_37b6eccbe31b5875", 0) != 0) {
-    var_180a7b48 = getdvarint(#"hash_37b6eccbe31b5875", 1);
+    portalindex = getdvarint(#"hash_37b6eccbe31b5875", 1);
   }
 
-  assert(isDefined(var_180a7b48), "<dev string:x5d>");
+  assert(isDefined(portalindex), "<dev string:x5d>");
 
-  if(!isDefined(var_180a7b48)) {
-    var_180a7b48 = 0;
+  if(!isDefined(portalindex)) {
+    portalindex = 0;
   }
 
   if(!isDefined(level.warp_portal_vehicles)) {
@@ -235,7 +235,7 @@ function private function_7bf9c38f(reinserting) {
   }
 
   if(level.warp_portal_vehicles.size) {
-    portal = level.warp_portal_vehicles[var_180a7b48];
+    portal = level.warp_portal_vehicles[portalindex];
   }
 
   assert(isDefined(portal), "<dev string:x78>");
@@ -268,18 +268,18 @@ function private function_a25e421c() {
     self stopanimScripted();
     self unlink();
     self setstance("stand");
-    var_180a7b48 = self function_ec7cfdb();
+    portalindex = self function_ec7cfdb();
 
     if(getdvarint(#"hash_37b6eccbe31b5875", 0) != 0) {
-      var_180a7b48 = getdvarint(#"hash_37b6eccbe31b5875", 1);
+      portalindex = getdvarint(#"hash_37b6eccbe31b5875", 1);
     }
 
     if(isDefined(level.warp_portal_vehicles)) {
-      portal = level.warp_portal_vehicles[var_180a7b48];
+      portal = level.warp_portal_vehicles[portalindex];
 
       if(isDefined(portal)) {
-        self setOrigin(level.warp_portal_vehicles[var_180a7b48].origin);
-        self function_648c1f6(level.warp_portal_vehicles[var_180a7b48], undefined, 0, 180, 180, 180, 180, 0);
+        self setOrigin(level.warp_portal_vehicles[portalindex].origin);
+        self function_648c1f6(level.warp_portal_vehicles[portalindex], undefined, 0, 180, 180, 180, 180, 0);
 
         if(death_circle::is_active()) {
           target = death_circle::get_next_origin() - self.origin;

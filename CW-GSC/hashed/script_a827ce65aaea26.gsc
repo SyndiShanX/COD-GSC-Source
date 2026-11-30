@@ -58,7 +58,7 @@ function event_handler[level_init] main(eventstruct) {
 }
 
 function function_d5ab66bf() {
-  callback::function_74872db6(&function_74872db6);
+  callback::on_round_begin(&on_round_begin);
   callback::on_round_end(&on_round_end);
   level.var_41eb9e50 = 0;
   level.var_44064cc6 = 20;
@@ -240,7 +240,7 @@ function function_ff133c1e() {
   return 0.5;
 }
 
-function function_74872db6() {
+function on_round_begin() {
   if(is_true(level.var_41eb9e50)) {
     level.var_c50b705e = 1;
   }

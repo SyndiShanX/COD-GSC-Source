@@ -48,7 +48,7 @@ function private function_6ef31de9(s_instance) {
   var_c088f113 = s_instance.contentgroups[#"trigger_spawn"][0];
   var_7af625c6 = s_instance.contentgroups[#"hash_11421144b772dcdf"][0];
   s_instance.n_obj_id = zm_utility::function_f5a222a8(#"hash_71d4dbe7c877d7ae", var_7af625c6.origin);
-  level callback::add_callback(#"hash_594217387367ebb4", &function_b3a6e0bc, s_instance);
+  level callback::add_callback(#"on_exfil_start", &function_b3a6e0bc, s_instance);
 
   while(!isDefined(s_instance.ai_hulk)) {
     s_instance.ai_hulk = namespace_85745671::function_9d3ad056(#"hash_21f3d5d40d72e08d", var_7af625c6.origin, var_7af625c6.angles, "world_event_orda");
@@ -66,7 +66,7 @@ function private function_6ef31de9(s_instance) {
 }
 
 function function_b3a6e0bc(eventstruct) {
-  if(isDefined(self.ai_hulk) && self.ai_hulk.current_state.name !== #"chase" && isDefined(level.var_fdcaf3a6) && distance2dsquared(self.ai_hulk.origin, level.var_fdcaf3a6.origin) < sqr(6000)) {
+  if(isDefined(self.ai_hulk) && self.ai_hulk.current_state.name !== #"chase" && isDefined(level.exfil_instance) && distance2dsquared(self.ai_hulk.origin, level.exfil_instance.origin) < sqr(6000)) {
     self.ai_hulk.var_98f1f37c = 1;
     self.ai_hulk.allowdeath = 1;
     self.ai_hulk callback::callback(#"hash_10ab46b52df7967a");
@@ -92,16 +92,16 @@ function function_43cf284() {
   if(level.contentmanager.activeobjective.content_script_name === #"holdout") {
     level waittill(#"survival_holdout_dest");
     self function_8bed563f();
-    self val::set(#"hash_6b8a1b0c7fbf3df1", "ignoreall", 1);
-    self val::set(#"hash_6b8a1b0c7fbf3df1", "ignoreme", 1);
-    self val::set(#"hash_6b8a1b0c7fbf3df1", "takedamage", 0);
+    self val::set(#"holdout_hide", "ignoreall", 1);
+    self val::set(#"holdout_hide", "ignoreme", 1);
+    self val::set(#"holdout_hide", "takedamage", 0);
     self hide();
 
     if(isDefined(level.contentmanager.activeobjective)) {
       level.contentmanager.activeobjective waittill(#"return");
     }
 
-    self val::reset_all(#"hash_6b8a1b0c7fbf3df1");
+    self val::reset_all(#"holdout_hide");
     self show();
   }
 }
@@ -235,12 +235,12 @@ function function_66917018() {
   level endon(#"hash_3c5a5e6a1814686a");
   level notify(#"hash_58fe6212779ab6f7");
   wait 1;
-  namespace_9b972177::function_9a65b730("summoner");
+  sr_music::function_9a65b730("summoner");
 }
 
 function function_b79f95b6() {
   level endon(#"hash_58fe6212779ab6f7");
   level notify(#"hash_3c5a5e6a1814686a");
   wait 4;
-  namespace_9b972177::function_16bede30();
+  sr_music::function_16bede30();
 }

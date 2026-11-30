@@ -94,7 +94,7 @@ function function_fba221f2() {
   a_ents[#"buddy"] = level.buddy;
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"copilot"] = level.copilot;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level thread scene::play(#"hash_69b8e06afe12b8f9", "idle", a_ents);
 }
 
@@ -827,14 +827,14 @@ function function_ea6224e(a_ents) {
     }
 
     switch (index) {
-      case #"hash_505d54dd2b523ca3":
+      case #"crashingchopper":
         if(!isDefined(level.var_da19489d)) {
           level.var_da19489d = ent;
           level.var_da19489d setrotorspeed(0.23);
         }
 
         break;
-      case #"hash_4441cc1284fe31e6":
+      case #"adlerchopper":
         if(!isDefined(level.var_52874eb2)) {
           level.var_52874eb2 = ent;
           level.var_52874eb2 setrotorspeed(0.28);
@@ -888,12 +888,12 @@ function function_e0c430cb(var_90a59057) {
 function function_7429a059(a_ents) {
   level flag::wait_till("flag_play_gear_up_pt02");
 
-  if(isDefined(a_ents[#"hash_243517ef16a6bf3a"])) {
-    a_ents[#"hash_243517ef16a6bf3a"] delete();
+  if(isDefined(a_ents[#"runningguy1"])) {
+    a_ents[#"runningguy1"] delete();
   }
 
-  if(isDefined(a_ents[#"hash_243516ef16a6bd87"])) {
-    a_ents[#"hash_243516ef16a6bd87"] delete();
+  if(isDefined(a_ents[#"runningguy2"])) {
+    a_ents[#"runningguy2"] delete();
   }
 }
 
@@ -922,13 +922,13 @@ function function_b281d751(a_ents) {
     }
 
     switch (index) {
-      case #"hash_505d54dd2b523ca3":
+      case #"crashingchopper":
         if(!isDefined(level.var_da19489d)) {
           level.var_da19489d = ent;
         }
 
         break;
-      case #"hash_4441cc1284fe31e6":
+      case #"adlerchopper":
         if(!isDefined(level.var_52874eb2)) {
           level.var_52874eb2 = ent;
         }
@@ -985,7 +985,7 @@ function function_50d6beb5(str_skipto, b_starting) {
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"player"] = level.player;
   a_ents[#"copilot"] = level.copilot;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   a_ents[#"prop 1"] = level.var_4af7ba12;
   level scene::stop(#"armada_intro");
   level scene::stop(#"hash_69b8e06afe12b8f9");
@@ -994,11 +994,11 @@ function function_50d6beb5(str_skipto, b_starting) {
   var_5010a8d6 = [];
 
   if(isDefined(level.var_52874eb2)) {
-    var_5010a8d6[#"hash_4441cc1284fe31e6"] = level.var_52874eb2;
+    var_5010a8d6[#"adlerchopper"] = level.var_52874eb2;
   }
 
   if(isDefined(level.var_da19489d)) {
-    var_5010a8d6[#"hash_505d54dd2b523ca3"] = level.var_da19489d;
+    var_5010a8d6[#"crashingchopper"] = level.var_da19489d;
   }
 
   level namespace_b7cfe907::dx_op_ping_plbs_kleo(0, struct::get("spawn_vip_intro"));
@@ -1018,7 +1018,7 @@ function function_50d6beb5(str_skipto, b_starting) {
   a_ents[#"buddy"] = level.buddy;
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"copilot"] = level.copilot;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   snd::client_msg(#"hash_391dd8e0fb7ccb35");
   level flag::set("flag_play_gear_up_pt02");
   level.var_7466d419 thread scene::play(#"hash_65f973650bb861a3", "Shot 2");
@@ -1063,7 +1063,7 @@ function function_7e91061f() {
   self dialogue::queue("vox_cp_armd_00003_bcmd_allbirdsareinth_87");
 }
 
-function function_6b21ec6d() {
+function att_t10_wm_p21_sm_pparis90_rec_prestige() {
   a_ents = [];
   a_ents[#"vip"] = level.vip;
   level thread scene::play(#"armada_intro", "idle_at_huey", a_ents);
@@ -1150,13 +1150,13 @@ function function_3a4f35e8() {
 }
 
 function function_38197823() {
-  level waittill(#"hash_2db50a1c92ceda2e");
+  level waittill(#"headset_submix");
   snd::client_msg(#"hash_5afc55d02e0ee09e");
 }
 
 function function_24cba40() {
   level waittill(#"hash_1a97a982320ab27a");
-  snd::client_msg(#"hash_443b18ddc7cacdc4");
+  snd::client_msg(#"flyin_fadeout");
   level namespace_b7cfe907::pstfx_teleport(1, 2);
 }
 
@@ -1251,11 +1251,11 @@ function function_c81e0f3f(str_skipto, b_starting) {
   a_ents = [];
 
   if(isDefined(level.var_52874eb2)) {
-    a_ents[#"hash_4441cc1284fe31e6"] = level.var_52874eb2;
+    a_ents[#"adlerchopper"] = level.var_52874eb2;
   }
 
   if(isDefined(level.var_da19489d)) {
-    a_ents[#"hash_505d54dd2b523ca3"] = level.var_da19489d;
+    a_ents[#"crashingchopper"] = level.var_da19489d;
   }
 
   level thread scene::play(#"hash_3dd341991cbe55b0", "approaching_firebase", a_ents);
@@ -1267,7 +1267,7 @@ function function_c81e0f3f(str_skipto, b_starting) {
   a_ents[#"buddy"] = level.buddy;
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"copilot"] = level.copilot;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level.player util::delay(5, undefined, &camerasetlookat, level.var_52874eb2);
   level scene::play(#"hash_45e2dd5c24266fcf", "approaching_firebase", a_ents);
   namespace_b7cfe907::function_1c2abcda();
@@ -1300,18 +1300,18 @@ function function_67f53057(str_skipto, b_starting) {
   a_ents = [];
 
   if(isDefined(level.var_52874eb2)) {
-    a_ents[#"hash_4441cc1284fe31e6"] = level.var_52874eb2;
+    a_ents[#"adlerchopper"] = level.var_52874eb2;
   }
 
   if(isDefined(level.var_da19489d)) {
-    a_ents[#"hash_505d54dd2b523ca3"] = level.var_da19489d;
+    a_ents[#"crashingchopper"] = level.var_da19489d;
   }
 
   level thread scene::play(#"hash_3dd341991cbe55b0", "approaching_firebase_pt2");
   a_ents = [];
   a_ents[#"vip"] = level.vip;
   a_ents[#"buddy"] = level.buddy;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level scene::play(#"hash_45e2dd5c24266fcf", "approaching_firebase_pt2", a_ents);
   namespace_b7cfe907::function_1c2abcda();
   level notify(#"hash_5785c9d099726172");
@@ -1644,12 +1644,12 @@ function function_c4d91c06(var_8bb4b3f5, var_81769f79, var_fff01c66, var_2e2ef8e
   self endon(#"death");
 
   if(isDefined(var_8bb4b3f5)) {
-    self waittill(#"hash_5eb7693ca5c5d7c");
+    self waittill(#"fire_rocket_01");
     self thread namespace_b7cfe907::function_f48ca525(var_8bb4b3f5, "tag_flash3");
   }
 
   if(isDefined(var_81769f79)) {
-    self waittill(#"hash_5eb7993ca5c6295");
+    self waittill(#"fire_rocket_02");
     self thread namespace_b7cfe907::function_f48ca525(var_81769f79, "tag_flash4");
   }
 
@@ -1674,17 +1674,17 @@ function function_90b53888(str_skipto, b_starting) {
   a_ents = [];
 
   if(isDefined(level.var_52874eb2)) {
-    a_ents[#"hash_4441cc1284fe31e6"] = level.var_52874eb2;
+    a_ents[#"adlerchopper"] = level.var_52874eb2;
   }
 
   if(isDefined(level.var_da19489d)) {
-    a_ents[#"hash_505d54dd2b523ca3"] = level.var_da19489d;
+    a_ents[#"crashingchopper"] = level.var_da19489d;
   }
 
   level thread scene::play(#"hash_685d9366db60f4e6", a_ents);
   a_ents = [];
   a_ents[#"buddy"] = level.buddy;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level scene::play(#"hash_2b12d20bc56156e9", a_ents);
   level scene::play(#"hash_7eda5092580dbf92", a_ents);
   org = struct::get("heli_spawn_fly_to_branch", "script_noteworthy");

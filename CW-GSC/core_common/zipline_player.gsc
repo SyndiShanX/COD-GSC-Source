@@ -26,7 +26,7 @@ function private preinit() {
   level thread debug_zipline();
 
   level.var_8e1ba65f = [];
-  level.var_58e84ce5 = getweapon(#"hash_3089757a990e0f6c");
+  level.var_58e84ce5 = getweapon(#"zipline_t9");
 
   foreach(a in level.var_e02fab68) {
     function_2a1bd467(a);
@@ -39,7 +39,7 @@ function private preinit() {
     callback::function_46609b1(&function_96a812e6);
     callback::on_bleedout(&function_9066dc16);
     callback::on_disconnect(&function_9066dc16);
-    callback::add_callback(#"on_vehicle_enter", &function_8307577f);
+    callback::add_callback(#"on_vehicle_enter", &on_player_vehicle_enter);
   }
 }
 
@@ -144,7 +144,7 @@ function function_96a812e6() {
   self function_9194becb(1);
 }
 
-function function_8307577f(params) {
+function on_player_vehicle_enter(params) {
   self val::reset(#"zipline_protect", "takedamage");
   self val::reset(#"zipline_protect", "ignoreme");
 }
@@ -455,8 +455,8 @@ function debug_zipline() {
       circle(var_86660d95 + (0, 0, zipline.height), zipline.radius, (0, 1, 0), 1, 1);
       line(var_86660d95, zipline.endstruct.origin, (0, 1, 0));
 
-      if(isDefined(level.var_94f4ca81)) {
-        foreach(dataset in level.var_94f4ca81.dataset) {
+      if(isDefined(level.spawninspection)) {
+        foreach(dataset in level.spawninspection.dataset) {
           foreach(spawn in dataset.spawns) {
             spawn_origin = spawn.origin;
 

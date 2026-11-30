@@ -69,7 +69,7 @@ function function_fa8186e9() {
 
 function function_73f39397() {
   e_player = getPlayers()[0];
-  e_player val::set(#"hash_4d99b770ba54ea0d", "freezecontrols", 1);
+  e_player val::set(#"bell_death", "freezecontrols", 1);
   var_b29e95a1 = [level.woods, level.mason];
 
   if(isDefined(level.var_deda09e)) {
@@ -96,7 +96,7 @@ function function_73f39397() {
 
 function function_d64a7119() {
   self endon(#"death");
-  self val::set(#"hash_10cb7a30f6931b6b", "health_regen", 0);
+  self val::set(#"execution_damage", "health_regen", 0);
   self val::reset(#"dialog_tree", "takedamage");
   self val::reset(#"hash_503248554f03cf44", "takedamage");
   self val::reset(#"hash_503248554f03cf44", "allowdeath");
@@ -106,7 +106,7 @@ function function_d64a7119() {
   self clientfield::set_to_player("pstfx_player_executed", 1);
   self waittill(#"blackscreen_up");
   self.var_4d9b2bc3 = 1;
-  self val::set(#"hash_10cb7a30f6931b6b", "health_regen", 1);
+  self val::set(#"execution_damage", "health_regen", 1);
   level flag::set("flag_execution_blackscreen_up");
   self clientfield::set_to_player("pstfx_player_executed", 0);
   self.health = 100;
@@ -134,7 +134,7 @@ function function_60a583d8(str_objective, b_starting) {
   e_player switchtoweaponimmediate(var_9e22157a);
   level function_1a0d08a6();
   level thread namespace_e1ccb37b::function_83409f31(level.var_c0c469ea);
-  level thread function_3047261f();
+  level thread display_chyron();
   clientfield::set("stream_intro_truck", 1);
   level namespace_ac5221d7::hero_setup("adler");
   level namespace_ac5221d7::hero_setup("woods");
@@ -161,10 +161,10 @@ function function_60a583d8(str_objective, b_starting) {
   a_actors[a_actors.size] = getPlayers()[0];
   level thread scene::play("scene_duga_intro", "introCam", a_actors);
   level thread scene::play("scene_duga_intro_adler", "introCam", [level.adler]);
-  level waittill(#"hash_4eb1d6bbf8be77fc");
+  level waittill(#"shot01_complete");
   level thread scene::play("scene_duga_intro", "dt_enter", a_actors);
   level thread scene::play("scene_duga_intro_adler", "dt_enter", [level.adler]);
-  level waittill(#"hash_459a515290c970dc");
+  level waittill(#"run_dialog_tree");
   level thread scene::play("scene_duga_intro_adler", "dt_idle", [level.adler]);
   level.var_1bf038f6 dialog_tree::run(level.adler);
   s_result = level flag::wait_till_any([#"flag_ambush_signaled", #"hash_49d647c310f93e45"]);
@@ -183,8 +183,8 @@ function function_60a583d8(str_objective, b_starting) {
   skipto::level_completed();
 }
 
-function function_3047261f() {
-  level waittill(#"hash_3eb5622b1b945f73");
+function display_chyron() {
+  level waittill(#"display_chyron");
   level thread globallogic_ui::do_chyron_text(0);
 }
 
@@ -287,7 +287,7 @@ function function_7de1bd9d() {
 }
 
 function function_cece5b3e() {
-  self waittill(#"hash_12324459eb2bc76d");
+  self waittill(#"dialog_tree_scene_response_complete");
   level.var_2daedc73 thread dialog_tree::run(level.adler);
 }
 
@@ -298,7 +298,7 @@ function function_e7dca05b() {
 }
 
 function function_33ff1feb() {
-  self waittill(#"hash_12324459eb2bc76d");
+  self waittill(#"dialog_tree_scene_response_complete");
   level.var_305ce1cf thread dialog_tree::run(level.adler);
 }
 
@@ -309,7 +309,7 @@ function function_f3ddb2c5() {
 }
 
 function function_32bc6252() {
-  self waittill(#"hash_12324459eb2bc76d");
+  self waittill(#"dialog_tree_scene_response_complete");
 
   if(is_true(level.var_96d76ea)) {
     level.var_4222855a thread dialog_tree::run(level.adler);

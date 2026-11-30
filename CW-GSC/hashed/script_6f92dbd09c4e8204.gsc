@@ -252,21 +252,21 @@ function function_c4fa138b(skipto) {
 
   var_de3630d1 = struct::get("struct_street_door_obj", "targetname");
 
-  if(!isDefined(objectives::function_285e460(#"hash_1e9e59810ef392e9"))) {
-    objectives::scripted(#"hash_1e9e59810ef392e9", undefined, #"hash_2afea3284a778717");
+  if(!isDefined(objectives::function_285e460(#"find_contact"))) {
+    objectives::scripted(#"find_contact", undefined, #"hash_2afea3284a778717");
     level thread function_a51eff8d();
   }
 
   if(!is_true(skipto)) {
-    objectives::goto(#"hash_701db995108ff54", var_de3630d1.origin, undefined, 0);
-    objectives::function_67f87f80(#"hash_701db995108ff54", undefined, #"hash_2767c5698dd71966");
+    objectives::goto(#"goto_bar", var_de3630d1.origin, undefined, 0);
+    objectives::function_67f87f80(#"goto_bar", undefined, #"hash_2767c5698dd71966");
     level flag::wait_till("player_opened_bar_door");
-    objectives::remove(#"hash_701db995108ff54");
+    objectives::remove(#"goto_bar");
   }
 
   level flag::wait_till("flag_found_contact");
   objectives::complete(#"hash_116f8a0affe35d82");
-  objectives::complete(#"hash_1e9e59810ef392e9");
+  objectives::complete(#"find_contact");
 }
 
 function function_a51eff8d() {
@@ -569,19 +569,19 @@ function function_93407046(a_ents) {
 }
 
 function function_e9963fec(a_ents) {
-  level.var_dd43ea07 = a_ents[#"hash_2ea9c8cdee3cd84a"];
-  a_ents[#"hash_2ea9c8cdee3cd84a"] setModel(#"hash_322f0af6c1be1b88");
-  level.var_90258347 = a_ents[#"hash_7c416f8b69782e94"];
-  a_ents[#"hash_7c416f8b69782e94"] setModel(#"hash_1d1f55abc907ac00");
-  level.var_90258347 thread function_37d7e316();
-  level.var_9de42dec = a_ents[#"hash_82d37dad8ad0efd"];
-  a_ents[#"hash_82d37dad8ad0efd"] setModel(#"hash_322f0bf6c1be1d3b");
-  level.var_f4b6db4c = a_ents[#"hash_82d34dad8ad09e4"];
-  a_ents[#"hash_82d34dad8ad09e4"] setModel(#"hash_322f0df6c1be20a1");
+  level.bar_bartender = a_ents[#"bar_bartender"];
+  a_ents[#"bar_bartender"] setModel(#"hash_322f0af6c1be1b88");
+  level.bar_server = a_ents[#"bar_server"];
+  a_ents[#"bar_server"] setModel(#"hash_1d1f55abc907ac00");
+  level.bar_server thread function_37d7e316();
+  level.bar_guy01 = a_ents[#"bar_guy01"];
+  a_ents[#"bar_guy01"] setModel(#"hash_322f0bf6c1be1d3b");
+  level.bar_guy02 = a_ents[#"bar_guy02"];
+  a_ents[#"bar_guy02"] setModel(#"hash_322f0df6c1be20a1");
   level.var_77534a72 = a_ents[#"hash_179a86c5a48ab1fc"];
   a_ents[#"hash_179a86c5a48ab1fc"] setModel(#"hash_1d1f5cabc907b7e5");
-  level.var_899eef09 = a_ents[#"hash_179a89c5a48ab715"];
-  a_ents[#"hash_179a89c5a48ab715"] setModel(#"hash_1d1f56abc907adb3");
+  level.bar_lady02 = a_ents[#"bar_lady02"];
+  a_ents[#"bar_lady02"] setModel(#"hash_1d1f56abc907adb3");
   waitframe(1);
   level.var_b20c744c = a_ents[#"hash_321592f79988a4a3"];
   level.var_b20c744c attach("par_glassware_01", "j_prop_1", 1);
@@ -600,9 +600,9 @@ function function_e9963fec(a_ents) {
   level.var_7bd40b4f attach("aac_kitchen_chair_01", "j_prop_2", 1);
   level.var_7bd40b4f attach("stk_glass_beer_bottle_01_open", "j_prop_3", 1);
   level.var_7bd40b4f attach("par_glassware_03", "j_prop_4", 1);
-  bartender = a_ents[#"hash_2ea9c8cdee3cd84a"];
-  drinker = a_ents[#"hash_82d34dad8ad09e4"];
-  level.var_f249468f = a_ents[#"hash_82d37dad8ad0efd"];
+  bartender = a_ents[#"bar_bartender"];
+  drinker = a_ents[#"bar_guy02"];
+  level.var_f249468f = a_ents[#"bar_guy01"];
   level.var_5b216319 = a_ents[#"hash_179a86c5a48ab1fc"];
   level thread function_4742334a(bartender, drinker);
   level thread function_464221cf();

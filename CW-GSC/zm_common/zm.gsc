@@ -424,7 +424,7 @@ function function_21e4b1c2() {
     var_57e7a401 = float(gettime() - self.var_11eebcd3) / 1000;
 
     if(var_57e7a401 < level.controllerparticipationcheckinterval) {
-      if(isDefined(self.var_97a988e7) && namespace_1b527536::function_841bae20(self.var_97a988e7.statname) === #"toxic_growth") {
+      if(isDefined(self.var_97a988e7) && zm_field_upgrades::function_841bae20(self.var_97a988e7.statname) === #"toxic_growth") {
         return false;
       }
 
@@ -487,9 +487,9 @@ function function_a27256f0(killstreaktype) {
 
 function function_d5766919(killstreaktype) {
   if(isPlayer(self)) {
-    var_16f12c31 = item_world_util::function_3531b9ba(killstreaktype);
+    scorestreakitem = item_world_util::function_3531b9ba(killstreaktype);
 
-    if(!isDefined(var_16f12c31)) {
+    if(!isDefined(scorestreakitem)) {
       return;
     }
 
@@ -499,7 +499,7 @@ function function_d5766919(killstreaktype) {
       self item_inventory::drop_inventory_item(var_1120bf0.networkid);
     }
 
-    itempoint = function_4ba8fde(var_16f12c31);
+    itempoint = function_4ba8fde(scorestreakitem);
 
     if(isDefined(itempoint)) {
       item_world::function_de2018e3(itempoint, self, 17);
@@ -1419,7 +1419,7 @@ function actor_damage_override(inflictor, attacker, damage, flags, meansofdeath,
   damage = zm_perks::actor_damage_override(inflictor, attacker, damage, flags, meansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, psoffsettime, boneindex, surfacetype);
   damage = self function_34d1053d(damage, weapon, vpoint, shitloc, attacker, meansofdeath);
   damage = self check_actor_damage_callbacks(inflictor, attacker, damage, flags, meansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, psoffsettime, boneindex, surfacetype);
-  damage = namespace_1b527536::actor_damage_override(inflictor, attacker, damage, flags, meansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, psoffsettime, boneindex, surfacetype);
+  damage = zm_field_upgrades::actor_damage_override(inflictor, attacker, damage, flags, meansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, psoffsettime, boneindex, surfacetype);
   attacker thread zm_audio::sndplayerhitalert(self, meansofdeath, inflictor, weapon, shitloc, damage);
 
   if(!isbot(attacker)) {
@@ -3110,7 +3110,7 @@ function private function_85ea1f60(item) {
   }
 
   if(item.itementry.name === #"self_revive_sr_item") {
-    if(self zm_laststand::function_618fd37e() < 1) {
+    if(self zm_laststand::get_self_revive_count() < 1) {
       return 1;
     } else {
       return 0;

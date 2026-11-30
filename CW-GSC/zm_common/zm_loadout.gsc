@@ -591,7 +591,7 @@ function function_cdcea3fd() {
 
   while(count < itemcount) {
     if(isPlayer(self)) {
-      self namespace_1b527536::function_6457e4cd(itemname);
+      self zm_field_upgrades::function_6457e4cd(itemname);
     }
 
     count++;
@@ -852,7 +852,7 @@ function menuclass(response, forcedclass, updatecharacterindex, var_632376a3) {
     loadoutindex = self get_class_num(playerclass);
     var_d07d57b2 = self function_b958b70d(loadoutindex, "specialgrenade");
 
-    if(isDefined(self.var_87f72f8) && isDefined(var_d07d57b2) && !(namespace_1b527536::function_53ca9662(self.var_87f72f8) === var_d07d57b2)) {
+    if(isDefined(self.var_87f72f8) && isDefined(var_d07d57b2) && !(zm_field_upgrades::function_53ca9662(self.var_87f72f8) === var_d07d57b2)) {
       var_96b1ace = 1;
     }
 
@@ -904,11 +904,11 @@ function menuclass(response, forcedclass, updatecharacterindex, var_632376a3) {
       self.tag_stowed_hip = undefined;
       self give_loadout();
       loadoutindex = self get_class_num(playerclass);
-      self namespace_1b527536::function_1067f94c(loadoutindex);
+      self zm_field_upgrades::function_1067f94c(loadoutindex);
     } else if(!var_8d7a946 && self.pers[#"changed_class"] && !is_true(level.var_f46d16f0)) {
       loadoutindex = self get_class_num(playerclass);
-      self namespace_1b527536::function_1067f94c(loadoutindex);
-      self luinotifyevent(#"hash_6b67aa04e378d681", 2, 6, loadoutindex);
+      self zm_field_upgrades::function_1067f94c(loadoutindex);
+      self luinotifyevent(#"game_update_notification", 2, 6, loadoutindex);
     }
   }
 

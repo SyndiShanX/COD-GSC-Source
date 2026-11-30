@@ -82,7 +82,7 @@ function function_7e0f72a5() {
   self endon(#"death");
 
   while(true) {
-    result = level waittill(#"hash_c1cceae4479f2e5");
+    result = level waittill(#"nukedetonation");
     distsq = distancesquared(self.origin, result.origin);
 
     if(distsq < sqr(256)) {
@@ -103,7 +103,7 @@ function function_ed0bfdae() {
   self endon(#"death");
 
   while(true) {
-    result = level waittill(#"hash_50be6fd0db982086");
+    result = level waittill(#"boostlane");
     distsq = distancesquared(self.origin, result.origin);
 
     if(distsq < sqr(72)) {
@@ -179,7 +179,7 @@ function function_d971ecbd(time) {
 
   self notsolid();
   self namespace_ec06fe4a::function_8c808737();
-  self thread namespace_ec06fe4a::function_52afe5df(0.5);
+  self thread namespace_ec06fe4a::deletemedelay(0.5);
 }
 
 function function_6e3c8a46() {

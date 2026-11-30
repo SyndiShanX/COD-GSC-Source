@@ -116,7 +116,7 @@ function resetplayermomentumondeath() {
   }
 }
 
-function function_144d0392(event, player, victim, descvalue, var_dbaa74e2) {
+function function_144d0392(event, player, victim, descvalue, notificationparams) {
   score = victim rank::getscoreinfovalue(player);
   assert(isDefined(score));
   xp = victim rank::getscoreinfoxp(player);
@@ -174,7 +174,7 @@ function function_144d0392(event, player, victim, descvalue, var_dbaa74e2) {
       actor_name = descvalue.actor_name;
     }
 
-    var_3fb48d9c = isDefined(var_dbaa74e2) && is_true(var_dbaa74e2.var_3fb48d9c);
+    var_3fb48d9c = isDefined(notificationparams) && is_true(notificationparams.var_3fb48d9c);
 
     if(ishash(actor_name)) {
       victim luinotifyevent(#"score_event", 5, label, var_89b2d9e4, actor_name, -1, var_3fb48d9c);
@@ -188,12 +188,12 @@ function function_144d0392(event, player, victim, descvalue, var_dbaa74e2) {
   return var_89b2d9e4;
 }
 
-function giveplayerscore(event, player, victim, descvalue, weapon, playersaffected, var_dbaa74e2) {
-  if(killstreaks::is_killstreak_weapon(playersaffected) && isDefined(var_dbaa74e2)) {
-    var_dbaa74e2.var_3fb48d9c = 0;
+function giveplayerscore(event, player, victim, descvalue, weapon, playersaffected, notificationparams) {
+  if(killstreaks::is_killstreak_weapon(playersaffected) && isDefined(notificationparams)) {
+    notificationparams.var_3fb48d9c = 0;
   }
 
-  return function_144d0392(player, victim, descvalue, weapon, var_dbaa74e2);
+  return function_144d0392(player, victim, descvalue, weapon, notificationparams);
 }
 
 function default_onplayerscore(event, player, victim) {
@@ -263,7 +263,7 @@ function _getplayerscore(player) {
 }
 
 function _setplayermomentum(player, momentum) {
-  momentum = math::clamp(momentum, 0, getdvarint(#"hash_6cc2b9f9d4cbe073", 2000));
+  momentum = math::clamp(momentum, 0, getdvarint(#"maxmomentum", 2000));
   oldmomentum = player.pers[#"momentum"];
 
   if(momentum == oldmomentum) {
@@ -293,7 +293,7 @@ function setplayermomentumdebug() {
       }
 
       if(isDefined(player.killstreak)) {
-        _setplayermomentum(player, int(getdvarint(#"hash_6cc2b9f9d4cbe073", 2000) * var_2227c36c / 100));
+        _setplayermomentum(player, int(getdvarint(#"maxmomentum", 2000) * var_2227c36c / 100));
       }
     }
   }

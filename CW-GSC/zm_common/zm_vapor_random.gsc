@@ -232,7 +232,7 @@ function function_6842bdd7(player) {
         }
 
         break;
-      case #"hash_47d7a8105237c88":
+      case #"talent_juggernog":
         if(player function_8b1a219a()) {
           var_5137b086 = #"hash_58febf66d0aaf436";
         } else {

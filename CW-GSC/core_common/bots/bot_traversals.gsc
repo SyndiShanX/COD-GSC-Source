@@ -87,7 +87,7 @@ function private function_c8aebd21(eventstruct) {
   var_15dca465 = checknavmeshdirection(endpos, var_695ff8a6, tracedist, 0);
   eventstruct.var_15dca465 = var_15dca465;
   var_492af6a = physicstrace(startpos, var_883d42a7, (-15, -15, 18), (15, 15, 72), self, 32);
-  eventstruct.var_75f5c2cb = var_492af6a[#"position"];
+  eventstruct.jumppos = var_492af6a[#"position"];
   normal = vectorNormalize((var_695ff8a6[0], var_695ff8a6[1], 0));
   eventstruct.normal = normal;
   eventstruct.var_d9db209e = vectordot(normal, var_883d42a7 - var_15dca465);
@@ -153,11 +153,11 @@ function private function_9bd9969f(eventstruct) {
   self botsetmovepoint(eventstruct.end_position);
   self botsetmovemagnitude(1);
   normal = eventstruct.normal;
-  var_75f5c2cb = eventstruct.var_75f5c2cb;
+  jumppos = eventstruct.jumppos;
 
   do {
     waitframe(1);
-    var_3566f0b1 = vectordot(self.origin - var_75f5c2cb, normal);
+    var_3566f0b1 = vectordot(self.origin - jumppos, normal);
   }
   while(var_3566f0b1 > 8);
 
@@ -202,11 +202,11 @@ function private function_adeef583(eventstruct) {
   self botsetmovepoint(endpos);
   self botsetmovemagnitude(1);
   normal = eventstruct.normal;
-  var_75f5c2cb = eventstruct.var_75f5c2cb;
+  jumppos = eventstruct.jumppos;
 
   do {
     waitframe(1);
-    var_3566f0b1 = vectordot(self.origin - var_75f5c2cb, normal);
+    var_3566f0b1 = vectordot(self.origin - jumppos, normal);
   }
   while(var_3566f0b1 > 8);
 
@@ -231,9 +231,9 @@ function private function_b2ff3887(eventstruct) {
   self botsetmovepoint(eventstruct.end_position);
   self botsetmovemagnitude(1);
   normal = eventstruct.normal;
-  var_75f5c2cb = eventstruct.var_75f5c2cb;
+  jumppos = eventstruct.jumppos;
   var_883d42a7 = eventstruct.var_883d42a7;
-  var_ba06b3fa = vectordot(normal, var_75f5c2cb - var_883d42a7) > 15 - 1;
+  var_ba06b3fa = vectordot(normal, jumppos - var_883d42a7) > 15 - 1;
 
   while(self isonground()) {
     if(var_ba06b3fa) {
@@ -296,7 +296,7 @@ function private function_c20f7b00(eventstruct, str) {
       recordbox(eventstruct.var_883d42a7, (0, -64, 0), (0, 64, 128), yaw, (0, 1, 0), "<dev string:x88>", self);
       recordstar(eventstruct.var_15dca465, (1, 0, 0), "<dev string:x88>", self);
       recordbox(eventstruct.var_15dca465, (0, -64, 0), (0, 64, 128), yaw, (1, 0, 0), "<dev string:x88>", self);
-      recordbox(eventstruct.var_75f5c2cb, (-15, -15, 18), (15, 15, 72), yaw, (1, 0, 1), "<dev string:x88>", self);
+      recordbox(eventstruct.jumppos, (-15, -15, 18), (15, 15, 72), yaw, (1, 0, 1), "<dev string:x88>", self);
 
       if(isDefined(eventstruct.start_node)) {
         self function_3e781451(eventstruct.start_node, (0, 1, 0));

@@ -96,9 +96,9 @@ function function_5e443ed1() {
   setDvar(#"g_speed", 160);
   setDvar(#"ik_terrain_vel_min", 120);
   setDvar(#"ik_terrain_vel_max", 150);
-  var_4a3ec1d1 = getgametypesetting(#"hash_72a2919d2ac65850");
-  setDvar(#"hash_7188be5be867a9ba", var_4a3ec1d1);
-  setDvar(#"scr_scene_skip_custom_games", var_4a3ec1d1);
+  nonarrative = getgametypesetting(#"nonarrative");
+  setDvar(#"hash_7188be5be867a9ba", nonarrative);
+  setDvar(#"scr_scene_skip_custom_games", nonarrative);
   level.aitriggerspawnflags = getaitriggerflags();
   level.vehicletriggerspawnflags = getvehicletriggerflags();
   level flag::init("wait_and_revive");

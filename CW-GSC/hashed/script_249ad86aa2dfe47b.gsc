@@ -123,7 +123,7 @@ function function_22aed800(var_c79d614f) {
     level thread function_1c115d87();
   }
 
-  level thread function_56f79bad(var_c79d614f);
+  level thread waterfall_reset(var_c79d614f);
 
   if(!level flag::get("exit_ready")) {
     if(level.var_731c10af.paths[var_c79d614f].count == 0) {
@@ -143,9 +143,9 @@ function function_22aed800(var_c79d614f) {
   bb::logplayermapnotification(str, level.player);
 }
 
-function function_56f79bad(var_c79d614f) {
-  level notify(#"hash_4998d2e9f6658ee5");
-  level endon(#"hash_4998d2e9f6658ee5");
+function waterfall_reset(var_c79d614f) {
+  level notify(#"waterfall_reset");
+  level endon(#"waterfall_reset");
   level endon(#"visit_restart");
   level endon(#"start_outro");
   level endon(var_c79d614f + "_completed");

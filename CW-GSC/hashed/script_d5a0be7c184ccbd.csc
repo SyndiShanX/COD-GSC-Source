@@ -118,10 +118,10 @@ function private _trigger(player, trigger, var_ec80d14b) {
     case #"$default":
       snd::set_element(trigger, trigger_name);
       break;
-    case #"hash_f14cb3bf30d26a3":
+    case #"intro_forest":
       thread function_bda0d0f7();
       break;
-    case #"hash_2ef3e4f4d4afaed3":
+    case #"facility_entrance":
       level flag::set("exterior_sounds_cleanup");
       break;
     case #"facility_tunnels":

@@ -149,12 +149,12 @@ function private function_21a32a4d(localclientnum, player) {
   self notify("2ffb95e5e71f7e78");
   self endon("2ffb95e5e71f7e78");
 
-  if(isDefined(self.var_23e48c77) && !isDefined(self.var_378658bb)) {
-    self.var_378658bb = strtok(self.var_23e48c77, ",");
+  if(isDefined(self.districts_on) && !isDefined(self.var_378658bb)) {
+    self.var_378658bb = strtok(self.districts_on, ",");
   }
 
-  if(isDefined(self.var_4685950c) && !isDefined(self.var_8c564d0c)) {
-    self.var_8c564d0c = strtok(self.var_4685950c, ",");
+  if(isDefined(self.districts_off) && !isDefined(self.var_8c564d0c)) {
+    self.var_8c564d0c = strtok(self.districts_off, ",");
   }
 
   function_865bd624(self.var_378658bb);
@@ -176,11 +176,11 @@ function private function_21a32a4d(localclientnum, player) {
         function_96330020(undefined, self.var_8c564d0c);
         var_5571852a = 1;
       }
-    } else if(player === level.var_bb4264e3 && is_true(self.var_7187b1f)) {
+    } else if(player === level.chopper_gunner_player && is_true(self.b_chopper_gunner_force_districts)) {
       function_96330020(self.var_8c564d0c);
       var_5571852a = 0;
 
-      while(player === level.var_bb4264e3) {
+      while(player === level.chopper_gunner_player) {
         waitframe(1);
       }
 
@@ -203,25 +203,25 @@ function private function_21a32a4d(localclientnum, player) {
   }
 }
 
-function private function_96330020(var_23e48c77, var_4685950c) {
-  if(!isDefined(var_23e48c77)) {
-    var_23e48c77 = [];
-  } else if(!isarray(var_23e48c77)) {
-    var_23e48c77 = array(var_23e48c77);
+function private function_96330020(districts_on, districts_off) {
+  if(!isDefined(districts_on)) {
+    districts_on = [];
+  } else if(!isarray(districts_on)) {
+    districts_on = array(districts_on);
   }
 
-  if(!isDefined(var_4685950c)) {
-    var_4685950c = [];
-  } else if(!isarray(var_4685950c)) {
-    var_4685950c = array(var_4685950c);
+  if(!isDefined(districts_off)) {
+    districts_off = [];
+  } else if(!isarray(districts_off)) {
+    districts_off = array(districts_off);
   }
 
-  foreach(district in var_23e48c77) {
+  foreach(district in districts_on) {
     function_e8f072a1(district, 1);
     function_3cfb0b1d(district, 1);
   }
 
-  foreach(district in var_4685950c) {
+  foreach(district in districts_off) {
     function_e8f072a1(district, 0);
     function_3cfb0b1d(district, 0);
   }

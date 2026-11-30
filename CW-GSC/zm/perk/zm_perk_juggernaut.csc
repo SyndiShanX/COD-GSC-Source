@@ -16,9 +16,9 @@ function private autoexec __init__system__() {
 }
 
 function private preinit() {
-  zm_perks::register_perk_clientfields(#"hash_47d7a8105237c88", &juggernaut_client_field_func, &juggernaut_code_callback_func);
-  zm_perks::register_perk_effects(#"hash_47d7a8105237c88", "jugger_light");
-  zm_perks::register_perk_init_thread(#"hash_47d7a8105237c88", &init_juggernaut);
+  zm_perks::register_perk_clientfields(#"talent_juggernog", &juggernaut_client_field_func, &juggernaut_code_callback_func);
+  zm_perks::register_perk_effects(#"talent_juggernog", "jugger_light");
+  zm_perks::register_perk_init_thread(#"talent_juggernog", &init_juggernaut);
   zm_perks::function_f3c80d73("zombie_perk_bottle_jugg");
 }
 

@@ -38,7 +38,7 @@
 #namespace zm_perk_mule_kick;
 
 function private autoexec __init__system__() {
-  system::register(#"zm_perk_mule_kick", &preinit, undefined, undefined, #"hash_2d064899850813e2");
+  system::register(#"zm_perk_mule_kick", &preinit, undefined, undefined, #"sr_perks");
 }
 
 function private preinit() {
@@ -65,7 +65,7 @@ function precache() {
   level.machine_assets[#"talent_mulekick"].weapon = getweapon("zombie_perk_bottle_mulekick");
   level.machine_assets[#"talent_mulekick"].off_model = "p9_fxanim_zm_gp_mule_kick_mod";
   level.machine_assets[#"talent_mulekick"].on_model = "p9_fxanim_zm_gp_mule_kick_mod";
-  level.machine_assets[#"talent_mulekick"].power_on_callback = &function_c60d9d72;
+  level.machine_assets[#"talent_mulekick"].power_on_callback = &perk_machine_power_on;
 }
 
 function register_clientfield() {
@@ -122,7 +122,7 @@ function function_aee99628(player) {
   }
 }
 
-function function_c60d9d72() {
+function perk_machine_power_on() {
   self.use_func = &function_5fd3f2ba;
   self clientfield::set("mule_kick_machine_rob", 1);
 }

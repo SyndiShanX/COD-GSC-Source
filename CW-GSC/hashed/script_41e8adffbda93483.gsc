@@ -300,7 +300,7 @@ function function_1ede49cc() {
   a_actors = [];
   a_actors[#"actor 1"] = a_ai_guys[0];
   level thread scene::play("scene_rev_0000_door_entry_single_soldier_kick_02_siege", "Shot 1", a_actors);
-  a_actors[#"actor 1"] waittill(#"hash_553184e6c2383c0d");
+  a_actors[#"actor 1"] waittill(#"open_door_here");
   e_door_left rotateYaw(-95, 0.3);
   e_door_right rotateYaw(85, 0.3);
   snd::client_msg("audio_church_doors_kick_open");
@@ -908,7 +908,7 @@ function function_c1f193cc(i_id) {
 
 function function_50680202(var_8f33990e) {
   var_8f33990e endon(#"dismounted");
-  level waittill(#"hash_523968c9e8e5864");
+  level waittill(#"c4_exploded");
 
   if(!isalive(var_8f33990e)) {
     var_62a1bc5f = getEnt("aa_courtyard", "targetname");

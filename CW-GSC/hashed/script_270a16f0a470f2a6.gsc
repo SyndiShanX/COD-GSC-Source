@@ -32,13 +32,13 @@ function init() {
 
 function init_clientfields() {
   clientfield::register("scriptmover", "" + #"hash_5808d23568bc787", 1, 1, "int");
-  clientfield::register("scriptmover", "" + #"hash_50dd9d9bf6b71a00", 1, 1, "counter");
+  clientfield::register("scriptmover", "" + #"baker_blood_fx", 1, 1, "counter");
   clientfield::register("scriptmover", "" + #"hash_464c0289eeaff2a8", 1, 1, "int");
 }
 
 function init_quests() {
   level zm_sq::register(#"hash_11d6906cf162270f", #"open_door", #"hash_346a14cdb51a5ad2", &function_3e0af5bf, &function_d75885b9);
-  level zm_sq::register(#"hash_11d6906cf162270f", #"hash_4589490bb9502447", #"hash_346a13cdb51a591f", &function_53c64c7d, &function_bb997270);
+  level zm_sq::register(#"hash_11d6906cf162270f", #"deliver_pizza", #"hash_346a13cdb51a591f", &function_53c64c7d, &function_bb997270);
   level zm_sq::register(#"hash_11d6906cf162270f", #"get_reward", #"hash_346a12cdb51a576c", &function_6d459f8c, &function_6c07d63);
 
   if(!zm_utility::is_ee_enabled()) {
@@ -244,7 +244,7 @@ function function_a7cf8b16(a_ents) {
 
   while(var_e82701bb.health > 0) {
     s_waitresult = var_e82701bb waittill(#"damage");
-    var_e82701bb clientfield::increment("" + #"hash_50dd9d9bf6b71a00", 1);
+    var_e82701bb clientfield::increment("" + #"baker_blood_fx", 1);
 
     if(s_waitresult.amount > 0) {
       var_e82701bb.health -= s_waitresult.amount;

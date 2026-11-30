@@ -91,7 +91,7 @@ function function_ee673d3d() {
   playFXOnTag(level.var_7466d419.var_585ee020, level.var_7466d419.var_6bbdd0a5, "tag_origin");
 }
 
-function function_fcea30b4(var_c38706bb) {
+function function_fcea30b4(dummyparam) {
   thread function_bffbd256();
 }
 

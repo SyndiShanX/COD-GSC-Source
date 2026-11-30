@@ -403,7 +403,7 @@ function function_621bbb3() {
 }
 
 function spawnplayer() {
-  if(getdvarint(#"hash_538d8545b881ef93") > 0) {
+  if(getdvarint(#"shouldrunspawnprofile") > 0) {
     setDvar(#"r_jqprof_capture", 1);
     waitframe(1);
   }
@@ -979,13 +979,13 @@ function waitandspawnclient(timealreadypassed) {
   level endon(#"game_ended");
 
   if(util::isfirstround()) {
-    self namespace_66d6aa44::function_a8f822ee();
+    self intro_cinematics::function_a8f822ee();
 
     while(self isplayinganimScripted()) {
       waitframe(1);
     }
   } else {
-    self namespace_66d6aa44::function_684bad0f();
+    self intro_cinematics::function_684bad0f();
   }
 
   spawnedasspectator = 0;
@@ -1116,7 +1116,7 @@ function waitandspawnclient(timealreadypassed) {
 
     self notify(#"stop_wait_safe_spawn_button");
   } else {
-    self notify(#"hash_4651029f46118bc1");
+    self notify(#"immediatespawn");
   }
 
   if(function_b142f8d4()) {

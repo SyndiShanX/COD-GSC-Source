@@ -172,7 +172,7 @@ function match_end() {
 
       if(isDefined(player.pers[#"arenainit"]) && player.pers[#"arenainit"] == 1) {
         matchresult = undefined;
-        var_74386ffc = -1;
+        skilldivisiontierindex = -1;
 
         if(match::get_flag("tie")) {
           matchresult = 1;
@@ -187,15 +187,15 @@ function match_end() {
 
         if(getdvarint(#"hash_5a49cb3f6a18c3a6", 0) && player function_4ded3935()) {
           var_876fccfb = player stats::get_stat(#"arenabest", #"performancevalue");
-          var_74386ffc = player function_cdaaa372(var_876fccfb);
+          skilldivisiontierindex = player function_cdaaa372(var_876fccfb);
 
-          if(var_74386ffc == -1) {
+          if(skilldivisiontierindex == -1) {
             var_23491496 = getscriptbundle(#"arena_league_play_skill_divisions_default");
 
             if(isDefined(var_876fccfb) && isDefined(var_23491496)) {
               foreach(tierindex, var_b5ddbfd7 in var_23491496.skilldivisiontierlist) {
-                if(var_876fccfb < var_b5ddbfd7.var_7197b13a) {
-                  var_74386ffc = tierindex;
+                if(var_876fccfb < var_b5ddbfd7.maxskillrating) {
+                  skilldivisiontierindex = tierindex;
                   break;
                 }
               }
@@ -205,8 +205,8 @@ function match_end() {
 
         if(isDefined(player.pers[#"arenaleagueid"])) {
           if(isDefined(matchresult)) {
-            if(var_74386ffc != -1) {
-              player function_cce105c8(#"hash_4e13b2889185a48d", 1, player.pers[#"arenaleagueid"], 2, matchresult, 3, var_74386ffc, 4, level.var_ba92f0a8, 5, getdvarint(#"hash_6e07431d7a79d00f", 0));
+            if(skilldivisiontierindex != -1) {
+              player function_cce105c8(#"hash_4e13b2889185a48d", 1, player.pers[#"arenaleagueid"], 2, matchresult, 3, skilldivisiontierindex, 4, level.var_ba92f0a8, 5, getdvarint(#"hash_6e07431d7a79d00f", 0));
               continue;
             }
 

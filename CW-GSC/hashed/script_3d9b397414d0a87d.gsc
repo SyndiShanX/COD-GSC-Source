@@ -13,10 +13,10 @@
 #using scripts\mp_common\gametypes\round;
 #using scripts\mp_common\scoreevents;
 
-#namespace namespace_4b798cb0;
+#namespace telemetry_esports;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_4b859fe530bf291d", &preinit, undefined, undefined, #"hash_53528dbbf6cd15c4");
+  system::register(#"hash_4b859fe530bf291d", &preinit, undefined, undefined, #"telemetry_system");
 }
 
 function private preinit() {
@@ -43,42 +43,42 @@ function private preinit() {
   switch (level.basegametype) {
     case #"koth":
       level.var_ab8dd45a = {
-        #var_284ea17f: #"hash_75fa0382e49cdd2f", #data_function: &function_99b4929d
+        #dlog_name: #"hash_75fa0382e49cdd2f", #data_function: &function_99b4929d
       };
       level.var_86d47028 = {
-        #var_284ea17f: #"hash_4f85fe047c18a6f2", #data_function: &function_6607b43f
+        #dlog_name: #"hash_4f85fe047c18a6f2", #data_function: &function_6607b43f
       };
       level.var_8d67cbd8 = {
-        #var_284ea17f: #"hash_57af555874ed0050", #data_function: &function_712f816a
+        #dlog_name: #"hash_57af555874ed0050", #data_function: &function_712f816a
       };
       level.var_46fc4fdb = &function_4dc75f1b;
       level.var_e1206cfc = &function_f2282b8b;
       break;
     case #"sd":
       level.var_ab8dd45a = {
-        #var_284ea17f: #"hash_d9870c3e6c1e3c5", #data_function: &function_39e8afcf
+        #dlog_name: #"hash_d9870c3e6c1e3c5", #data_function: &function_39e8afcf
       };
       level.var_86d47028 = {
-        #var_284ea17f: #"hash_63c6c30aa3ff880", #data_function: &function_9555b8d2
+        #dlog_name: #"hash_63c6c30aa3ff880", #data_function: &function_9555b8d2
       };
       level.var_8d67cbd8 = {
-        #var_284ea17f: #"hash_628978e8b4daa872", #data_function: &function_150786f3
+        #dlog_name: #"hash_628978e8b4daa872", #data_function: &function_150786f3
       };
       level.var_46fc4fdb = &function_86398c9c;
       level.var_e1206cfc = &function_ceb40ef4;
       break;
     case #"control":
       level.var_ab8dd45a = {
-        #var_284ea17f: #"dlog_event_esports_player_match_end_control", #data_function: &function_91a0716f
+        #dlog_name: #"dlog_event_esports_player_match_end_control", #data_function: &function_91a0716f
       };
       level.var_86d47028 = {
-        #var_284ea17f: #"dlog_event_esports_player_round_end_control", #data_function: &function_b16086a1
+        #dlog_name: #"dlog_event_esports_player_round_end_control", #data_function: &function_b16086a1
       };
       level.var_8d67cbd8 = {
-        #var_284ea17f: #"hash_145e373d3b0196c4", #data_function: &function_cdce904b
+        #dlog_name: #"hash_145e373d3b0196c4", #data_function: &function_cdce904b
       };
       level.var_88531f89 = {
-        #var_284ea17f: #"dlog_event_esports_match_interval_info_control", #data_function: &function_2b1314ec
+        #dlog_name: #"dlog_event_esports_match_interval_info_control", #data_function: &function_2b1314ec
       };
       level.var_46fc4fdb = &function_979f0cb4;
       level.var_e1206cfc = &function_a9b19a49;
@@ -97,11 +97,11 @@ function function_8d2c5f27(array) {
 }
 
 function function_4dc75f1b(var_a504287b, persistent_data) {
-  var_a504287b.objective1_time = isDefined(persistent_data[#"hash_15d08ee09ca7c219"]) ? persistent_data[#"hash_15d08ee09ca7c219"] : 0;
-  var_a504287b.objective2_time = isDefined(persistent_data[#"hash_15d08be09ca7bd00"]) ? persistent_data[#"hash_15d08be09ca7bd00"] : 0;
-  var_a504287b.objective3_time = isDefined(persistent_data[#"hash_15d08ce09ca7beb3"]) ? persistent_data[#"hash_15d08ce09ca7beb3"] : 0;
-  var_a504287b.objective4_time = isDefined(persistent_data[#"hash_15d091e09ca7c732"]) ? persistent_data[#"hash_15d091e09ca7c732"] : 0;
-  var_a504287b.objective5_time = isDefined(persistent_data[#"hash_15d092e09ca7c8e5"]) ? persistent_data[#"hash_15d092e09ca7c8e5"] : 0;
+  var_a504287b.objective1_time = isDefined(persistent_data[#"hardpoint1"]) ? persistent_data[#"hardpoint1"] : 0;
+  var_a504287b.objective2_time = isDefined(persistent_data[#"hardpoint2"]) ? persistent_data[#"hardpoint2"] : 0;
+  var_a504287b.objective3_time = isDefined(persistent_data[#"hardpoint3"]) ? persistent_data[#"hardpoint3"] : 0;
+  var_a504287b.objective4_time = isDefined(persistent_data[#"hardpoint4"]) ? persistent_data[#"hardpoint4"] : 0;
+  var_a504287b.objective5_time = isDefined(persistent_data[#"hardpoint5"]) ? persistent_data[#"hardpoint5"] : 0;
 }
 
 function function_86398c9c(var_a504287b, persistent_data) {
@@ -110,7 +110,7 @@ function function_86398c9c(var_a504287b, persistent_data) {
 }
 
 function function_979f0cb4(var_a504287b, persistent_data) {
-  var_a504287b.tiers_captured = persistent_data[#"hash_156cd38474282f8d"];
+  var_a504287b.tiers_captured = persistent_data[#"objectivetiers"];
 }
 
 function function_9f07d120() {
@@ -245,7 +245,7 @@ function function_9ad755c5() {
   return time_played_moving != 0 ? var_c6af8b83 / time_played_moving : 0;
 }
 
-function function_a3384e() {
+function get_objective_timer() {
   var_e4d08367 = "A";
 
   if(isDefined(level.defuseobject) && isDefined(level.defuseobject.label)) {
@@ -262,7 +262,7 @@ function function_e2603d58() {
   self function_9f07d120();
 
   if(util::isfirstround()) {
-    self function_72c32279();
+    self on_match_start();
 
     if(isDefined(level.var_e1206cfc)) {
       self[[level.var_e1206cfc]]();
@@ -279,7 +279,7 @@ function function_84b3ab79() {
   self on_round_end();
 
   if(util::isoneround() || util::waslastround()) {
-    self function_d519e318();
+    self on_match_end();
   }
 }
 
@@ -317,16 +317,16 @@ function private function_5a676b2c() {
     }
   }
 
-  self.var_7a967a71 = {};
+  self.sent_telemetry = {};
   self.var_b2ca7b2b = function_1674a96a(player_team);
 }
 
 function private function_42fa3a5c() {
-  if(self.team == #"spectator" || !isDefined(self.var_7a967a71) || game.state == #"pregame") {
+  if(self.team == #"spectator" || !isDefined(self.sent_telemetry) || game.state == #"pregame") {
     return;
   }
 
-  var_66e1aeea = self.var_7a967a71;
+  var_66e1aeea = self.sent_telemetry;
 
   if(var_66e1aeea.round_end !== 1) {
     self function_2d28a3b3();
@@ -347,16 +347,16 @@ function function_2b1314ec(esports_event) {
 function function_3651a831() {
   team_scores = game.stat[#"teamscores"];
   esports_event = {
-    #game_timer: isDefined(int(float(globallogic_utils::gettimeremaining()) / 1000)) ? int(float(globallogic_utils::gettimeremaining()) / 1000) : 0, #objective_timer: isDefined(int(float(function_a3384e()) / 1000)) ? int(float(function_a3384e()) / 1000) : 0, #team1_score: isDefined(team_scores[#"allies"]) ? team_scores[#"allies"] : 0, #team2_score: isDefined(team_scores[#"axis"]) ? team_scores[#"axis"] : 0
+    #game_timer: isDefined(int(float(globallogic_utils::gettimeremaining()) / 1000)) ? int(float(globallogic_utils::gettimeremaining()) / 1000) : 0, #objective_timer: isDefined(int(float(get_objective_timer()) / 1000)) ? int(float(get_objective_timer()) / 1000) : 0, #team1_score: isDefined(team_scores[#"allies"]) ? team_scores[#"allies"] : 0, #team2_score: isDefined(team_scores[#"axis"]) ? team_scores[#"axis"] : 0
   };
-  var_284ea17f = #"dlog_event_esports_match_interval_info";
+  dlog_name = #"dlog_event_esports_match_interval_info";
 
   if(isDefined(level.var_88531f89)) {
-    var_284ea17f = level.var_88531f89.var_284ea17f;
+    dlog_name = level.var_88531f89.dlog_name;
     self[[level.var_88531f89.data_function]](esports_event);
   }
 
-  function_92d1707f(var_284ea17f, esports_event);
+  function_92d1707f(dlog_name, esports_event);
 }
 
 function function_a8ccfb6() {
@@ -368,11 +368,11 @@ function function_a8ccfb6() {
     }
 
     telemetry = player function_28d70fb8();
-    player.pers[#"hash_c9752eb3c681b24"] += telemetry.var_c3f958f5;
-    player.pers[#"hash_567d2891c00748f7"] += 1;
+    player.pers[#"total_packet_loss"] += telemetry.packet_loss;
+    player.pers[#"packet_loss_shots"] += 1;
     origin = player.origin;
     esports_event = {
-      #damage_dealt: player.pers[#"damagedone"], #assists: player.pers[#"assists"], #deaths: player.pers[#"deaths"], #kills: player.pers[#"kills"], #current_killstreak: player.pers[#"cur_kill_streak"], #highest_killstreak: player.pers[#"best_kill_streak"], #multikills: player.pers[#"totalmultikills"], #highest_multikill: player.pers[#"highestmultikill"], #score: player.pers[#"score"], #shots_fired: player.pers[#"shotsfired"], #shots_hit: player.pers[#"shotshit"], #shots_head: player.pers[#"headshothits"], #objective_time: player.pers[#"objtime"], #player: player.name, #var_c3f958f5: telemetry.var_c3f958f5, #origin_x: origin[0], #origin_y: origin[1], #origin_z: origin[2], #latency: telemetry.latency, #ping: telemetry.ping
+      #damage_dealt: player.pers[#"damagedone"], #assists: player.pers[#"assists"], #deaths: player.pers[#"deaths"], #kills: player.pers[#"kills"], #current_killstreak: player.pers[#"cur_kill_streak"], #highest_killstreak: player.pers[#"best_kill_streak"], #multikills: player.pers[#"totalmultikills"], #highest_multikill: player.pers[#"highestmultikill"], #score: player.pers[#"score"], #shots_fired: player.pers[#"shotsfired"], #shots_hit: player.pers[#"shotshit"], #shots_head: player.pers[#"headshothits"], #objective_time: player.pers[#"objtime"], #player: player.name, #packet_loss: telemetry.packet_loss, #origin_x: origin[0], #origin_y: origin[1], #origin_z: origin[2], #latency: telemetry.latency, #ping: telemetry.ping
     };
     player_event = {
       #player: player, #event: esports_event
@@ -420,14 +420,14 @@ function on_start_gametype() {
   }
 }
 
-function function_72c32279() {
+function on_match_start() {
   esports_event = {
     #game_type: level.gametype, #map_name: level.map_name, #team1_name: function_1674a96a(#"allies"), #team2_name: function_1674a96a(#"axis")
   };
   function_92d1707f(#"dlog_event_esports_match_start", esports_event);
 }
 
-function function_d519e318() {
+function on_match_end() {
   team_scores = game.stat[#"teamscores"];
   win_team = function_1674a96a(round::get_winning_team());
   esports_event = {
@@ -438,11 +438,11 @@ function function_d519e318() {
 
 function function_99b4929d(esports_event) {
   esports_event.var_5fb8d45b = self.pers[#"objtime"];
-  esports_event.objective1_time = self.pers[#"hash_15d08ee09ca7c219"];
-  esports_event.objective2_time = self.pers[#"hash_15d08be09ca7bd00"];
-  esports_event.objective3_time = self.pers[#"hash_15d08ce09ca7beb3"];
-  esports_event.objective4_time = self.pers[#"hash_15d091e09ca7c732"];
-  esports_event.objective5_time = self.pers[#"hash_15d092e09ca7c8e5"];
+  esports_event.objective1_time = self.pers[#"hardpoint1"];
+  esports_event.objective2_time = self.pers[#"hardpoint2"];
+  esports_event.objective3_time = self.pers[#"hardpoint3"];
+  esports_event.objective4_time = self.pers[#"hardpoint4"];
+  esports_event.objective5_time = self.pers[#"hardpoint5"];
 }
 
 function function_39e8afcf(esports_event) {
@@ -453,30 +453,30 @@ function function_39e8afcf(esports_event) {
 
 function function_91a0716f(esports_event) {
   esports_event.total_objectives_captured = self.pers[#"captures"];
-  esports_event.objective_tiers_contributed = self.pers[#"hash_156cd38474282f8d"];
+  esports_event.objective_tiers_contributed = self.pers[#"objectivetiers"];
 }
 
 function function_f0ffff28() {
   persistent_data = self.pers;
   var_1bed336c = 0;
-  var_f5a2d10c = persistent_data[#"hash_567d2891c00748f7"];
+  packet_loss_shots = persistent_data[#"packet_loss_shots"];
 
-  if(var_f5a2d10c > 0) {
-    var_1bed336c = persistent_data[#"hash_c9752eb3c681b24"] / var_f5a2d10c;
+  if(packet_loss_shots > 0) {
+    var_1bed336c = persistent_data[#"total_packet_loss"] / packet_loss_shots;
   }
 
   esports_event = {
     #player: self.name, #total_score: persistent_data[#"score"], #total_assists: persistent_data[#"assists"], #total_kills: persistent_data[#"kills"], #highest_streak: persistent_data[#"best_kill_streak"], #total_deaths: persistent_data[#"deaths"], #total_headshots: persistent_data[#"headshots"], #total_time_alive: persistent_data[#"time_played_alive"], #total_distance_traveled: persistent_data[#"hash_20464b40eeb9b465"], #total_damage_dealt: persistent_data[#"damagedone"], #average_speed_during_match: self function_9ad755c5(), #time_spent_moving: persistent_data[#"time_played_moving"], #total_suicides: persistent_data[#"suicides"], #total_shots_fired: persistent_data[#"shotsfired"], #total_shots_head: persistent_data[#"headshothits"], #total_shots_hit: persistent_data[#"shotshit"], #total_multikills: persistent_data[#"totalmultikills"], #highest_multikill: persistent_data[#"highestmultikill"], #rounds_played: game.roundsplayed, #var_4ac15e1d: var_1bed336c
   };
-  var_284ea17f = #"dlog_event_esports_player_match_end";
+  dlog_name = #"dlog_event_esports_player_match_end";
 
   if(isDefined(level.var_ab8dd45a)) {
-    var_284ea17f = level.var_ab8dd45a.var_284ea17f;
+    dlog_name = level.var_ab8dd45a.dlog_name;
     self[[level.var_ab8dd45a.data_function]](esports_event);
   }
 
-  self function_678f57c8(var_284ea17f, esports_event);
-  self.var_7a967a71.match_end = 1;
+  self function_678f57c8(dlog_name, esports_event);
+  self.sent_telemetry.match_end = 1;
 }
 
 function on_player_spawned() {
@@ -506,7 +506,7 @@ function on_player_killed(data) {
     attacker_info = {
       #name: attacker.name, #team: attacker.var_b2ca7b2b, #origin_x: attackerposition[0], #origin_y: attackerposition[1], #origin_z: attackerposition[2], #var_231262ec: attackerangles[0], #var_c91e5a: attackerangles[1], #var_e88b9d9: attackerangles[2], #weapon: attackerweapon.name, #weapon_attachments: function_8d2c5f27(attackerweapon.attachments)
     };
-    var_ebf88f4 = {
+    attacker_status_effects = {
       #is_ads: data.var_4c540e11 > 0.5, #is_flashed: data.attackerwasflashed, #is_interacting_objective: data.var_91610392
     };
     kill_context = {
@@ -514,23 +514,23 @@ function on_player_killed(data) {
     };
   } else {
     attacker_info = {};
-    var_ebf88f4 = {};
+    attacker_status_effects = {};
     kill_context = {};
   }
 
-  var_48dd40c2 = data.victimorigin;
+  victimposition = data.victimorigin;
   victimangles = data.victimangles;
   victimweapon = data.victimweapon;
   victim_info = {
-    #name: victim.name, #team: victim.var_b2ca7b2b, #origin_x: var_48dd40c2[0], #origin_y: var_48dd40c2[1], #origin_z: var_48dd40c2[2], #var_231262ec: victimangles[0], #var_c91e5a: victimangles[1], #var_e88b9d9: victimangles[2], #weapon: victimweapon.name, #weapon_attachments: function_8d2c5f27(victimweapon.attachments)
+    #name: victim.name, #team: victim.var_b2ca7b2b, #origin_x: victimposition[0], #origin_y: victimposition[1], #origin_z: victimposition[2], #var_231262ec: victimangles[0], #var_c91e5a: victimangles[1], #var_e88b9d9: victimangles[2], #weapon: victimweapon.name, #weapon_attachments: function_8d2c5f27(victimweapon.attachments)
   };
-  var_61e89f84 = {
+  victim_status_effects = {
     #is_ads: data.var_f0b3c772 > 0.5, #is_flashed: data.var_e020b97e, #is_interacting_objective: data.var_30db4425
   };
   kill_info = {
     #match_time: function_f8d53445(), #means_of_death: data.smeansofdeath, #players_distance: isDefined(results.kill_distance) ? results.kill_distance : 0
   };
-  victim function_678f57c8(#"dlog_event_esports_player_killed", #"info", kill_info, #"attacker", attacker_info, #"attacker_status", var_ebf88f4, #"victim", victim_info, #"victim_status", var_61e89f84, #"kill_context", kill_context);
+  victim function_678f57c8(#"dlog_event_esports_player_killed", #"info", kill_info, #"attacker", attacker_info, #"attacker_status", attacker_status_effects, #"victim", victim_info, #"victim_status", victim_status_effects, #"kill_context", kill_context);
 }
 
 function on_player_disconnect() {
@@ -596,11 +596,11 @@ function function_6607b43f(esports_event) {
   var_a504287b = self.var_a504287b;
   persistent_data = self.pers;
   objective_time = persistent_data[#"objtime"];
-  objective1_time = persistent_data[#"hash_15d08ee09ca7c219"];
-  objective2_time = persistent_data[#"hash_15d08be09ca7bd00"];
-  objective3_time = persistent_data[#"hash_15d08ce09ca7beb3"];
-  objective4_time = persistent_data[#"hash_15d091e09ca7c732"];
-  objective5_time = persistent_data[#"hash_15d092e09ca7c8e5"];
+  objective1_time = persistent_data[#"hardpoint1"];
+  objective2_time = persistent_data[#"hardpoint2"];
+  objective3_time = persistent_data[#"hardpoint3"];
+  objective4_time = persistent_data[#"hardpoint4"];
+  objective5_time = persistent_data[#"hardpoint5"];
   esports_event.objective_time = isDefined(objective_time) ? objective_time - var_a504287b.objective_time : 0;
   esports_event.objective1_time = isDefined(objective1_time) ? objective1_time - var_a504287b.objective1_time : 0;
   esports_event.objective2_time = isDefined(objective2_time) ? objective2_time - var_a504287b.objective2_time : 0;
@@ -623,7 +623,7 @@ function function_9555b8d2(esports_event) {
 function function_b16086a1(esports_event) {
   var_a504287b = self.var_a504287b;
   objective_time = self.pers[#"objtime"];
-  tiers_captured = self.pers[#"hash_156cd38474282f8d"];
+  tiers_captured = self.pers[#"objectivetiers"];
   esports_event.objective_time = isDefined(objective_time) ? objective_time - var_a504287b.objective_time : 0;
   esports_event.tiers_captured = isDefined(tiers_captured) ? tiers_captured - var_a504287b.tiers_captured : 0;
 }
@@ -640,15 +640,15 @@ function function_2d28a3b3() {
   esports_event = {
     #kills: persistent_data[#"kills"] - var_a504287b.kills, #deaths: persistent_data[#"deaths"] - var_a504287b.deaths, #assists: persistent_data[#"assists"] - var_a504287b.assists, #damage_dealt: persistent_data[#"damagedone"] - var_a504287b.damage_done, #highest_killstreak: var_a504287b.highest_killstreak, #time_alive: persistent_data[#"time_played_alive"] - var_a504287b.time_alive, #rounds_played: game.roundsplayed, #rounds_won: isDefined(rounds_won) ? rounds_won : 0, #score: persistent_data[#"score"] - var_a504287b.score, #shots_fired: persistent_data[#"shotsfired"] - var_a504287b.shots_fired, #shots_hit: persistent_data[#"shotshit"] - var_a504287b.shots_hit, #shots_head: persistent_data[#"headshothits"] - var_a504287b.shots_head, #player: self.name
   };
-  var_284ea17f = #"dlog_event_esports_player_round_end";
+  dlog_name = #"dlog_event_esports_player_round_end";
 
   if(isDefined(level.var_86d47028)) {
-    var_284ea17f = level.var_86d47028.var_284ea17f;
+    dlog_name = level.var_86d47028.dlog_name;
     self[[level.var_86d47028.data_function]](esports_event);
   }
 
-  self function_678f57c8(var_284ea17f, esports_event);
-  self.var_7a967a71.round_end = 1;
+  self function_678f57c8(dlog_name, esports_event);
+  self.sent_telemetry.round_end = 1;
 }
 
 function function_712f816a(esports_event, player) {
@@ -699,14 +699,14 @@ function function_d5aacfd7(credit_player) {
   esports_event = {
     #var_94e96e7d: origin[0], #var_830acac0: origin[1], #var_94d1ee7a: origin[2], #obj_team: function_1674a96a(isDefined(credit_player.team) ? credit_player.team : self.claimant), #match_time: function_f8d53445()
   };
-  var_284ea17f = #"dlog_event_esports_objective_state_changed";
+  dlog_name = #"dlog_event_esports_objective_state_changed";
 
   if(isDefined(level.var_8d67cbd8)) {
-    var_284ea17f = level.var_8d67cbd8.var_284ea17f;
+    dlog_name = level.var_8d67cbd8.dlog_name;
     self[[level.var_8d67cbd8.data_function]](esports_event, credit_player);
   }
 
-  function_92d1707f(var_284ea17f, esports_event);
+  function_92d1707f(dlog_name, esports_event);
 }
 
 function function_48541d37(zones) {

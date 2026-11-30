@@ -45,7 +45,7 @@ function function_aad649e1(killstreaktype) {
   return is_true(result);
 }
 
-function function_3457a31e() {
+function loc_sel() {
   bundlename = sessionmodeiszombiesgame() ? "napalm_strike_zm" : "napalm_strike";
   killstreakbundle = killstreaks::get_script_bundle(bundlename);
   var_182ab4c4 = killstreakbundle.var_36ae071d;
@@ -55,7 +55,7 @@ function function_3457a31e() {
 
 function function_7ae3f138(killstreaktype) {
   params = killstreaks::get_script_bundle(killstreaktype);
-  self airsupport::function_9e2054b0(&function_3457a31e);
+  self airsupport::function_9e2054b0(&loc_sel);
   locations = [];
 
   if(is_true(params.var_7436c1c5) && !is_true(self.pers[#"hash_10c1dad9bcbe13a4"])) {

@@ -71,15 +71,15 @@ function private is_weapon_allowed(weapon) {
 function private is_melee_allowed(weapon) {
   challenge = zm_trial::function_a36e8c38(#"restrict_loadout");
 
-  if(challenge.var_e097dc07 == #"melee") {
+  if(challenge.loadout_type == #"melee") {
     return true;
   }
 
-  if((challenge.var_e097dc07 == "any_pistol" || challenge.var_e097dc07 == #"hash_7416cabf26f52c5f") && is_true(weapon.isriotshield) && weapon.weapclass == "pistol") {
+  if((challenge.loadout_type == "any_pistol" || challenge.loadout_type == #"any_pistol_no_upgrades") && is_true(weapon.isriotshield) && weapon.weapclass == "pistol") {
     return false;
   }
 
-  if(isDefined(challenge) && challenge.var_e097dc07 != #"melee") {
+  if(isDefined(challenge) && challenge.loadout_type != #"melee") {
     return self is_weapon_allowed(weapon);
   }
 
@@ -139,15 +139,15 @@ function private function_f66032dd() {
   }
 }
 
-function private on_begin(var_e097dc07, var_f5300808) {
+function private on_begin(loadout_type, var_f5300808) {
   if(isDefined(var_f5300808)) {
     var_f5300808 = zm_trial::function_5769f26a(var_f5300808);
   }
 
-  self.var_e097dc07 = var_e097dc07;
+  self.loadout_type = loadout_type;
   allowed_weapons = [];
 
-  switch (var_e097dc07) {
+  switch (loadout_type) {
     case #"equipment":
       allowed_weapons = array(#"eq_acid_bomb", #"eq_acid_bomb_extra", #"homunculus", #"tomahawk_t8", #"tomahawk_t8_upgraded", #"claymore", #"claymore_extra", #"eq_molotov", #"eq_molotov_extra", #"eq_frag_grenade", #"eq_frag_grenade_extra", #"eq_wraith_fire", #"eq_wraith_fire_extra", #"mini_turret", #"proximity_grenade", #"sticky_grenade", #"sticky_grenade_extra");
       level zm_trial::function_8e2a923(1);
@@ -191,18 +191,18 @@ function private on_begin(var_e097dc07, var_f5300808) {
       var_fda63ae3 = function_f1dd7bf8(array("pistol_standard_t8", "pistol_burst_t8", "pistol_revolver_t8"));
       level zm_trial::function_25ee130(1);
       break;
-    case #"hash_7416cabf26f52c5f":
+    case #"any_pistol_no_upgrades":
       allowed_weapons = zm_weapons::function_ed29dde5("pistol", 0, 1);
       allowed_weapons = arraycombine(allowed_weapons, array(#"ww_random_ray_gun1", #"ww_random_ray_gun2", #"ww_random_ray_gun2_charged", #"ww_random_ray_gun3", #"ww_random_ray_gun3_charged"), 0, 0);
       var_fda63ae3 = function_f1dd7bf8(array("pistol_standard_t8", "pistol_burst_t8", "pistol_revolver_t8"));
       level zm_trial::function_25ee130(1);
       break;
-    case #"hash_14468aadde60f9e1":
+    case #"any_smg_no_upgrades":
       allowed_weapons = zm_weapons::function_ed29dde5("smg", 0, 1);
       var_fda63ae3 = function_f1dd7bf8(array("smg_fastfire_t8", "smg_handling_t8", "smg_drum_pistol_t8", "smg_standard_t8", "smg_accurate_t8"));
       level zm_trial::function_25ee130(1);
       break;
-    case #"hash_2d7ec445ba288abf":
+    case #"any_ar_no_upgrades":
       allowed_weapons = zm_weapons::function_ed29dde5("ar", 0, 1);
       var_fda63ae3 = function_f1dd7bf8(array("ar_accurate_t8", "ar_damage_t8", "ar_fastfire_t8", "ar_galil_t8", "ar_mg1909_t8", "ar_modular_t8", "ar_standard_t8", "ar_stealth_t8"));
       level zm_trial::function_25ee130(1);
@@ -217,7 +217,7 @@ function private on_begin(var_e097dc07, var_f5300808) {
       var_fda63ae3 = function_f1dd7bf8(array("sniper_quickscope_t8", "sniper_fastrechamber_t8", "sniper_powerbolt_t8", "sniper_powersemi_t8"));
       level zm_trial::function_25ee130(1);
       break;
-    case #"hash_54d4bc51239254b8":
+    case #"any_lmg_no_upgrades":
       allowed_weapons = zm_weapons::function_ed29dde5("lmg", 0, 1);
       var_fda63ae3 = function_f1dd7bf8(array("lmg_double_t8", "lmg_heavy_t8", "lmg_spray_t8", "lmg_standard_t8"));
       level zm_trial::function_25ee130(1);
@@ -286,7 +286,7 @@ function private on_begin(var_e097dc07, var_f5300808) {
       level.b_special_weapons = 1;
       break;
     default:
-      assert(0, "<dev string:x38>" + var_e097dc07);
+      assert(0, "<dev string:x38>" + loadout_type);
       break;
   }
 
@@ -301,7 +301,7 @@ function private on_begin(var_e097dc07, var_f5300808) {
   }
 
   foreach(player in getPlayers()) {
-    if(var_e097dc07 === #"spear_only") {
+    if(loadout_type === #"spear_only") {
       player allowmelee(0);
     }
 
@@ -369,12 +369,12 @@ function private on_end(round_reset) {
     player zm_trial_util::function_73ff0096();
     player zm_trial_util::function_7dbb1712(1);
 
-    if(self.var_e097dc07 == #"spear_only") {
+    if(self.loadout_type == #"spear_only") {
       player allowmelee(1);
     }
   }
 
-  if(round_reset && self.var_e097dc07 == #"equipment") {
+  if(round_reset && self.loadout_type == #"equipment") {
     foreach(player in getPlayers()) {
       player function_f66032dd();
     }
@@ -438,7 +438,7 @@ function function_937e218c() {
   s_challenge = zm_trial::function_a36e8c38(#"restrict_loadout");
 
   if(isDefined(s_challenge)) {
-    return s_challenge.var_e097dc07;
+    return s_challenge.loadout_type;
   }
 }
 
@@ -465,7 +465,7 @@ function private disable_offhand_weapons() {
 }
 
 function private function_e20ebcfd() {
-  if(self.var_e097dc07 != #"equipment") {
+  if(self.loadout_type != #"equipment") {
     foreach(player in getPlayers()) {
       player thread disable_offhand_weapons();
 

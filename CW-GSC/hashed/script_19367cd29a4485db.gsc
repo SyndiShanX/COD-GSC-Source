@@ -53,7 +53,7 @@ function private postinit() {
 function function_76de3950() {
   infovolumedebuginit();
   function_6f31d177();
-  function_c4fe091c();
+  init_ai_devgui();
 
   if(is_true(level.aat_in_use)) {
     level thread aat::setup_devgui("<dev string:x3c>");
@@ -110,7 +110,7 @@ function private function_6f31d177() {
   util::add_debug_command("<dev string:x1d9>");
 }
 
-function private function_c4fe091c() {
+function private init_ai_devgui() {
   util::add_debug_command("<dev string:x22a>");
   util::add_debug_command("<dev string:x286>");
   util::add_debug_command("<dev string:x2de>");
@@ -299,13 +299,13 @@ function function_8cf627fd(params) {
     case #"hash_4f637a6935df3a1c":
       level thread function_b104a7cb();
       break;
-    case #"hash_34eaa65aa218e34c":
+    case #"show_info_volume":
       level function_e77b67f(params, 1);
       break;
-    case #"hash_2a07c5c2234c0125":
+    case #"hide_info_volume":
       level function_e77b67f(params, 0);
       break;
-    case #"hash_6e8b16b2c5467b11":
+    case #"complete_exfil":
       level notify(#"exfil_complete", {
         #b_success: 1
       });
@@ -347,7 +347,7 @@ function function_8cf627fd(params) {
       }
 
       break;
-    case #"hash_7dc916f19cb3187":
+    case #"dump_seq":
       switch (cmd[1]) {
         case #"obj":
         case #"objective":
@@ -878,22 +878,22 @@ function function_afb25532(str_type, b_enable) {
         return;
       }
 
-      foreach(var_97aab885 in var_e5880035) {
-        if(isDefined(var_97aab885.contentgroups[#"capture_point"][0])) {
-          v_loc = var_97aab885.contentgroups[#"capture_point"][0].origin;
+      foreach(s_world_event in var_e5880035) {
+        if(isDefined(s_world_event.contentgroups[#"capture_point"][0])) {
+          v_loc = s_world_event.contentgroups[#"capture_point"][0].origin;
           v_color = (0, 1, 0);
-        } else if(isDefined(var_97aab885.contentgroups[#"chest_spawn"][0])) {
-          v_loc = var_97aab885.contentgroups[#"chest_spawn"][0].origin;
+        } else if(isDefined(s_world_event.contentgroups[#"chest_spawn"][0])) {
+          v_loc = s_world_event.contentgroups[#"chest_spawn"][0].origin;
           v_color = (0, 1, 0);
-        } else if(isDefined(var_97aab885.contentgroups[#"trigger_spawn"][0])) {
-          v_loc = var_97aab885.contentgroups[#"trigger_spawn"][0].origin;
+        } else if(isDefined(s_world_event.contentgroups[#"trigger_spawn"][0])) {
+          v_loc = s_world_event.contentgroups[#"trigger_spawn"][0].origin;
           v_color = (0, 1, 0);
         } else {
-          v_loc = var_97aab885.origin;
+          v_loc = s_world_event.origin;
           v_color = (1, 0, 0);
         }
 
-        print3d(v_loc, "<dev string:x952>" + str_type + "<dev string:x963>" + (isDefined(var_97aab885.targetname) ? var_97aab885.targetname : "<dev string:x974>"), (1, 1, 0), undefined, 1);
+        print3d(v_loc, "<dev string:x952>" + str_type + "<dev string:x963>" + (isDefined(s_world_event.targetname) ? s_world_event.targetname : "<dev string:x974>"), (1, 1, 0), undefined, 1);
         n_radius = 64;
         n_dist = distance(v_loc, player.origin);
         n_radius *= n_dist / 3000;

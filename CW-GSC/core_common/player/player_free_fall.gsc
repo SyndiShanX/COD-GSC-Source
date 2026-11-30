@@ -103,7 +103,7 @@ function function_2979b1be(waitsec) {
   }
 }
 
-function function_7705a7fc(fall_time, velocity) {
+function start_free_fall(fall_time, velocity) {
   if(is_true(level.var_7abaaef1)) {
     self forcefreefall(1, velocity, 1);
     return;
@@ -177,7 +177,7 @@ function private function_a7e644f6(eventstruct) {
     if(getdvarint(#"hash_bfa71d08f383550", 0)) {
       speed = 17.6 * getdvarint(#"hash_3d4ce3a554eac78", 100);
       velocity = anglesToForward(self getplayerangles()) * speed;
-      self function_7705a7fc(getdvarint(#"hash_bfa71d08f383550", 0) == 1, velocity);
+      self start_free_fall(getdvarint(#"hash_bfa71d08f383550", 0) == 1, velocity);
     }
   }
 }

@@ -81,12 +81,12 @@ function function_a1667de7() {
 
         if(isvec(spawn_pos)) {
           var_976a5e89 = 0;
-          self thread namespace_361e505d::function_8a959784(self);
+          self thread archetype_abom::function_8a959784(self);
           self clientfield::set("abomDissolveCF", 2);
           wait 1;
           self dontinterpolate();
           self forceteleport(spawn_pos, isDefined(self.angles) ? self.angles : (0, 0, 0), 0, 1);
-          self thread namespace_361e505d::spawn_fade_in();
+          self thread archetype_abom::spawn_fade_in();
         }
       } else {
         var_976a5e89 = 0;
@@ -114,7 +114,7 @@ function private function_2b6f50fd() {
       continue;
     }
 
-    if(self flag::get(#"hash_67c62575285677e4")) {
+    if(self flag::get(#"abom_beaming")) {
       continue;
     }
 

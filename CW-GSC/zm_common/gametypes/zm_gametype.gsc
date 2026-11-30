@@ -755,8 +755,8 @@ function player_hotjoin() {
   val::reset(#"initial_black", "ignoreme");
 
   if(zm_utility::is_survival()) {
-    var_2629b314 = globallogic_spawn::timeuntilspawn();
-    wait var_2629b314;
+    timetospawn = globallogic_spawn::timeuntilspawn();
+    wait timetospawn;
     self zm_player::spectator_respawn_player();
   }
 }

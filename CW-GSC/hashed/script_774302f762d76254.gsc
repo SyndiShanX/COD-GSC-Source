@@ -288,7 +288,7 @@ function function_21cd3890(state) {
   level clientfield::set("world_state", level.doa.world_state);
   level clientfield::set_world_uimodel("DOA_GLOBALUIMODEL_WORLDSTATE", level.doa.world_state);
   doa_sound::function_65fcd877();
-  level notify(#"hash_460213205489abb4", {
+  level notify(#"worldstatechange", {
     #state: state
   });
   return laststate;
@@ -596,7 +596,7 @@ function function_8682e93e() {
     return;
   }
 
-  result = level waittill(#"hash_77a8f97f2648672");
+  result = level waittill(#"wildkingdom");
 
   if(result.name != "jungle_1") {
     level thread function_8682e93e();
@@ -639,7 +639,7 @@ function function_e60cadb8() {
   self endon("65ced3b6a35fa8f9");
 
   while(true) {
-    level waittill(#"hash_77e4bcc14697c018");
+    level waittill(#"wild_deactivated");
     level.doa.var_60e0f7a0 = 0;
   }
 }

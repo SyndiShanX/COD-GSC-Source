@@ -350,7 +350,7 @@ function function_da9636d5(str_objective, b_starting) {
   skipto::objective_completed(b_starting);
 }
 
-function function_207b0552(str_objective, b_starting, b_direct, player) {
+function terminal_cleanup(str_objective, b_starting, b_direct, player) {
   clientfield::set("cull_courtyard", 1);
   var_5c5d4c59 = getactorteamarray("axis");
 
@@ -360,7 +360,7 @@ function function_207b0552(str_objective, b_starting, b_direct, player) {
       continue;
     }
 
-    var_78198c24 val::set(#"hash_179d084bd3674a52", "allowdeath", 1);
+    var_78198c24 val::set(#"terminal_cleanup", "allowdeath", 1);
     var_78198c24 delete();
   }
 
@@ -745,11 +745,11 @@ function function_4f772681() {
     if(flag::get("flg_terminal_gun_low_ready") && !var_be18fd80) {
       var_be18fd80 = 1;
       level.player util::blend_movespeedscale(0.8, 1);
-      level.player val::set(#"hash_6496005f6f13ed07", "show_weapon_hud", 0);
+      level.player val::set(#"terminal_lowready", "show_weapon_hud", 0);
     } else if(!flag::get("flg_terminal_gun_low_ready") && var_be18fd80) {
       var_be18fd80 = 0;
       level.player util::blend_movespeedscale(0.9, 1);
-      level.player val::reset(#"hash_6496005f6f13ed07", "show_weapon_hud");
+      level.player val::reset(#"terminal_lowready", "show_weapon_hud");
     }
 
     if(flag::get("flg_terminal_gun_low_ready")) {
@@ -774,7 +774,7 @@ function function_4f772681() {
 function private function_458ecc56() {
   level.player util::set_low_ready(0);
   level.player util::blend_movespeedscale_default(1);
-  level.player val::reset(#"hash_6496005f6f13ed07", "show_weapon_hud");
+  level.player val::reset(#"terminal_lowready", "show_weapon_hud");
   var_2ad20c99 = getEnt("t_terminal_gun_low_ready_volume", "targetname");
   var_2ad20c99 delete();
 }

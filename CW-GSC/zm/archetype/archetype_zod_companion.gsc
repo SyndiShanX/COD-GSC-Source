@@ -1499,20 +1499,20 @@ function zodcompanioncarrybombcanmove(behaviortreeentity) {
 #namespace zodcompanionserverutils;
 
 function private _trygibbinghead(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosive) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(isexplosive && randomfloatrange(0, 1) <= 0.5) {
-    gibserverutils::gibhead(entity, var_c3317960);
+    gibserverutils::gibhead(entity, dismembermenttype);
     return;
   }
 
   if(isinarray(array("head", "neck", "helmet"), hitloc) && randomfloatrange(0, 1) <= 1) {
-    gibserverutils::gibhead(entity, var_c3317960);
+    gibserverutils::gibhead(entity, dismembermenttype);
     return;
   }
 
   if(entity.health - damage <= 0 && randomfloatrange(0, 1) <= 0.25) {
-    gibserverutils::gibhead(entity, var_c3317960);
+    gibserverutils::gibhead(entity, dismembermenttype);
   }
 }
 
@@ -1521,45 +1521,45 @@ function private _trygibbinglimb(entity, damage, weapon, var_fd90b0bb, hitloc, i
     return;
   }
 
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(isexplosive && randomfloatrange(0, 1) <= 0.25) {
     if(entity.health - damage <= 0 && entity.allowdeath && math::cointoss()) {
-      gibserverutils::gibrightarm(entity, var_c3317960);
+      gibserverutils::gibrightarm(entity, dismembermenttype);
     } else {
-      gibserverutils::gibleftarm(entity, var_c3317960);
+      gibserverutils::gibleftarm(entity, dismembermenttype);
     }
 
     return;
   }
 
   if(isinarray(array("left_hand", "left_arm_lower", "left_arm_upper"), hitloc)) {
-    gibserverutils::gibleftarm(entity, var_c3317960);
+    gibserverutils::gibleftarm(entity, dismembermenttype);
     return;
   }
 
   if(entity.health - damage <= 0 && entity.allowdeath && isinarray(array("right_hand", "right_arm_lower", "right_arm_upper"), hitloc)) {
-    gibserverutils::gibrightarm(entity, var_c3317960);
+    gibserverutils::gibrightarm(entity, dismembermenttype);
     return;
   }
 
   if(entity.health - damage <= 0 && entity.allowdeath && randomfloatrange(0, 1) <= 0.25) {
     if(math::cointoss()) {
-      gibserverutils::gibleftarm(entity, var_c3317960);
+      gibserverutils::gibleftarm(entity, dismembermenttype);
       return;
     }
 
-    gibserverutils::gibrightarm(entity, var_c3317960);
+    gibserverutils::gibrightarm(entity, dismembermenttype);
   }
 }
 
 function private _trygibbinglegs(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosive, attacker = entity) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
   cangiblegs = entity.health - damage <= 0 && entity.allowdeath;
   cangiblegs = cangiblegs || (entity.health - damage) / entity.maxhealth <= 0.25 && distancesquared(entity.origin, attacker.origin) <= 360000 && entity.allowdeath;
 
   if(entity.health - damage <= 0 && entity.allowdeath && isexplosive && randomfloatrange(0, 1) <= 0.5) {
-    gibserverutils::giblegs(entity, var_c3317960);
+    gibserverutils::giblegs(entity, dismembermenttype);
     entity startragdoll();
     return;
   }
@@ -1569,7 +1569,7 @@ function private _trygibbinglegs(entity, damage, weapon, var_fd90b0bb, hitloc, i
       entity.becomecrawler = 1;
     }
 
-    gibserverutils::gibleftleg(entity, var_c3317960);
+    gibserverutils::gibleftleg(entity, dismembermenttype);
     return;
   }
 
@@ -1578,17 +1578,17 @@ function private _trygibbinglegs(entity, damage, weapon, var_fd90b0bb, hitloc, i
       entity.becomecrawler = 1;
     }
 
-    gibserverutils::gibrightleg(entity, var_c3317960);
+    gibserverutils::gibrightleg(entity, dismembermenttype);
     return;
   }
 
   if(entity.health - damage <= 0 && entity.allowdeath && randomfloatrange(0, 1) <= 0.25) {
     if(math::cointoss()) {
-      gibserverutils::gibleftleg(entity, var_c3317960);
+      gibserverutils::gibleftleg(entity, dismembermenttype);
       return;
     }
 
-    gibserverutils::gibrightleg(entity, var_c3317960);
+    gibserverutils::gibrightleg(entity, dismembermenttype);
   }
 }
 

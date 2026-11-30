@@ -228,10 +228,10 @@ function function_2bcfd899(localclientnum, var_f84ece9f, var_2b372cf6) {
   }
 
   switch (var_2b372cf6) {
-    case #"hash_76270a10851f51d8":
+    case #"document_drop":
       var_bf0df48d = level.var_9ff51719;
       break;
-    case #"hash_71c51f24f7f3037d":
+    case #"dark_aether_computer":
       var_bf0df48d = level.var_64d3d5c4;
       break;
     case #"hash_405e81feb85c5162":
@@ -259,14 +259,14 @@ function function_2bcfd899(localclientnum, var_f84ece9f, var_2b372cf6) {
     return;
   }
 
-  if(var_2b372cf6 === #"hash_71c51f24f7f3037d") {
+  if(var_2b372cf6 === #"dark_aether_computer") {
     n_index = self clientfield::get_to_player("" + #"hash_711c8fee28432b7");
     var_d5fa8477 = matamoro.var_572513bb[n_index].var_cb9cd317;
     return var_d5fa8477;
   }
 
   foreach(var_a36fa2c6 in matamoro.var_572513bb) {
-    if(var_a36fa2c6.season === #"hash_3c8cc59cdaa4bb29") {
+    if(var_a36fa2c6.season === #"futuretu") {
       continue;
     }
 

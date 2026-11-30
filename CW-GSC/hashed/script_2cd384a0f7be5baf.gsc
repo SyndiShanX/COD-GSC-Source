@@ -419,14 +419,14 @@ function function_499f139a(var_1036ae3a, var_30bf7246 = 0) {
   self endon(#"death");
 
   if(var_30bf7246 == 1) {
-    self val::set(#"hash_719e7e05bd04a005", "ignoreall", 1);
+    self val::set(#"soviet_guard", "ignoreall", 1);
   }
 
   self util::waittill_any_ents(self, "damage", self, "bulletwhizby", self, "player_sighted");
   self ai::set_behavior_attribute("demeanor", "combat");
 
   if(var_30bf7246 == 1) {
-    self val::reset(#"hash_719e7e05bd04a005", "ignoreall");
+    self val::reset(#"soviet_guard", "ignoreall");
   }
 
   self getperfectinfo(level.player);
@@ -679,7 +679,7 @@ function function_794d84a9(var_2ec9696a, var_8dea88af, fallback_flag, fallback_v
   self endon(#"death");
 
   if(var_779361c7 == 1) {
-    self val::set(#"hash_5f956c8f5b98041b", "ignoreall", 1);
+    self val::set(#"delta_zipline", "ignoreall", 1);
   }
 
   if(isDefined(var_2ec9696a) && isDefined(var_8dea88af)) {
@@ -692,7 +692,7 @@ function function_794d84a9(var_2ec9696a, var_8dea88af, fallback_flag, fallback_v
     }
 
     if(var_779361c7 == 1) {
-      self val::reset(#"hash_5f956c8f5b98041b", "ignoreall");
+      self val::reset(#"delta_zipline", "ignoreall");
     }
 
     self cleargoalvolume();
@@ -919,7 +919,7 @@ function function_fed0bc04() {
 }
 
 function function_9602cb9e() {
-  level endon(#"hash_4bde20f553432e5f");
+  level endon(#"excavation_turret_fire");
   level.player endon(#"death");
   level thread function_2624afa1();
   var_b3294f70[0] = (12875.5, -4631.23, 679.71);
@@ -961,7 +961,7 @@ function function_2624afa1() {
   while(true) {
     foreach(vol in a_vol) {
       if(istouching(level.player.origin, vol)) {
-        level notify(#"hash_4bde20f553432e5f");
+        level notify(#"excavation_turret_fire");
         return;
       }
     }

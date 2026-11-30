@@ -256,7 +256,7 @@ function setupcallbacks() {
 }
 
 function function_8a0395cd(params) {
-  self notify(#"hash_72a5fe161eb7a0ce", params);
+  self notify(#"fieldenum", params);
 }
 
 function precache_mp_leaderboards() {
@@ -1905,7 +1905,7 @@ function callback_startgametype() {
   level.perksenabled = getgametypesetting(#"perksenabled");
   level.disableattachments = getgametypesetting(#"disableattachments");
   level.disabletacinsert = getgametypesetting(#"disabletacinsert");
-  level.var_d0e6b79d = getgametypesetting(#"hash_47df56af71e4df3");
+  level.enablecac = getgametypesetting(#"enablecac");
   level.disablecustomcac = getgametypesetting(#"disablecustomcac");
 
   if(!isDefined(level.disableclassselection)) {

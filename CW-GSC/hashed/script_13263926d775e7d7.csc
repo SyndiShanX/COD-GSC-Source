@@ -65,14 +65,14 @@ function private function_f2a2832d(player, msg) {
       audio::stoploopat(#"hash_31753ddf2b6f4132", (-10592, -71744, 1060));
       level.var_d7e7f155 = playSound(0, #"hash_6177d466d072fad0");
       break;
-    case #"hash_443b18ddc7cacdc4":
+    case #"flyin_fadeout":
       addsubmix("cp_nam_armada_flyin_fade", 2, 1);
       level.var_7c98fad5 = snd::play("evt_teleport_long", (0, 0, 0));
       playSound(0, #"evt_teleport_short", (0, 0, 0));
       wait 2;
       clearsubmix("cp_nam_armada_headset", 5);
       break;
-    case #"hash_3d8cbffebe7b249f":
+    case #"flyin_fadein":
       clearsubmix("cp_nam_armada_flyin_fade", 3);
       snd::stop(level.var_7c98fad5, 2.5);
       break;
@@ -123,7 +123,7 @@ function private function_f2a2832d(player, msg) {
       clearsubmix("cp_nam_armada_napalm_event", 1);
       audio::playloopat(#"hash_7830918d7b135b78", (10132, -13164, 3199));
       break;
-    case #"hash_3dfb68a565cdf08":
+    case #"levelendfadeout":
       addsubmix("cp_nam_armada_outro_fade", 4, 1);
       break;
     case #"musictrack_cp_armada_5":

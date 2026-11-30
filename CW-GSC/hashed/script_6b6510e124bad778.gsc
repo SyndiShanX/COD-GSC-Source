@@ -157,7 +157,7 @@ function function_c937e51f(var_f40cf449) {
   level clientfield::set_world_uimodel("DOA_GLOBALUIMODEL_COUNTDOWN", var_f40cf449);
 
   while(var_f40cf449 > 0) {
-    result = level waittilltimeout(1, #"hash_d075b46833ffc79");
+    result = level waittilltimeout(1, #"clearcountdown");
 
     if(result._notify == #"timeout") {
       var_f40cf449--;

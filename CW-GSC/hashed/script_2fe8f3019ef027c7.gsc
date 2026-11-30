@@ -193,7 +193,7 @@ function function_e3ea1f6f(entity) {
       goal = entity.origin;
     }
 
-    entity namespace_e292b080::zombieupdategoal(goal);
+    entity sr_behavior::zombieupdategoal(goal);
     waitframe(1);
   }
 }
@@ -382,14 +382,14 @@ function function_69a0630b(entity) {
   if(isDefined(entity.favoriteenemy) || is_true(entity.var_f0ee16db)) {
     goal = undefined;
 
-    if(entity zm_ai_hulk::function_e0487da2() && !namespace_e292b080::function_10b38c5a(entity)) {
+    if(entity zm_ai_hulk::function_e0487da2() && !sr_behavior::awarenessshouldreact(entity)) {
       goal = function_c8417113(entity);
     } else if(isDefined(entity.favoriteenemy)) {
       goal = awareness::function_d0939c67(entity, entity.favoriteenemy, 32);
     }
 
     if(isDefined(goal)) {
-      entity namespace_e292b080::zombieupdategoal(goal);
+      entity sr_behavior::zombieupdategoal(goal);
     }
 
     return;
@@ -531,8 +531,8 @@ function private function_c8417113(entity) {
         var_f7a7b873 = undefined;
       }
 
-      var_47efca42 = function_e7f9bcfd(entity, var_f7a7b873);
-      goal = isDefined(var_47efca42) ? var_47efca42 : entity.origin;
+      point_on_navmesh = function_e7f9bcfd(entity, var_f7a7b873);
+      goal = isDefined(point_on_navmesh) ? point_on_navmesh : entity.origin;
     }
   }
 
@@ -560,10 +560,10 @@ function private function_c8417113(entity) {
   }
 
   if(isDefined(var_7b5ed862)) {
-    var_47efca42 = function_e7f9bcfd(entity, var_7b5ed862);
+    point_on_navmesh = function_e7f9bcfd(entity, var_7b5ed862);
 
-    if(isDefined(var_47efca42)) {
-      goal = var_47efca42;
+    if(isDefined(point_on_navmesh)) {
+      goal = point_on_navmesh;
     } else if(isDefined(best_node)) {
       goal = best_node.origin;
     }
@@ -596,10 +596,10 @@ function private function_e7f9bcfd(entity, point) {
     if(ispointonnavmesh(var_9ee64b0c[#"point"], entity)) {
       goal = var_9ee64b0c[#"point"];
     } else {
-      var_47efca42 = getclosestpointonnavmesh(var_9ee64b0c[#"point"], 200, entity getpathfindingradius() * 1.2);
+      point_on_navmesh = getclosestpointonnavmesh(var_9ee64b0c[#"point"], 200, entity getpathfindingradius() * 1.2);
 
-      if(isDefined(var_47efca42) && ispointonnavmesh(var_47efca42, entity)) {
-        goal = var_47efca42;
+      if(isDefined(point_on_navmesh) && ispointonnavmesh(point_on_navmesh, entity)) {
+        goal = point_on_navmesh;
       }
     }
   }

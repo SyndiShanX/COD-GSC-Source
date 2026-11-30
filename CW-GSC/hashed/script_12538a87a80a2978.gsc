@@ -230,9 +230,9 @@ function function_621d45bc(list, struct) {
 
   foreach(player in players) {
     item1 = function_410c380(list.itemlist);
-    var_ff082c28 = function_410c380(list.itemlist, item1);
-    var_d3ac88d = function_410c380(list.itemlist, item1, var_ff082c28);
-    var_c4aee6b4 = [item1, var_ff082c28, var_d3ac88d];
+    item2 = function_410c380(list.itemlist, item1);
+    var_d3ac88d = function_410c380(list.itemlist, item1, item2);
+    var_c4aee6b4 = [item1, item2, var_d3ac88d];
 
     if(!isDefined(struct.var_f0f92268)) {
       struct.var_f0f92268 = [];
@@ -430,8 +430,8 @@ function private function_76d51213(struct, var_6ca170e7) {
 }
 
 function function_6c71e778() {
-  self val::reset(#"hash_5ff56dba9074b0b4", "allow_crouch");
-  self val::reset(#"hash_5ff56dba9074b0b4", "allow_prone");
+  self val::reset(#"sr_safehouse", "allow_crouch");
+  self val::reset(#"sr_safehouse", "allow_prone");
   level.var_30197c60 sr_objective_reward_menu::close(self);
   self zm_utility_zsurvival::function_548f282();
 }
@@ -460,8 +460,8 @@ function function_80bbb50b(chest, trigger) {
   self endoncallback(&function_6c71e778, #"death");
   chest endoncallback(&function_6c71e778, #"death");
   wait 0.25;
-  self val::set(#"hash_5ff56dba9074b0b4", "allow_crouch", 0);
-  self val::set(#"hash_5ff56dba9074b0b4", "allow_prone", 0);
+  self val::set(#"sr_safehouse", "allow_crouch", 0);
+  self val::set(#"sr_safehouse", "allow_prone", 0);
   self.var_ba0ccdab = 0;
   state = function_39d87af7(self.var_ba0ccdab);
   level.var_30197c60 sr_objective_reward_menu::set_state(self, state);

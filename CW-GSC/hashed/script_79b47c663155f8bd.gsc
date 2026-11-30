@@ -46,7 +46,7 @@ function private on_start_gametype() {
 }
 
 function private function_8958c312() {
-  if(function_7373cc35()) {
+  if(isdevmap()) {
     return;
   }
 

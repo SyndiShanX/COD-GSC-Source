@@ -158,7 +158,7 @@ function private function_e958519b() {
     return false;
   }
 
-  self function_b5460039(point, #"hash_517fc0a2cf80dbb8", (1, 0, 1));
+  self function_b5460039(point, #"last seen", (1, 0, 1));
   return true;
 }
 
@@ -256,7 +256,7 @@ function private function_311aed8b() {
   self function_eb94f73e();
 }
 
-function private function_35170b35(var_104d463, mindist, var_e125ba43, debugcolor) {
+function private function_35170b35(var_104d463, mindist, debuglabel, debugcolor) {
   if(!isDefined(var_104d463) || distance2dsquared(self.origin, var_104d463) < mindist * mindist) {
     return false;
   }
@@ -264,10 +264,10 @@ function private function_35170b35(var_104d463, mindist, var_e125ba43, debugcolo
   if(self isplayerswimming()) {
     eye = self.origin + (0, 0, self getplayerviewheight());
     var_42e28bb1 = (var_104d463[0], var_104d463[1], eye[2]);
-    self function_b5460039(var_42e28bb1, var_e125ba43, debugcolor);
+    self function_b5460039(var_42e28bb1, debuglabel, debugcolor);
   } else {
     aimoffset = (0, 0, self getplayerviewheight());
-    self function_b5460039(var_104d463 + aimoffset, var_e125ba43, debugcolor);
+    self function_b5460039(var_104d463 + aimoffset, debuglabel, debugcolor);
   }
 
   return true;
@@ -300,7 +300,7 @@ function private function_23401de9() {
   self botsetlookdir(dir);
 }
 
-function private function_b5460039(point, var_e125ba43, debugcolor) {
+function private function_b5460039(point, debuglabel, debugcolor) {
   initialpoint = undefined;
 
   if(isDefined(self.bot.var_32d8dabe)) {
@@ -310,7 +310,7 @@ function private function_b5460039(point, var_e125ba43, debugcolor) {
 
   if(self bot::should_record("<dev string:x38>")) {
     recordbox(point, (-1.5, -1.5, -1.5), (1.5, 1.5, 1.5), self.angles[1], debugcolor, "<dev string:x49>", self);
-    record3dtext(hashtostring(var_e125ba43), point + (0, 0, -0.75), (1, 1, 1), "<dev string:x49>", self, 0.5);
+    record3dtext(hashtostring(debuglabel), point + (0, 0, -0.75), (1, 1, 1), "<dev string:x49>", self, 0.5);
 
     if(isDefined(initialpoint)) {
       recordbox(initialpoint, (-1.5, -1.5, -1.5), (1.5, 1.5, 1.5), self.angles[1], (0.75, 0.75, 0.75), "<dev string:x49>", self);

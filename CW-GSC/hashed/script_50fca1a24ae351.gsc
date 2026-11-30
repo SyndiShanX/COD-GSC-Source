@@ -381,7 +381,7 @@ function function_fd83ca7f() {
 
   while(true) {
     result = self waittill(#"ai_queue_spawned");
-    result.ai.var_f979e699 = 0;
+    result.ai.pointvalue = 0;
   }
 }
 
@@ -401,7 +401,7 @@ function function_3574d58() {
     }
 
     level.doa.var_35c4260d[level.doa.var_35c4260d.size] = result.ai;
-    result.ai.var_f979e699 = 0;
+    result.ai.pointvalue = 0;
   }
 }
 
@@ -483,7 +483,7 @@ function function_600ea4f() {
     level.doa.var_9f48249a = doa_pickups::itemspawn(doa_pickups::function_2c9923d7(39), furthest.origin, undefined, undefined, 1);
     level.doa.var_9f48249a doa_fx::function_3ecfde67("teleporter_dungeon_light");
     level.doa.var_9f48249a clientfield::set("set_icon", 9);
-    level.doa.var_9f48249a notify(#"hash_2a866f50cc161ca8");
+    level.doa.var_9f48249a notify(#"stoptimeout");
     objective_onentity(13, level.doa.var_9f48249a);
     objective_setstate(13, "active");
     objective_setstate(12, "invisible");
@@ -498,7 +498,7 @@ function function_600ea4f() {
 
     if(isDefined(pickup.modelscale)) {
       item setscale(pickup.modelscale);
-      item notify(#"hash_2a866f50cc161ca8");
+      item notify(#"stoptimeout");
     }
 
     pickup.pickup = item;
@@ -534,7 +534,7 @@ function function_c153f40() {
 
   setsaveddvar(#"hkai_navmeshusehierarchialpathfind", 0);
   level thread doaenemyfillerfodder();
-  level notify(#"hash_4d5f7cfb3c3f1c9e");
+  level notify(#"dungeon_built");
   level flag::clear("dungeon_building");
 
   if(isDefined(level.doa.var_a7ccb320)) {
@@ -634,5 +634,5 @@ function function_73730269(var_f3c8eb3) {
     [[generator]] - > getmodel() namespace_c85a46fe::function_47c860ff(1);
   }
 
-  level notify(#"hash_df3bb53ea54541f");
+  level notify(#"dungeon_exited");
 }

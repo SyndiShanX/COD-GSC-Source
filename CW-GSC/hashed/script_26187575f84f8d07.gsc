@@ -196,14 +196,14 @@ function private function_218080fb() {
     self.var_fa06c0e[i] = [];
     self.var_e17ae8be[i] = [];
     self.var_3401d807[i] = [];
-    var_4fc3d1c0 = initialradius + self.var_91017512 * i;
-    numcircles = int(var_4fc3d1c0 * 2 * 3.14159 / self.circleradius / 1 / (1 + var_92d713c7) + 0.5);
+    ringradius = initialradius + self.var_91017512 * i;
+    numcircles = int(ringradius * 2 * 3.14159 / self.circleradius / 1 / (1 + var_92d713c7) + 0.5);
     angledelta = 360 / numcircles;
 
     for(j = 0; j < numcircles; j++) {
       angle = angledelta * j;
       vector = (cos(angle), sin(angle), 0);
-      origin = self.origin + vectorscale(vector, var_4fc3d1c0);
+      origin = self.origin + vectorscale(vector, ringradius);
 
       if(level.var_380f7d22 > 0) {
         offsetangle = randomint(360);
@@ -264,7 +264,7 @@ function private function_cd602d73() {
   self.var_b06ed2fa setModel("tag_origin");
   self.var_b06ed2fa clientfield::set("ftdb_zoneCircle", 2);
   self.var_b06ed2fa.numrings = self.numrings;
-  self.var_b06ed2fa.var_2c8491dd = self;
+  self.var_b06ed2fa.radiationstruct = self;
   self.var_b06ed2fa setforcenocull();
   self.var_b06ed2fa setscale(0.1);
 
@@ -416,7 +416,7 @@ function private function_2be7a212(ringindex, origin) {
   self.var_e17ae8be[ringindex][radindex].model.team = #"neutral";
   self.var_e17ae8be[ringindex][radindex].model setModel("tag_origin");
   self.var_e17ae8be[ringindex][radindex].model clientfield::set("ftdb_zoneCircle", 1);
-  self.var_e17ae8be[ringindex][radindex].model.var_2c8491dd = self;
+  self.var_e17ae8be[ringindex][radindex].model.radiationstruct = self;
   self.var_e17ae8be[ringindex][radindex].model setforcenocull();
   return self.var_e17ae8be[ringindex][radindex].model;
 }
@@ -466,9 +466,9 @@ function private function_60c3117b(startscale, goalscale, duration, iscore) {
     self setscale(iscore ? scale / 10 : scale);
 
     if(iscore) {
-      self.var_2c8491dd.var_8e392e0f = level.var_cd139dc0 * scale;
+      self.radiationstruct.var_8e392e0f = level.var_cd139dc0 * scale;
     } else {
-      self.curradius = scale * self.var_2c8491dd.circleradius;
+      self.curradius = scale * self.radiationstruct.circleradius;
     }
 
     waitframe(1);
@@ -486,28 +486,28 @@ function private function_6941b393(startscale, endscale, duration) {
     return;
   }
 
-  var_65bcb0ae = duration / 2;
-  wait var_65bcb0ae;
-  self.var_b06ed2fa function_60c3117b(startscale, endscale, var_65bcb0ae, 1);
+  halfduration = duration / 2;
+  wait halfduration;
+  self.var_b06ed2fa function_60c3117b(startscale, endscale, halfduration, 1);
 }
 
 function private function_40c81ea4(ringindex, circleindex) {
   self endon(#"death");
   level endon(#"game_ended");
-  var_867cdc1a = self.var_e17ae8be[ringindex][circleindex];
+  circlestruct = self.var_e17ae8be[ringindex][circleindex];
 
-  if(!isDefined(var_867cdc1a.model)) {
+  if(!isDefined(circlestruct.model)) {
     return;
   }
 
-  var_867cdc1a.model function_60c3117b(1, 0.1, 5, 0);
-  self function_7886d66d(ringindex, var_867cdc1a);
+  circlestruct.model function_60c3117b(1, 0.1, 5, 0);
+  self function_7886d66d(ringindex, circlestruct);
 }
 
-function private function_7886d66d(ringindex, var_867cdc1a) {
-  var_867cdc1a.model clientfield::set("ftdb_zoneCircle", 4);
+function private function_7886d66d(ringindex, circlestruct) {
+  circlestruct.model clientfield::set("ftdb_zoneCircle", 4);
   util::wait_network_frame(1);
-  var_867cdc1a.model delete();
+  circlestruct.model delete();
   self.var_e17ae8be[ringindex][self.var_e17ae8be[ringindex].size - 1] = undefined;
 }
 

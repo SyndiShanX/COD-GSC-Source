@@ -519,7 +519,7 @@ class class_7da27482 {
       function_27945cb8(0);
     }
 
-    if(is_true(params.var_90d2372c)) {
+    if(is_true(params.israndomcharacter)) {
       base_model = #"hash_2b18a5af849da51b";
       attached_models = [#"outfit_head": #"tag_origin", #"outfit_headgear": #"tag_origin", #"outfit_legs": #"tag_origin", #"outfit_torso": #"tag_origin"];
     } else if(function_bf7bce05()) {
@@ -602,11 +602,11 @@ class class_7da27482 {
       var_56293673 &= function_c358189(model);
     }
 
-    if(is_true(params.var_90d2372c) && var_228f64da.model !== #"hash_2b18a5af849da51b" || !is_true(params.var_90d2372c) && var_228f64da.model === #"hash_2b18a5af849da51b") {
+    if(is_true(params.israndomcharacter) && var_228f64da.model !== #"hash_2b18a5af849da51b" || !is_true(params.israndomcharacter) && var_228f64da.model === #"hash_2b18a5af849da51b") {
       var_b627749c = 1;
     }
 
-    if(!is_true(params.var_90d2372c)) {
+    if(!is_true(params.israndomcharacter)) {
       function_62dd99d6(var_ff2bed36);
       function_62dd99d6(var_8d79cdc7);
     }
@@ -712,7 +712,7 @@ class class_7da27482 {
       while(!var_ff2bed36 isstreamed(params.var_5bd51249, params.var_13fb1841) && n_timeout < level.var_d323a7f5);
     }
 
-    var_ff704b7c = is_true(params.var_99a89f83);
+    var_ff704b7c = is_true(params.forceanimation);
 
     if(var_b627749c) {
       var_b627749c = 0;
@@ -756,7 +756,7 @@ class class_7da27482 {
       update_model_attachment(model, slot, undefined, undefined, 1);
     }
 
-    if(!is_true(params.var_90d2372c)) {
+    if(!is_true(params.israndomcharacter)) {
       function_62dd99d6(var_228f64da);
     }
 
@@ -1757,7 +1757,7 @@ function updateeventthread(localclientnum, var_d0b01271, notifyname, var_1d7f159
       case #"refresh_anim":
         params = {};
         [[var_1d7f1597]](localclientnum, var_d0b01271, waitresult, params);
-        params.var_99a89f83 = 1;
+        params.forceanimation = 1;
 
         if(is_true(params.var_c76f3e47)) {
           [[var_d0b01271]] - > function_27945cb8(1);
@@ -1929,7 +1929,7 @@ function updateeventthread(localclientnum, var_d0b01271, notifyname, var_1d7f159
         [[var_1d7f1597]](localclientnum, var_d0b01271, waitresult, params);
         [[var_d0b01271]] - > update(params);
         break;
-      case #"hash_284a9fed1b3cdedb":
+      case #"setweaponoverride":
         if(is_true(waitresult.var_71922dc8)) {
           level.var_71922dc8 = 1;
           weapon_options = strtok(waitresult.weapon_options, ",");

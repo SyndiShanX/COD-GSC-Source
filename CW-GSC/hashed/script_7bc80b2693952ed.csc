@@ -560,9 +560,9 @@ function private function_163791a7(localclientnum) {
   var_3d2a4b86 = 4;
   self codeplaypostfxbundle(self.pstfx_blood);
   self codeplaypostfxbundle(#"hash_1502559766b0e08f");
-  self codeplaypostfxbundle(#"hash_5b630a217af16732");
+  self codeplaypostfxbundle(#"pstfx_deathblur");
   self function_116b95e5(#"hash_1502559766b0e08f", "Opacity", 1);
-  self thread function_c0cdd1f2(localclientnum, 0, 1, 2000, "Blur Amount", #"hash_5b630a217af16732");
+  self thread function_c0cdd1f2(localclientnum, 0, 1, 2000, "Blur Amount", #"pstfx_deathblur");
   self function_116b95e5(self.pstfx_blood, "Desaturation", 0);
   self function_116b95e5(self.pstfx_blood, "Damage Pulse", 1);
   self function_116b95e5(self.pstfx_blood, "Fade", level.blood.fade[var_3d2a4b86]);
@@ -865,8 +865,8 @@ function private function_436ee4c2(localclientnum, pstfx_blood) {
       self codestoppostfxbundle(pstfx_blood);
     }
 
-    if(self function_d2cb869e(#"hash_5b630a217af16732")) {
-      self codestoppostfxbundle(#"hash_5b630a217af16732");
+    if(self function_d2cb869e(#"pstfx_deathblur")) {
+      self codestoppostfxbundle(#"pstfx_deathblur");
     }
 
     if(self function_d2cb869e(#"hash_4a1db95d40ab50d")) {
@@ -884,8 +884,8 @@ function private function_436ee4c2(localclientnum, pstfx_blood) {
       codestoppostfxbundlelocal(localclientnum, pstfx_blood);
     }
 
-    if(function_148ccc79(localclientnum, #"hash_5b630a217af16732")) {
-      codestoppostfxbundlelocal(localclientnum, #"hash_5b630a217af16732");
+    if(function_148ccc79(localclientnum, #"pstfx_deathblur")) {
+      codestoppostfxbundlelocal(localclientnum, #"pstfx_deathblur");
     }
 
     if(function_148ccc79(localclientnum, #"hash_4a1db95d40ab50d")) {

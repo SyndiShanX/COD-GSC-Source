@@ -125,7 +125,7 @@ function function_998f8321(weapon) {
   if(isDefined(level.zombie_weapons[w_base].weapon_classname)) {
     switch (level.zombie_weapons[w_base].weapon_classname) {
       case #"ar":
-        return self zm_stats::function_12b698fa(#"hash_e4ec67369bdd326");
+        return self zm_stats::function_12b698fa(#"weapon_assault_tier");
       case #"lmg":
         return self zm_stats::function_12b698fa(#"weapon_lmg_tier");
       case #"pistol":

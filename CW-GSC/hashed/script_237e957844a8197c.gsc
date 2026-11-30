@@ -130,9 +130,9 @@ function function_986b3cba(var_afde181b, var_82527dbb) {
 function function_3a0e41ed() {
   a_ents = [];
   level flag::wait_till("play_scene_hands_up");
-  a_ents[#"hash_86fe5b596d46e2f"] = spawner::simple_spawn_single(getEnt("vig_handsup_contra_spawner", "targetname"));
+  a_ents[#"contra1"] = spawner::simple_spawn_single(getEnt("vig_handsup_contra_spawner", "targetname"));
   a_ents[#"civilian1"] = spawner::simple_spawn_single(getEnt("vig_handsup_civ_spawner", "targetname"));
-  a_ents[#"hash_86fe5b596d46e2f"] endon(#"death");
+  a_ents[#"contra1"] endon(#"death");
   a_ents[#"civilian1"] endon(#"death");
   level scene::init("scene_vig_0000_amb_execution_wall_handsup", a_ents);
 
@@ -140,7 +140,7 @@ function function_3a0e41ed() {
     guy.health = 1;
   }
 
-  a_ents[#"hash_86fe5b596d46e2f"] function_628aec92("scene_vig_0000_amb_execution_wall_handsup");
+  a_ents[#"contra1"] function_628aec92("scene_vig_0000_amb_execution_wall_handsup");
   a_ents[#"civilian1"] function_628aec92("scene_vig_0000_amb_execution_wall_handsup");
   level scene::play("scene_vig_0000_amb_execution_wall_handsup", "enter", a_ents);
   level scene::play("scene_vig_0000_amb_execution_wall_handsup", "loop", a_ents);
@@ -149,9 +149,9 @@ function function_3a0e41ed() {
 function function_d13f90cb() {
   a_ents = [];
   level flag::wait_till("play_scene_civ_ground");
-  a_ents[#"hash_86fe5b596d46e2f"] = spawner::simple_spawn_single(getEnt("vig_struggle_contra_spawner", "targetname"));
+  a_ents[#"contra1"] = spawner::simple_spawn_single(getEnt("vig_struggle_contra_spawner", "targetname"));
   a_ents[#"civilian1"] = spawner::simple_spawn_single(getEnt("vig_struggle_civ_spawner", "targetname"));
-  a_ents[#"hash_86fe5b596d46e2f"] endon(#"death");
+  a_ents[#"contra1"] endon(#"death");
   a_ents[#"civilian1"] endon(#"death");
   level scene::init("scene_vig_0000_amb_struggle_ground", a_ents);
 
@@ -159,7 +159,7 @@ function function_d13f90cb() {
     guy.health = 1;
   }
 
-  a_ents[#"hash_86fe5b596d46e2f"] function_628aec92("scene_vig_0000_amb_struggle_ground");
+  a_ents[#"contra1"] function_628aec92("scene_vig_0000_amb_struggle_ground");
   a_ents[#"civilian1"] function_628aec92("scene_vig_0000_amb_struggle_ground");
   level scene::play("scene_vig_0000_amb_struggle_ground", "enter", a_ents);
   level thread scene::play("scene_vig_0000_amb_struggle_ground", "loop", a_ents);
@@ -185,7 +185,7 @@ function function_cca11e21() {
 function function_afa9528d(var_2250555) {
   if(level.var_884e01f1 !== 1) {
     a_ents = [];
-    a_ents[#"hash_363ff12eba02d468"] = getEnt("flip_table", "targetname");
+    a_ents[#"table_flipped"] = getEnt("flip_table", "targetname");
 
     if(var_2250555) {
       a_ents[#"enemy"] = spawner::simple_spawn_single(getEnt("vig_right_1_enemy_table_flip_spawner", "targetname"));
@@ -230,7 +230,7 @@ function function_3499a2c7() {
 
 function function_b1f33833(var_541d697) {
   var_541d697 endoncallback(&function_6ea46f39, #"death");
-  e_table = self.scene_ents[#"hash_363ff12eba02d468"];
+  e_table = self.scene_ents[#"table_flipped"];
   e_table waittill(#"flip");
   snd::client_msg("audio_table_flip");
   physicsexplosionsphere(e_table.origin + (0, -16, 32), 60, 0, 0.06);
@@ -608,7 +608,7 @@ function function_223dbff(var_b66369f4) {
   if(!var_b66369f4) {
     level flag::wait_till("c4_planted");
     level thread scene::play("scene_rev_3070_fir_c4_gate", "loop_to_brace");
-    level waittill(#"hash_1ebf62c7b43dbd5e");
+    level waittill(#"explosives_detonated");
   }
 
   level thread function_3a15e85();
@@ -742,7 +742,7 @@ function function_abdca9ef(a_ents) {
 }
 
 function function_f93bb53f() {
-  level endon(#"hash_18231374474c1e10");
+  level endon(#"end_nags");
   var_2f6b4bf5 = 0;
   level thread function_b3ef71a8();
 
@@ -764,11 +764,11 @@ function function_f93bb53f() {
 }
 
 function function_b3ef71a8() {
-  level endon(#"hash_18231374474c1e10");
+  level endon(#"end_nags");
 
   while(true) {
     if(level flag::get("obj_photo_done") && level flag::get("flg_vo_in_nuke_room_complete")) {
-      level notify(#"hash_18231374474c1e10");
+      level notify(#"end_nags");
     }
 
     wait 0.1;
@@ -928,7 +928,7 @@ function function_4c89bd94() {
   level thread scene::play("scene_rev_5040_rtp_balloon_release", "init");
 
   while(!flag_check) {
-    level waittill(#"hash_18248e684569c04");
+    level waittill(#"reset_balloon");
     level scene::init("scene_rev_5040_rtp_balloon_release");
     flag_check = level flag::get("flg_regroup_with_team");
   }
@@ -1007,7 +1007,7 @@ function function_d4b87197() {
 }
 
 function function_28cf7333() {
-  level waittill(#"hash_32722a1530edbc3");
+  level waittill(#"start_soldiers");
   level scene::play("scene_rev_5055_rtp_soldiers_clear", "enter");
 }
 

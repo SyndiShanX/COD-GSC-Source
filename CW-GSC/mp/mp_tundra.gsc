@@ -50,7 +50,7 @@ function event_handler[level_init] main(eventstruct) {
   }
 
   function_8993980();
-  namespace_66d6aa44::function_3f3466c9();
+  intro_cinematics::function_3f3466c9();
   killstreaks::function_257a5f13("straferun", 60);
   killstreaks::function_257a5f13("helicopter_comlink", 75);
   callback::on_game_playing(&on_game_playing);

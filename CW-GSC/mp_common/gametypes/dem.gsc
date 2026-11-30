@@ -84,7 +84,7 @@ function function_b4530b39() {
       continue;
     }
 
-    player luinotifyevent(#"hash_6b67aa04e378d681", 1, 21);
+    player luinotifyevent(#"game_update_notification", 1, 21);
   }
 }
 
@@ -162,7 +162,7 @@ function onstartgametype() {
   game.strings[#"target_destroyed"] = #"mp/target_destroyed";
   game.strings[#"bomb_defused"] = #"mp/bomb_defused";
   level._effect[#"bombexplosion"] = #"hash_1811460fd925f1f8";
-  level._effect[#"hash_568509fa2561a75d"] = #"hash_4d29da75039cfce";
+  level._effect[#"bombsiteexplosion"] = #"hash_4d29da75039cfce";
   bombzones = getEntArray(level.dembombzonename, "targetname");
 
   if(bombzones.size == 0) {
@@ -1006,7 +1006,7 @@ function bombplanted(destroyedobj, player) {
       continue;
     }
 
-    player luinotifyevent(#"hash_6b67aa04e378d681", 1, 20);
+    player luinotifyevent(#"game_update_notification", 1, 20);
   }
 
   destroyedobj influencers::remove_influencer(destroyedobj.spawninfluencer);
@@ -1023,7 +1023,7 @@ function function_98274264() {
   var_e6397375 = anglesToForward(self.visuals[0].angles);
   var_213527e2 = anglestoup(self.visuals[0].angles);
   wait 0.1;
-  var_238e7468 = spawnfx(level._effect[#"hash_568509fa2561a75d"], var_d46e7070, var_e6397375, var_213527e2);
+  var_238e7468 = spawnfx(level._effect[#"bombsiteexplosion"], var_d46e7070, var_e6397375, var_213527e2);
   triggerfx(var_238e7468);
 }
 

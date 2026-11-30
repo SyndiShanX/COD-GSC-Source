@@ -139,7 +139,7 @@ function function_e47ac090() {
   }
 
   while(self.dynamic_ents.size < self.var_f0a4c650.size) {
-    self waittill(#"hash_544b598ad6fe9445");
+    self waittill(#"bundle_ai_spawned");
   }
 }
 

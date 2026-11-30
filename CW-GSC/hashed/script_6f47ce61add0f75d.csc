@@ -714,7 +714,7 @@ function function_5b3d1f35() {
 
 function function_f0a1a424() {
   while(true) {
-    level waittill(#"hash_33f4e556bc4883");
+    level waittill(#"notetrack_start");
 
     snd::function_3ba3cecb("<dev string:xc7>");
   }

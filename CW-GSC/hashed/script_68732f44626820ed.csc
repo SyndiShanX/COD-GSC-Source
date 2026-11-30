@@ -11,19 +11,19 @@
 #using scripts\core_common\util_shared;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_207ea311;
+#namespace zm_flashlight;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_684573a459d68beb", &preinit, &postinit, undefined, undefined);
+  system::register(#"zm_flashlight", &preinit, &postinit, undefined, undefined);
 }
 
 function private preinit() {
-  clientfield::register("allplayers", "" + #"hash_63af42145e260fb5", 1, 2, "int", &function_4fd00e1f, 0, 0);
+  clientfield::register("allplayers", "" + #"control_flashlight", 1, 2, "int", &control_flashlight, 0, 0);
 }
 
 function private postinit() {}
 
-function function_4fd00e1f(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function control_flashlight(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   self endon(#"death");
   self util::waittill_dobj(fieldname);
 

@@ -22,25 +22,25 @@
 #namespace namespace_32e85820;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_36a2cb0be45d9374", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_36a2cb0be45d9374", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {
   clientfield::register("toplayer", "fx_heal_aoe_player_clientfield", 1, 1, "counter");
   clientfield::register("scriptmover", "fx_heal_aoe_pillar_clientfield", 1, 1, "counter");
   clientfield::register("scriptmover", "fx_heal_aoe_bubble_clientfield", 1, 1, "int");
-  namespace_1b527536::function_36e0540e(#"heal_aoe", 1, 50, #"field_upgrade_heal_aoe_item_sr");
-  namespace_1b527536::function_36e0540e(#"heal_aoe_1", 1, 50, #"field_upgrade_heal_aoe_1_item_sr");
-  namespace_1b527536::function_36e0540e(#"heal_aoe_2", 1, 50, #"field_upgrade_heal_aoe_2_item_sr");
-  namespace_1b527536::function_36e0540e(#"heal_aoe_3", 1, 50, #"field_upgrade_heal_aoe_3_item_sr");
-  namespace_1b527536::function_36e0540e(#"heal_aoe_4", 1, 50, #"field_upgrade_heal_aoe_4_item_sr");
-  namespace_1b527536::function_36e0540e(#"heal_aoe_5", 1, 50, #"field_upgrade_heal_aoe_5_item_sr");
-  namespace_1b527536::function_dbd391bf(#"heal_aoe", &function_e190864a);
-  namespace_1b527536::function_dbd391bf(#"heal_aoe_1", &function_1447ebb8);
-  namespace_1b527536::function_dbd391bf(#"heal_aoe_2", &function_6ff0a318);
-  namespace_1b527536::function_dbd391bf(#"heal_aoe_3", &function_62280787);
-  namespace_1b527536::function_dbd391bf(#"heal_aoe_4", &function_594c75d0);
-  namespace_1b527536::function_dbd391bf(#"heal_aoe_5", &function_4a8d5852);
+  zm_field_upgrades::function_36e0540e(#"heal_aoe", 1, 50, #"field_upgrade_heal_aoe_item_sr");
+  zm_field_upgrades::function_36e0540e(#"heal_aoe_1", 1, 50, #"field_upgrade_heal_aoe_1_item_sr");
+  zm_field_upgrades::function_36e0540e(#"heal_aoe_2", 1, 50, #"field_upgrade_heal_aoe_2_item_sr");
+  zm_field_upgrades::function_36e0540e(#"heal_aoe_3", 1, 50, #"field_upgrade_heal_aoe_3_item_sr");
+  zm_field_upgrades::function_36e0540e(#"heal_aoe_4", 1, 50, #"field_upgrade_heal_aoe_4_item_sr");
+  zm_field_upgrades::function_36e0540e(#"heal_aoe_5", 1, 50, #"field_upgrade_heal_aoe_5_item_sr");
+  zm_field_upgrades::function_dbd391bf(#"heal_aoe", &function_e190864a);
+  zm_field_upgrades::function_dbd391bf(#"heal_aoe_1", &function_1447ebb8);
+  zm_field_upgrades::function_dbd391bf(#"heal_aoe_2", &function_6ff0a318);
+  zm_field_upgrades::function_dbd391bf(#"heal_aoe_3", &function_62280787);
+  zm_field_upgrades::function_dbd391bf(#"heal_aoe_4", &function_594c75d0);
+  zm_field_upgrades::function_dbd391bf(#"heal_aoe_5", &function_4a8d5852);
 }
 
 function heal_player() {
@@ -51,7 +51,7 @@ function heal_player() {
   }
 }
 
-function function_f823ab5e() {
+function heal_all_players() {
   self.var_9cd2c51d.var_232f5c31 = gettime();
 
   foreach(player in getPlayers()) {
@@ -155,7 +155,7 @@ function heal_player_from_revive(var_c886f650 = 0) {
 function function_505c95d5() {
   if(isDefined(self.var_177876cb)) {
     foreach(talent in self.var_177876cb) {
-      self namespace_791d0451::function_3fecad82(talent, 0);
+      self sr_perks::function_3fecad82(talent, 0);
     }
   }
 
@@ -220,15 +220,15 @@ function function_4c7c38cb() {
 }
 
 function function_e190864a(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   function_27b2aab7();
-  self function_f823ab5e();
+  self heal_all_players();
 }
 
 function function_1447ebb8(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   function_27b2aab7();
-  self function_f823ab5e();
+  self heal_all_players();
 
   foreach(player in getPlayers()) {
     if(isDefined(level.var_cbcc2ab7)) {
@@ -243,9 +243,9 @@ function function_1447ebb8(params) {
 }
 
 function function_6ff0a318(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   function_27b2aab7();
-  self function_f823ab5e();
+  self heal_all_players();
 
   foreach(player in getPlayers()) {
     if(isDefined(level.var_cbcc2ab7)) {
@@ -262,7 +262,7 @@ function function_6ff0a318(params) {
 }
 
 function function_62280787(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   function_27b2aab7();
   self thread function_e1dad5f7();
 
@@ -282,7 +282,7 @@ function function_62280787(params) {
 
 function function_594c75d0(params, var_c360c10f = undefined, var_a37a2188 = 0) {
   if(!var_a37a2188) {
-    self namespace_1b527536::function_460882e2(1);
+    self zm_field_upgrades::function_460882e2(1);
   }
 
   function_27b2aab7();
@@ -308,7 +308,7 @@ function function_594c75d0(params, var_c360c10f = undefined, var_a37a2188 = 0) {
 }
 
 function function_4a8d5852(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   self endon(#"death");
   function_27b2aab7();
   self function_594c75d0(params);

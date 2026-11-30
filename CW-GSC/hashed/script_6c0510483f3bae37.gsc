@@ -171,7 +171,7 @@ function function_ff614b0d() {
   self val::reset_all(#"hash_bc68371784a550b");
   self val::reset_all(#"hash_5029f31f15e64e63");
   self val::reset_all(#"hash_674e1e53ededa27f");
-  self val::reset_all(#"hash_74d0164cfdcf8bfe");
+  self val::reset_all(#"vent_settings");
   self val::reset_all(#"hash_192dddd4b6f92f9");
   self allowslide(1);
   self setmovespeedscale(1);

@@ -146,7 +146,7 @@ function main(str_skipto, b_starting) {
   player thread function_c0b643d5();
   level thread function_26e6230d();
   level thread function_ba74fe83();
-  level waittill(#"hash_1971429b4a856253");
+  level waittill(#"capture_fade_out");
 
   for(player = getPlayers()[0]; !isPlayer(player); player = getPlayers()[0]) {
     waitframe(1);
@@ -283,7 +283,7 @@ function function_3dafee47() {
 
 function function_86b6bafa() {
   level thread namespace_a052577e::function_e88f8edb();
-  self waittill(#"hash_12324459eb2bc76d");
+  self waittill(#"dialog_tree_scene_response_complete");
   level.var_58759087 thread dialog_tree::run(level.qasim);
   level districts::function_a7d79fcb(["airfield_intro", "airfield_base"]);
   level thread slide_enemy2_clip();
@@ -395,12 +395,12 @@ function function_ba74fe83() {
 }
 
 function function_58efdf6d() {
-  self waittill(#"hash_12324459eb2bc76d");
+  self waittill(#"dialog_tree_scene_response_complete");
   level.var_4a3df400 thread dialog_tree::run(level.qasim);
 }
 
 function function_6321f3d1() {
-  self waittill(#"hash_12324459eb2bc76d");
+  self waittill(#"dialog_tree_scene_response_complete");
   collectibles::function_6cd091d2(1, 0);
   level.var_cb1375a9 thread dialog_tree::run(level.qasim);
 }
@@ -447,9 +447,9 @@ function function_4f4627e4() {
 
 function function_f48f4f4f() {
   level endon(#"hash_2871e831466dfa03");
-  self waittill(#"hash_276984293d5e72ee");
+  self waittill(#"vo_thanks");
   self thread dialogue::queue("vox_cp_tdwn_05100_qasm_thankyou_94");
-  self waittill(#"hash_2ecc2687291f2139");
+  self waittill(#"vo_please");
   self thread dialogue::queue("vox_cp_tdwn_05100_qasm_pleaseigaveyouw_d0");
 }
 

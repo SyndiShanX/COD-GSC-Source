@@ -595,7 +595,7 @@ function function_3bac247(entity) {
       goal = entity.origin;
     }
 
-    entity namespace_e292b080::zombieupdategoal(goal);
+    entity sr_behavior::zombieupdategoal(goal);
 
     if(!getdvarint(#"hash_50e7f4258cd6dd5", 0)) {
       waitresult = entity waittilltimeout(randomfloatrange(var_e49abf9f, var_a33458ef), #"goal");
@@ -799,7 +799,7 @@ function function_2eab2251(entity, awareness_event) {
   }
 
   if(!entity isingoal(investigate_point) && var_c5488bbd) {
-    entity namespace_e292b080::zombieupdategoal(investigate_point);
+    entity sr_behavior::zombieupdategoal(investigate_point);
     waitresult = entity waittill(#"goal", #"bad_path");
 
     if(isDefined(waitresult) && waitresult._notify == #"bad_path") {
@@ -1452,7 +1452,7 @@ function function_39da6c3c(entity) {
   }
 
   if(isDefined(entity.var_b238ef38) && isDefined(entity.var_b238ef38.position) && is_true(entity.var_b238ef38.slot.on_navmesh) && !var_bd871069) {
-    entity namespace_e292b080::zombieupdategoal(entity.var_b238ef38.position);
+    entity sr_behavior::zombieupdategoal(entity.var_b238ef38.position);
     return;
   }
 
@@ -1469,7 +1469,7 @@ function function_39da6c3c(entity) {
     }
 
     if(isDefined(goal)) {
-      entity namespace_e292b080::zombieupdategoal(goal);
+      entity sr_behavior::zombieupdategoal(goal);
 
       if(self isatgoal()) {
         self clearpath();
@@ -1501,7 +1501,7 @@ function function_39da6c3c(entity) {
 
     if(isDefined(goal)) {
       if(getdvarint(#"hash_6fcfffa58806f673", 1) && !is_true(entity.var_1fa24724)) {
-        entity namespace_e292b080::zombieupdategoal(goal);
+        entity sr_behavior::zombieupdategoal(goal);
       } else if(entity.archetype !== #"zombie") {
         entity.keep_moving = 0;
         entity setgoal(goal);
@@ -1669,7 +1669,7 @@ function private function_66c2ca1e(type) {
 }
 
 function private function_fbae6630(awareness_event) {
-  duration = isDefined(awareness_event.params.var_74bdb7f8) ? awareness_event.params.var_74bdb7f8 : int(10 / float(function_60d95f53()) / 1000);
+  duration = isDefined(awareness_event.params.debug_draw_duration) ? awareness_event.params.debug_draw_duration : int(10 / float(function_60d95f53()) / 1000);
   color = isDefined(awareness_event.params.var_f71eb7fe) ? awareness_event.params.var_f71eb7fe : (0, 1, 0);
   circle(awareness_event.position, awareness_event.radius, color, 0, 1, duration);
   print3d(awareness_event.position, function_66c2ca1e(awareness_event.type), color, 1, 0.5, duration, 1);

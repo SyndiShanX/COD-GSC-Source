@@ -14,10 +14,10 @@
 #using scripts\cp_common\gametypes\save;
 #using scripts\cp_common\profile_traits;
 
-#namespace namespace_70eba6e6;
+#namespace personnel_profile;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7f07ebed7e062c01", &preinit, undefined, undefined, undefined);
+  system::register(#"personnel_profile", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {
@@ -79,7 +79,7 @@ function function_d9bd950c(params) {
 }
 
 function function_ba0491ff() {
-  return scripted_widgets::exists(#"hash_7f07ebed7e062c01");
+  return scripted_widgets::exists(#"personnel_profile");
 }
 
 function private function_690435a2() {
@@ -387,7 +387,7 @@ function private function_ba2aba1() {
 function private function_cd5334d6(var_8f977acb, profilesubject = "player") {
   player = self;
 
-  if(scripted_widgets::exists(#"hash_7f07ebed7e062c01")) {
+  if(scripted_widgets::exists(#"personnel_profile")) {
     assertmsg("<dev string:x610>");
     return;
   }
@@ -398,9 +398,9 @@ function private function_cd5334d6(var_8f977acb, profilesubject = "player") {
     function_690435a2();
   }
 
-  player val::set(#"hash_5423215595996405", "freezecontrols", 1);
-  scripted_widgets::create(#"hash_7f07ebed7e062c01", #"hash_50b31cab180e98b9");
-  scripted_widgets::function_28027c42(#"hash_7f07ebed7e062c01", #"hash_7f07ebed7e062c01");
+  player val::set(#"playerprofile", "freezecontrols", 1);
+  scripted_widgets::create(#"personnel_profile", #"hash_50b31cab180e98b9");
+  scripted_widgets::function_28027c42(#"personnel_profile", #"personnel_profile");
   player function_c7410540(var_8f977acb, profilesubject);
   confirmresponse = level waittill(#"personnel_profile_closed");
 
@@ -417,17 +417,17 @@ function private function_cd5334d6(var_8f977acb, profilesubject = "player") {
     }
   }
 
-  scripted_widgets::remove(#"hash_7f07ebed7e062c01");
-  scripted_widgets::function_4279fd02(#"hash_7f07ebed7e062c01");
-  player val::reset_all(#"hash_5423215595996405");
+  scripted_widgets::remove(#"personnel_profile");
+  scripted_widgets::function_4279fd02(#"personnel_profile");
+  player val::reset_all(#"playerprofile");
 }
 
 function private function_c7410540(var_8f977acb, profilesubject) {
   player = self;
-  scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "isFormReadOnly", var_8f977acb == 1 || var_8f977acb == 3 || var_8f977acb == 4);
-  scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "doWorldBlur", var_8f977acb != 0);
-  scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "profileSubject", profilesubject);
-  scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "allowUserCancel", var_8f977acb == 1 || var_8f977acb == 3);
+  scripted_widgets::function_9ade1d9b(#"personnel_profile", "isFormReadOnly", var_8f977acb == 1 || var_8f977acb == 3 || var_8f977acb == 4);
+  scripted_widgets::function_9ade1d9b(#"personnel_profile", "doWorldBlur", var_8f977acb != 0);
+  scripted_widgets::function_9ade1d9b(#"personnel_profile", "profileSubject", profilesubject);
+  scripted_widgets::function_9ade1d9b(#"personnel_profile", "allowUserCancel", var_8f977acb == 1 || var_8f977acb == 3);
 
   if(profilesubject == "player") {
     var_395259b3 = function_9ef5c585();
@@ -438,50 +438,50 @@ function private function_c7410540(var_8f977acb, profilesubject) {
     var_11a94e50 = function_b6a02677();
     var_27c3f84b = function_c005cf32();
     var_2ec808b9 = function_a24493b0();
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "firstName", var_395259b3);
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "lastName", var_eab7d1bb);
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "alias", #"hash_38ced75fbdff9271");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "occupation", #"hash_326ac1d12fe3e93a");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "placeOfBirth", "");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "gender", "");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "skinTone", "");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "militaryBackground", "");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "militaryBackgroundDesc", "");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile1", #"");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile1Desc", #"");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile1Effect", #"");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile2", #"");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile2Desc", #"");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile2Effect", #"");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile1Icon", #"uie_cp_trait_icon_classified");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile2Icon", #"uie_cp_trait_icon_classified");
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "placeOfBirthChoice", var_e3f597b4);
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "genderChoice", var_ce0a1f88);
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "skinToneChoice", var_bafffbdb);
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "militaryBackgroundChoice", var_11a94e50);
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile1Choice", var_27c3f84b);
-    scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile2Choice", var_2ec808b9);
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "firstName", var_395259b3);
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "lastName", var_eab7d1bb);
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "alias", #"hash_38ced75fbdff9271");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "occupation", #"hash_326ac1d12fe3e93a");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "placeOfBirth", "");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "gender", "");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "skinTone", "");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "militaryBackground", "");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "militaryBackgroundDesc", "");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile1", #"");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile1Desc", #"");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile1Effect", #"");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile2", #"");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile2Desc", #"");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile2Effect", #"");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile1Icon", #"uie_cp_trait_icon_classified");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile2Icon", #"uie_cp_trait_icon_classified");
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "placeOfBirthChoice", var_e3f597b4);
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "genderChoice", var_ce0a1f88);
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "skinToneChoice", var_bafffbdb);
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "militaryBackgroundChoice", var_11a94e50);
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile1Choice", var_27c3f84b);
+    scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile2Choice", var_2ec808b9);
     var_8651d525 = profile_traits::function_3937b542();
-    scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", 0, "Identifier", 0);
-    scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", 0, "reference", "");
-    scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", 0, "displayName", var_8651d525.display_name);
-    scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", 0, "description", var_8651d525.var_e473fa1e);
-    scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", 0, "effect", var_8651d525.var_50d366ef);
-    scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", 0, "type", 1);
-    scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", 0, "displayIcon", var_8651d525.display_icon);
-    scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", 0, "displayIconBorder", #"");
+    scripted_widgets::function_f2a9266(#"personnel_profile", 0, "Identifier", 0);
+    scripted_widgets::function_f2a9266(#"personnel_profile", 0, "reference", "");
+    scripted_widgets::function_f2a9266(#"personnel_profile", 0, "displayName", var_8651d525.display_name);
+    scripted_widgets::function_f2a9266(#"personnel_profile", 0, "description", var_8651d525.var_e473fa1e);
+    scripted_widgets::function_f2a9266(#"personnel_profile", 0, "effect", var_8651d525.var_50d366ef);
+    scripted_widgets::function_f2a9266(#"personnel_profile", 0, "type", 1);
+    scripted_widgets::function_f2a9266(#"personnel_profile", 0, "displayIcon", var_8651d525.display_icon);
+    scripted_widgets::function_f2a9266(#"personnel_profile", 0, "displayIconBorder", #"");
     traits = profile_traits::function_979631fd();
 
     for(i = 0; i < traits.size; i++) {
       listindex = i + 1;
-      scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", listindex, "Identifier", i + 1);
-      scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", listindex, "reference", traits[i].ref_name);
-      scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", listindex, "displayName", traits[i].display_name);
-      scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", listindex, "description", traits[i].var_e473fa1e);
-      scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", listindex, "effect", traits[i].var_50d366ef);
-      scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", listindex, "type", 0);
-      scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", listindex, "displayIcon", traits[i].display_icon);
-      scripted_widgets::function_f2a9266(#"hash_7f07ebed7e062c01", listindex, "displayIconBorder", traits[i].var_af4176bc);
+      scripted_widgets::function_f2a9266(#"personnel_profile", listindex, "Identifier", i + 1);
+      scripted_widgets::function_f2a9266(#"personnel_profile", listindex, "reference", traits[i].ref_name);
+      scripted_widgets::function_f2a9266(#"personnel_profile", listindex, "displayName", traits[i].display_name);
+      scripted_widgets::function_f2a9266(#"personnel_profile", listindex, "description", traits[i].var_e473fa1e);
+      scripted_widgets::function_f2a9266(#"personnel_profile", listindex, "effect", traits[i].var_50d366ef);
+      scripted_widgets::function_f2a9266(#"personnel_profile", listindex, "type", 0);
+      scripted_widgets::function_f2a9266(#"personnel_profile", listindex, "displayIcon", traits[i].display_icon);
+      scripted_widgets::function_f2a9266(#"personnel_profile", listindex, "displayIconBorder", traits[i].var_af4176bc);
     }
 
     return;
@@ -493,19 +493,19 @@ function private function_c7410540(var_8f977acb, profilesubject) {
   foreach(var_fdf21313 in var_1856af9d.profiles) {
     if(var_fdf21313.ref_name == profilesubject) {
       var_1659d59a = 1;
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "firstName", var_fdf21313.var_34d094eb);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "lastName", var_fdf21313.var_705af76d);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "alias", var_fdf21313.alias);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "placeOfBirth", var_fdf21313.var_d4beb13);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "occupation", var_fdf21313.occupation);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "gender", var_fdf21313.gender);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "skinTone", var_fdf21313.var_ff3aefaf);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "militaryBackground", var_fdf21313.var_bc8da67d);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "militaryBackgroundDesc", var_fdf21313.var_bf761850);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile1", var_fdf21313.var_755218ae);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile1Desc", var_fdf21313.var_e47799ef);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile2", var_fdf21313.var_a06feee9);
-      scripted_widgets::function_9ade1d9b(#"hash_7f07ebed7e062c01", "psychProfile2Desc", var_fdf21313.var_9c7eba22);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "firstName", var_fdf21313.first_name);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "lastName", var_fdf21313.last_name);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "alias", var_fdf21313.alias);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "placeOfBirth", var_fdf21313.var_d4beb13);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "occupation", var_fdf21313.occupation);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "gender", var_fdf21313.gender);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "skinTone", var_fdf21313.var_ff3aefaf);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "militaryBackground", var_fdf21313.var_bc8da67d);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "militaryBackgroundDesc", var_fdf21313.var_bf761850);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile1", var_fdf21313.var_755218ae);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile1Desc", var_fdf21313.var_e47799ef);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile2", var_fdf21313.var_a06feee9);
+      scripted_widgets::function_9ade1d9b(#"personnel_profile", "psychProfile2Desc", var_fdf21313.var_9c7eba22);
       break;
     }
   }
@@ -515,14 +515,14 @@ function private function_c7410540(var_8f977acb, profilesubject) {
 
 function private function_e4376e3f() {
   player = self;
-  var_b5987294 = scripted_widgets::function_82e355ff(#"hash_7f07ebed7e062c01", "firstName");
-  var_6b5bdb53 = scripted_widgets::function_82e355ff(#"hash_7f07ebed7e062c01", "lastName");
-  placeofbirthchoice = int(scripted_widgets::function_82e355ff(#"hash_7f07ebed7e062c01", "placeOfBirthChoice"));
-  genderchoice = int(scripted_widgets::function_82e355ff(#"hash_7f07ebed7e062c01", "genderChoice"));
-  skintonechoice = int(scripted_widgets::function_82e355ff(#"hash_7f07ebed7e062c01", "skinToneChoice"));
-  militarybackgroundchoice = int(scripted_widgets::function_82e355ff(#"hash_7f07ebed7e062c01", "militaryBackgroundChoice"));
-  var_dbbfc950 = scripted_widgets::function_82e355ff(#"hash_7f07ebed7e062c01", "psychProfile1Choice");
-  var_b22f761b = scripted_widgets::function_82e355ff(#"hash_7f07ebed7e062c01", "psychProfile2Choice");
+  var_b5987294 = scripted_widgets::function_82e355ff(#"personnel_profile", "firstName");
+  var_6b5bdb53 = scripted_widgets::function_82e355ff(#"personnel_profile", "lastName");
+  placeofbirthchoice = int(scripted_widgets::function_82e355ff(#"personnel_profile", "placeOfBirthChoice"));
+  genderchoice = int(scripted_widgets::function_82e355ff(#"personnel_profile", "genderChoice"));
+  skintonechoice = int(scripted_widgets::function_82e355ff(#"personnel_profile", "skinToneChoice"));
+  militarybackgroundchoice = int(scripted_widgets::function_82e355ff(#"personnel_profile", "militaryBackgroundChoice"));
+  var_dbbfc950 = scripted_widgets::function_82e355ff(#"personnel_profile", "psychProfile1Choice");
+  var_b22f761b = scripted_widgets::function_82e355ff(#"personnel_profile", "psychProfile2Choice");
   player savegame::set_player_data(#"hash_36948672f773e98c", 1);
   player savegame::set_player_data(#"hash_2895afd5f948f51", 1);
   player savegame::set_player_data(#"hash_3d3a5e4595ae72e3", var_b5987294);

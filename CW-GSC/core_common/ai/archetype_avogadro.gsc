@@ -81,8 +81,8 @@ function registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_42901d14fb88f316", &function_d58f8483);
   assert(isscriptfunctionptr(&function_5ce54900));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_177974191a99d4ac", &function_5ce54900);
-  assert(isscriptfunctionptr(&function_1ad43460));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1b632346ef84251c", &function_1ad43460);
+  assert(isscriptfunctionptr(&avogadroshouldmove));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"avogadroshouldmove", &avogadroshouldmove);
   assert(isscriptfunctionptr(&function_77788917));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6220b20470033c72", &function_77788917);
   assert(isscriptfunctionptr(&function_c83209ee));
@@ -150,7 +150,7 @@ function function_d1359818() {
 function function_905d3c1a(entity) {
   entity endon(#"death");
 
-  if(is_true(entity.var_83fa6083) || entity isragdoll()) {
+  if(is_true(entity.b_skip_spawn_anim) || entity isragdoll()) {
     return;
   }
 
@@ -224,7 +224,7 @@ function function_ec39f01c(amount, attacker, direction_vec, point, type, tagname
 
     self.stumble = undefined;
     b_gibbed = 1;
-    var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+    dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
     switch (self.damagelocation) {
       case #"right_leg_upper":
@@ -234,10 +234,10 @@ function function_ec39f01c(amount, attacker, direction_vec, point, type, tagname
           break;
         }
 
-        gibserverutils::gibrightleg(self, var_c3317960);
+        gibserverutils::gibrightleg(self, dismembermenttype);
 
         if(randomint(100) > 75) {
-          gibserverutils::gibleftleg(self, var_c3317960);
+          gibserverutils::gibleftleg(self, dismembermenttype);
         }
 
         break;
@@ -248,10 +248,10 @@ function function_ec39f01c(amount, attacker, direction_vec, point, type, tagname
           break;
         }
 
-        gibserverutils::gibleftleg(self, var_c3317960);
+        gibserverutils::gibleftleg(self, dismembermenttype);
 
         if(randomint(100) > 75) {
-          gibserverutils::gibrightleg(self, var_c3317960);
+          gibserverutils::gibrightleg(self, dismembermenttype);
         }
 
         break;
@@ -298,18 +298,18 @@ function function_fe84424f(weapon, var_fd90b0bb, point, var_87a07ff5 = 1) {
     closesttag = var_6844367f.tag;
   }
 
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(closesttag == "J_Hip_LE" || closesttag == "J_Knee_LE" || closesttag == "J_Ankle_LE") {
     if(gibserverutils::isgibbed(self, 16) || gibserverutils::isgibbed(self, 32)) {
       return;
     }
 
-    gibserverutils::gibleftleg(self, var_c3317960);
+    gibserverutils::gibleftleg(self, dismembermenttype);
 
     if(var_87a07ff5) {
       if(randomint(100) > 75) {
-        gibserverutils::gibrightleg(self, var_c3317960);
+        gibserverutils::gibrightleg(self, dismembermenttype);
       }
     }
 
@@ -321,11 +321,11 @@ function function_fe84424f(weapon, var_fd90b0bb, point, var_87a07ff5 = 1) {
       return;
     }
 
-    gibserverutils::gibrightleg(self, var_c3317960);
+    gibserverutils::gibrightleg(self, dismembermenttype);
 
     if(var_87a07ff5) {
       if(randomint(100) > 75) {
-        gibserverutils::gibleftleg(self, var_c3317960);
+        gibserverutils::gibleftleg(self, dismembermenttype);
       }
     }
   }
@@ -484,15 +484,15 @@ function private function_7e5905cd(entity) {
     self show();
   }
 
-  var_8706203c = randomintrange(2000, 3000);
+  ranged_attack_cooldown = randomintrange(2000, 3000);
 
   if(isDefined(entity.var_64099fad) && isDefined(enemy) && distancesquared(entity.origin, enemy.origin) < sqr(entity.var_64099fad)) {
-    var_8706203c = 100;
+    ranged_attack_cooldown = 100;
   }
 
   blackboard::addblackboardevent(#"hash_27bee30b37f7debe", {
     #entity: self
-  }, var_8706203c);
+  }, ranged_attack_cooldown);
 }
 
 function private function_e7e003b0(entity) {
@@ -1229,8 +1229,8 @@ function function_7ce6b06d() {
   }
 }
 
-function function_33237109(entity, var_2d449c92, var_c33af938) {
-  entity.var_6ec16f15 = var_2d449c92;
+function function_33237109(entity, tether_origin, var_c33af938) {
+  entity.var_6ec16f15 = tether_origin;
   entity.var_591c9ab9 = var_c33af938;
 }
 
@@ -1244,7 +1244,7 @@ function function_9f1d0b0d(entity, position) {
   return true;
 }
 
-function function_1ad43460(entity) {
+function avogadroshouldmove(entity) {
   goal_info = entity function_4794d6a3();
 
   if(isDefined(goal_info.goalpos) && !function_9f1d0b0d(entity, goal_info.goalpos)) {

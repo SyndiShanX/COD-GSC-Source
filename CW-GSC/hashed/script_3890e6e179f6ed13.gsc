@@ -136,13 +136,13 @@ function init_clientfields() {
 }
 
 function function_619f168c(a_ents) {
-  a_ents[#"hash_32bf1e4d7ae150d1"].script_friendname = "";
-  a_ents[#"hash_32bf1b4d7ae14bb8"].script_friendname = "";
-  a_ents[#"hash_32bf1c4d7ae14d6b"].script_friendname = "";
-  a_ents[#"hash_32bf214d7ae155ea"].script_friendname = "";
+  a_ents[#"pilot_1"].script_friendname = "";
+  a_ents[#"pilot_2"].script_friendname = "";
+  a_ents[#"pilot_3"].script_friendname = "";
+  a_ents[#"pilot_4"].script_friendname = "";
   a_ents[#"ally_1"].script_friendname = "";
   a_ents[#"ally_2"].script_friendname = "";
-  level.var_5b74d56b = [a_ents[#"hash_32bf1c4d7ae14d6b"], a_ents[#"hash_32bf214d7ae155ea"], a_ents[#"ally_1"], a_ents[#"ally_2"]];
+  level.var_5b74d56b = [a_ents[#"pilot_3"], a_ents[#"pilot_4"], a_ents[#"ally_1"], a_ents[#"ally_2"]];
 }
 
 function function_a3927872(heli, pos) {
@@ -214,7 +214,7 @@ function function_3d66ebcc(tname) {
 }
 
 function function_6577ae08(skipto_end = 0) {
-  setDvar(#"hash_3d9a09e7ecea2271", 0);
+  setDvar(#"cg_viewmotion_spring_enable", 0);
   level flag::wait_till(#"all_players_spawned");
   actors = [];
   actors[level.player_heli.targetname] = level.player_heli;
@@ -285,7 +285,7 @@ function function_6577ae08(skipto_end = 0) {
     level.player_heli.light delete();
   }
 
-  setDvar(#"hash_3d9a09e7ecea2271", 1);
+  setDvar(#"cg_viewmotion_spring_enable", 1);
   level flag::set("heli_intro_complete");
   level flag::set("player_heli_landing");
   level flag::set("fly_in_scene_finished");
@@ -513,7 +513,7 @@ function function_7ef31767() {
 }
 
 function function_8b2eeb69() {
-  self waittill(#"hash_694d7ad74b3b0c96");
+  self waittill(#"intro_truck_stop");
 
   if(self.targetname == "intro_enemy_trucks3") {
     self vehicle::toggle_force_driver_taillights(0);

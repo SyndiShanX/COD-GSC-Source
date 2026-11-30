@@ -83,26 +83,26 @@ function preinit() {
   function_6ac967bf(#"small", 4, #"small_chest_level_4");
   function_6ac967bf(#"small", 5, #"small_chest_level_5");
   function_6ac967bf(#"small", 6, #"small_chest_level_6");
-  function_6ac967bf(#"hash_24af9f98f7899474", 1, #"ltm_chest_level_1");
-  function_6ac967bf(#"hash_24af9f98f7899474", 2, #"ltm_chest_level_2");
-  function_6ac967bf(#"hash_24af9f98f7899474", 3, #"ltm_chest_level_3");
-  function_6ac967bf(#"hash_24af9f98f7899474", 4, #"ltm_chest_level_4");
-  function_6ac967bf(#"hash_24af9f98f7899474", 5, #"ltm_chest_level_5");
-  function_6ac967bf(#"hash_24af9f98f7899474", 6, #"ltm_chest_level_6");
+  function_6ac967bf(#"ltm_1", 1, #"ltm_chest_level_1");
+  function_6ac967bf(#"ltm_1", 2, #"ltm_chest_level_2");
+  function_6ac967bf(#"ltm_1", 3, #"ltm_chest_level_3");
+  function_6ac967bf(#"ltm_1", 4, #"ltm_chest_level_4");
+  function_6ac967bf(#"ltm_1", 5, #"ltm_chest_level_5");
+  function_6ac967bf(#"ltm_1", 6, #"ltm_chest_level_6");
 
   if(is_true(getgametypesetting(#"hash_4751990deae37e66"))) {
-    function_6ac967bf(#"hash_716f17fde963d0ae", 1, #"ltm_halloween_chest_level_1");
-    function_6ac967bf(#"hash_716f17fde963d0ae", 2, #"ltm_halloween_chest_level_2");
-    function_6ac967bf(#"hash_716f17fde963d0ae", 3, #"ltm_halloween_chest_level_3");
-    function_6ac967bf(#"hash_716f17fde963d0ae", 4, #"ltm_halloween_chest_level_4");
-    function_6ac967bf(#"hash_716f17fde963d0ae", 5, #"ltm_halloween_chest_level_5");
-    function_6ac967bf(#"hash_716f17fde963d0ae", 6, #"ltm_halloween_chest_level_6");
-    function_8e7c24bc(#"hash_716f17fde963d0ae", 1, #"ltm_halloween_chest_level_1");
-    function_8e7c24bc(#"hash_716f17fde963d0ae", 2, #"ltm_halloween_chest_level_2");
-    function_8e7c24bc(#"hash_716f17fde963d0ae", 3, #"ltm_halloween_chest_level_3");
-    function_8e7c24bc(#"hash_716f17fde963d0ae", 4, #"ltm_halloween_chest_level_4");
-    function_8e7c24bc(#"hash_716f17fde963d0ae", 5, #"ltm_halloween_chest_level_5");
-    function_8e7c24bc(#"hash_716f17fde963d0ae", 6, #"ltm_halloween_chest_level_6");
+    function_6ac967bf(#"halloween_chest", 1, #"ltm_halloween_chest_level_1");
+    function_6ac967bf(#"halloween_chest", 2, #"ltm_halloween_chest_level_2");
+    function_6ac967bf(#"halloween_chest", 3, #"ltm_halloween_chest_level_3");
+    function_6ac967bf(#"halloween_chest", 4, #"ltm_halloween_chest_level_4");
+    function_6ac967bf(#"halloween_chest", 5, #"ltm_halloween_chest_level_5");
+    function_6ac967bf(#"halloween_chest", 6, #"ltm_halloween_chest_level_6");
+    function_8e7c24bc(#"halloween_chest", 1, #"ltm_halloween_chest_level_1");
+    function_8e7c24bc(#"halloween_chest", 2, #"ltm_halloween_chest_level_2");
+    function_8e7c24bc(#"halloween_chest", 3, #"ltm_halloween_chest_level_3");
+    function_8e7c24bc(#"halloween_chest", 4, #"ltm_halloween_chest_level_4");
+    function_8e7c24bc(#"halloween_chest", 5, #"ltm_halloween_chest_level_5");
+    function_8e7c24bc(#"halloween_chest", 6, #"ltm_halloween_chest_level_6");
   }
 
   function_6ac967bf(#"pod", 1, #"loot_pod_level_1");
@@ -150,12 +150,12 @@ function preinit() {
   function_8e7c24bc(#"special", 6, #"special_zombie_level6_parent_list");
 
   if(zm_utility::is_classic()) {
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 1, #"ltm_level1_weapon_drop_list");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 2, #"ltm_level2_weapon_drop_list");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 3, #"ltm_level3_weapon_drop_list");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 4, #"ltm_level4_weapon_drop_list");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 5, #"ltm_level5_weapon_drop_list");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 6, #"ltm_level6_weapon_drop_list");
+    function_8e7c24bc(#"ltm_drop", 1, #"ltm_level1_weapon_drop_list");
+    function_8e7c24bc(#"ltm_drop", 2, #"ltm_level2_weapon_drop_list");
+    function_8e7c24bc(#"ltm_drop", 3, #"ltm_level3_weapon_drop_list");
+    function_8e7c24bc(#"ltm_drop", 4, #"ltm_level4_weapon_drop_list");
+    function_8e7c24bc(#"ltm_drop", 5, #"ltm_level5_weapon_drop_list");
+    function_8e7c24bc(#"ltm_drop", 6, #"ltm_level6_weapon_drop_list");
     function_8e7c24bc(#"elite", 1, #"elite_rbz_zombie_level1_parent_list");
     function_8e7c24bc(#"elite", 2, #"elite_rbz_zombie_level2_parent_list");
     function_8e7c24bc(#"elite", 3, #"elite_rbz_zombie_level3_parent_list");
@@ -166,14 +166,14 @@ function preinit() {
   }
 
   if(zm_utility::function_c200446c()) {
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 1, #"hash_5760b26e51ad9737");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 2, #"hash_3f27259a0a216c6c");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 3, #"hash_1e5db0734c456c81");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 4, #"hash_790ef3cf334997ce");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 5, #"hash_5e4ceabbcf01a5ab");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 6, #"hash_4757c1d167e87940");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 7, #"hash_4757c1d167e87940");
-    function_8e7c24bc(#"hash_3adefdb432d5b064", 8, #"hash_4757c1d167e87940");
+    function_8e7c24bc(#"ltm_drop", 1, #"hash_5760b26e51ad9737");
+    function_8e7c24bc(#"ltm_drop", 2, #"hash_3f27259a0a216c6c");
+    function_8e7c24bc(#"ltm_drop", 3, #"hash_1e5db0734c456c81");
+    function_8e7c24bc(#"ltm_drop", 4, #"hash_790ef3cf334997ce");
+    function_8e7c24bc(#"ltm_drop", 5, #"hash_5e4ceabbcf01a5ab");
+    function_8e7c24bc(#"ltm_drop", 6, #"hash_4757c1d167e87940");
+    function_8e7c24bc(#"ltm_drop", 7, #"hash_4757c1d167e87940");
+    function_8e7c24bc(#"ltm_drop", 8, #"hash_4757c1d167e87940");
     function_8e7c24bc(#"special", 1, #"elite_os_zombie_level1_parent_list");
     function_8e7c24bc(#"special", 2, #"elite_os_zombie_level2_parent_list");
     function_8e7c24bc(#"special", 3, #"elite_os_zombie_level3_parent_list");
@@ -509,7 +509,7 @@ function function_6e72c1e2(instance) {
   switch (destination.targetname) {
     case #"hash_5f2517807d00a883":
       return 5;
-    case #"hash_1f2ae7320559ce18":
+    case #"destination_tundra":
       return 5;
     case #"destination_duga":
       return 5;
@@ -521,7 +521,7 @@ function function_6e72c1e2(instance) {
       return 5;
     case #"destination_ski":
       return 5;
-    case #"hash_d373079cb7e775e":
+    case #"destination_dune":
       return 5;
     case #"destination_zoo":
       return 5;
@@ -536,7 +536,7 @@ function function_933f4c09(instance) {
   switch (destination.targetname) {
     case #"hash_5f2517807d00a883":
       return 10;
-    case #"hash_1f2ae7320559ce18":
+    case #"destination_tundra":
       return 10;
     case #"destination_duga":
       return 10;
@@ -548,7 +548,7 @@ function function_933f4c09(instance) {
       return 10;
     case #"destination_ski":
       return 10;
-    case #"hash_d373079cb7e775e":
+    case #"destination_dune":
       return 10;
     case #"destination_zoo":
       return 10;
@@ -563,7 +563,7 @@ function function_7cd90066(instance) {
   switch (destination.targetname) {
     case #"hash_5f2517807d00a883":
       return 10;
-    case #"hash_1f2ae7320559ce18":
+    case #"destination_tundra":
       return 10;
     case #"destination_duga":
       return 10;
@@ -575,7 +575,7 @@ function function_7cd90066(instance) {
       return 10;
     case #"destination_ski":
       return 10;
-    case #"hash_d373079cb7e775e":
+    case #"destination_dune":
       return 10;
     case #"destination_zoo":
       return 10;
@@ -645,10 +645,10 @@ function function_34c59c2c(instance, var_c6e3f0a, var_cc1fb2d0, var_3a053962, st
       struct.trigger delete();
     }
 
-    var_df4d665a = function_ce254cce(struct);
+    b_valid_spawn = function_ce254cce(struct);
 
-    if(var_8634611a.size >= var_c6e3f0a || !var_df4d665a && getdvarint(#"hash_6e805904860dca0d", 0)) {
-      if((var_df4d665a || getdvarint(#"hash_6e805904860dca0d", 0)) && var_3a053962 !== "p9_fxanim_zm_gp_chest_01_sml_low_xmodel") {
+    if(var_8634611a.size >= var_c6e3f0a || !b_valid_spawn && getdvarint(#"hash_6e805904860dca0d", 0)) {
+      if((b_valid_spawn || getdvarint(#"hash_6e805904860dca0d", 0)) && var_3a053962 !== "p9_fxanim_zm_gp_chest_01_sml_low_xmodel") {
         struct.var_3a053962 = var_3a053962;
         struct.var_dae71351 = var_dae71351;
 
@@ -668,7 +668,7 @@ function function_34c59c2c(instance, var_c6e3f0a, var_cc1fb2d0, var_3a053962, st
 
     level thread function_e4314d0e(struct);
 
-    if(!var_df4d665a) {
+    if(!b_valid_spawn) {
       continue;
     }
 
@@ -1244,7 +1244,7 @@ function function_8ef626e3(var_cc1fb2d0) {
 
   if(!isDefined(var_cc1fb2d0)) {
     if(is_true(self.var_defc3cee)) {
-      var_cc1fb2d0 = function_fd5e77fa(#"hash_24af9f98f7899474");
+      var_cc1fb2d0 = function_fd5e77fa(#"ltm_1");
     } else {
       var_cc1fb2d0 = function_fd5e77fa(#"pod");
     }

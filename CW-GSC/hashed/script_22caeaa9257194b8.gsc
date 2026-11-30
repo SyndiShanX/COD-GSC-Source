@@ -62,8 +62,8 @@ function private function_550f629a() {
 
 function private door_manage_openers(c_door) {
   c_door.m_e_door endon(#"entitydeleted");
-  c_door notify(#"hash_66ae5fc513adfddc");
-  c_door endon(#"hash_66ae5fc513adfddc");
+  c_door notify(#"new_door_opener");
+  c_door endon(#"new_door_opener");
   mycenter = c_door doors::get_door_center(1);
 
   var_be457ed9 = (randomfloat(1), randomfloat(1), randomfloat(1));

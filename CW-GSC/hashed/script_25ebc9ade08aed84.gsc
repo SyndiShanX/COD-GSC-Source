@@ -358,9 +358,9 @@ function function_b7e924cf() {
 
 function function_695ec0(var_b338b8ed) {
   if(isPlayer(self)) {
-    var_14ddabc6 = var_b338b8ed function_a5df8834(self);
+    s_landing_spot = var_b338b8ed function_a5df8834(self);
 
-    for(var_15316677 = var_14ddabc6.origin; positionwouldtelefrag(var_15316677); var_15316677 = var_14ddabc6.origin + (randomfloatrange(-24, 24), randomfloatrange(-24, 24), 0)) {
+    for(var_15316677 = s_landing_spot.origin; positionwouldtelefrag(var_15316677); var_15316677 = s_landing_spot.origin + (randomfloatrange(-24, 24), randomfloatrange(-24, 24), 0)) {
       waitframe(1);
     }
 
@@ -374,7 +374,7 @@ function function_695ec0(var_b338b8ed) {
     }
 
     wait 3;
-    var_14ddabc6.occupied = undefined;
+    s_landing_spot.occupied = undefined;
   }
 }
 

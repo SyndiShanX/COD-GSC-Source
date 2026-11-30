@@ -38,7 +38,7 @@ function function_ae010bb4(player) {
   player waittill(#"disconnect");
 
   if(isDefined(self)) {
-    self function_52afe5df(0.05);
+    self deletemedelay(0.05);
   }
 }
 
@@ -119,7 +119,7 @@ function function_bd89b452(time, other) {
     return;
   }
 
-  other notify(#"hash_717d9188a95b458f");
+  other notify(#"deletemedelay");
 
   if(isDefined(other.anchor)) {
     other.anchor delete();
@@ -146,14 +146,14 @@ function function_70b34352(time) {
   self detonate();
 }
 
-function function_52afe5df(time) {
+function deletemedelay(time) {
   self endon(#"death");
 
   if(isDefined(time) && time > 0) {
     wait time;
   }
 
-  self notify(#"hash_717d9188a95b458f");
+  self notify(#"deletemedelay");
 
   if(isDefined(self.anchor)) {
     self.anchor delete();
@@ -255,7 +255,7 @@ function function_de70888a(bosskills = 1, var_f906062a = 0) {
 }
 
 function freezeplayercontrols(frozen = 1) {
-  self.doa.var_a5eb0385 = frozen;
+  self.doa.blockinput = frozen;
   self freezecontrols(frozen);
 }
 
@@ -269,7 +269,7 @@ function function_445bad70(frozen = 1) {
 }
 
 function function_2552a0a0(minwait = 90) {
-  self endon(#"death", #"hash_71199e509f750629");
+  self endon(#"death", #"madeboss");
 
   while(flag::get("doa_round_spawning")) {
     wait 1;
@@ -289,7 +289,7 @@ function function_2552a0a0(minwait = 90) {
 }
 
 function function_aef7e3f6(minwait = 10, fails = 30) {
-  self endon(#"death", #"hash_71199e509f750629");
+  self endon(#"death", #"madeboss");
 
   while(flag::get("doa_round_spawning")) {
     wait 1;
@@ -443,7 +443,7 @@ function function_592e0d6b() {
     foreach(corpse in corpse_array) {
       if(!isDefined(corpse.var_b0d4cf4b)) {
         corpse.var_b0d4cf4b = 5;
-        corpse thread function_52afe5df(corpse.var_b0d4cf4b);
+        corpse thread deletemedelay(corpse.var_b0d4cf4b);
       }
     }
   }
@@ -490,7 +490,7 @@ function function_d55f042c(other, note) {
   }
 
   if(isDefined(self)) {
-    self function_52afe5df(0);
+    self deletemedelay(0);
   }
 }
 
@@ -559,7 +559,7 @@ function function_ad852085(other, note) {
 function deletemeonnotify(note, delay = 1) {
   self endon(#"death");
   self waittill(note);
-  self thread function_52afe5df(delay);
+  self thread deletemedelay(delay);
 }
 
 function function_7fcca25d(note) {
@@ -589,7 +589,7 @@ function rotateme(time = 4) {
 }
 
 function function_2d920b3c(var_bf710acd = 0.6, clockwise = 1) {
-  self endon(#"death", #"hash_7bf2519960a3852a");
+  self endon(#"death", #"stoprotate");
   angle = clockwise ? (0, 180, 0) : (0, -180, 0);
 
   while(isDefined(self)) {
@@ -759,9 +759,9 @@ function function_65ee50ba(start, updelta = 48, var_51a8354e = -1024) {
   return s_trace[#"position"];
 }
 
-function function_1a117d29(location, timesec = 1) {
-  self notify(#"hash_1a927c82f4391e40");
-  self endon(#"hash_1a927c82f4391e40");
+function fakemoveto(location, timesec = 1) {
+  self notify(#"fakemoveto");
+  self endon(#"fakemoveto");
   self endon(#"death");
 
   if(isPlayer(self)) {

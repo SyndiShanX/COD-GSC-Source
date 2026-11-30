@@ -725,7 +725,7 @@ function function_388d5c92() {
     for(i = 0; i < notify_count; i++) {
       if(function_bd737249()) {
         var_7868de51 = float((notify_count - i) * var_c79681b9) / 1000;
-        announcement(game.strings[#"hash_2c24048870125b69"], int(var_7868de51), 0);
+        announcement(game.strings[#"canceling_in"], int(var_7868de51), 0);
       }
 
       wait float(var_c79681b9) / 1000;
@@ -2165,7 +2165,7 @@ function function_9c14ee08() {
           killedby = 0;
         }
 
-        player luinotifyevent(#"hash_9ab42b593c66ed", 5, playerclientnum, enemyindex, var_13947986, killed, killedby);
+        player luinotifyevent(#"track_kill_stats", 5, playerclientnum, enemyindex, var_13947986, killed, killedby);
         enemyindex++;
       }
     }
@@ -3242,7 +3242,7 @@ function private set_game_playing() {
       [[level.var_7ad7cae9]]();
     }
 
-    player namespace_66d6aa44::function_8ec328e1(1);
+    player intro_cinematics::function_8ec328e1(1);
 
     if(var_35d91336) {
       player stats::function_baa25a23(#"hash_5f135c62c4abba27", 0);
@@ -3545,19 +3545,19 @@ function prematchperiod() {
   level callback::callback(#"prematch_start");
 
   if(level.prematchperiod > 0) {
-    if(namespace_66d6aa44::function_14956b80()) {
-      if(namespace_66d6aa44::function_4898fc47()) {
+    if(intro_cinematics::function_14956b80()) {
+      if(intro_cinematics::function_4898fc47()) {
         if(spawning::function_daa5852f()) {
-          namespace_66d6aa44::function_2aaeab97(&function_66cbfaf2);
+          intro_cinematics::function_2aaeab97(&function_66cbfaf2);
           player::function_80e763a4();
         } else {
           thread matchstarttimer(level.prematchperiod);
-          namespace_66d6aa44::function_c0622ccd(getPlayers(), 0);
+          intro_cinematics::function_c0622ccd(getPlayers(), 0);
           player::function_80e763a4();
           function_7277d8f1();
         }
       } else {
-        namespace_66d6aa44::function_e94b8e1a(&function_66cbfaf2, level.prematchperiod);
+        intro_cinematics::function_e94b8e1a(&function_66cbfaf2, level.prematchperiod);
 
         if(!spawning::function_daa5852f()) {
           function_7277d8f1();
@@ -3565,19 +3565,19 @@ function prematchperiod() {
       }
     } else {
       thread matchstarttimer(level.prematchperiod);
-      namespace_66d6aa44::function_c0622ccd(getPlayers(), 0);
+      intro_cinematics::function_c0622ccd(getPlayers(), 0);
       player::function_80e763a4();
       function_7277d8f1();
     }
   } else {
     thread matchstarttimer(level.prematchperiod);
-    namespace_66d6aa44::function_c0622ccd(getPlayers(), 0);
+    intro_cinematics::function_c0622ccd(getPlayers(), 0);
     player::function_80e763a4();
     matchstarttimerskip();
     waitframe(1);
   }
 
-  namespace_66d6aa44::function_c0622ccd(getPlayers(), 1);
+  intro_cinematics::function_c0622ccd(getPlayers(), 1);
   level.inprematchperiod = 0;
 
   foreach(player in level.players) {
@@ -3692,7 +3692,7 @@ function function_b9b7618() {
       game.strings[#"opponent_forfeiting_in"] = #"mp/opponent_forfeiting_in";
     }
 
-    game.strings[#"hash_2c24048870125b69"] = #"hash_5b89787111eb4479";
+    game.strings[#"canceling_in"] = #"hash_5b89787111eb4479";
     game.strings[#"match_starting_in"] = #"mp/match_starting_in";
     game.strings[#"spawn_next_round"] = #"mp/spawn_next_round";
     game.strings[#"waiting_to_spawn"] = #"mp/waiting_to_spawn";
@@ -3757,7 +3757,7 @@ function function_b9b7618() {
   level.rankcap = getdvarint(#"scr_max_rank", 0);
   level.minprestige = getdvarint(#"scr_min_prestige", 0);
 
-  if(isDefined(getgametypesetting(#"hash_29fd164e7ff1abb0")) ? getgametypesetting(#"hash_29fd164e7ff1abb0") : 0) {
+  if(isDefined(getgametypesetting(#"startspawnsenabled")) ? getgametypesetting(#"startspawnsenabled") : 0) {
     spawning::function_6325a7c5();
   } else {
     spawning::function_7a87efaa();
@@ -3776,7 +3776,7 @@ function function_b9b7618() {
   level.perksenabled = getgametypesetting(#"perksenabled");
   level.disableattachments = getgametypesetting(#"disableattachments");
   level.disabletacinsert = getgametypesetting(#"disabletacinsert");
-  level.var_d0e6b79d = getgametypesetting(#"hash_47df56af71e4df3");
+  level.enablecac = getgametypesetting(#"enablecac");
   level.disablecustomcac = getgametypesetting(#"disablecustomcac");
   level.disableclassselection = getgametypesetting(#"disableclassselection");
   level.disableweapondrop = getgametypesetting(#"disableweapondrop");
@@ -3807,7 +3807,7 @@ function function_b9b7618() {
   level.teamkilledspawndelay = getgametypesetting(#"spawnteamkilledpenalty");
   level.maxsuicidesbeforekick = getgametypesetting(#"maxsuicidesbeforekick");
   level.spectatetype = getgametypesetting(#"spectatetype");
-  level.var_1ba484ad = getgametypesetting(#"hash_212cc2b5b360189c");
+  level.deadspectatetype = getgametypesetting(#"deadspectatetype");
   level.voip = spawnStruct();
   level.voip.deadchatwithdead = getgametypesetting(#"voipdeadchatwithdead");
   level.voip.deadchatwithteam = getgametypesetting(#"voipdeadchatwithteam");
@@ -3823,7 +3823,7 @@ function function_b9b7618() {
   level.voip.partychat = getgametypesetting(#"hash_33bc6781006ae83d");
   level.voip.privatechannel = getgametypesetting(#"hash_5cc3c32813d17039");
   level.droppedtagrespawn = getgametypesetting(#"droppedtagrespawn");
-  level.var_5b544215 = isDefined(getgametypesetting(#"hash_444634d99df7a661")) ? getgametypesetting(#"hash_444634d99df7a661") : 0;
+  level.killstreakearn = isDefined(getgametypesetting(#"killstreakearn")) ? getgametypesetting(#"killstreakearn") : 0;
   level.var_ac25d260 = getgametypesetting(#"hash_66b6ee89ac1ad152");
 
   if(is_true(level.droppedtagrespawn)) {

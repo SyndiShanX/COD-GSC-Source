@@ -74,7 +74,7 @@ function function_614083bb(str_skipto) {
   plane = namespace_b100dd86::function_5431431d();
   namespace_b100dd86::function_c8381339(plane, 1);
   setDvar(#"hash_76c0d7e6385ee6de", 0.05);
-  setDvar(#"hash_3d9a09e7ecea2271", 0);
+  setDvar(#"cg_viewmotion_spring_enable", 0);
   trigger::use("approach_airstrip", "targetname", undefined, 0);
   thread namespace_b100dd86::function_19919872();
   thread function_d9fae56b();
@@ -136,7 +136,7 @@ function main(str_skipto, b_starting) {
   level.adler dialogue::function_47b06180();
   level.adler.script_accuracy = 100;
   level.woods.script_accuracy = 100;
-  setDvar(#"hash_3d9a09e7ecea2271", 0);
+  setDvar(#"cg_viewmotion_spring_enable", 0);
   level.af_plane cp_takedown_fx::function_c5bbfcb8();
   level.af_plane cp_takedown_fx::function_b6cccb8();
   level.af_plane cp_takedown_fx::function_8e4c996d();
@@ -160,7 +160,7 @@ function main(str_skipto, b_starting) {
   thread function_761593b3();
   thread function_9509c87f();
   thread function_7730c3f4();
-  level waittill(#"hash_2c1821278dd7ecb1");
+  level waittill(#"rc_car_button_pressed");
   wait 2;
   level notify(#"hash_351eb749d2c8fa9c");
 
@@ -212,7 +212,7 @@ function function_2ccc781e(str_skipto, b_starting) {
   vehicle::add_spawn_function_group("challenge_truck", "script_noteworthy", &function_2016824f);
   spawner::add_spawn_function_group("af_vh_rc_enemy", "targetname", &function_db378ce0);
   player = getPlayers()[0];
-  setDvar(#"hash_3d9a09e7ecea2271", 0);
+  setDvar(#"cg_viewmotion_spring_enable", 0);
   util::cleanupactorcorpses();
   player endon(#"death");
   level.player val::set(#"chase", "allowdeath", 0);
@@ -383,7 +383,7 @@ function function_761593b3() {
   }
 
   thread namespace_82bfe441::fade(1, "FadeFast");
-  level notify(#"hash_2c1821278dd7ecb1");
+  level notify(#"rc_car_button_pressed");
   level flag::set("af_pressed_rc_button");
   level music::setmusicstate("b6.0_rc");
   level objectives::complete("af_chase_plane", level.af_plane);
@@ -428,7 +428,7 @@ function function_afa87bfc(player) {
   if(!level flag::get("af_doing_crash")) {
     level.af_plane thread scene::play("scene_tkd_hit3_chase_plane", "takeoff");
     thread function_ecef49a4();
-    level waittill(#"hash_1aef226070f83b0b");
+    level waittill(#"success_window_end");
     thread function_b46ef638(0.1, "starting_crash_seq");
   }
 }
@@ -444,7 +444,7 @@ function function_ecef49a4() {
 }
 
 function function_9555ada1() {
-  level endon(#"hash_2c1821278dd7ecb1");
+  level endon(#"rc_car_button_pressed");
   level thread function_2205d3f9();
   level flag::wait_till("af_chase_fire_rpg");
   weapon = getweapon("launcher_standard_t9_takedown_chase");
@@ -579,7 +579,7 @@ function function_4c87c5cf(starting) {
   var_e973bd14 = 6.5;
   org moveTo(end_pos.origin, var_bf626e36 + var_e973bd14, 10, 0);
   org rotateTo(end_pos.angles, var_bf626e36 + var_e973bd14, 10, 0);
-  level endon(#"hash_2c1821278dd7ecb1");
+  level endon(#"rc_car_button_pressed");
   wait var_bf626e36;
 
   if(!flag::get("af_pressed_rc_button")) {
@@ -708,7 +708,7 @@ function function_cd9b97a8() {
 }
 
 function function_e234cffa(plane) {
-  level waittill(#"hash_2c1821278dd7ecb1");
+  level waittill(#"rc_car_button_pressed");
   wait 4;
   plane clientfield::set("clf_cargoplane_door_sparks", 0);
 }
@@ -754,7 +754,7 @@ function function_b90ebd9a() {
   level flag::wait_till_any(["af_player_get_in_back", "af_player_get_in_left", "af_player_get_in_right"]);
   level.player thread actions::function_202ab848(0);
   level.player thread actions::function_b0868791("takedown", 0);
-  level.player namespace_6cecf2d8::function_9fa1a484();
+  level.player action_body_shield::function_9fa1a484();
   level.player flag::wait_till_clear("in_action");
   level.player setstance("stand");
   level.player val::set(#"chase", "allow_crouch", 0);
@@ -826,7 +826,7 @@ function function_b90ebd9a() {
   objectives::function_4eb5c04a("af_chase_plane", level.af_plane);
   objectives::function_67f87f80("af_chase_plane", [level.af_plane], #"hash_2b84cc72687b168a");
   level.player thread function_f8223b2e();
-  level waittill(#"hash_7dd48b5765cd3020");
+  level waittill(#"drive_4x4");
   level.woods stopanimScripted();
   level.chase_truck thread scene::play("scene_tkd_hit3_chase");
   level.chase_truck thread function_8d9f9fd7();
@@ -836,10 +836,10 @@ function function_b90ebd9a() {
 }
 
 function function_192e7a1(a_ents) {
-  var_9af87fb8 = a_ents[#"hash_11cd06b03a240cf3"];
-  var_9af87fb8 notsolid();
+  fake_rc_car = a_ents[#"fake_rc_car"];
+  fake_rc_car notsolid();
   level flag::wait_till("af_start_rc_car");
-  var_9af87fb8 hide();
+  fake_rc_car hide();
 }
 
 function function_db746914(shot) {
@@ -951,7 +951,7 @@ function function_d3cdf2a7() {
   }
 
   snd::client_msg(#"hash_706ce4bbfd6f3342");
-  snd::client_msg(#"hash_754239f68f68db30");
+  snd::client_msg(#"chase_whooshes");
 }
 
 function function_142791a7() {
@@ -988,7 +988,7 @@ function function_142791a7() {
 
 function function_3683d2e8(truck) {
   level.var_d18d2af9[truck.script_noteworthy]++;
-  truck waittill(#"death", #"kill_self", #"hash_38e103e482582e7f");
+  truck waittill(#"death", #"kill_self", #"abandon_chase");
   level.var_d18d2af9[truck.script_noteworthy]--;
 }
 
@@ -1111,7 +1111,7 @@ function function_ba23e9b(player, to_the_right) {
 function function_afa8ab9f() {
   self endon(#"death");
   self endon(#"delete");
-  self waittill(#"hash_38e103e482582e7f");
+  self waittill(#"abandon_chase");
   self vehicle::get_off_path();
 }
 
@@ -1251,7 +1251,7 @@ function function_7730c3f4() {
   level thread scene::play("scene_tkd_hit3_chase_deploy_rc", "loop");
   level.chase_truck setanim(#"hash_77cbdb56c22e71f", 1, 0, 1);
   level.chase_truck clientfield::set("af_rc_deploy2", 1);
-  level waittill(#"hash_32caebf20e289c77");
+  level waittill(#"rc_car_ready");
   waitframe(1);
   wait 2;
 }
@@ -1463,7 +1463,7 @@ function function_f311ea18(var_bbe56cd4 = 0) {
   self endon(#"death");
 
   if(var_bbe56cd4) {
-    level waittill(#"hash_32caebf20e289c77");
+    level waittill(#"rc_car_ready");
   }
 
   self cp_takedown_fx::function_f0ecd8();
@@ -1522,7 +1522,7 @@ function function_db378ce0() {
     anim_tag = "roll_r1";
 
     switch (self.script_noteworthy) {
-      case #"hash_1326aeed0f386d94":
+      case #"roll_l1":
         anim_tag = "tag_passenger2";
         anim_scene = "scene_tkd_hit3_chase_jeep_rollbar_le_en2";
         break;
@@ -1530,7 +1530,7 @@ function function_db378ce0() {
         anim_tag = "tag_passenger3";
         anim_scene = "scene_tkd_hit3_chase_jeep_rollbar_le_en3";
         break;
-      case #"hash_1326b0ed0f3870fa":
+      case #"roll_l3":
         anim_tag = "tag_passenger1";
         anim_scene = "scene_tkd_hit3_chase_jeep_rollbar_le_en4";
         break;
@@ -1538,15 +1538,15 @@ function function_db378ce0() {
         anim_tag = "tag_passenger2";
         anim_scene = "scene_tkd_hit3_chase_jeep_rollbar_ri_en2";
         break;
-      case #"hash_12c099ed0ee196b3":
+      case #"roll_r2":
         anim_tag = "tag_passenger3";
         anim_scene = "scene_tkd_hit3_chase_jeep_rollbar_ri_en3";
         break;
-      case #"hash_12c098ed0ee19500":
+      case #"roll_r3":
         anim_tag = "tag_passenger1";
         anim_scene = "scene_tkd_hit3_chase_jeep_rollbar_ri_en4";
         break;
-      case #"hash_48024b666fce275a":
+      case #"hard_l1":
         anim_tag = "tag_passenger2";
         anim_scene = "scene_tkd_hit3_chase_jeep_hardtop_le_en2";
         break;
@@ -1554,19 +1554,19 @@ function function_db378ce0() {
         anim_tag = "tag_passenger3";
         anim_scene = "scene_tkd_hit3_chase_jeep_hardtop_le_en3";
         break;
-      case #"hash_480249666fce23f4":
+      case #"hard_l3":
         anim_tag = "tag_passenger1";
         anim_scene = "scene_tkd_hit3_chase_jeep_hardtop_le_en4";
         break;
-      case #"hash_47e02f666fb11160":
+      case #"hard_r1":
         anim_tag = "tag_passenger2";
         anim_scene = "scene_tkd_hit3_chase_jeep_hardtop_ri_en2";
         break;
-      case #"hash_47e032666fb11679":
+      case #"hard_r2":
         anim_tag = "tag_passenger3";
         anim_scene = "scene_tkd_hit3_chase_jeep_hardtop_ri_en3";
         break;
-      case #"hash_47e031666fb114c6":
+      case #"hard_r3":
         anim_tag = "tag_passenger1";
         anim_scene = "scene_tkd_hit3_chase_jeep_hardtop_ri_en4";
         break;
@@ -1662,7 +1662,7 @@ function function_f6fcf011(org, scene) {
     if(true) {
       self.vehicle notify(#"kill_self");
     } else {
-      self.vehicle notify(#"hash_38e103e482582e7f");
+      self.vehicle notify(#"abandon_chase");
     }
   }
 
@@ -1859,7 +1859,7 @@ function function_b9613eb(right = 1, speed_pct = 1, var_4c7dbda9 = 10, sambaed =
 }
 
 function function_6e899b0e() {
-  level endon(#"hash_2c1821278dd7ecb1");
+  level endon(#"rc_car_button_pressed");
 
   while(!isDefined(self.groundentity)) {
     waitframe(1);
@@ -1889,7 +1889,7 @@ function function_6e899b0e() {
 }
 
 function function_e90d5c1() {
-  level endon(#"hash_2c1821278dd7ecb1");
+  level endon(#"rc_car_button_pressed");
   player = self;
   level.var_89cb0a79 = gettime();
   tag_time = 10;
@@ -1910,7 +1910,7 @@ function function_e90d5c1() {
 
 function function_a75da416() {
   level endon(#"hash_7fa2ac712408ddb9");
-  level endon(#"hash_2c1821278dd7ecb1");
+  level endon(#"rc_car_button_pressed");
   self endon(#"death");
   var_f4ba5757 = getweapon("ar_standard_t9_noballistics");
   player = getPlayers()[0];

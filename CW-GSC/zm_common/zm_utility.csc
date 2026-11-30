@@ -27,7 +27,7 @@ function private preinit() {
   clientfield::register_clientuimodel("hudItems.armorPercent", #"hud_items", #"armorpercent", 1, 7, "float", undefined, 0, 0);
   clientfield::register_clientuimodel("hudItems.scrap", #"hud_items", #"scrap", 1, 16, "int", undefined, 0, 0);
   clientfield::register_clientuimodel("hudItems.rareScrap", #"hud_items", #"rarescrap", 1, 16, "int", undefined, 0, 0);
-  clientfield::register_clientuimodel("pap_current", #"zm_hud", #"hash_64f2ff2ddddbe9c7", 1, 2, "int", undefined, 0, 0);
+  clientfield::register_clientuimodel("pap_current", #"zm_hud", #"papcurrent", 1, 2, "int", undefined, 0, 0);
   clientfield::register("toplayer", "zm_zone_out_of_bounds", 1, 1, "int", &zm_zone_out_of_bounds, 0, 0);
   clientfield::register("actor", "flame_corpse_fx", 1, 1, "int", &flame_corpse_fx, 0, 0);
   clientfield::register("scriptmover", "model_rarity_rob", 1, 3, "int", &model_rarity_rob, 0, 0);

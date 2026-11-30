@@ -1204,7 +1204,7 @@ function function_6e338a1c() {
     namespace_1c7b37c6::item_remover(var_87d0eef8, #"hatchet_t9_item_sr");
   }
 
-  if(!is_true(getgametypesetting(#"hash_f8c884a70b46f1f"))) {
+  if(!is_true(getgametypesetting(#"zmenablemolotov"))) {
     namespace_1c7b37c6::item_remover(var_87d0eef8, #"molotov_t9_item_sr");
   }
 
@@ -1212,7 +1212,7 @@ function function_6e338a1c() {
     namespace_1c7b37c6::item_remover(var_87d0eef8, #"satchel_charge_t9_item_sr");
   }
 
-  if(!is_true(getgametypesetting(#"hash_5d8dd9151ffe3c3f"))) {
+  if(!is_true(getgametypesetting(#"zmenablesemtex"))) {
     namespace_1c7b37c6::item_remover(var_87d0eef8, #"semtex_t9_item_sr");
   }
 

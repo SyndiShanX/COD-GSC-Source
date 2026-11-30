@@ -351,7 +351,7 @@ function private function_b064c2b3(var_b12eb97e, var_b4a49886) {
   var_b4a49886 makevehicleusable();
   var_b4a49886 setseatoccupied(0, 1);
   seat = 2;
-  level.player val::set(#"hash_58a42d1b99bdf015", "takedamage", 0);
+  level.player val::set(#"god_evac", "takedamage", 0);
 
   if(isDefined(level.var_24f69721)) {
     side = "left";
@@ -493,7 +493,7 @@ function function_2795b4f9(var_834e775, var_5859bbb4, var_3e8a01bb) {
         level waittilltimeout(level.var_5fc12b72, #"evac_start_next_wave");
       }
 
-      level notify(#"hash_c3e7fb6791a728b");
+      level notify(#"refill_wave");
       self function_524bc520(a_spawners);
       level flag::clear("evac_start_next_wave");
     }

@@ -33,7 +33,7 @@ function event_handler[gametype_init] main(eventstruct) {
   setDvar(#"anglesoffset_x", 78);
   setDvar(#"anglesoffset_y", 0);
   setDvar(#"anglesoffset_z", 0);
-  setDvar(#"hash_75bbabbef2106dda", 0.19);
+  setDvar(#"icbmscale", 0.19);
 
   thread function_13bb0660();
 }
@@ -76,13 +76,13 @@ function function_13bb0660() {
 
 function function_4427fb0e() {
   while(true) {
-    var_38ae3e91 = (getdvarfloat(#"originoffset_x", 0), getdvarfloat(#"originoffset_y", 0), getdvarfloat(#"originoffset_z", 0));
+    currentoffset = (getdvarfloat(#"originoffset_x", 0), getdvarfloat(#"originoffset_y", 0), getdvarfloat(#"originoffset_z", 0));
     currentangles = (getdvarfloat(#"anglesoffset_x", 0), getdvarfloat(#"anglesoffset_y", 0), getdvarfloat(#"anglesoffset_z", 0));
 
     foreach(var_8a15325a in level.var_d98635d9) {
       missile = var_8a15325a.var_974e7341;
-      missile setscale(getdvarfloat(#"hash_75bbabbef2106dda", 0.12));
-      missile linktoupdateoffset(var_38ae3e91, currentangles);
+      missile setscale(getdvarfloat(#"icbmscale", 0.12));
+      missile linktoupdateoffset(currentoffset, currentangles);
     }
 
     waitframe(1);
@@ -212,7 +212,7 @@ function function_d33f46a4(spawnpoint, index) {
   vehicle.overridevehiclekilled = &function_e63cb1e4;
   missile = spawn("script_model", spawnpoint.origin);
   missile setModel("p8_nt4_missile_soviet_full");
-  missile setscale(getdvarfloat(#"hash_75bbabbef2106dda", 0.19));
+  missile setscale(getdvarfloat(#"icbmscale", 0.19));
   vehicle.var_974e7341 = missile;
   missile.takedamage = 1;
   missile.health = 100;
@@ -237,7 +237,7 @@ function function_f4ad14e2(vehicle, index) {
   var_31b5f1bc gameobjects::allow_use(#"group_friendly");
   var_31b5f1bc gameobjects::set_use_time(level.planttime);
   var_31b5f1bc gameobjects::set_use_text(#"hash_f8bea24436ad636");
-  var_31b5f1bc gameobjects::set_use_hint_text(#"hash_6b32950ab833923e");
+  var_31b5f1bc gameobjects::set_use_hint_text(#"menu/waypoint_planting");
   var_31b5f1bc.useweapon = getweapon(#"briefcase_bomb");
   var_31b5f1bc.vehicle = vehicle;
   var_31b5f1bc.onbeginuse = &function_52c4c9b7;

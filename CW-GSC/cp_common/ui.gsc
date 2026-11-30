@@ -289,7 +289,7 @@ function function_7856e5e0(var_3b192471 = "mission_fail_timer") {
 function game_result(str_winning_team) {
   foreach(player in level.players) {
     player val::set(#"game_result", "freezecontrols_allowlook");
-    player playlocalsound(#"hash_339c0a10af56146d");
+    player playlocalsound(#"uin_objective_completed");
 
     if(!isbot(player)) {
       if(str_winning_team == #"none") {

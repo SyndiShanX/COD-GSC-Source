@@ -23,8 +23,8 @@ function private preinit() {
 
 function private function_cc0af45d() {
   self setmovingplatformenabled(1, 0);
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_b65217f6);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &function_674b9c5b);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_b65217f6);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &function_674b9c5b);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &function_f2626e5f);
   callback::function_d8abfc3d(#"hash_551381cffdc79048", &function_ca11d4c2);
   self.var_3daa0191 = &function_b61c27bb;

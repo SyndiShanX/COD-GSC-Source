@@ -531,7 +531,7 @@ function defend_start(instance, activator) {
     instance.mdl_console thread function_e132cdc7(instance);
     instance notify(#"defend_go");
     level notify(#"defend_start");
-    var_cdce8e6f = instance.contentgroups[#"hash_5819d8571ea7c838"][0];
+    var_cdce8e6f = instance.contentgroups[#"chopper_gunner_path"][0];
 
     if(isDefined(var_cdce8e6f.script_noteworthy)) {
       instance flag::set(#"hash_12988a5a3e6a65d6");

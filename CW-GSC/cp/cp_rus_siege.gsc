@@ -76,7 +76,7 @@ function init_skiptos() {
   level.var_965c6227[#"infil"] = ["<dev string:x38>", "<dev string:x41>", "<dev string:x4c>", "<dev string:x56>"];
   level.var_965c6227[#"emp_flash"] = ["<dev string:x62>", "<dev string:x41>", "<dev string:x69>", "<dev string:x56>"];
   level.var_965c6227[#"Courtyard"] = ["<dev string:x72>", "<dev string:x7f>", "<dev string:x4c>", "<dev string:x56>"];
-  level.var_965c6227[#"hash_290c103dfab4ef4f"] = ["<dev string:x89>", "<dev string:x7f>", "<dev string:x97>", "<dev string:x56>"];
+  level.var_965c6227[#"east_radar"] = ["<dev string:x89>", "<dev string:x7f>", "<dev string:x97>", "<dev string:x56>"];
   level.var_965c6227[#"outro"] = ["<dev string:x9f>", "<dev string:x7f>", "<dev string:x69>", "<dev string:x56>"];
   level.var_965c6227[#"hash_9ed59b801f5827f"] = ["<dev string:xa8>", "<dev string:x7f>", "<dev string:x69>", "<dev string:x56>"];
 }

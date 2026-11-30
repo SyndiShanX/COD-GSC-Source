@@ -84,7 +84,7 @@ function private function_66c569e2(params) {
   if(params.smeansofdeath == "MOD_CRUSH") {
     if(isalive(self)) {
       self.allowdeath = 1;
-      self.var_bf8a126c = 1;
+      self.soa_explode_death = 1;
       self kill(self.origin, params.eattacker, params.einflictor);
     }
   }
@@ -100,9 +100,9 @@ function private function_9730c48d(params) {
 
   self.var_655fccbb = 1;
 
-  if(is_true(self.var_bf8a126c)) {
+  if(is_true(self.soa_explode_death)) {
     playFX(#"hash_5036b3468c6304d4", self.origin);
-    self notify(#"hash_1b5a2b3f9dfe9fad");
+    self notify(#"soa_explode_death");
     self deletedelay();
     return;
   }
@@ -114,7 +114,7 @@ function private function_53bc3572(soa) {
   }
 
   self awareness::set_state(self, #"bound");
-  namespace_19c99142::function_7d12a873(self, #"attacking", &function_f024bc97);
+  archetype_soa::function_7d12a873(self, #"attacking", &function_f024bc97);
   self callback::function_d8abfc3d(#"awareness_event", &function_2bcd6c38);
 }
 
@@ -141,14 +141,14 @@ function private function_21eb9d09(entity) {
     return;
   }
 
-  var_cc7597dc = namespace_19c99142::function_3d972f3(entity);
+  var_cc7597dc = archetype_soa::function_3d972f3(entity);
   var_6d4f3481 = entity.team !== level.zombie_team;
 
-  if(isDefined(var_cc7597dc) && !var_6d4f3481 && namespace_19c99142::function_85d7a413(entity, var_cc7597dc)) {
-    movement_state = namespace_19c99142::function_da71e09a(entity);
+  if(isDefined(var_cc7597dc) && !var_6d4f3481 && archetype_soa::function_85d7a413(entity, var_cc7597dc)) {
+    movement_state = archetype_soa::function_da71e09a(entity);
 
     if(movement_state !== #"hash_6192d8af630c6c07") {
-      namespace_19c99142::function_708afe1d(entity, #"hash_6192d8af630c6c07");
+      archetype_soa::function_708afe1d(entity, #"hash_6192d8af630c6c07");
     }
 
     entity.favoriteenemy = var_cc7597dc;
@@ -158,79 +158,79 @@ function private function_21eb9d09(entity) {
 }
 
 function function_440337c2(entity) {
-  var_cc7597dc = namespace_19c99142::function_3d972f3(entity);
+  var_cc7597dc = archetype_soa::function_3d972f3(entity);
   entity.goalradius = entity getpathfindingradius() * 2;
   var_6d4f3481 = entity.team !== level.zombie_team;
   var_2929f2e0 = isDefined(entity.attackable);
-  movement_state = namespace_19c99142::function_da71e09a(entity);
+  movement_state = archetype_soa::function_da71e09a(entity);
 
   switch (movement_state) {
     case #"chase":
-      if(namespace_19c99142::function_264f914c(entity) && !var_6d4f3481 && !var_2929f2e0) {
-        if(isDefined(var_cc7597dc) && namespace_19c99142::function_85d7a413(entity, var_cc7597dc)) {
-          namespace_19c99142::function_708afe1d(entity, #"hash_6192d8af630c6c07");
-        } else if(namespace_19c99142::function_47f3f527(entity)) {
-          namespace_19c99142::function_708afe1d(entity, #"hash_685254f9ed0ce346");
-        } else if(namespace_19c99142::function_d1293a5a(entity)) {
-          namespace_19c99142::function_708afe1d(entity, #"circle");
+      if(archetype_soa::function_264f914c(entity) && !var_6d4f3481 && !var_2929f2e0) {
+        if(isDefined(var_cc7597dc) && archetype_soa::function_85d7a413(entity, var_cc7597dc)) {
+          archetype_soa::function_708afe1d(entity, #"hash_6192d8af630c6c07");
+        } else if(archetype_soa::function_47f3f527(entity)) {
+          archetype_soa::function_708afe1d(entity, #"hash_685254f9ed0ce346");
+        } else if(archetype_soa::function_d1293a5a(entity)) {
+          archetype_soa::function_708afe1d(entity, #"circle");
         }
       }
 
       break;
     case #"hash_6192d8af630c6c07":
-      if(!isDefined(var_cc7597dc) || !namespace_19c99142::function_85d7a413(entity, var_cc7597dc) || var_6d4f3481) {
-        namespace_19c99142::function_708afe1d(entity, #"chase");
+      if(!isDefined(var_cc7597dc) || !archetype_soa::function_85d7a413(entity, var_cc7597dc) || var_6d4f3481) {
+        archetype_soa::function_708afe1d(entity, #"chase");
       }
 
       break;
     case #"hash_685254f9ed0ce346":
-      if(namespace_19c99142::function_ee1f25af(entity)) {
-        namespace_19c99142::function_708afe1d(entity, #"command_spot");
+      if(archetype_soa::function_ee1f25af(entity)) {
+        archetype_soa::function_708afe1d(entity, #"command_spot");
       }
 
       break;
     case #"command_spot":
-      if(namespace_19c99142::function_89dbf30f(entity) || var_6d4f3481) {
-        if(namespace_19c99142::function_47f3f527(entity)) {
-          namespace_19c99142::function_708afe1d(entity, #"hash_685254f9ed0ce346");
+      if(archetype_soa::function_89dbf30f(entity) || var_6d4f3481) {
+        if(archetype_soa::function_47f3f527(entity)) {
+          archetype_soa::function_708afe1d(entity, #"hash_685254f9ed0ce346");
         } else {
-          namespace_19c99142::function_708afe1d(entity, #"chase");
+          archetype_soa::function_708afe1d(entity, #"chase");
         }
       }
 
       break;
     case #"circle":
-      if(isDefined(var_cc7597dc) && namespace_19c99142::function_85d7a413(entity, var_cc7597dc)) {
-        namespace_19c99142::function_708afe1d(entity, #"hash_6192d8af630c6c07");
-      } else if(namespace_19c99142::function_25517868(entity)) {
-        namespace_19c99142::function_708afe1d(entity, #"chase");
+      if(isDefined(var_cc7597dc) && archetype_soa::function_85d7a413(entity, var_cc7597dc)) {
+        archetype_soa::function_708afe1d(entity, #"hash_6192d8af630c6c07");
+      } else if(archetype_soa::function_25517868(entity)) {
+        archetype_soa::function_708afe1d(entity, #"chase");
       }
 
       break;
   }
 
-  movement_state = namespace_19c99142::function_da71e09a(entity);
+  movement_state = archetype_soa::function_da71e09a(entity);
 
   switch (movement_state) {
     case #"chase":
-      if(namespace_19c99142::function_3c14ef44(entity)) {
+      if(archetype_soa::function_3c14ef44(entity)) {
         if(entity.var_7418f498 !== entity.favoriteenemy && !var_2929f2e0) {
-          if(namespace_19c99142::function_264f914c(entity)) {
-            namespace_19c99142::function_1b2f34c9(entity);
+          if(archetype_soa::function_264f914c(entity)) {
+            archetype_soa::function_1b2f34c9(entity);
             awareness::function_5c40e824(entity);
           } else {
             entity.favoriteenemy = entity.var_7418f498;
           }
         }
       } else {
-        namespace_19c99142::function_ff6a04bc(entity);
+        archetype_soa::function_ff6a04bc(entity);
       }
 
       awareness::function_5c40e824(entity);
       break;
     case #"hash_6192d8af630c6c07":
       assert(isDefined(var_cc7597dc), "<dev string:x38>");
-      namespace_19c99142::function_ff6a04bc(entity);
+      archetype_soa::function_ff6a04bc(entity);
       entity.favoriteenemy = var_cc7597dc;
       break;
     case #"hash_685254f9ed0ce346":
@@ -248,7 +248,7 @@ function function_440337c2(entity) {
 }
 
 function private function_d2e99333(entity) {
-  movement_state = namespace_19c99142::function_da71e09a(entity);
+  movement_state = archetype_soa::function_da71e09a(entity);
 
   switch (movement_state) {
     case #"circle":
@@ -259,7 +259,7 @@ function private function_d2e99333(entity) {
         return;
       }
 
-      namespace_19c99142::function_b046be53(entity);
+      archetype_soa::function_b046be53(entity);
       return;
   }
 
@@ -271,35 +271,35 @@ function private function_916e0825(entity) {
 }
 
 function private function_1ea26b11(entity) {
-  if(!namespace_19c99142::function_9d13a2e7(entity)) {
+  if(!archetype_soa::function_9d13a2e7(entity)) {
     return;
   }
 
-  namespace_19c99142::function_d9fe2b0(entity);
-  soa = namespace_19c99142::function_9dd68a24(entity);
-  movement_state = namespace_19c99142::function_2905c7db(entity);
+  archetype_soa::function_d9fe2b0(entity);
+  soa = archetype_soa::function_9dd68a24(entity);
+  movement_state = archetype_soa::function_2905c7db(entity);
 
   if(movement_state === #"attacking") {
     var_c50ad196 = !awareness::function_2bc424fd(entity.favoriteenemy);
 
     if(entity.favoriteenemy !== soa.favoriteenemy || var_c50ad196) {
       if(!isDefined(soa.favoriteenemy) || var_c50ad196 || distance2dsquared(soa.origin, entity.origin) > sqr(1000)) {
-        namespace_19c99142::function_c33fb385(entity, #"following");
+        archetype_soa::function_c33fb385(entity, #"following");
       }
     }
   }
 
   if(movement_state === #"following") {
     if(isDefined(soa.favoriteenemy) && entity cansee(soa.favoriteenemy)) {
-      namespace_19c99142::function_c33fb385(entity, #"attacking");
+      archetype_soa::function_c33fb385(entity, #"attacking");
     }
   }
 
-  movement_state = namespace_19c99142::function_2905c7db(entity);
+  movement_state = archetype_soa::function_2905c7db(entity);
 
   if(movement_state === #"following") {
-    goal = namespace_19c99142::function_dd116fa9(entity);
-    entity namespace_e292b080::zombieupdategoal(goal);
+    goal = archetype_soa::function_dd116fa9(entity);
+    entity sr_behavior::zombieupdategoal(goal);
     return;
   }
 
@@ -309,7 +309,7 @@ function private function_1ea26b11(entity) {
 }
 
 function private function_f024bc97(entity) {
-  soa = namespace_19c99142::function_9dd68a24(entity);
+  soa = archetype_soa::function_9dd68a24(entity);
 
   if(isDefined(soa.favoriteenemy)) {
     awareness::function_c241ef9a(entity, soa.favoriteenemy, 1);
@@ -321,12 +321,12 @@ function private function_a08dd1de(entity) {
 }
 
 function private function_39ab6f8d(entity) {
-  if(!namespace_19c99142::function_9d13a2e7(entity)) {
+  if(!archetype_soa::function_9d13a2e7(entity)) {
     return;
   }
 
-  soa = namespace_19c99142::function_9dd68a24(entity);
-  movement_state = namespace_19c99142::function_2905c7db(entity);
+  soa = archetype_soa::function_9dd68a24(entity);
+  movement_state = archetype_soa::function_2905c7db(entity);
   var_15cfc4f4 = 0;
 
   if(movement_state === #"attacking") {
@@ -347,12 +347,12 @@ function private function_39ab6f8d(entity) {
 }
 
 function private function_2bcd6c38(event) {
-  if(!namespace_19c99142::function_9d13a2e7(self)) {
+  if(!archetype_soa::function_9d13a2e7(self)) {
     println(#"hash_1ccae6dcf9ee1418");
     return;
   }
 
-  soa = namespace_19c99142::function_9dd68a24(self);
+  soa = archetype_soa::function_9dd68a24(self);
   soa callback::callback(#"awareness_event", {
     #type: event.type, #entity: event.entity, #position: event.position, #params: event.params
   });

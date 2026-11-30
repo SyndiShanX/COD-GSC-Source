@@ -20,7 +20,7 @@ function private autoexec __init__system__() {
 function private preinit() {
   profilestart();
   player::function_cf3aa03d(&function_d45a1f8d, 1);
-  level.var_2d4792e7 = &function_5160bb1e;
+  level.var_2d4792e7 = &spawnchoppergunner;
   namespace_e8c18978::preinit("killstreak_chopper_gunner");
   profilestop();
 }
@@ -29,12 +29,12 @@ function private function_3675de8b() {
   namespace_e8c18978::function_3675de8b();
 }
 
-function private function_5160bb1e(killstreaktype) {
+function private spawnchoppergunner(killstreaktype) {
   player = self;
   player endon(#"disconnect");
   level endon(#"game_ended");
   assert(!isDefined(level.chopper_gunner));
-  var_d6940e18 = namespace_e8c18978::function_5160bb1e(killstreaktype);
+  var_d6940e18 = namespace_e8c18978::spawnchoppergunner(killstreaktype);
 
   if(var_d6940e18 && isbot(player)) {
     player thread function_25d9a09f(level.chopper_gunner);
@@ -55,7 +55,7 @@ function function_d45a1f8d(einflictor, attacker, idamage, smeansofdeath, weapon,
 }
 
 function function_25d9a09f(vehicle) {
-  vehicle endon(#"hash_6668be249f2eab45", #"death");
+  vehicle endon(#"chopper_gunner_shutdown", #"death");
   self endon(#"disconnect");
   waitframe(1);
 

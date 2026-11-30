@@ -132,7 +132,7 @@ function is_standard() {
 
 function is_trials() {
   if(!isDefined(level.var_bc0dd8f3)) {
-    level.var_bc0dd8f3 = util::get_game_type() == #"hash_32a608b582834498";
+    level.var_bc0dd8f3 = util::get_game_type() == #"ztrails";
   }
 
   return level.var_bc0dd8f3 || level flag::exists(#"ztrial");
@@ -1809,7 +1809,7 @@ function get_closest_valid_player(origin, ignore_player = array(), var_b106b254 
 
   var_3d3d6684 = length(player getvelocity());
 
-  if(!(isDefined(player.last_valid_position) && isDefined(z_check)) || !isDefined(player getgroundent()) && !player isonladder() && var_3d3d6684 != 0 || distancesquared(player.last_valid_position, player.origin) < (isDefined(self.var_154478e3) ? self.var_154478e3 : sqr(var_3d3d6684 + 45)) && abs(z_check - player.origin[2]) < (isDefined(self.var_737e8510) ? self.var_737e8510 : level.var_376e688) && (is_true(level.var_9f01688e) || !is_true(player.cached_zone_volume.var_8e4005b6))) {
+  if(!(isDefined(player.last_valid_position) && isDefined(z_check)) || !isDefined(player getgroundent()) && !player isonladder() && var_3d3d6684 != 0 || distancesquared(player.last_valid_position, player.origin) < (isDefined(self.var_154478e3) ? self.var_154478e3 : sqr(var_3d3d6684 + 45)) && abs(z_check - player.origin[2]) < (isDefined(self.var_737e8510) ? self.var_737e8510 : level.var_376e688) && (is_true(level.var_9f01688e) || !is_true(player.cached_zone_volume.is_unreachable_area))) {
     if(isDefined(self.var_81e5ae7) && is_true([[self.var_81e5ae7]](player))) {
       zm_ai_utility::function_68ab868a(self);
     } else {
@@ -5480,7 +5480,7 @@ function on_disconnect() {
 }
 
 function function_e77fca72() {
-  self endoncallback(&function_6a447863, #"death", #"hash_7fb506f40bcf5962");
+  self endoncallback(&function_6a447863, #"death", #"stop_shake_tell");
   self.var_624e969b = 1;
   self.original_angles = self.angles;
 

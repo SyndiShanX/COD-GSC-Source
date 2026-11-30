@@ -390,7 +390,7 @@ function scream_scrambler(localclientnum, oldval, newval, bnewent, binitialsnap,
     return;
   }
 
-  function_4236032b(fieldname, self getentitynumber());
+  disablescrambler(fieldname, self getentitynumber());
 }
 
 function function_f2817d0c() {

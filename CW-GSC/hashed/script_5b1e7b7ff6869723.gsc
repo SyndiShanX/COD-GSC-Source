@@ -57,7 +57,7 @@ function private function_4ba28b7e(s_instance) {
     wait 1;
   }
 
-  s_spawn = s_instance.contentgroups[#"hash_3aaf33985d01ab9c"][0];
+  s_spawn = s_instance.contentgroups[#"echo_spawn"][0];
   s_instance.var_85c920d0 = content_manager::spawn_script_model(s_spawn, #"c_t9_zmb_gold_demented_echo");
   var_85c920d0 = s_instance.var_85c920d0;
   var_85c920d0.targetname = "sr_demented_echo";
@@ -91,13 +91,13 @@ function private function_4ba28b7e(s_instance) {
     trigger callback::on_trigger(&function_6b6377f8);
   }
 
-  level callback::add_callback(#"hash_594217387367ebb4", &function_7ee520f8, s_instance);
+  level callback::add_callback(#"on_exfil_start", &function_7ee520f8, s_instance);
 }
 
 function private function_6b6377f8(eventstruct) {
   player = eventstruct.activator;
 
-  if(!isPlayer(player) || isDefined(level.var_fdcaf3a6)) {
+  if(!isPlayer(player) || isDefined(level.exfil_instance)) {
     return;
   }
 
@@ -121,38 +121,38 @@ function private function_6f4653fd(player) {
 
   self.var_297b821a = 1;
   self.var_a0322480 = 1;
-  var_55e11aa9 = util::spawn_model("tag_origin", self.origin, self.angles);
+  mdl_linker = util::spawn_model("tag_origin", self.origin, self.angles);
 
   iprintlnbold("<dev string:x38>");
 
   self clientfield::set("sr_demented_echo_fx", 2);
   self playSound(#"hash_28c76bd90c939842");
   earthquake(0.2, 0.5, self.origin, 1024);
-  self thread function_6003bca8(var_55e11aa9, player.origin);
+  self thread function_6003bca8(mdl_linker, player.origin);
   wait 0.666;
   self clientfield::set("sr_demented_echo_fx", 3);
   n_time = 1.2;
   var_ea405096 = sqr(48);
-  self linkTo(var_55e11aa9);
+  self linkTo(mdl_linker);
 
-  while(isalive(player) && distance2dsquared(var_55e11aa9.origin, player.origin) > var_ea405096) {
-    v_facing = vectortoangles(player.origin - var_55e11aa9.origin);
-    var_55e11aa9 moveTo(player.origin, n_time);
-    var_55e11aa9 rotateTo(v_facing, n_time);
+  while(isalive(player) && distance2dsquared(mdl_linker.origin, player.origin) > var_ea405096) {
+    v_facing = vectortoangles(player.origin - mdl_linker.origin);
+    mdl_linker moveTo(player.origin, n_time);
+    mdl_linker rotateTo(v_facing, n_time);
     wait 0.2;
     n_time = max(n_time - 0.1, 0.2);
   }
 
-  self notify(#"hash_1a42ae1b66d06a7d");
+  self notify(#"echo_ambush");
   self val::reset(#"demented_echo", "takedamage");
   self val::reset(#"demented_echo", "allowdeath");
 
   iprintlnbold("<dev string:x4d>");
 
   if(isDefined(player)) {
-    self linkTo(var_55e11aa9);
+    self linkTo(mdl_linker);
     v_facing = vectortoangles(player.origin - self.origin);
-    var_55e11aa9 rotateTo(v_facing, 0.3);
+    mdl_linker rotateTo(v_facing, 0.3);
     player namespace_68a80213::damageinfirearea(player.origin, undefined, undefined, getweapon(#"molotov_fire"), self, undefined, getscriptbundle("molotov_custom_settings"));
   }
 
@@ -162,25 +162,25 @@ function private function_6f4653fd(player) {
   self scene::play(#"ai_t9_vign_cust_demented_echo", "gotcha", self);
   self clientfield::set("sr_demented_echo_fx", 0);
   util::wait_network_frame();
-  var_55e11aa9 delete();
+  mdl_linker delete();
   self deletedelay();
 }
 
-function private function_6003bca8(var_55e11aa9, v_player) {
-  self endon(#"death", #"hash_1a42ae1b66d06a7d");
+function private function_6003bca8(mdl_linker, v_player) {
+  self endon(#"death", #"echo_ambush");
   self thread scene::play(#"ai_t9_vign_cust_demented_echo", "react", self);
-  self linkTo(var_55e11aa9);
+  self linkTo(mdl_linker);
   s_move_to = self.instance.contentgroups[#"hash_4e469ee1df801af0"][0];
 
   if(isDefined(s_move_to)) {
-    var_55e11aa9 moveTo(s_move_to.origin, 0.333);
+    mdl_linker moveTo(s_move_to.origin, 0.333);
   }
 
   v_facing = vectortoangles(v_player - self.origin);
-  var_55e11aa9 rotateTo(v_facing, 0.3);
+  mdl_linker rotateTo(v_facing, 0.3);
   level flag::wait_till(#"hash_437a8fa2063abd31");
   self thread scene::play(#"ai_t9_vign_cust_demented_echo", "chase", self);
-  self linkTo(var_55e11aa9);
+  self linkTo(mdl_linker);
 }
 
 function private function_491bb6b7(instance, var_cf21a49f) {
@@ -208,7 +208,7 @@ function private function_491bb6b7(instance, var_cf21a49f) {
 }
 
 function private function_a1ce8017(var_85c920d0) {
-  var_85c920d0 endon(#"hash_1a42ae1b66d06a7d");
+  var_85c920d0 endon(#"echo_ambush");
 
   while(isDefined(var_85c920d0)) {
     s_result = var_85c920d0 waittill(#"damage", #"death");
@@ -270,6 +270,6 @@ function private function_a1ce8017(var_85c920d0) {
   }
 }
 
-function private function_7ee520f8(var_273eefec) {
+function private function_7ee520f8(callbackevent) {
   self flag::set("cleanup");
 }

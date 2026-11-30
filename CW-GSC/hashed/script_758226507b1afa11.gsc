@@ -171,7 +171,7 @@ function private _objective(objective) {
       function_4b193e02();
       snd::client_msg("warehouse_intro");
       snd::play("evt_warehouse_wake_up");
-      thread function_a4a301cb();
+      thread warehouse_ambience();
       thread warehouse_guns_start();
       break;
     case #"warehouse":
@@ -180,11 +180,11 @@ function private _objective(objective) {
       thread warehouse_guns_start();
       waitframe(1);
       level notify(#"warehouse_guns_start");
-      thread function_a4a301cb();
+      thread warehouse_ambience();
       break;
     case #"warehouse_outro":
       function_4b193e02();
-      thread function_a4a301cb();
+      thread warehouse_ambience();
       break;
     case #"no_game":
       break;
@@ -523,8 +523,8 @@ function function_a20133bd() {
 }
 
 function stealth_music() {
-  level notify(#"hash_5bea67cbe769538");
-  level endon(#"hash_5bea67cbe769538");
+  level notify(#"snd_stealth_music");
+  level endon(#"snd_stealth_music");
 
   while(true) {
     music::setmusicstate("9.0_informant_safehouse_2");
@@ -535,7 +535,7 @@ function stealth_music() {
 }
 
 function stop_stealth_music(state = "9.0_informant_safehouse") {
-  level notify(#"hash_5bea67cbe769538");
+  level notify(#"snd_stealth_music");
   music::setmusicstate(state);
 }
 
@@ -1093,9 +1093,9 @@ function function_1a80eca8() {
   snd::stop(radio, 4);
 }
 
-function function_a4a301cb() {
-  level notify(#"hash_48045d9558d58f9");
-  level endon(#"hash_48045d9558d58f9");
+function warehouse_ambience() {
+  level notify(#"warehouse_ambience");
+  level endon(#"warehouse_ambience");
   snd::emitter("amb_hanging_chains_rattle", (11938, -13705, 177), [4, 10]);
   snd::emitter("amb_hanging_chains_rattle", (12215, -13500, 167), [4, 10]);
   snd::emitter("amb_hanging_chains_rattle", (11201, -13832, 176), [4, 10]);

@@ -294,8 +294,8 @@ function blinky_emp_wait(localclientnum) {
 }
 
 function function_3b26f98c(localclientnum) {
-  self notify(#"hash_348eb868068f5fa3");
-  self endon(#"death", #"hash_348eb868068f5fa3");
+  self notify(#"weapon_fire_postfx");
+  self endon(#"death", #"weapon_fire_postfx");
 
   while(true) {
     self waittill(#"weapon_fired");
@@ -421,8 +421,8 @@ function function_5409b584() {
 }
 
 function fob_dof(var_904e61ce, var_f7259b16, var_ff9d26ff) {
-  self notify(#"hash_1481a83e14539c4");
-  self endon(#"hash_1481a83e14539c4");
+  self notify(#"end_dof_loops");
+  self endon(#"end_dof_loops");
   self endon(#"death");
 
   if(!isDefined(var_904e61ce)) {
@@ -445,13 +445,13 @@ function fob_dof(var_904e61ce, var_f7259b16, var_ff9d26ff) {
 
   while(playernum == getdvarint(#"_internal_fob_i_playernum", -1)) {
     if(isDefined(prev_time)) {
-      var_a122c423 = gettime() - prev_time;
+      time_elapsed_ms = gettime() - prev_time;
       var_56eeee5f = self trace_distance();
       var_99faea6 = self function_78bf7752();
       var_2ae21772 = undefined;
 
       if(abs(var_56eeee5f - var_99faea6) > 1) {
-        var_1957b598 = var_eb618ad5 * var_a122c423 * 0.001;
+        var_1957b598 = var_eb618ad5 * time_elapsed_ms * 0.001;
 
         if(var_99faea6 > var_56eeee5f) {
           var_2ae21772 = var_99faea6 - var_1957b598;
@@ -509,8 +509,8 @@ function trace_distance() {
 }
 
 function lighting_target_dof(var_e4db2d63, var_904e61ce, var_ff9d26ff, var_f7259b16, tag) {
-  self notify(#"hash_1481a83e14539c4");
-  self endon(#"hash_1481a83e14539c4");
+  self notify(#"end_dof_loops");
+  self endon(#"end_dof_loops");
   self endon(#"death");
 
   if(!isDefined(var_e4db2d63)) {
@@ -528,7 +528,7 @@ function lighting_target_dof(var_e4db2d63, var_904e61ce, var_ff9d26ff, var_f7259
   }
 
   self function_9e574055(2);
-  var_ae5fe668 = max(var_ff9d26ff, var_f7259b16);
+  wait_seconds = max(var_ff9d26ff, var_f7259b16);
   playernum = self getentitynumber();
 
   while(playernum == getdvarint(#"_internal_dof_i_playernum", -1)) {
@@ -554,11 +554,11 @@ function lighting_target_dof(var_e4db2d63, var_904e61ce, var_ff9d26ff, var_f7259
     self function_1816c600(var_904e61ce, var_f7259b16);
     self function_d7be9a9f(focus_dist, var_ff9d26ff);
 
-    wait_frames = int(ceil(var_ae5fe668 * 50));
+    wait_frames = int(ceil(wait_seconds * 50));
     debugstar(target_origin, wait_frames, (0, 1, 0));
     print3d(target_origin, "<dev string:x94>" + focus_dist, (0, 1, 0), 1, 0.5, wait_frames);
 
-    wait var_ae5fe668;
+    wait wait_seconds;
   }
 
   self function_c2856ebd(0.05);

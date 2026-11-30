@@ -373,10 +373,10 @@ function drone_idle(stance) {
   }
 }
 
-function private function_eaea34d2(lastnode) {
+function private drone_reached_goal(lastnode) {
   self.drone.var_544c8017 = undefined;
   self.node = lastnode;
-  self notify(#"hash_276eb2b6c51bf236");
+  self notify(#"drone_reached_goal");
 
   if(isDefined(lastnode) && isDefined(lastnode[#"script_noteworthy"]) && lastnode[#"script_noteworthy"] != "idle") {
     if(!self check_delete(lastnode[#"script_noteworthy"])) {
@@ -667,7 +667,7 @@ function private move_on_path() {
     }
   }
 
-  self thread function_eaea34d2(path[path.size - 1]);
+  self thread drone_reached_goal(path[path.size - 1]);
 }
 
 function private function_35b3aa66(angle, duration, delay) {

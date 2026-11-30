@@ -17,25 +17,25 @@
 #namespace namespace_cf2b4f27;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_62a392bb15b68ccd", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_62a392bb15b68ccd", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {
   clientfield::register("actor", "fx_frost_blast_clientfield", 1, 3, "int");
   clientfield::register("toplayer", "fx_frost_blast_1p_lv1_clientfield", 1, 1, "counter");
   clientfield::register("toplayer", "fx_frost_blast_1p_lv3_clientfield", 1, 1, "counter");
-  namespace_1b527536::function_36e0540e(#"frost_blast", 1, 25, #"field_upgrade_frost_blast_item_sr");
-  namespace_1b527536::function_36e0540e(#"frost_blast_1", 1, 25, #"field_upgrade_frost_blast_1_item_sr");
-  namespace_1b527536::function_36e0540e(#"frost_blast_2", 2, 25, #"field_upgrade_frost_blast_2_item_sr");
-  namespace_1b527536::function_36e0540e(#"frost_blast_3", 2, 25, #"field_upgrade_frost_blast_3_item_sr");
-  namespace_1b527536::function_36e0540e(#"frost_blast_4", 3, 25, #"field_upgrade_frost_blast_4_item_sr");
-  namespace_1b527536::function_36e0540e(#"frost_blast_5", 3, 25, #"field_upgrade_frost_blast_5_item_sr");
-  namespace_1b527536::function_dbd391bf(#"frost_blast", &function_d7d09902);
-  namespace_1b527536::function_dbd391bf(#"frost_blast_1", &function_de15a58c);
-  namespace_1b527536::function_dbd391bf(#"frost_blast_2", &function_3542d3e9);
-  namespace_1b527536::function_dbd391bf(#"frost_blast_3", &function_4980fc65);
-  namespace_1b527536::function_dbd391bf(#"frost_blast_4", &function_353fd3e7);
-  namespace_1b527536::function_dbd391bf(#"frost_blast_5", &function_4959fc1b);
+  zm_field_upgrades::function_36e0540e(#"frost_blast", 1, 25, #"field_upgrade_frost_blast_item_sr");
+  zm_field_upgrades::function_36e0540e(#"frost_blast_1", 1, 25, #"field_upgrade_frost_blast_1_item_sr");
+  zm_field_upgrades::function_36e0540e(#"frost_blast_2", 2, 25, #"field_upgrade_frost_blast_2_item_sr");
+  zm_field_upgrades::function_36e0540e(#"frost_blast_3", 2, 25, #"field_upgrade_frost_blast_3_item_sr");
+  zm_field_upgrades::function_36e0540e(#"frost_blast_4", 3, 25, #"field_upgrade_frost_blast_4_item_sr");
+  zm_field_upgrades::function_36e0540e(#"frost_blast_5", 3, 25, #"field_upgrade_frost_blast_5_item_sr");
+  zm_field_upgrades::function_dbd391bf(#"frost_blast", &function_d7d09902);
+  zm_field_upgrades::function_dbd391bf(#"frost_blast_1", &function_de15a58c);
+  zm_field_upgrades::function_dbd391bf(#"frost_blast_2", &function_3542d3e9);
+  zm_field_upgrades::function_dbd391bf(#"frost_blast_3", &function_4980fc65);
+  zm_field_upgrades::function_dbd391bf(#"frost_blast_4", &function_353fd3e7);
+  zm_field_upgrades::function_dbd391bf(#"frost_blast_5", &function_4959fc1b);
   namespace_9ff9f642::register_slowdown(#"frost_blast", 0.5, 3);
   namespace_9ff9f642::register_slowdown(#"frost_blast_5", 0.1, 5);
   zombie_utility::add_zombie_gib_weapon_callback("frost_blast_5", &no_gib, &no_gib);
@@ -63,7 +63,7 @@ function vecscale(vec, scalar) {
 
 function function_6736205c(var_638b775a = 0) {
   self endon(#"death", #"hash_34e7ef4239d22ba9");
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   frost_blast_aoe = spawnStruct();
   v_forward = vecscale(vectorNormalize(anglesToForward(self.angles)), 64);
   frost_blast_aoe.origin = self.origin;

@@ -26,14 +26,14 @@
 #using scripts\core_common\util_shared;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_1b527536;
+#namespace zm_field_upgrades;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_13a43d760497b54d", &preinit, undefined, undefined, undefined);
+  system::register(#"zm_field_upgrades", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {
-  level.var_9bff3a72 = getgametypesetting(#"hash_7dedd27bf994a9a9");
+  level.var_9bff3a72 = getgametypesetting(#"zmfieldupgrades");
 
   if(!is_true(level.var_9bff3a72)) {
     return;
@@ -45,15 +45,15 @@ function private preinit() {
   function_134fcf4b(#"energy_mine", #"energy_mine_1", #"energy_mine_2", #"energy_mine_3", #"energy_mine_4", #"energy_mine_5");
   function_134fcf4b(#"aether_shroud", #"aether_shroud_1", #"aether_shroud_2", #"aether_shroud_3", #"aether_shroud_4", #"aether_shroud_5");
   function_134fcf4b(#"ring_of_fire", #"ring_of_fire_1", #"ring_of_fire_2", #"ring_of_fire_3", #"ring_of_fire_4", #"ring_of_fire_5");
-  function_134fcf4b(#"hash_55569355da0f0f68", #"hash_43e326396554e18c", #"hash_43e329396554e6a5", #"hash_43e328396554e4f2", #"hash_43e323396554dc73", #"hash_43e322396554dac0");
+  function_134fcf4b(#"frenzied_guard", #"hash_43e326396554e18c", #"hash_43e329396554e6a5", #"hash_43e328396554e4f2", #"hash_43e323396554dc73", #"hash_43e322396554dac0");
   function_134fcf4b(#"toxic_growth", #"toxic_growth_1", #"toxic_growth_2", #"toxic_growth_3", #"toxic_growth_4", #"toxic_growth_5");
   function_134fcf4b(#"lightning_links", #"lightning_links_1", #"lightning_links_2", #"lightning_links_3", #"lightning_links_4", #"lightning_links_5");
   level.var_dbd3b871 = [];
   level.var_bfc892f2 = [];
   level.var_fee98522 = [];
   level.var_5b46d961 = [];
-  level.var_197c8eb1 = 0;
-  level.var_1b527536 = array(#"frost_blast", #"frost_blast_1", #"frost_blast_2", #"frost_blast_3", #"frost_blast_4", #"frost_blast_5", #"heal_aoe", #"heal_aoe_1", #"heal_aoe_2", #"heal_aoe_3", #"heal_aoe_4", #"heal_aoe_5", #"energy_mine", #"energy_mine_1", #"energy_mine_2", #"energy_mine_3", #"energy_mine_4", #"energy_mine_5", #"aether_shroud", #"aether_shroud_1", #"aether_shroud_2", #"aether_shroud_3", #"aether_shroud_4", #"aether_shroud_5", #"ring_of_fire", #"ring_of_fire_1", #"ring_of_fire_2", #"ring_of_fire_3", #"ring_of_fire_4", #"ring_of_fire_5", #"hash_55569355da0f0f68", #"hash_43e326396554e18c", #"hash_43e329396554e6a5", #"hash_43e328396554e4f2", #"hash_43e323396554dc73", #"hash_43e322396554dac0", #"toxic_growth", #"toxic_growth_1", #"toxic_growth_2", #"toxic_growth_3", #"toxic_growth_4", #"toxic_growth_5", #"lightning_links", #"lightning_links_1", #"lightning_links_2", #"lightning_links_3", #"lightning_links_4", #"lightning_links_5");
+  level.b_field_upgrade_used = 0;
+  level.zm_field_upgrades = array(#"frost_blast", #"frost_blast_1", #"frost_blast_2", #"frost_blast_3", #"frost_blast_4", #"frost_blast_5", #"heal_aoe", #"heal_aoe_1", #"heal_aoe_2", #"heal_aoe_3", #"heal_aoe_4", #"heal_aoe_5", #"energy_mine", #"energy_mine_1", #"energy_mine_2", #"energy_mine_3", #"energy_mine_4", #"energy_mine_5", #"aether_shroud", #"aether_shroud_1", #"aether_shroud_2", #"aether_shroud_3", #"aether_shroud_4", #"aether_shroud_5", #"ring_of_fire", #"ring_of_fire_1", #"ring_of_fire_2", #"ring_of_fire_3", #"ring_of_fire_4", #"ring_of_fire_5", #"frenzied_guard", #"hash_43e326396554e18c", #"hash_43e329396554e6a5", #"hash_43e328396554e4f2", #"hash_43e323396554dc73", #"hash_43e322396554dac0", #"toxic_growth", #"toxic_growth_1", #"toxic_growth_2", #"toxic_growth_3", #"toxic_growth_4", #"toxic_growth_5", #"lightning_links", #"lightning_links_1", #"lightning_links_2", #"lightning_links_3", #"lightning_links_4", #"lightning_links_5");
   clientfield::register_clientuimodel("hud_items.ammoCooldowns.fieldUpgrade", 1, 5, "float");
   clientfield::register("toplayer", "field_upgrade_selected", 1, 6, "int");
   clientfield::register("allplayers", "field_upgrade_fired", 1, 4, "counter");
@@ -131,7 +131,7 @@ function function_94d18799(var_40e28ba) {
     case #"ring_of_fire_tier":
       return #"ring_of_fire";
     case #"hash_1bb7d8d0caf94859":
-      return #"hash_55569355da0f0f68";
+      return #"frenzied_guard";
     case #"toxic_growth_tier":
       return #"toxic_growth";
     case #"lightning_links_tier":
@@ -185,13 +185,13 @@ function private function_3ef3cec3(class_index) {
   var_40e28ba = var_438da649.var_cd070e56;
 
   if(!isDefined(var_40e28ba) || var_40e28ba == #"") {
-    var_d07d57b2 = level.var_1b527536[0];
+    var_d07d57b2 = level.zm_field_upgrades[0];
   } else if(isDefined(var_40e28ba) && var_40e28ba != #"") {
     tier = self function_12b698fa(var_40e28ba);
     var_d07d57b2 = function_e41a11bf(var_40e28ba, tier);
 
     if(var_d07d57b2 == #"" || var_d07d57b2 == #"weapon_null") {
-      var_d07d57b2 = level.var_1b527536[0];
+      var_d07d57b2 = level.zm_field_upgrades[0];
     }
   }
 
@@ -199,8 +199,8 @@ function private function_3ef3cec3(class_index) {
   self.var_fc8023b4 = level.var_fee98522[var_d07d57b2];
   self.var_87f72f8 = level.var_5b46d961[var_d07d57b2];
 
-  for(i = 0; i < level.var_1b527536.size; i++) {
-    if(level.var_1b527536[i] == var_d07d57b2) {
+  for(i = 0; i < level.zm_field_upgrades.size; i++) {
+    if(level.zm_field_upgrades[i] == var_d07d57b2) {
       self clientfield::set_to_player("field_upgrade_selected", i + 1);
       break;
     }
@@ -220,7 +220,7 @@ function private function_7fb7c83c(weaponname) {
     return 1;
   }
 
-  inarray = isinarray(level.var_1b527536, weaponname);
+  inarray = isinarray(level.zm_field_upgrades, weaponname);
   return inarray;
 }
 
@@ -244,18 +244,18 @@ function function_1067f94c(class_index) {
         var_40e28ba = var_438da649.var_cd070e56;
 
         if(!isDefined(var_40e28ba) || var_40e28ba == #"") {
-          var_d07d57b2 = level.var_1b527536[0];
+          var_d07d57b2 = level.zm_field_upgrades[0];
         } else if(isDefined(var_40e28ba) && var_40e28ba != #"") {
           tier = self function_12b698fa(var_40e28ba);
           var_d07d57b2 = function_e41a11bf(var_40e28ba, tier);
 
           if(var_d07d57b2 == #"" || var_d07d57b2 == #"weapon_null") {
-            var_d07d57b2 = level.var_1b527536[0];
+            var_d07d57b2 = level.zm_field_upgrades[0];
           }
         }
 
-        for(i = 0; i < level.var_1b527536.size; i++) {
-          if(level.var_1b527536[i] == var_d07d57b2) {
+        for(i = 0; i < level.zm_field_upgrades.size; i++) {
+          if(level.zm_field_upgrades[i] == var_d07d57b2) {
             self clientfield::set_to_player("field_upgrade_selected", i + 1);
             break;
           }
@@ -373,7 +373,7 @@ function private function_9a67c8c7(str_name) {
     case #"hash_43e326396554e18c":
     case #"hash_43e328396554e4f2":
     case #"hash_43e329396554e6a5":
-    case #"hash_55569355da0f0f68":
+    case #"frenzied_guard":
     case #"hash_43e322396554dac0":
       var_45d28da0 = 6;
       break;
@@ -490,7 +490,7 @@ function private function_fe8d21ed(var_7df0eb27 = 0) {
 
     if(self.var_8da24ed0 >= var_7df0eb27 && var_874a73c4 < self.var_c9448182) {
       self function_6457e4cd(self.var_87f72f8);
-      level.var_197c8eb1 = 1;
+      level.b_field_upgrade_used = 1;
 
       if(isPlayer(self)) {
         var_874a73c4 = isDefined(self.inventory.items[12].count) ? self.inventory.items[12].count : 0;
@@ -662,14 +662,14 @@ function function_7281de4d(itemname, var_c940cca, weaponname, iconname, maxammo,
     self item_inventory::consume_item(dropitem);
   }
 
-  if(!isDefined(level.var_1b527536)) {
-    level.var_1b527536 = [];
-  } else if(!isarray(level.var_1b527536)) {
-    level.var_1b527536 = array(level.var_1b527536);
+  if(!isDefined(level.zm_field_upgrades)) {
+    level.zm_field_upgrades = [];
+  } else if(!isarray(level.zm_field_upgrades)) {
+    level.zm_field_upgrades = array(level.zm_field_upgrades);
   }
 
-  if(!isinarray(level.var_1b527536, weaponname)) {
-    level.var_1b527536[level.var_1b527536.size] = weaponname;
+  if(!isinarray(level.zm_field_upgrades, weaponname)) {
+    level.zm_field_upgrades[level.zm_field_upgrades.size] = weaponname;
   }
 
   level.var_dbd3b871[weaponname] = var_c940cca;
@@ -747,8 +747,8 @@ function function_53ca9662(item_name) {
         return #"ring_of_fire";
       }
 
-      if(isinarray(level.var_d98fc25e[#"hash_55569355da0f0f68"], i)) {
-        return #"hash_55569355da0f0f68";
+      if(isinarray(level.var_d98fc25e[#"frenzied_guard"], i)) {
+        return #"frenzied_guard";
       }
 
       if(isinarray(level.var_d98fc25e[#"toxic_growth"], i)) {

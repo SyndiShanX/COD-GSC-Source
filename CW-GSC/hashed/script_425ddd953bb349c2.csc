@@ -8,10 +8,10 @@
 #using scripts\core_common\util_shared;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_7ec6ae9f;
+#namespace phase_rift;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2ff0859bce056c66", &preinit, undefined, undefined, undefined);
+  system::register(#"phase_rift", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {

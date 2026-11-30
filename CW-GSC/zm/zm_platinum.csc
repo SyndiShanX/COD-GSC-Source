@@ -49,7 +49,7 @@ function event_handler[level_init] main(eventstruct) {
   zm_ping::function_5ae4a10c("p9_zm_platinum_collider_device_skeleton", "platinum_ur_device_obj", #"hash_73929fe92df91172", #"hash_5b20033c44a4321f", #"hash_e7905885b49ce78", 0, 0);
   clientfield::register_clientuimodel("player_lives", #"zm_hud", #"player_lives", 1, 2, "int", undefined, 0, 0);
   clientfield::register("toplayer", "" + #"pstfx_sprite_rain_loop", 24000, 1, "int", &pstfx_sprite_rain_loop, 0, 0);
-  clientfield::register("toplayer", "" + #"hash_3c8a07f3b4eaf129", 1, 1, "int", &function_184a5cfd, 0, 0);
+  clientfield::register("toplayer", "" + #"minimap_platinum", 1, 1, "int", &minimap_platinum, 0, 0);
   clientfield::register("toplayer", "" + #"music_underscore", 1, 2, "int", &namespace_99d0d95e::function_2f3017ad, 0, 0);
   clientfield::register("world", "" + #"hash_7d7dcebcb0511b14", 1, 1, "int", &function_84e68eed, 0, 0);
   clientfield::register("toplayer", "" + #"hash_6e5cc4162abd613f", 24000, 1, "int", &function_7c8f93fb, 0, 0);
@@ -59,7 +59,7 @@ function event_handler[level_init] main(eventstruct) {
   clientfield::register("actor", "" + #"hash_3e4641a9ea00d061", 24000, 1, "int", &function_eff937db, 0, 0);
   clientfield::register("world", "" + #"hash_600dd9c10bd3447b", 24000, 2, "int", &function_24c94faf, 0, 0);
   clientfield::register("actor", "" + #"hash_703543ca871a0f75", 24000, 2, "int", &function_da37c6e9, 0, 0);
-  clientfield::register("world", "" + #"hash_2a93d12c263f2d68", 24000, getminbitcountfornum(7), "int", &namespace_99d0d95e::function_ec54a907, 0, 0);
+  clientfield::register("world", "" + #"platinum_audio", 24000, getminbitcountfornum(7), "int", &namespace_99d0d95e::function_ec54a907, 0, 0);
   clientfield::register("scriptmover", "" + #"klaus_radio_obj", 1, 1, "int", &klaus_radio_obj, 0, 0);
   clientfield::register("toplayer", "" + #"hash_46bbaae5eb8a7080", 24000, 1, "int", &function_1b724bbd, 0, 0);
   clientfield::register("world", "" + #"hash_2971ea22ea5a646a", 1, 3, "int", &function_36b5330c, 0, 0);
@@ -164,7 +164,7 @@ function function_f524c7a5(localclientnum, var_3f79908d) {
   }
 }
 
-function function_184a5cfd(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
+function minimap_platinum(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
   if(bwasdemojump) {
     function_f58e42ae(fieldname, 1);
     return;
@@ -217,7 +217,7 @@ function function_36b5330c(localclientnum, oldval, newval, bnewent, binitialsnap
             var_bb21be70.var_cc1c5020 = util::spawn_model(fieldname, var_bb21be70.model, var_bb21be70.origin, var_bb21be70.angles);
           }
 
-          var_bb21be70.var_cc1c5020.var_fc558e74 = "platinum_zipline_obj";
+          var_bb21be70.var_cc1c5020.pingable_targetname = "platinum_zipline_obj";
           var_bb21be70.var_cc1c5020 pingable();
         }
       }
@@ -230,7 +230,7 @@ function function_36b5330c(localclientnum, oldval, newval, bnewent, binitialsnap
             var_bb21be70.var_cc1c5020 = util::spawn_model(fieldname, var_bb21be70.model, var_bb21be70.origin, var_bb21be70.angles);
           }
 
-          var_bb21be70.var_cc1c5020.var_fc558e74 = "platinum_zipline_obj";
+          var_bb21be70.var_cc1c5020.pingable_targetname = "platinum_zipline_obj";
           var_bb21be70.var_cc1c5020 pingable();
         }
       }
@@ -243,7 +243,7 @@ function function_36b5330c(localclientnum, oldval, newval, bnewent, binitialsnap
             var_bb21be70.var_cc1c5020 = util::spawn_model(fieldname, var_bb21be70.model, var_bb21be70.origin, var_bb21be70.angles);
           }
 
-          var_bb21be70.var_cc1c5020.var_fc558e74 = "platinum_zipline_obj";
+          var_bb21be70.var_cc1c5020.pingable_targetname = "platinum_zipline_obj";
           var_bb21be70.var_cc1c5020 pingable();
         }
       }
@@ -256,7 +256,7 @@ function function_36b5330c(localclientnum, oldval, newval, bnewent, binitialsnap
             var_bb21be70.var_cc1c5020 = util::spawn_model(fieldname, var_bb21be70.model, var_bb21be70.origin, var_bb21be70.angles);
           }
 
-          var_bb21be70.var_cc1c5020.var_fc558e74 = "platinum_zipline_obj";
+          var_bb21be70.var_cc1c5020.pingable_targetname = "platinum_zipline_obj";
           var_bb21be70.var_cc1c5020 pingable();
           continue;
         }
@@ -266,7 +266,7 @@ function function_36b5330c(localclientnum, oldval, newval, bnewent, binitialsnap
             var_bb21be70.var_cc1c5020 = util::spawn_model(fieldname, var_bb21be70.model, var_bb21be70.origin, var_bb21be70.angles);
           }
 
-          var_bb21be70.var_cc1c5020.var_fc558e74 = "platinum_rappel_obj";
+          var_bb21be70.var_cc1c5020.pingable_targetname = "platinum_rappel_obj";
           var_bb21be70.var_cc1c5020 pingable();
         }
       }

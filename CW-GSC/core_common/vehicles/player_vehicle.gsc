@@ -661,7 +661,7 @@ function event_handler[event_e6d021cc] function_f7794c85(eventstruct) {
 
   self function_8cf138bb();
   self.takedamage = 0;
-  self.var_e8ec304d = 1;
+  self.nolockon = 1;
   self namespace_d0eacb0d::on_vehicle_killed();
   self clientfield::set("stopallfx", 1);
   self clientfield::set("flickerlights", 1);
@@ -848,13 +848,13 @@ function private function_5fb6b45c(presetname) {
   }
 }
 
-function private function_b5220c3c(var_b6cebec7) {
-  if(isDefined(self.var_f04b2790) && self.var_f04b2790 == var_b6cebec7) {
+function private function_b5220c3c(hornname) {
+  if(isDefined(self.var_f04b2790) && self.var_f04b2790 == hornname) {
     return;
   }
 
-  self.var_f04b2790 = var_b6cebec7;
-  self function_3e79d199(var_b6cebec7);
+  self.var_f04b2790 = hornname;
+  self function_3e79d199(hornname);
 }
 
 function private function_92bb5a6f(vehicle, oldseatindex) {
@@ -866,16 +866,16 @@ function private function_92bb5a6f(vehicle, oldseatindex) {
     return;
   }
 
-  var_a90d69df = self function_1e0b31cf(vehicle.vehicleassembly);
+  skinname = self function_1e0b31cf(vehicle.vehicleassembly);
 
-  if(isDefined(var_a90d69df) && var_a90d69df != #"") {
-    vehicle function_5fb6b45c(var_a90d69df);
+  if(isDefined(skinname) && skinname != #"") {
+    vehicle function_5fb6b45c(skinname);
   }
 
-  var_b6cebec7 = self function_9497b7cb(vehicle.vehicleassembly);
+  hornname = self function_9497b7cb(vehicle.vehicleassembly);
 
-  if(isDefined(var_b6cebec7) && var_b6cebec7 != #"") {
-    vehicle function_b5220c3c(var_b6cebec7);
+  if(isDefined(hornname) && hornname != #"") {
+    vehicle function_b5220c3c(hornname);
   }
 }
 
@@ -902,7 +902,7 @@ function event_handler[enter_vehicle] codecallback_vehicleenter(eventstruct) {
   }
 
   self clientfield::set_player_uimodel("vehicle.vehicleAttackMode", 0);
-  vehicle callback::callback(#"hash_666d48a558881a36", {
+  vehicle callback::callback(#"on_player_vehicle_enter", {
     #player: self, #eventstruct: eventstruct
   });
   occupants = vehicle getvehoccupants();
@@ -1000,7 +1000,7 @@ function event_handler[exit_vehicle] codecallback_vehicleexit(eventstruct) {
 
   self clientfield::set_player_uimodel("vehicle.incomingMissile", 0);
   self clientfield::set_player_uimodel("vehicle.missileLock", 0);
-  vehicle callback::callback(#"hash_55f29e0747697500", {
+  vehicle callback::callback(#"on_player_vehicle_exit", {
     #player: self, #eventstruct: eventstruct
   });
 

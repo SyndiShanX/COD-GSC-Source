@@ -247,14 +247,14 @@ function spawnclones() {
     clone thread namespace_ec06fe4a::function_203591b7(self, "disconnect", "clone_shutdown");
     clone thread namespace_ec06fe4a::function_203591b7(level, "arena_completed", "clone_shutdown");
     clone thread namespace_ec06fe4a::function_203591b7(level, "game_over", "clone_shutdown");
-    clone thread namespace_ec06fe4a::function_52afe5df(timeout + 2);
+    clone thread namespace_ec06fe4a::deletemedelay(timeout + 2);
     clone.team = self.team;
     clone.var_c497caa3 = 1;
     function_241f12a1(clone, self);
     clone pathmode("move delayed", 1, validspawns.spawntimes[i]);
     clone.var_539ad42b = 1;
     clone.doa = spawnStruct();
-    clone.doa.var_484cc88b = 0;
+    clone.doa.fatemask = 0;
     self thread _configureclone(clone, self, anglesToForward(validspawns.validangles[i]), validspawns.spawntimes[i]);
     self insertclone(clone);
     waitframe(1);
@@ -504,7 +504,7 @@ function _clonewatchownerdisconnect(player) {
 function _clonewatchshutdown() {
   clone = self;
   clone waittill(#"clone_shutdown", #"death");
-  clone notify(#"hash_1e2c098e8231a30f");
+  clone notify(#"boxing_done");
   clone notify(#"barrels_done");
   clone notify(#"blades_done");
   clone notify(#"magnet_expired");

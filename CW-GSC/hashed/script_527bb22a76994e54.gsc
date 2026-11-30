@@ -159,9 +159,9 @@ function function_a69227f8(s_eboard) {
   self interactive_map::function_23036faa(#"cursor", "year", 0);
   self interactive_map::function_23036faa(#"cursor", "player", #"");
   self interactive_map::function_23036faa(#"cursor", "progress", 0);
-  namespace_c8e236da::removelist();
-  namespace_c8e236da::function_ebf737f8(#"hash_1bf05148cc28df3c");
-  namespace_c8e236da::function_ebf737f8(#"hash_3525b00a38f72def");
+  promptlist::removelist();
+  promptlist::addprompt(#"hash_1bf05148cc28df3c");
+  promptlist::addprompt(#"hash_3525b00a38f72def");
 
   if(!self gamepadusedlast()) {
     setDvar(#"ui_busyblockingamemenu", 1);
@@ -222,8 +222,8 @@ function function_cab79d7e() {
 
 function function_836e2594(s_eboard) {
   n_accel_time = 0.25;
-  var_802a1814 = 0.5;
-  self playerlinktoblend(s_eboard.var_bb194ec6, "tag_origin", s_eboard.var_fa32835f, n_accel_time, var_802a1814, s_eboard.var_fa32835f, n_accel_time, var_802a1814);
+  n_decel_time = 0.5;
+  self playerlinktoblend(s_eboard.var_bb194ec6, "tag_origin", s_eboard.var_fa32835f, n_accel_time, n_decel_time, s_eboard.var_fa32835f, n_accel_time, n_decel_time);
   wait s_eboard.var_fa32835f;
   waitframe(1);
   v_player_pos = self getplayercamerapos();
@@ -244,7 +244,7 @@ function function_33c1dc6d() {
     waitframe(1);
   }
 
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   self.var_65558489 = 1;
   self.var_c2b6a937 = 1;
   level notify(#"evidence_board_closed");
@@ -303,52 +303,52 @@ function function_6f86dee1(s_eboard) {
 function function_c23b1611() {
   level endon(#"evidence_board_closed");
   evidence = level.var_3cb3ede5[level.var_8d26dee2];
-  scripted_widgets::hide_widgets(#"hash_3ccc1702bc979da8", [#"interactive_map"]);
+  scripted_widgets::hide_widgets(#"evidencedetailview", [#"interactive_map"]);
 
-  if(!scripted_widgets::exists(#"hash_3ccc1702bc979da8")) {
-    scripted_widgets::create(#"hash_3ccc1702bc979da8", #"hash_4130605c2e66825d");
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "AlignRight", 1);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "MapName", "");
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "Year", 0);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelName", #"");
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LongDescription", #"");
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelPresence", #"");
+  if(!scripted_widgets::exists(#"evidencedetailview")) {
+    scripted_widgets::create(#"evidencedetailview", #"evidenceboarddetail");
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "AlignRight", 1);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "MapName", "");
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "Year", 0);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelName", #"");
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LongDescription", #"");
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelPresence", #"");
     var_9f97b0c5 = isDefined(evidence.AlignRight) && evidence.AlignRight == 1;
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "AlignRight", var_9f97b0c5);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "MapName", level.var_8d26dee2);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "Year", evidence.var_2200aced);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelName", evidence.levelname);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LongDescription", evidence.var_47b1727b);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelPresence", evidence.LevelPresence);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "AlignRight", var_9f97b0c5);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "MapName", level.var_8d26dee2);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "Year", evidence.var_2200aced);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelName", evidence.levelname);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LongDescription", evidence.var_47b1727b);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelPresence", evidence.LevelPresence);
 
     foreach(index, var_e8c1b531 in evidence.var_4458275e) {
-      scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", index, "IsPrimaryObjective", var_e8c1b531.IsPrimaryObjective === 1);
-      scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", index, "Index", var_e8c1b531.itemindex);
-      scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", index, "Title", var_e8c1b531.title);
+      scripted_widgets::function_f2a9266(#"evidencedetailview", index, "IsPrimaryObjective", var_e8c1b531.IsPrimaryObjective === 1);
+      scripted_widgets::function_f2a9266(#"evidencedetailview", index, "Index", var_e8c1b531.itemindex);
+      scripted_widgets::function_f2a9266(#"evidencedetailview", index, "Title", var_e8c1b531.title);
     }
 
     if(isDefined(evidence.var_dade7c7f)) {
       var_68c47b96 = 9;
       index = evidence.var_4458275e.size + 1;
-      scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", index, "IsPrimaryObjective", 0);
-      scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", index, "Index", index);
-      scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", index, "Count", evidence.var_dade7c7f.size);
-      scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", index, "EvidenceCollectedCount", var_68c47b96);
-      scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", index, "Title", #"");
+      scripted_widgets::function_f2a9266(#"evidencedetailview", index, "IsPrimaryObjective", 0);
+      scripted_widgets::function_f2a9266(#"evidencedetailview", index, "Index", index);
+      scripted_widgets::function_f2a9266(#"evidencedetailview", index, "Count", evidence.var_dade7c7f.size);
+      scripted_widgets::function_f2a9266(#"evidencedetailview", index, "EvidenceCollectedCount", var_68c47b96);
+      scripted_widgets::function_f2a9266(#"evidencedetailview", index, "Title", #"");
     }
   }
 
-  scripted_widgets::function_73c9a490(#"hash_3ccc1702bc979da8", 1);
+  scripted_widgets::set_focus(#"evidencedetailview", 1);
   waitframe(3);
   self thread function_6baebf65();
-  namespace_c8e236da::removelist();
-  namespace_c8e236da::function_ebf737f8(#"hash_1bf05148cc28df3c");
-  namespace_c8e236da::function_ebf737f8(#"hash_3525b00a38f72def");
+  promptlist::removelist();
+  promptlist::addprompt(#"hash_1bf05148cc28df3c");
+  promptlist::addprompt(#"hash_3525b00a38f72def");
   level waittill(#"hash_3e8dc841ce47f8fd");
 
-  if(scripted_widgets::exists(#"hash_3ccc1702bc979da8")) {
-    scripted_widgets::function_73c9a490(#"hash_3ccc1702bc979da8", 0);
-    scripted_widgets::remove(#"hash_3ccc1702bc979da8");
+  if(scripted_widgets::exists(#"evidencedetailview")) {
+    scripted_widgets::set_focus(#"evidencedetailview", 0);
+    scripted_widgets::remove(#"evidencedetailview");
   }
 }
 
@@ -361,9 +361,9 @@ function function_c469b424() {
 
   scripted_widgets::function_9ade1d9b(#"hash_afc09dfd34bcde0", "LevelName", #"");
   evidence = level.var_3cb3ede5[level.var_8d26dee2];
-  namespace_c8e236da::removelist();
-  namespace_c8e236da::function_ebf737f8(#"hash_1bf05148cc28df3c");
-  namespace_c8e236da::function_ebf737f8(#"hash_3525b00a38f72def");
+  promptlist::removelist();
+  promptlist::addprompt(#"hash_1bf05148cc28df3c");
+  promptlist::addprompt(#"hash_3525b00a38f72def");
 
   if(isDefined(evidence.var_dade7c7f)) {
     foreach(index, collectible in evidence.var_dade7c7f) {
@@ -373,10 +373,10 @@ function function_c469b424() {
       scripted_widgets::function_f2a9266(#"hash_afc09dfd34bcde0", index, "Thumbnail", collectible.thumbnail);
     }
 
-    scripted_widgets::function_73c9a490(#"hash_afc09dfd34bcde0", 1);
+    scripted_widgets::set_focus(#"hash_afc09dfd34bcde0", 1);
     scripted_widgets::function_9ade1d9b(#"hash_afc09dfd34bcde0", "text", evidence.levelname);
-    namespace_c8e236da::function_ebf737f8(#"hash_5b42bcce1de4f193");
-    namespace_c8e236da::function_ebf737f8(#"hash_480d246174c7faa7");
+    promptlist::addprompt(#"hash_5b42bcce1de4f193");
+    promptlist::addprompt(#"hash_480d246174c7faa7");
   }
 }
 
@@ -432,9 +432,9 @@ function function_487cf276(s_eboard) {
   while(true) {
     level waittill(#"evidence_board_review_selected");
 
-    if(scripted_widgets::exists(#"hash_3ccc1702bc979da8")) {
-      scripted_widgets::function_73c9a490(#"hash_3ccc1702bc979da8", 0);
-      scripted_widgets::remove(#"hash_3ccc1702bc979da8");
+    if(scripted_widgets::exists(#"evidencedetailview")) {
+      scripted_widgets::set_focus(#"evidencedetailview", 0);
+      scripted_widgets::remove(#"evidencedetailview");
     }
 
     var_75c8057d = 0;
@@ -468,11 +468,11 @@ function function_487cf276(s_eboard) {
           level function_cd10e6da(s_eboard);
 
           if(scripted_widgets::exists(#"hash_afc09dfd34bcde0")) {
-            scripted_widgets::function_73c9a490(#"hash_afc09dfd34bcde0", 0);
+            scripted_widgets::set_focus(#"hash_afc09dfd34bcde0", 0);
             scripted_widgets::remove(#"hash_afc09dfd34bcde0");
           }
 
-          namespace_c8e236da::removelist();
+          promptlist::removelist();
           s_eboard.currentindex = 0;
           level notify(#"evidence_board_mission_selected");
           return;
@@ -984,7 +984,7 @@ function function_e0cf12d6(a_ents, var_bdf4b952, n_state) {
 
 function function_472dcec7(s_eboard) {
   level waittill(#"evidence_board_closed");
-  scripted_widgets::function_f96376c5(#"hash_3ccc1702bc979da8");
+  scripted_widgets::function_f96376c5(#"evidencedetailview");
   interactive_map::close();
   setDvar(#"ui_busyblockingamemenu", 0);
   self thread function_c03c56f4(s_eboard);
@@ -1043,7 +1043,7 @@ function function_bc88736c(s_eboard) {
   }
 
   level util::delay_notify(s_eboard.var_27d52210, "evidence_board_mission_focus_in");
-  level util::delay(s_eboard.var_27d52210, undefined, &scripted_widgets::function_f96376c5, #"hash_3ccc1702bc979da8");
+  level util::delay(s_eboard.var_27d52210, undefined, &scripted_widgets::function_f96376c5, #"evidencedetailview");
   level.player clientfield::set_to_player("set_hub_dof", 1);
 
   if(isDefined(s_eboard.var_5e93e3a6)) {

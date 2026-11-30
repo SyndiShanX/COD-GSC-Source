@@ -46,8 +46,8 @@ function init() {
 function registerbehaviorscriptfunctions() {
   assert(isscriptfunctionptr(&function_52fd1aa8));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_347361909496bb67", &function_52fd1aa8);
-  assert(isscriptfunctionptr(&function_ee68dfca));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_589814e7ae852fb7", &function_ee68dfca);
+  assert(isscriptfunctionptr(&wolfshouldrun));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"wolfshouldrun", &wolfshouldrun);
   assert(isscriptfunctionptr(&function_86104a92));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2c51dac6b31ae16e", &function_86104a92);
   assert(isscriptfunctionptr(&function_cf98d4f7));
@@ -117,7 +117,7 @@ function private function_da4ec7ea(inflictor, attacker, damage, idflags, meansof
       return modelindex;
     }
 
-    orb thread namespace_ec06fe4a::function_52afe5df(0.4);
+    orb thread namespace_ec06fe4a::deletemedelay(0.4);
     profilestart();
 
     if(self.script_noteworthy === "wolf_ghosthound") {
@@ -142,7 +142,7 @@ function function_b4b1df9c(params) {
   trigger = namespace_ec06fe4a::spawntrigger("trigger_radius", self.origin, 2 | 1 | 512, 40, 50);
 
   if(isDefined(trigger)) {
-    trigger thread namespace_ec06fe4a::function_52afe5df(3);
+    trigger thread namespace_ec06fe4a::deletemedelay(3);
     trigger thread function_86555fba();
   }
 }
@@ -415,7 +415,7 @@ function function_52fd1aa8(behaviortreeentity) {
   return behaviortreeentity getblackboardattribute("_wolf_should_run") === "WALK";
 }
 
-function function_ee68dfca(behaviortreeentity) {
+function wolfshouldrun(behaviortreeentity) {
   return behaviortreeentity getblackboardattribute("_wolf_should_run") === "RUN";
 }
 

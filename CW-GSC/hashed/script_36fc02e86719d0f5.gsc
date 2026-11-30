@@ -219,7 +219,7 @@ class class_744b99c {
     self notify("110d38ab25f2dcd0");
     self endon("110d38ab25f2dcd0");
     self triggerenable(!is_true(visited));
-    result = self waittill(#"hash_7626a6770055d63c", #"deactivate", #"trigger");
+    result = self waittill(#"wildexited", #"deactivate", #"trigger");
     self triggerenable(0);
 
     if(result._notify == "trigger") {
@@ -303,7 +303,7 @@ class class_744b99c {
 
     teleporter endon(#"death");
     teleporter.trigger endon(#"death");
-    level endon(#"hash_7626a6770055d63c");
+    level endon(#"wildexited");
     result = teleporter.trigger waittill(#"trigger");
 
     foreach(player in doa_player_utility::function_23e1f90f()) {
@@ -322,7 +322,7 @@ class class_744b99c {
     }
 
     doa_player_utility::function_f8645db3(getdvarint(#"hash_3ee59243c26b309e", 1750), getdvarint(#"hash_7c5b80d878427a83", 1000));
-    level notify(#"hash_7626a6770055d63c");
+    level notify(#"wildexited");
   }
 
   function function_411b63ca() {
@@ -535,7 +535,7 @@ class class_744b99c {
 
   function function_a7380338() {
     self endon(#"deactivate");
-    level waittill(#"hash_5c97c4241ba01be4");
+    level waittill(#"wildready");
     self triggerenable(1);
     self thread function_9b22d331();
 
@@ -620,7 +620,7 @@ class class_744b99c {
 
     var_6c9ec3e8 = undefined;
     self notify(#"deactivated");
-    level notify(#"hash_77e4bcc14697c018");
+    level notify(#"wild_deactivated");
   }
 
   function function_b6954aba(cb) {
@@ -732,11 +732,11 @@ class class_744b99c {
         }
 
         if(args.size > 4) {
-          npc.var_c7121c91 = int(args[4]) ? 1 : 0;
+          npc.ignorenuke = int(args[4]) ? 1 : 0;
         }
 
         if(args.size > 5) {
-          npc.var_a4c4ac53 = args[5];
+          npc.spawnnotify = args[5];
         }
       }
 
@@ -766,7 +766,7 @@ class class_744b99c {
       level thread[[var_486c1553]](var_6c9ec3e8);
     }
 
-    level notify(#"hash_62332fcf2ebc16d1");
+    level notify(#"wild_activated");
   }
 
   function function_c4836f01() {
@@ -973,7 +973,7 @@ function function_7c5bc025(name, section) {
   level clientfield::set("setWildTOD", [[level.doa.var_a77e6349]] - > function_39f259cc());
   level doa_banner::function_7a0e5387();
   util::wait_network_frame();
-  level notify(#"hash_77a8f97f2648672", {
+  level notify(#"wildkingdom", {
     #name: name, #section: section
   });
   level.doa.var_3902985f = &function_c6dcd966;
@@ -999,7 +999,7 @@ function function_7c5bc025(name, section) {
   level thread namespace_c85a46fe::function_782e605e(name);
   level thread namespace_a6056a45::function_de7fb95(name, 1);
   function_2828aa1();
-  level notify(#"hash_5c97c4241ba01be4");
+  level notify(#"wildready");
   level thread doa_player_utility::function_836aeb74(4);
   level waittill(#"hash_58caf0ade03043bb");
   level doa_banner::function_7a0e5387(14);
@@ -1009,7 +1009,7 @@ function function_7c5bc025(name, section) {
     level thread[[level.doa.var_6b57e2f]](name);
   }
 
-  result = level waittill(#"hash_7626a6770055d63c", #"game_over");
+  result = level waittill(#"wildexited", #"game_over");
 
   if(result._notify != "game_over") {
     level namespace_c85a46fe::function_edfcfa44();
@@ -1086,7 +1086,7 @@ function function_a1832a08(item) {
   item.var_aa1b5d45 = level.doa.var_aa1b5d45;
 
   if(isDefined(item.var_aa1b5d45)) {
-    item notify(#"hash_2a866f50cc161ca8");
+    item notify(#"stoptimeout");
     level.doa.var_aa1b5d45.pickups[level.doa.var_aa1b5d45.pickups.size] = item;
     level.doa.var_aa1b5d45.totalspawned = level.doa.var_aa1b5d45.pickups.size;
   }
@@ -1195,10 +1195,10 @@ function function_715ea8aa(wild) {
   self endon("24e39a89860f9a00");
   level endon(#"hash_325440d5433be263");
   level.doa.var_2bc99c8d = [[wild]] - > function_d9ad5c49();
-  var_429b69c0 = 1200;
+  spawndistance = 1200;
 
   if(is_true(level.doa.var_318aa67a)) {
-    var_429b69c0 = 2000;
+    spawndistance = 2000;
   }
 
   while(true) {
@@ -1206,7 +1206,7 @@ function function_715ea8aa(wild) {
     items = [];
 
     foreach(player in players) {
-      items = arraycombine(items, arraysortclosest(level.doa.var_2bc99c8d, player.origin, undefined, 0, var_429b69c0));
+      items = arraycombine(items, arraysortclosest(level.doa.var_2bc99c8d, player.origin, undefined, 0, spawndistance));
     }
 
     foreach(item in items) {
@@ -1264,7 +1264,7 @@ function function_e5488243(npc) {
 function function_d81916f4() {
   self notify("3c0a22e5e2de9a90");
   self endon("3c0a22e5e2de9a90");
-  level endon(#"game_over", #"hash_77e4bcc14697c018");
+  level endon(#"game_over", #"wild_deactivated");
 
   while(self.activated) {
     result = self waittill(#"ai_queue_spawned");
@@ -1276,8 +1276,8 @@ function function_d81916f4() {
       result.ai forceteleport(self.origin, self.angles);
       self.enemylist[self.enemylist.size] = result.ai;
 
-      if(isDefined(self.var_a4c4ac53)) {
-        level notify(self.var_a4c4ac53, {
+      if(isDefined(self.spawnnotify)) {
+        level notify(self.spawnnotify, {
           #ai: result.ai
         });
       }
@@ -1363,7 +1363,7 @@ function function_7d406bae(npc, distance = 2400) {
 
   foreach(guy in npc.enemylist) {
     if(is_true(guy.boss)) {
-      guy thread namespace_ec06fe4a::function_52afe5df();
+      guy thread namespace_ec06fe4a::deletemedelay();
       continue;
     }
 

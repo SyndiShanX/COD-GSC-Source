@@ -194,7 +194,7 @@ function function_27c66141() {
 function function_c000638d() {
   player = getPlayers()[0];
   level flag::wait_till("bustout_pre_player_start");
-  level.var_664fd741 notify(#"hash_26d0e9e370348b6a");
+  level.var_664fd741 notify(#"go_to_node_terminated");
   waitframe(1);
   level.var_664fd741 clearforcedgoal();
   waitframe(1);
@@ -307,7 +307,7 @@ function function_69da7d8e(heli) {
 }
 
 function function_76ce7c85() {
-  level.var_664fd741 notify(#"hash_26d0e9e370348b6a");
+  level.var_664fd741 notify(#"go_to_node_terminated");
   level thread scene::play("scene_tkd_hit1_bullethouse", "init", [level.var_664fd741]);
   level flag::wait_till("bustout_woods_enter_house");
   level.var_664fd741 thread dialogue::queue("vox_cp_tdwn_01400_wood_breaching_a4");

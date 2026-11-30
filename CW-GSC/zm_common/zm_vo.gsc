@@ -141,17 +141,17 @@ function private function_d773f2e(params) {
   switch (params.weapon.name) {
     case #"ray_gun_mk2":
     case #"ray_gun":
-      var_64edfc97 = #"hash_47911e56b3253861";
+      str_vo_event = #"hash_47911e56b3253861";
       break;
     case #"ww_ray_rifle_t9":
-      var_64edfc97 = #"hash_6d5b8296c64bfe35";
+      str_vo_event = #"hash_6d5b8296c64bfe35";
       break;
     case #"ww_ieu_shockwave_t9":
     case #"ww_ieu_electric_t9":
     case #"ww_ieu_acid_t9":
     case #"ww_ieu_gas_t9":
     case #"ww_ieu_plasma_t9":
-      var_64edfc97 = #"hash_763fd19c812336";
+      str_vo_event = #"hash_763fd19c812336";
       break;
     case #"sig_bow_flame":
       return;
@@ -165,14 +165,14 @@ function private function_d773f2e(params) {
       return;
     default:
       if(zm_weapons::is_wonder_weapon(params.weapon)) {
-        var_64edfc97 = #"hash_5c81d3724f900e7";
+        str_vo_event = #"hash_5c81d3724f900e7";
       }
 
       break;
   }
 
-  if(isDefined(var_64edfc97)) {
-    self thread function_d342796e(var_64edfc97);
+  if(isDefined(str_vo_event)) {
+    self thread function_d342796e(str_vo_event);
     self.var_f502715d = gettime();
   }
 }
@@ -193,18 +193,18 @@ function function_1084cf1d() {
   self endon(#"death");
   mdl_monkey endon(#"death");
   n_index = randomintrangeinclusive(0, 3);
-  var_64edfc97 = #"hash_1df2b33f0eb8bf56" + n_index;
-  mdl_monkey playSound(var_64edfc97);
+  str_vo_event = #"hash_1df2b33f0eb8bf56" + n_index;
+  mdl_monkey playSound(str_vo_event);
   s_waitresult = self waittill(#"stationary");
   v_origin = mdl_monkey.origin;
-  mdl_monkey stopsound(var_64edfc97);
+  mdl_monkey stopsound(str_vo_event);
   n_index = randomintrangeinclusive(0, 3);
-  var_64edfc97 = #"hash_35fa8d80060451c1" + n_index;
-  mdl_monkey playsoundwithnotify(var_64edfc97, "sounddone");
+  str_vo_event = #"hash_35fa8d80060451c1" + n_index;
+  mdl_monkey playsoundwithnotify(str_vo_event, "sounddone");
   wait 5;
   n_index = randomintrangeinclusive(0, 11);
-  var_64edfc97 = #"hash_73e4d6659cb4dda3" + n_index;
-  playSoundAtPosition(var_64edfc97, v_origin);
+  str_vo_event = #"hash_73e4d6659cb4dda3" + n_index;
+  playSoundAtPosition(str_vo_event, v_origin);
 }
 
 function private on_item_pickup(params) {
@@ -217,17 +217,17 @@ function private on_item_pickup(params) {
   weapon = item_inventory_util::function_2b83d3ff(item);
 
   if(item.itementry.name === #"self_revive_sr_item" && is_true(item.var_14948fd)) {
-    var_64edfc97 = #"hash_761fd0a07d2e04f";
+    str_vo_event = #"hash_761fd0a07d2e04f";
   } else if(isDefined(item) && isDefined(weapon)) {
     switch (item.itementry.itemtype) {
       case #"scorestreak":
         if(is_true(item.var_14948fd)) {
           if(weapon.name == #"chopper_gunner" || weapon.name == #"inventory_napalm_strike_zm") {
-            var_64edfc97 = #"hash_1451a78cbf91a4e3";
+            str_vo_event = #"hash_1451a78cbf91a4e3";
           } else if(weapon.name == #"ultimate_turret") {
-            var_64edfc97 = #"hash_61917b06ef391bae";
+            str_vo_event = #"hash_61917b06ef391bae";
           } else {
-            var_64edfc97 = #"hash_6b760a9e97d27ca3";
+            str_vo_event = #"hash_6b760a9e97d27ca3";
           }
 
           item.var_14948fd = undefined;
@@ -238,7 +238,7 @@ function private on_item_pickup(params) {
       case #"tactical":
       case #"equipment":
         if(is_true(item.var_14948fd)) {
-          var_64edfc97 = #"hash_7ae658278829f860";
+          str_vo_event = #"hash_7ae658278829f860";
           item.var_14948fd = undefined;
         }
 
@@ -247,7 +247,7 @@ function private on_item_pickup(params) {
       case #"weapon":
         if(is_true(item.var_5b4ae99d)) {} else if(function_5fef4201(weapon) || weapon.name === #"ww_ray_rifle_t9" || weapon.name === #"hash_ac86d29509a8939") {
           if(self function_2d3f319c()) {
-            var_64edfc97 = #"hash_62aba8e16a728e4";
+            str_vo_event = #"hash_62aba8e16a728e4";
             self.var_f502715d = gettime();
           }
         } else if(self function_99262cf3()) {
@@ -256,46 +256,46 @@ function private on_item_pickup(params) {
           if(is_true(item.var_14948fd) || is_true(item.wallbuy_weapon) || is_true(item.var_519e776c)) {
             switch (weapon.weapclass) {
               case #"mg":
-                var_64edfc97 = #"hash_52e3a2e29f0f0544";
+                str_vo_event = #"hash_52e3a2e29f0f0544";
                 break;
               case #"spread":
-                var_64edfc97 = #"hash_245da60fd43ac21a";
+                str_vo_event = #"hash_245da60fd43ac21a";
                 break;
               case #"pistol":
                 if(weapon.name == #"ray_gun" || weapon.name == #"ray_gun_mk2") {
                   if(self function_2d3f319c()) {
-                    var_64edfc97 = #"hash_56d268fc5786455e";
+                    str_vo_event = #"hash_56d268fc5786455e";
                     self.var_f502715d = gettime();
                   }
                 } else {
-                  var_64edfc97 = #"hash_e36abf6446d1c67";
+                  str_vo_event = #"hash_e36abf6446d1c67";
                 }
 
                 break;
               case #"rocketlauncher":
-                var_64edfc97 = #"hash_1f9d617af9161090";
+                str_vo_event = #"hash_1f9d617af9161090";
                 break;
               case #"smg":
-                var_64edfc97 = #"hash_103dc1e2c2034ff1";
+                str_vo_event = #"hash_103dc1e2c2034ff1";
                 break;
               case #"rifle":
                 if(weapon.issniperweapon) {
-                  var_64edfc97 = #"hash_6f77ec873d50a5a3";
+                  str_vo_event = #"hash_6f77ec873d50a5a3";
                 } else if(zm_weapons::is_tactical_rifle(weapon)) {
-                  var_64edfc97 = #"hash_65a5f39e9b407c79";
+                  str_vo_event = #"hash_65a5f39e9b407c79";
                 } else if(weapon.name === #"special_crossbow_t9") {
-                  var_64edfc97 = #"hash_54d519e96ca368ad";
+                  str_vo_event = #"hash_54d519e96ca368ad";
                 } else {
-                  var_64edfc97 = #"hash_17608d93085cc567";
+                  str_vo_event = #"hash_17608d93085cc567";
                 }
 
                 break;
               default:
-                var_64edfc97 = #"hash_54d519e96ca368ad";
+                str_vo_event = #"hash_54d519e96ca368ad";
                 break;
             }
           } else {
-            var_64edfc97 = #"hash_54d519e96ca368ad";
+            str_vo_event = #"hash_54d519e96ca368ad";
           }
 
           n_timeout = 3;
@@ -307,8 +307,8 @@ function private on_item_pickup(params) {
     }
   }
 
-  if(isDefined(var_64edfc97)) {
-    self thread function_d342796e(var_64edfc97, 0.75, undefined, undefined, undefined, n_timeout);
+  if(isDefined(str_vo_event)) {
+    self thread function_d342796e(str_vo_event, 0.75, undefined, undefined, undefined, n_timeout);
   }
 }
 
@@ -437,10 +437,10 @@ function function_d1711916(var_332276f2, dialogkey) {
       return var_332276f2.var_981c7b13;
     case #"hash_97e18b450a8ee6c":
       return var_332276f2.var_4167c49f;
-    case #"hash_3db45a32611292d9":
-      return var_332276f2.var_2bd61d23;
-    case #"hash_3db46b326112afbc":
-      return var_332276f2.var_8fc7e499;
+    case #"zmreviver":
+      return var_332276f2.zmreviver;
+    case #"zmrevivee":
+      return var_332276f2.zmrevivee;
     case #"hash_290cd5d81be48f4e":
       return var_332276f2.var_7b9a379a;
     case #"hash_28201f7edff3dce6":
@@ -1185,7 +1185,7 @@ function function_7622cb70(var_b58a6345, n_delay, b_wait_if_busy = 1, var_54c38d
     }
 
     str_vo_alias = self globallogic_audio::get_commander_dialog_alias(var_b58a6345);
-    var_b4dd2e62 = self globallogic_audio::function_2523d20f(var_b58a6345);
+    str_vo_speaker = self globallogic_audio::function_2523d20f(var_b58a6345);
   } else {
     players = function_a1ef346b();
     var_adc203cc = 0;
@@ -1225,14 +1225,14 @@ function function_7622cb70(var_b58a6345, n_delay, b_wait_if_busy = 1, var_54c38d
 
     if(isPlayer(player)) {
       str_vo_alias = player globallogic_audio::get_commander_dialog_alias(var_b58a6345);
-      var_b4dd2e62 = player globallogic_audio::function_2523d20f(var_b58a6345);
+      str_vo_speaker = player globallogic_audio::function_2523d20f(var_b58a6345);
     } else {
       return;
     }
   }
 
-  if(!isDefined(var_b4dd2e62)) {
-    var_b4dd2e62 = #"";
+  if(!isDefined(str_vo_speaker)) {
+    str_vo_speaker = #"";
   }
 
   if(isDefined(str_vo_alias)) {
@@ -1260,13 +1260,13 @@ function function_7622cb70(var_b58a6345, n_delay, b_wait_if_busy = 1, var_54c38d
         self.var_29e6a032 = array(self.var_29e6a032);
       }
 
-      self.var_29e6a032[self.var_29e6a032.size] = var_b4dd2e62;
+      self.var_29e6a032[self.var_29e6a032.size] = str_vo_speaker;
       self function_730589a6();
       self.dontspeak = 1;
-      self thread _end_vo_say_commander_line(str_vo_alias, var_b4dd2e62, self, var_2690dae);
+      self thread _end_vo_say_commander_line(str_vo_alias, str_vo_speaker, self, var_2690dae);
       s_waitresult = self waittilltimeout(var_2690dae, #"death", #"hash_73f839d8939452ad");
       arrayremovevalue(self.var_671911e9, str_vo_alias);
-      arrayremovevalue(self.var_29e6a032, var_b4dd2e62);
+      arrayremovevalue(self.var_29e6a032, str_vo_speaker);
       self function_730589a6();
       self.dontspeak = 0;
       self notify(str_vo_alias + "_end_vo_say_commander_line");
@@ -1290,18 +1290,18 @@ function function_7622cb70(var_b58a6345, n_delay, b_wait_if_busy = 1, var_54c38d
           player.var_29e6a032 = array(player.var_29e6a032);
         }
 
-        player.var_29e6a032[player.var_29e6a032.size] = var_b4dd2e62;
+        player.var_29e6a032[player.var_29e6a032.size] = str_vo_speaker;
         player function_730589a6();
         player.dontspeak = 1;
       }
 
-      self thread _end_vo_say_commander_line(str_vo_alias, var_b4dd2e62, a_players, var_2690dae);
+      self thread _end_vo_say_commander_line(str_vo_alias, str_vo_speaker, a_players, var_2690dae);
       array::wait_till(a_players, ["death", #"hash_73f839d8939452ad"], var_2690dae);
 
       foreach(player in a_players) {
         if(isDefined(player)) {
           arrayremovevalue(player.var_671911e9, str_vo_alias);
-          arrayremovevalue(player.var_29e6a032, var_b4dd2e62);
+          arrayremovevalue(player.var_29e6a032, str_vo_speaker);
           player function_730589a6();
           player.dontspeak = 0;
         }
@@ -1423,11 +1423,11 @@ function function_7622cb70(var_b58a6345, n_delay, b_wait_if_busy = 1, var_54c38d
   }
 }
 
-function private function_730589a6(var_b4dd2e62) {
-  var_b4dd2e62 = self.var_29e6a032[self.var_29e6a032.size - 1];
-  n_index = function_cb39455f(var_b4dd2e62);
+function private function_730589a6(str_vo_speaker) {
+  str_vo_speaker = self.var_29e6a032[self.var_29e6a032.size - 1];
+  n_index = function_cb39455f(str_vo_speaker);
 
-  str_message = "<dev string:x110>" + n_index + "<dev string:x135>" + (isDefined(var_b4dd2e62) ? var_b4dd2e62 : "<dev string:x141>") + "<dev string:x14f>" + self getentitynumber();
+  str_message = "<dev string:x110>" + n_index + "<dev string:x135>" + (isDefined(str_vo_speaker) ? str_vo_speaker : "<dev string:x141>") + "<dev string:x14f>" + self getentitynumber();
 
   if(getdvarint(#"debug_vo", 0)) {
     iprintlnbold(str_message);
@@ -1437,15 +1437,15 @@ function private function_730589a6(var_b4dd2e62) {
   self clientfield::set_player_uimodel("zm_hud.commander_speaking", n_index);
 }
 
-function private function_f2efbd1c(var_64edfc97, var_b4dd2e62, var_dcfc156f, var_c736b731 = 0, var_ce5964ab, var_70da3e8f) {
+function private function_f2efbd1c(str_vo_event, str_vo_speaker, var_dcfc156f, var_c736b731 = 0, var_ce5964ab, var_70da3e8f) {
   level endon(#"end_game");
 
-  if(!isDefined(var_64edfc97)) {
+  if(!isDefined(str_vo_event)) {
     return;
   }
 
-  if(!isDefined(var_b4dd2e62)) {
-    var_b4dd2e62 = #"";
+  if(!isDefined(str_vo_speaker)) {
+    str_vo_speaker = #"";
   }
 
   if(isDefined(var_dcfc156f)) {
@@ -1474,10 +1474,10 @@ function private function_f2efbd1c(var_64edfc97, var_b4dd2e62, var_dcfc156f, var
     }
   }
 
-  var_a44937e5 = var_64edfc97;
-  var_64edfc97 = function_d3fc42dc(var_a44937e5);
+  var_a44937e5 = str_vo_event;
+  str_vo_event = function_d3fc42dc(var_a44937e5);
 
-  if(!isDefined(var_64edfc97)) {
+  if(!isDefined(str_vo_event)) {
     if(getdvarint(#"debug_vo", 0)) {
       iprintlnbold("<dev string:x15f>" + hashtostring(var_a44937e5) + "<dev string:x16f>");
       println("<dev string:x15f>" + hashtostring(var_a44937e5) + "<dev string:x16f>");
@@ -1494,7 +1494,7 @@ function private function_f2efbd1c(var_64edfc97, var_b4dd2e62, var_dcfc156f, var
   }
 
   foreach(player in a_players) {
-    player playlocalsound(var_64edfc97);
+    player playlocalsound(str_vo_event);
 
     if(!isDefined(player.var_671911e9)) {
       player.var_671911e9 = [];
@@ -1502,7 +1502,7 @@ function private function_f2efbd1c(var_64edfc97, var_b4dd2e62, var_dcfc156f, var
       player.var_671911e9 = array(player.var_671911e9);
     }
 
-    player.var_671911e9[player.var_671911e9.size] = var_64edfc97;
+    player.var_671911e9[player.var_671911e9.size] = str_vo_event;
 
     if(!isDefined(player.var_29e6a032)) {
       player.var_29e6a032 = [];
@@ -1510,7 +1510,7 @@ function private function_f2efbd1c(var_64edfc97, var_b4dd2e62, var_dcfc156f, var
       player.var_29e6a032 = array(player.var_29e6a032);
     }
 
-    player.var_29e6a032[player.var_29e6a032.size] = var_b4dd2e62;
+    player.var_29e6a032[player.var_29e6a032.size] = str_vo_speaker;
     player function_730589a6();
     player.dontspeak = 1;
   }
@@ -1522,39 +1522,39 @@ function private function_f2efbd1c(var_64edfc97, var_b4dd2e62, var_dcfc156f, var
       var_2690dae = 3;
     }
   } else {
-    var_2690dae = function_f577c17d(var_64edfc97);
+    var_2690dae = function_f577c17d(str_vo_event);
   }
 
-  self thread _end_vo_say_commander_line(var_64edfc97, var_b4dd2e62, a_players, var_2690dae + var_c736b731);
+  self thread _end_vo_say_commander_line(str_vo_event, str_vo_speaker, a_players, var_2690dae + var_c736b731);
   wait var_2690dae + var_c736b731;
 
   foreach(player in a_players) {
     if(isDefined(player)) {
-      arrayremovevalue(player.var_671911e9, var_64edfc97);
-      arrayremovevalue(player.var_29e6a032, var_b4dd2e62);
+      arrayremovevalue(player.var_671911e9, str_vo_event);
+      arrayremovevalue(player.var_29e6a032, str_vo_speaker);
       player function_730589a6();
       player.dontspeak = 0;
       player notify(#"hash_73f839d8939452ad");
     }
   }
 
-  self notify(var_64edfc97 + "_end_vo_say_commander_line");
+  self notify(str_vo_event + "_end_vo_say_commander_line");
 }
 
-function _end_vo_say_commander_line(var_64edfc97, var_b4dd2e62, a_players, n_wait) {
+function _end_vo_say_commander_line(str_vo_event, str_vo_speaker, a_players, n_wait) {
   if(!isDefined(a_players)) {
     a_players = [];
   } else if(!isarray(a_players)) {
     a_players = array(a_players);
   }
 
-  self endon(var_64edfc97 + "_end_vo_say_commander_line");
+  self endon(str_vo_event + "_end_vo_say_commander_line");
   self waittilltimeout(n_wait + float(function_60d95f53()) / 1000, #"hash_1ca30bf3bc01d214", #"disconnect");
 
   foreach(player in a_players) {
     if(isDefined(player)) {
-      arrayremovevalue(player.var_671911e9, var_64edfc97);
-      arrayremovevalue(player.var_29e6a032, var_b4dd2e62);
+      arrayremovevalue(player.var_671911e9, str_vo_event);
+      arrayremovevalue(player.var_29e6a032, str_vo_speaker);
       player function_730589a6();
       player.dontspeak = 0;
       player notify(#"hash_73f839d8939452ad");

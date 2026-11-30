@@ -324,8 +324,8 @@ function function_af165064() {
       continue;
     }
 
-    var_f7bd3349 = level.var_578f7c6d.hiddenplayers[key];
-    entity clientfield::set("isHiddenByFriendlyJammer", var_f7bd3349 < 0 ? 0 : 1);
+    hidecount = level.var_578f7c6d.hiddenplayers[key];
+    entity clientfield::set("isHiddenByFriendlyJammer", hidecount < 0 ? 0 : 1);
   }
 
   arrayremovevalue(level.var_578f7c6d.hiddenplayers, undefined, 1);
@@ -661,23 +661,23 @@ function function_f87d8ea0(params) {
     return;
   }
 
-  foreach(var_fde75ff9 in level.var_578f7c6d.var_b164e007) {
-    if(!isDefined(var_fde75ff9)) {
+  foreach(activejammer in level.var_578f7c6d.var_b164e007) {
+    if(!isDefined(activejammer)) {
       continue;
     }
 
-    owner = var_fde75ff9.owner;
+    owner = activejammer.owner;
 
-    if(isDefined(owner) && isDefined(params.players[owner getentitynumber()]) && level.var_578f7c6d.radiussqr >= distancesquared(var_fde75ff9.origin, self.origin)) {
-      scoreevents::processscoreevent(#"jammer_assist", var_fde75ff9.owner);
-      owner stats::function_622feb0d(var_fde75ff9.weapon.name, #"assists", 1);
+    if(isDefined(owner) && isDefined(params.players[owner getentitynumber()]) && level.var_578f7c6d.radiussqr >= distancesquared(activejammer.origin, self.origin)) {
+      scoreevents::processscoreevent(#"jammer_assist", activejammer.owner);
+      owner stats::function_622feb0d(activejammer.weapon.name, #"assists", 1);
 
       if(isDefined(level.var_b7bc3c75.var_e2298731)) {
         owner[[level.var_b7bc3c75.var_e2298731]]();
       }
 
       if(isDefined(level.var_b7bc3c75.var_fbbc4c75)) {
-        owner[[level.var_b7bc3c75.var_fbbc4c75]](var_fde75ff9);
+        owner[[level.var_b7bc3c75.var_fbbc4c75]](activejammer);
       }
     }
   }
@@ -688,20 +688,20 @@ function function_767ffeec(attacker, victim, weapon, attackerweapon, meansofdeat
     return false;
   }
 
-  foreach(var_fde75ff9 in level.var_578f7c6d.var_b164e007) {
-    if(!isDefined(var_fde75ff9)) {
+  foreach(activejammer in level.var_578f7c6d.var_b164e007) {
+    if(!isDefined(activejammer)) {
       continue;
     }
 
-    if(var_fde75ff9.team == meansofdeath.team) {
+    if(activejammer.team == meansofdeath.team) {
       continue;
     }
 
-    if(attackerweapon === var_fde75ff9.owner && level.var_578f7c6d.radiussqr >= distancesquared(var_fde75ff9.origin, meansofdeath.origin)) {
+    if(attackerweapon === activejammer.owner && level.var_578f7c6d.radiussqr >= distancesquared(activejammer.origin, meansofdeath.origin)) {
       attackerweapon contracts::increment_contract(#"hash_4254b43579ee6983");
 
       if(isDefined(level.var_b7bc3c75.var_fbbc4c75)) {
-        attackerweapon[[level.var_b7bc3c75.var_fbbc4c75]](var_fde75ff9);
+        attackerweapon[[level.var_b7bc3c75.var_fbbc4c75]](activejammer);
       }
 
       return true;

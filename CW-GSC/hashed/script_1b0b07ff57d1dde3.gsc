@@ -75,7 +75,7 @@ function function_586ef822(attacker) {
     return;
   }
 
-  self thread namespace_ec06fe4a::function_52afe5df(0.75);
+  self thread namespace_ec06fe4a::deletemedelay(0.75);
   gibserverutils::annihilate(self);
 }
 
@@ -105,29 +105,29 @@ function function_c25b3c76(launchvector, attacker) {
 }
 
 function trygibbinghead(entity, damage, weapon, var_fd90b0bb, hitloc = "head", isexplosive = 0, forced = 0) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(gibserverutils::isgibbed(entity, 8)) {
     return;
   }
 
   if(forced || isexplosive && randomfloatrange(0, 1) <= 0.5) {
-    gibserverutils::gibhead(entity, var_c3317960);
+    gibserverutils::gibhead(entity, dismembermenttype);
     return;
   }
 
   if(isinarray(array("head", "neck", "helmet"), hitloc) && randomfloatrange(0, 1) <= 1) {
-    gibserverutils::gibhead(entity, var_c3317960);
+    gibserverutils::gibhead(entity, dismembermenttype);
     return;
   }
 
   if(entity.health - damage <= 0 && randomfloatrange(0, 1) <= 0.25) {
-    gibserverutils::gibhead(entity, var_c3317960);
+    gibserverutils::gibhead(entity, dismembermenttype);
   }
 }
 
 function trygibbinglimb(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosive = 0) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(!isDefined(hitloc)) {
     hitloc = level.doa.hitlocs[randomint(level.doa.hitlocs.size)];
@@ -136,10 +136,10 @@ function trygibbinglimb(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosiv
   if(isexplosive && randomfloatrange(0, 1) <= 0.35) {
     if(entity.health - damage <= 0 && entity.allowdeath && math::cointoss()) {
       if(!gibserverutils::isgibbed(entity, 16)) {
-        gibserverutils::gibrightarm(entity, var_c3317960);
+        gibserverutils::gibrightarm(entity, dismembermenttype);
       }
     } else if(!gibserverutils::isgibbed(entity, 32)) {
-      gibserverutils::gibleftarm(entity, var_c3317960);
+      gibserverutils::gibleftarm(entity, dismembermenttype);
     }
 
     return;
@@ -147,34 +147,34 @@ function trygibbinglimb(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosiv
 
   if(isinarray(array("left_hand", "left_arm_lower", "left_arm_upper"), hitloc)) {
     if(!gibserverutils::isgibbed(entity, 32)) {
-      gibserverutils::gibleftarm(entity, var_c3317960);
+      gibserverutils::gibleftarm(entity, dismembermenttype);
     }
 
     return;
   }
 
   if(entity.health - damage <= 0 && entity.allowdeath && isinarray(array("right_hand", "right_arm_lower", "right_arm_upper"), hitloc)) {
-    gibserverutils::gibrightarm(entity, var_c3317960);
+    gibserverutils::gibrightarm(entity, dismembermenttype);
     return;
   }
 
   if(entity.health - damage <= 0 && entity.allowdeath && randomfloatrange(0, 1) <= 0.45) {
     if(math::cointoss()) {
       if(!gibserverutils::isgibbed(entity, 32)) {
-        gibserverutils::gibleftarm(entity, var_c3317960);
+        gibserverutils::gibleftarm(entity, dismembermenttype);
       }
 
       return;
     }
 
     if(!gibserverutils::isgibbed(entity, 16)) {
-      gibserverutils::gibrightarm(entity, var_c3317960);
+      gibserverutils::gibrightarm(entity, dismembermenttype);
     }
   }
 }
 
 function trygibbinglegs(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosive = 0, attacker) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(!isDefined(attacker)) {
     attacker = entity;
@@ -189,18 +189,18 @@ function trygibbinglegs(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosiv
 
   if(!is_true(entity.boss) && entity.health - damage <= 0 && entity.allowdeath && isexplosive && randomfloatrange(0, 1) <= 0.5) {
     if(!gibserverutils::isgibbed(entity, 384)) {
-      gibserverutils::giblegs(entity, var_c3317960);
+      gibserverutils::giblegs(entity, dismembermenttype);
       entity function_df5afb5e(1);
     }
   } else if(entity.health - damage <= 0 && entity.allowdeath && randomfloatrange(0, 1) <= 0.25) {
     if(!gibserverutils::isgibbed(entity, 256)) {
-      gibserverutils::gibleftleg(entity, var_c3317960);
+      gibserverutils::gibleftleg(entity, dismembermenttype);
       entity function_df5afb5e(1);
     }
 
     if(math::cointoss()) {
       if(!gibserverutils::isgibbed(entity, 128)) {
-        gibserverutils::gibrightleg(entity, var_c3317960);
+        gibserverutils::gibrightleg(entity, dismembermenttype);
         entity function_df5afb5e(1);
       }
     }
@@ -208,14 +208,14 @@ function trygibbinglegs(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosiv
 
   if(cangiblegs && isinarray(array("left_leg_upper", "left_leg_lower", "left_foot"), hitloc) && randomfloatrange(0, 1) <= 1) {
     if(!gibserverutils::isgibbed(entity, 256)) {
-      gibserverutils::gibleftleg(entity, var_c3317960);
+      gibserverutils::gibleftleg(entity, dismembermenttype);
       entity function_df5afb5e(1);
     }
   }
 
   if(cangiblegs && isinarray(array("right_leg_upper", "right_leg_lower", "right_foot"), hitloc) && randomfloatrange(0, 1) <= 1) {
     if(!gibserverutils::isgibbed(entity, 128)) {
-      gibserverutils::gibrightleg(entity, var_c3317960);
+      gibserverutils::gibrightleg(entity, dismembermenttype);
       entity function_df5afb5e(1);
     }
   }

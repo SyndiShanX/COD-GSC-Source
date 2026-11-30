@@ -733,7 +733,7 @@ function hero_setup(var_a7f24c3d, var_b895b611 = 1, str_skipto = level.skipto_cu
     ai = spawner::simple_spawn_single(var_e582d78a);
   }
 
-  ai val::set(#"hash_6ac19077c919e860", "allowdeath", 0);
+  ai val::set(#"chaos_hero", "allowdeath", 0);
 
   if(!isDefined(level.allies)) {
     level.allies = [];

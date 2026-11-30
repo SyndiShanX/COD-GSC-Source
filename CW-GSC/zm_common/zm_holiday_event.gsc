@@ -110,7 +110,7 @@ function function_5837bf72() {
         var_6f531d9b.trigger delete();
       }
 
-      var_cc1fb2d0 = namespace_58949729::function_fd5e77fa(#"hash_716f17fde963d0ae");
+      var_cc1fb2d0 = namespace_58949729::function_fd5e77fa(#"halloween_chest");
       var_3a053962 = #"wpn_t9_streak_care_package_halloween_normal_world";
       var_6f531d9b.angles += (0, -90, 0);
       namespace_58949729::function_4ec9fc99(var_6f531d9b, var_cc1fb2d0, var_3a053962, #"p9_fxanim_mp_care_package_bundle", 3);
@@ -242,7 +242,7 @@ function function_5837bf72() {
 }
 
 function function_367f9f86(var_6f531d9b) {
-  var_cc1fb2d0 = namespace_58949729::function_fd5e77fa(#"hash_716f17fde963d0ae");
+  var_cc1fb2d0 = namespace_58949729::function_fd5e77fa(#"halloween_chest");
   var_3a053962 = #"wpn_t9_streak_care_package_halloween_normal_world";
   var_6f531d9b.angles += (0, -90, 0);
 
@@ -388,8 +388,8 @@ function private function_933708f2() {
   var_7580ce3e.angles = self.angles;
   var_7580ce3e.var_738dfc81 = 2;
   var_7580ce3e.scriptmodel = self;
-  var_9b2da190 = namespace_58949729::function_257d7203(#"hash_716f17fde963d0ae");
-  level namespace_58949729::function_f82f361c(var_7580ce3e, var_9b2da190, 2);
+  reward_list = namespace_58949729::function_257d7203(#"halloween_chest");
+  level namespace_58949729::function_f82f361c(var_7580ce3e, reward_list, 2);
   var_7580ce3e struct::delete();
 }
 

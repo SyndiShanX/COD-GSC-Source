@@ -56,7 +56,7 @@ function private function_cc775529(s_instance) {
   s_instance endon(#"cleanup");
   s_instance flag::clear("cleanup");
   s_instance callback::function_d8abfc3d(#"portal_activated", &function_eda98f63);
-  level callback::add_callback(#"hash_594217387367ebb4", &function_eda98f63, s_instance);
+  level callback::add_callback(#"on_exfil_start", &function_eda98f63, s_instance);
   level callback::add_callback(#"on_host_migration_begin", &function_b95aa184);
   s_start = s_instance.contentgroups[#"hash_1c8503ea56f80cf7"][0];
   s_mid = s_instance.contentgroups[#"hash_1c8504ea56f80eaa"][0];
@@ -268,7 +268,7 @@ function function_b95aa184(params) {
   }
 }
 
-function function_eda98f63(var_273eefec) {
+function function_eda98f63(callbackevent) {
   self flag::set("cleanup");
 
   if(isDefined(self.n_obj_id)) {

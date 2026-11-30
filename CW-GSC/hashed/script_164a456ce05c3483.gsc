@@ -379,10 +379,10 @@ function function_fcc90081(var_45b95f80 = 0) {
     self.doa.weaponlevel = 0;
     self.doa.var_fd5fcb75 = "";
     self.doa.var_909a4dd5 = 0;
-    self.doa.var_484cc88b = 0;
+    self.doa.fatemask = 0;
     self.doa.rof = undefined;
     self.doa.roj = undefined;
-    self.doa.color = function_83fe843d(self);
+    self.doa.color = getplayercolor(self);
     self.doa.var_d6b75dff = 0;
     self.doa.weapontime = 0;
     self.doa.var_d8955419 = 0;
@@ -453,7 +453,7 @@ function function_fcc90081(var_45b95f80 = 0) {
   self.ignoreme = 0;
   self.ignoremelee = 0;
   self.laststand = 0;
-  self.doa.var_a5eb0385 = 0;
+  self.doa.blockinput = 0;
   self.doa.var_d524abd8 = 0;
   self.doa.var_dbe90a1f = 0;
   self.doa.var_9ff62c1c = 0;
@@ -515,7 +515,7 @@ function function_fae39d88() {
   self solid();
 }
 
-function function_83fe843d(player) {
+function getplayercolor(player) {
   i = 0;
 
   if(is_true(level.var_29628b5f)) {
@@ -804,7 +804,7 @@ function turnplayershieldon(short_shield = 1) {
     return;
   }
 
-  if(!is_true(self.doa.var_c026f7c9)) {
+  if(!is_true(self.doa.isboosting)) {
     self namespace_e32bb68::function_3a59ec34("evt_doa_player_shield_start");
   }
 
@@ -1728,7 +1728,7 @@ function function_8fef418b() {
       origin = self.doa.vehicle.origin;
     }
   } else if(1 && !is_true(self.doa.var_ce4f08d9)) {
-    if(is_true(self.doa.var_c026f7c9)) {
+    if(is_true(self.doa.isboosting)) {
       origin = self.origin;
     } else {
       origin = function_6c074975();

@@ -310,7 +310,7 @@ function function_306807e5() {
   self thread function_5ba83448();
   level waittill(#"hash_2d7f82360e399f87");
   wait 2;
-  self notify(#"hash_72d5a2c9e1d7ed8a");
+  self notify(#"cancel_death_anim");
   self val::set(#"kitchen_guy", "takedamage", 1);
   self val::set(#"kitchen_guy", "allowdeath", 1);
   self.health = 1;
@@ -330,7 +330,7 @@ function function_629b5919() {
 }
 
 function function_5ba83448() {
-  self endon(#"hash_72d5a2c9e1d7ed8a");
+  self endon(#"cancel_death_anim");
   self.health = 999;
   result = self waittill(#"damage", #"takedown_begin");
 

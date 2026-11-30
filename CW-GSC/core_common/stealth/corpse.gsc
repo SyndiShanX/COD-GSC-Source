@@ -124,9 +124,9 @@ function corpse_sight() {
     detect_dist = self.stealth.override_corpse_detect_dist;
   }
 
-  var_9f3728b2 = sqr(found_dist);
-  var_1adb66c8 = sqr(sight_dist);
-  var_3ff1021a = sqr(detect_dist);
+  found_dist_sq = sqr(found_dist);
+  sight_dist_sq = sqr(sight_dist);
+  detect_dist_sq = sqr(detect_dist);
   check_dist = max(found_dist, max(sight_dist, detect_dist));
   corpses = [];
 
@@ -155,11 +155,11 @@ function corpse_sight() {
 
     if(corpse corpse_check_shadow(corpseorigin)) {
       assert(level.stealth.corpse.dists[#"shadow_dist"] <= check_dist);
-      var_1adb66c8 = sqr(level.stealth.corpse.dists[#"shadow_dist"]);
-      var_3ff1021a = var_1adb66c8;
+      sight_dist_sq = sqr(level.stealth.corpse.dists[#"shadow_dist"]);
+      detect_dist_sq = sight_dist_sq;
     }
 
-    if(distsq < var_9f3728b2) {
+    if(distsq < found_dist_sq) {
       if(abs(self.origin[2] - corpseorigin[2]) < 60) {
         found_corpse = corpse;
         break;
@@ -179,7 +179,7 @@ function corpse_sight() {
       }
     }
 
-    if(distsq > var_1adb66c8) {
+    if(distsq > sight_dist_sq) {
       continue;
     }
 
@@ -187,7 +187,7 @@ function corpse_sight() {
       continue;
     }
 
-    if(distsq < var_3ff1021a) {
+    if(distsq < detect_dist_sq) {
       if(!isDefined(corpse.seen) && self cansee(corpse)) {
         saw_corpse = corpse;
         break;
@@ -322,11 +322,11 @@ function suspicious_door_sighting() {
 
     doororigin = door.origin;
     distsq = distancesquared(self.origin, doororigin);
-    var_9f3728b2 = level.stealth.suspicious_door.found_distsqrd;
-    var_1adb66c8 = level.stealth.suspicious_door.sight_distsqrd;
-    var_3ff1021a = level.stealth.suspicious_door.detect_distsqrd;
+    found_dist_sq = level.stealth.suspicious_door.found_distsqrd;
+    sight_dist_sq = level.stealth.suspicious_door.sight_distsqrd;
+    detect_dist_sq = level.stealth.suspicious_door.detect_distsqrd;
 
-    if(distsq < var_9f3728b2) {
+    if(distsq < found_dist_sq) {
       if(abs(self.origin[2] - doororigin[2]) < 60) {
         found_door = door;
         break;
@@ -346,7 +346,7 @@ function suspicious_door_sighting() {
       }
     }
 
-    if(distsq > var_1adb66c8) {
+    if(distsq > sight_dist_sq) {
       continue;
     }
 
@@ -354,7 +354,7 @@ function suspicious_door_sighting() {
       continue;
     }
 
-    if(distsq < var_3ff1021a) {
+    if(distsq < detect_dist_sq) {
       if(!isDefined(door.seen) && self cansee(door) && util::can_see_ai(door.origin, self, 250, getPlayers()[0])) {
         saw_door = door;
         break;

@@ -77,7 +77,7 @@ function on_menu_response(params) {
     self openmenu(game.menu[#"menu_team"]);
   }
 
-  var_c4acc417 = getDvar(#"hash_72dfadc84e809197", 0) == 1;
+  var_c4acc417 = getDvar(#"is_custom_match", 0) == 1;
 
   if(!isdedicated() && self ishost() || var_c4acc417) {
     if(response == "endgame") {

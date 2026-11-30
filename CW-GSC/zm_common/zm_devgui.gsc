@@ -1716,13 +1716,13 @@ function zombie_devgui_think() {
 
         break;
       case #"100_self_revives":
-        array::thread_all(getPlayers(), &zm_laststand::function_3d685b5f, 100);
+        array::thread_all(getPlayers(), &zm_laststand::set_self_revive_count, 100);
         break;
       case #"hash_72783b08840a3ab7":
         players = getPlayers();
 
         if(players.size >= 1) {
-          players[0] thread zm_laststand::function_3d685b5f(100);
+          players[0] thread zm_laststand::set_self_revive_count(100);
         }
 
         break;
@@ -1730,7 +1730,7 @@ function zombie_devgui_think() {
         players = getPlayers();
 
         if(players.size >= 2) {
-          players[1] thread zm_laststand::function_3d685b5f(100);
+          players[1] thread zm_laststand::set_self_revive_count(100);
         }
 
         break;
@@ -1738,7 +1738,7 @@ function zombie_devgui_think() {
         players = getPlayers();
 
         if(players.size >= 3) {
-          players[2] thread zm_laststand::function_3d685b5f(100);
+          players[2] thread zm_laststand::set_self_revive_count(100);
         }
 
         break;
@@ -1746,7 +1746,7 @@ function zombie_devgui_think() {
         players = getPlayers();
 
         if(players.size >= 4) {
-          players[3] thread zm_laststand::function_3d685b5f(100);
+          players[3] thread zm_laststand::set_self_revive_count(100);
         }
 
         break;
@@ -1761,7 +1761,7 @@ function zombie_devgui_think() {
       case #"specialty_widowswine":
       case #"specialty_vultureaid":
       case #"specialty_showonradar":
-      case #"hash_38c08136902fd553":
+      case #"talent_tombstone":
       case #"specialty_additionalprimaryweapon":
         zombie_devgui_give_perk(cmd);
         break;
@@ -2508,7 +2508,7 @@ function function_4bb7eb36() {
   origin = chest.zbarrier.origin;
   forward = anglesToForward(chest.zbarrier.angles);
   right = anglestoright(chest.zbarrier.angles);
-  var_21f5823e = vectortoangles(right);
+  plangles = vectortoangles(right);
   plorigin = origin - 48 * right;
 
   switch (entnum) {
@@ -2527,7 +2527,7 @@ function function_4bb7eb36() {
   }
 
   self setOrigin(plorigin);
-  self setplayerangles(var_21f5823e);
+  self setplayerangles(plangles);
 }
 
 function function_84f0a909() {
@@ -2542,7 +2542,7 @@ function function_84f0a909() {
   origin = pap.origin;
   forward = anglesToForward(pap.angles);
   right = anglestoright(pap.angles);
-  var_21f5823e = vectortoangles(right * -1);
+  plangles = vectortoangles(right * -1);
   plorigin = origin + 72 * right;
 
   switch (entnum) {
@@ -2561,7 +2561,7 @@ function function_84f0a909() {
   }
 
   self setOrigin(plorigin);
-  self setplayerangles(var_21f5823e);
+  self setplayerangles(plangles);
 }
 
 function zombie_devgui_cool_jetgun() {
@@ -4234,10 +4234,10 @@ function function_8d799ebd() {
 
     self val::reset("<dev string:x1324>", "<dev string:x1334>");
     self namespace_dd7e54e3::give_armor(#"armor_item_lv3_t9_sr");
-    self namespace_791d0451::function_3fecad82(#"talent_quickrevive");
-    self namespace_791d0451::function_3fecad82(#"talent_speedcola");
-    self namespace_791d0451::function_3fecad82(#"talent_doubletap");
-    self namespace_791d0451::function_3fecad82(#"hash_47d7a8105237c88");
+    self sr_perks::function_3fecad82(#"talent_quickrevive");
+    self sr_perks::function_3fecad82(#"talent_speedcola");
+    self sr_perks::function_3fecad82(#"talent_doubletap");
+    self sr_perks::function_3fecad82(#"talent_juggernog");
     self namespace_1cc7b406::give_equipment("<dev string:x1378>", 2);
     self namespace_1cc7b406::give_equipment("<dev string:x1396>", 2);
     self namespace_1cc7b406::give_equipment("<dev string:x13b2>", 2);

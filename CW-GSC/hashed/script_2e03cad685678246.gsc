@@ -26,10 +26,10 @@
 #using scripts\cp_common\snd;
 #using scripts\cp_common\util;
 
-#namespace namespace_8af9269b;
+#namespace cp_zipline;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2261850aec98f6f8", &preload, undefined, undefined, undefined);
+  system::register(#"cp_zipline", &preload, undefined, undefined, undefined);
 }
 
 function preload() {
@@ -187,8 +187,8 @@ function private function_d41f7e0e() {
 
       e_player function_f5ce83f7();
       var_b20b0960 = spawner::simple_spawn_single(getEnt("veh_zipline", "targetname"));
-      var_b20b0960 val::set(#"hash_2261850aec98f6f8", "allowdeath", 0);
-      var_b20b0960 val::set(#"hash_2261850aec98f6f8", "takedamage", 0);
+      var_b20b0960 val::set(#"cp_zipline", "allowdeath", 0);
+      var_b20b0960 val::set(#"cp_zipline", "takedamage", 0);
 
       while(!isDefined(var_b20b0960)) {
         waitframe(1);
@@ -483,7 +483,7 @@ function function_4ed637bf(ents) {
   snd::play("evt_yam_zipline_attach", level.player);
   strap = ents[#"strap"];
   strap clientfield::set("zipline_strap_visibility", 0);
-  strap waittill(#"hash_6452723c1568c7bd");
+  strap waittill(#"begin_fade");
   strap clientfield::set("zipline_strap_visibility", 1);
 }
 

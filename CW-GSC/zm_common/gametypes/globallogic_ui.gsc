@@ -384,9 +384,9 @@ function removespawnmessageshortly(delay) {
 }
 
 function function_bc2eb1b8() {
-  self luinotifyevent(#"hash_3ab41287e432bf6c");
+  self luinotifyevent(#"show_class_select");
 }
 
 function function_f8f38932() {
-  self luinotifyevent(#"hash_6994832352c6262b");
+  self luinotifyevent(#"hide_class_select");
 }

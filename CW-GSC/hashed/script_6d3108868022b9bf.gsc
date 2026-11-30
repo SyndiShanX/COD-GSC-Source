@@ -187,7 +187,7 @@ function private function_fa4f5603(statemachine, var_9e3df858) {
   var_ab72a295 = struct::get("hint_evidence_board", "targetname");
   var_63754fbc = util::spawn_model("tag_origin", var_ab72a295.origin);
   blackboard.var_63754fbc = var_63754fbc;
-  blackboard.var_7117f05e = [#"menu/recruit", #"menu/regular", #"hash_5eb0fe85b0c234b0", #"menu/veteran", #"menu/heroic"];
+  blackboard.var_7117f05e = [#"menu/recruit", #"menu/regular", #"menu/hardened", #"menu/veteran", #"menu/heroic"];
   statemachine.blackboard = blackboard;
 }
 
@@ -552,7 +552,7 @@ function private function_5501ae88() {
     wait 0.5;
     player hint_tutorial::function_4c2d4fc4(#"hash_12271ba90c5284d8", #"hash_6de0c50ffde2d869", 4);
     player hint_tutorial::function_df08d48(5);
-    scripted_widgets::function_46df0bc7(#"hint_tutorial", 999);
+    scripted_widgets::set_priority(#"hint_tutorial", 999);
     scripted_widgets::function_d3c3e5c3(#"hint_tutorial", [#"dialog_tree", #"computer"]);
     savegame::set_player_data("ExamineEvidenceHintShown", 1);
     waitframe(1);
@@ -584,7 +584,7 @@ function private function_587e1291(blackboard) {
     wait 0.5;
     player hint_tutorial::function_4c2d4fc4(#"hash_3012969fa356381", #"hash_39bac5818104980f");
     player hint_tutorial::function_df08d48(5);
-    scripted_widgets::function_46df0bc7(#"hint_tutorial", 999);
+    scripted_widgets::set_priority(#"hint_tutorial", 999);
     scripted_widgets::function_d3c3e5c3(#"hint_tutorial", [#"dialog_tree", #"computer"]);
     savegame::set_player_data("SideMissionUnlockedHintShown", 1);
     waitframe(1);
@@ -705,9 +705,9 @@ function private function_bdf71927(params) {
   }
 
   player val::set(#"eboard", "show_hud", 0);
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   self function_5f8cfb0f(0);
-  namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
+  promptlist::addprompt(#"hash_70ea6473ebf66053");
 }
 
 function private function_3ab14abb() {
@@ -817,7 +817,7 @@ function private function_559b452b(params) {
 
   player function_d530ce5a();
 
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   statemachine = player function_1bb19090();
   blackboard = statemachine.blackboard;
 
@@ -838,7 +838,7 @@ function private function_22ec525a(blackboard) {
   player endon(#"death");
   blackboard.var_c5bde695 = undefined;
   player val::set(#"eboard", "show_hud", 1);
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   interactive_map::close();
   level thread namespace_4ed3ce47::music_handler("ambient");
   level thread namespace_4ed3ce47::function_dd520714();
@@ -870,63 +870,63 @@ function private function_5b9bb291(params) {
   blackboard = statemachine.blackboard;
   assert(isDefined(blackboard.var_c5bde695));
   evidence = blackboard.var_3cb3ede5[blackboard.var_c5bde695];
-  assert(!scripted_widgets::exists(#"hash_3ccc1702bc979da8"));
-  scripted_widgets::create(#"hash_3ccc1702bc979da8", #"hash_4130605c2e66825d");
-  scripted_widgets::function_d3c3e5c3(#"hash_3ccc1702bc979da8", #"interactive_map");
+  assert(!scripted_widgets::exists(#"evidencedetailview"));
+  scripted_widgets::create(#"evidencedetailview", #"evidenceboarddetail");
+  scripted_widgets::function_d3c3e5c3(#"evidencedetailview", #"interactive_map");
   var_9f97b0c5 = isDefined(evidence.AlignRight) && evidence.AlignRight == 1;
-  scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "AlignRight", var_9f97b0c5);
-  scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "MapName", blackboard.var_c5bde695);
-  scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "Year", evidence.var_2200aced);
-  scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "HasNewEvidence", is_true(evidence.var_1ca68c21));
+  scripted_widgets::function_9ade1d9b(#"evidencedetailview", "AlignRight", var_9f97b0c5);
+  scripted_widgets::function_9ade1d9b(#"evidencedetailview", "MapName", blackboard.var_c5bde695);
+  scripted_widgets::function_9ade1d9b(#"evidencedetailview", "Year", evidence.var_2200aced);
+  scripted_widgets::function_9ade1d9b(#"evidencedetailview", "HasNewEvidence", is_true(evidence.var_1ca68c21));
   var_6f3b6154 = function_1447e257(evidence);
 
   if(var_6f3b6154) {
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "CanPlayMission", 0);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelName", isDefined(evidence.var_c4ac97e4) ? evidence.var_c4ac97e4 : evidence.levelname);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelDifficulty", "");
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LongDescription", isDefined(evidence.var_c8c2549a) ? evidence.var_c8c2549a : evidence.var_47b1727b);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelPresence", isDefined(evidence.var_fcfeae68) ? evidence.var_fcfeae68 : evidence.LevelPresence);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "CanPlayMission", 0);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelName", isDefined(evidence.var_c4ac97e4) ? evidence.var_c4ac97e4 : evidence.levelname);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelDifficulty", "");
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LongDescription", isDefined(evidence.var_c8c2549a) ? evidence.var_c8c2549a : evidence.var_47b1727b);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelPresence", isDefined(evidence.var_fcfeae68) ? evidence.var_fcfeae68 : evidence.LevelPresence);
   } else {
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "CanPlayMission", 1);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelName", evidence.levelname);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelDifficulty", "");
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LongDescription", evidence.var_47b1727b);
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelPresence", evidence.LevelPresence);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "CanPlayMission", 1);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelName", evidence.levelname);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelDifficulty", "");
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LongDescription", evidence.var_47b1727b);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelPresence", evidence.LevelPresence);
   }
 
   missiondata = savegame::get_mission_data(#"persistent", blackboard.var_c5bde695);
 
   if(is_true(missiondata.complete) && isDefined(missiondata.var_8757a567)) {
     var_4a19e561 = blackboard.var_7117f05e[missiondata.var_8757a567];
-    scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LevelDifficulty", var_4a19e561);
+    scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LevelDifficulty", var_4a19e561);
   }
 
-  scripted_widgets::function_9ade1d9b(#"hash_3ccc1702bc979da8", "LastSelectedButton", isDefined(blackboard.var_bcb26d08) ? blackboard.var_bcb26d08 : -1);
+  scripted_widgets::function_9ade1d9b(#"evidencedetailview", "LastSelectedButton", isDefined(blackboard.var_bcb26d08) ? blackboard.var_bcb26d08 : -1);
 
   if(isDefined(evidence.var_4458275e)) {
-    var_84c8fadd = 0;
+    displayindex = 0;
 
     for(var_d871a85c = 0; var_d871a85c < evidence.var_4458275e.size; var_d871a85c++) {
       if(player_decision::function_6efc0ff8(blackboard.var_c5bde695, var_d871a85c)) {
         var_e8c1b531 = evidence.var_4458275e[var_d871a85c];
-        scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", var_84c8fadd, "IsPrimaryObjective", var_e8c1b531.IsPrimaryObjective === 1);
-        scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", var_84c8fadd, "IsEvilObjective", var_e8c1b531.IsEvilObjective === 1);
-        scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", var_84c8fadd, "Index", var_e8c1b531.itemindex);
-        scripted_widgets::function_f2a9266(#"hash_3ccc1702bc979da8", var_84c8fadd, "Title", var_e8c1b531.title);
-        var_84c8fadd++;
+        scripted_widgets::function_f2a9266(#"evidencedetailview", displayindex, "IsPrimaryObjective", var_e8c1b531.IsPrimaryObjective === 1);
+        scripted_widgets::function_f2a9266(#"evidencedetailview", displayindex, "IsEvilObjective", var_e8c1b531.IsEvilObjective === 1);
+        scripted_widgets::function_f2a9266(#"evidencedetailview", displayindex, "Index", var_e8c1b531.itemindex);
+        scripted_widgets::function_f2a9266(#"evidencedetailview", displayindex, "Title", var_e8c1b531.title);
+        displayindex++;
       }
     }
   }
 
-  scripted_widgets::function_73c9a490(#"hash_3ccc1702bc979da8", 0);
+  scripted_widgets::set_focus(#"evidencedetailview", 0);
   player clientfield::set_to_player("set_hub_dof", 4);
   player clientfield::set_to_player("set_hub_fov", 1);
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   var_5c5bb311 = is_true(savegame::get_player_data(blackboard.var_c5bde695 + "_intro_vo_played"));
 
   if(player function_305352b5()) {
     level thread namespace_4ed3ce47::function_6fe99ae0();
-    scripted_widgets::hide_widgets(#"hash_3ccc1702bc979da8", [#"interactive_map"]);
+    scripted_widgets::hide_widgets(#"evidencedetailview", [#"interactive_map"]);
     player clientfield::set_to_player("set_player_pbg_bank", 1);
 
     if(isDefined(evidence.var_89616eaa)) {
@@ -945,16 +945,16 @@ function private function_5b9bb291(params) {
     level clientfield::set("eboard_notify_from_server", 1);
   }
 
-  scripted_widgets::function_73c9a490(#"hash_3ccc1702bc979da8", 1);
+  scripted_widgets::set_focus(#"evidencedetailview", 1);
 
   if(var_5c5bb311) {
-    namespace_c8e236da::function_ebf737f8(#"hash_21282e1a3a54e697");
+    promptlist::addprompt(#"hash_21282e1a3a54e697");
     self function_5f8cfb0f(1);
   } else {
     self function_5f8cfb0f(0);
   }
 
-  namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
+  promptlist::addprompt(#"hash_70ea6473ebf66053");
 }
 
 function private function_93dd1a56(vo_array) {
@@ -989,14 +989,14 @@ function private function_c7ffe282(params) {
   player endon(#"death", #"eboard_state_change");
   player childthread function_e14ba795();
 
-  if(namespace_c8e236da::function_295a2a9e(#"hash_21282e1a3a54e697")) {
+  if(promptlist::function_295a2a9e(#"hash_21282e1a3a54e697")) {
     player childthread function_d2acd9a1();
   }
 
   while(true) {
     option = level waittill(#"evidence_board_option_selected");
 
-    if(!scripted_widgets::exists(#"hash_3ccc1702bc979da8")) {
+    if(!scripted_widgets::exists(#"evidencedetailview")) {
       continue;
     }
 
@@ -1023,7 +1023,7 @@ function private function_c7ffe282(params) {
       var_cc500e2b = getmapscriptbundle(nextmission);
       savegame::set_player_data("previous_safehouse", safehouse);
       var_a71d5880 = savegame::get_mission_data(#"persistent", nextmission);
-      scripted_widgets::function_73c9a490(#"hash_3ccc1702bc979da8", 0);
+      scripted_widgets::set_focus(#"evidencedetailview", 0);
 
       if(nextmission == "cp_nic_revolucion" && !is_true(var_a71d5880.complete)) {
         player thread globallogic_ui::function_4e49c51d(#"hash_53f4004442386d39", #"hash_4f8c4e1b714e2e90", 0, &function_1c9f3744, &function_5058b4e9, nextmission);
@@ -1078,7 +1078,7 @@ function private function_c7ffe282(params) {
 }
 
 function private function_5058b4e9(params) {
-  scripted_widgets::function_73c9a490(#"hash_3ccc1702bc979da8", 1);
+  scripted_widgets::set_focus(#"evidencedetailview", 1);
 }
 
 function private function_1c9f3744(nextmission) {
@@ -1104,8 +1104,8 @@ function private function_9f6854a1(nextmission) {
 
   safehouse = savegame::get_mission_name();
 
-  if(player stats::get_stat(#"hash_1e7fdd28f2a28f78", nextmission, #"missionindex") <= 0) {
-    player stats::set_stat(#"hash_1e7fdd28f2a28f78", nextmission, #"missionindex", getmaporder(safehouse) + 1);
+  if(player stats::get_stat(#"sidemissiondata", nextmission, #"missionindex") <= 0) {
+    player stats::set_stat(#"sidemissiondata", nextmission, #"missionindex", getmaporder(safehouse) + 1);
   }
 
   skipto::level_completed(nextmission);
@@ -1119,10 +1119,10 @@ function private function_96e31558(params) {
 
   player function_d530ce5a();
 
-  namespace_c8e236da::removelist();
-  assert(scripted_widgets::exists(#"hash_3ccc1702bc979da8"));
-  scripted_widgets::function_73c9a490(#"hash_3ccc1702bc979da8", 0);
-  scripted_widgets::remove(#"hash_3ccc1702bc979da8");
+  promptlist::removelist();
+  assert(scripted_widgets::exists(#"evidencedetailview"));
+  scripted_widgets::set_focus(#"evidencedetailview", 0);
+  scripted_widgets::remove(#"evidencedetailview");
   statemachine = player function_1bb19090();
 
   if(player function_a997529d()) {
@@ -1135,7 +1135,7 @@ function private function_96e31558(params) {
     player clientfield::set_to_player("eboard_camera_position", 2);
     wait statemachine.blackboard.var_b2257d78;
     player clientfield::set_to_player("eboard_camera_position", 28);
-    scripted_widgets::function_f96376c5(#"hash_3ccc1702bc979da8");
+    scripted_widgets::function_f96376c5(#"evidencedetailview");
   }
 
   player thread function_7dfbe539();
@@ -1162,15 +1162,15 @@ function private function_de709256(params) {
   namespace_46c3c08e::function_eadf5d0b(var_fc34020f);
   waitframe(1);
   player clientfield::set_to_player("eboard_review_handle_viewmodel", 2);
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
 
   if(!var_fc34020f) {
-    namespace_c8e236da::function_ebf737f8(#"hash_7711aac8b3b77847");
+    promptlist::addprompt(#"hash_7711aac8b3b77847");
   }
 
-  namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
-  namespace_c8e236da::function_ebf737f8(#"hash_545a24d4a3a88817");
-  namespace_c8e236da::function_ebf737f8(#"hash_700b367af088c0c3");
+  promptlist::addprompt(#"hash_70ea6473ebf66053");
+  promptlist::addprompt(#"hash_545a24d4a3a88817");
+  promptlist::addprompt(#"hash_700b367af088c0c3");
   blackboard.var_1bfff22b show();
 }
 
@@ -1287,20 +1287,20 @@ function private function_e6734894(params) {
   function_aa81758f(var_7fb2f6df, 0);
   player clientfield::set_to_player("eboard_review_handle_viewmodel", 1);
   blackboard.var_1bfff22b show();
-  scripted_widgets::function_73c9a490(#"hash_afc09dfd34bcde0", 1);
-  namespace_c8e236da::removelist();
+  scripted_widgets::set_focus(#"hash_afc09dfd34bcde0", 1);
+  promptlist::removelist();
 
   if(blackboard.var_9b52b1bf) {
     if(var_ccb596bd) {
-      namespace_c8e236da::function_ebf737f8(#"hash_7f24e58a797a8ecb");
+      promptlist::addprompt(#"hash_7f24e58a797a8ecb");
     } else {
-      namespace_c8e236da::function_ebf737f8(#"hash_1dcd987d46fd8a85");
+      promptlist::addprompt(#"hash_1dcd987d46fd8a85");
     }
   }
 
-  namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
-  namespace_c8e236da::function_ebf737f8(#"hash_545a24d4a3a88817");
-  namespace_c8e236da::function_ebf737f8(#"hash_700b367af088c0c3");
+  promptlist::addprompt(#"hash_70ea6473ebf66053");
+  promptlist::addprompt(#"hash_545a24d4a3a88817");
+  promptlist::addprompt(#"hash_700b367af088c0c3");
 }
 
 function private function_d4497273(params) {
@@ -1356,7 +1356,7 @@ function private function_dd090dfe(params) {
     player clientfield::set_to_player("eboard_review_handle_viewmodel", 0);
     assert(scripted_widgets::exists(#"hash_afc09dfd34bcde0"));
     scripted_widgets::remove(#"hash_afc09dfd34bcde0");
-    namespace_c8e236da::removelist();
+    promptlist::removelist();
     waitframe(1);
     return;
   }
@@ -1367,9 +1367,9 @@ function private function_dd090dfe(params) {
 }
 
 function private function_c4deb1a2(params) {
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   waitframe(1);
-  namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
+  promptlist::addprompt(#"hash_70ea6473ebf66053");
 }
 
 function private function_b00f82b(params) {
@@ -1406,7 +1406,7 @@ function private function_b00f82b(params) {
 }
 
 function private function_340179ff(params) {
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   player = self;
   assert(isPlayer(player));
   player clientfield::set_to_player("eboard_review_handle_viewmodel", 1);
@@ -1445,7 +1445,7 @@ function private function_e2e9758c(params) {
       if(var_779873c0 == 0) {
         scripted_widgets::function_f2a9266(#"hash_afc09dfd34bcde0", index, "Description", collectible.description);
       } else if(var_779873c0 == 1) {
-        var_ad094026 = namespace_70eba6e6::function_b6a02677();
+        var_ad094026 = personnel_profile::function_b6a02677();
 
         if(var_ad094026 == 1) {
           description = collectible.var_929642ed;
@@ -1479,13 +1479,13 @@ function private function_e2e9758c(params) {
   }
 
   if(scripted_widgets::exists(#"hash_afc09dfd34bcde0")) {
-    scripted_widgets::function_73c9a490(#"hash_afc09dfd34bcde0", 1);
+    scripted_widgets::set_focus(#"hash_afc09dfd34bcde0", 1);
   }
 
-  namespace_c8e236da::removelist();
-  namespace_c8e236da::function_ebf737f8(#"hash_70ea6473ebf66053");
-  namespace_c8e236da::function_ebf737f8(#"hash_545a24d4a3a88817");
-  namespace_c8e236da::function_ebf737f8(#"hash_700b367af088c0c3");
+  promptlist::removelist();
+  promptlist::addprompt(#"hash_70ea6473ebf66053");
+  promptlist::addprompt(#"hash_545a24d4a3a88817");
+  promptlist::addprompt(#"hash_700b367af088c0c3");
 }
 
 function private function_109f3f2(params) {
@@ -1535,24 +1535,24 @@ function private function_9019d1f0(oldindex, newindex) {
 
   if(is_true(collectibledata.isunlocked) && collectibles::function_606a97af(collectibledata.callback)) {
     if(collectibledata.callback == #"hash_2bfb881b2d0ed7f7") {
-      if(namespace_c8e236da::function_295a2a9e(#"hash_6b58b12eb08e0288")) {
-        namespace_c8e236da::function_bf642b41(0);
+      if(promptlist::function_295a2a9e(#"hash_6b58b12eb08e0288")) {
+        promptlist::clearprompt(0);
       }
 
-      if(!namespace_c8e236da::function_295a2a9e(#"hash_2d06159224a47a18")) {
-        namespace_c8e236da::function_abdf062(0, #"hash_2d06159224a47a18");
+      if(!promptlist::function_295a2a9e(#"hash_2d06159224a47a18")) {
+        promptlist::function_abdf062(0, #"hash_2d06159224a47a18");
       }
     } else {
-      if(namespace_c8e236da::function_295a2a9e(#"hash_2d06159224a47a18")) {
-        namespace_c8e236da::function_bf642b41(0);
+      if(promptlist::function_295a2a9e(#"hash_2d06159224a47a18")) {
+        promptlist::clearprompt(0);
       }
 
-      if(!namespace_c8e236da::function_295a2a9e(#"hash_6b58b12eb08e0288")) {
-        namespace_c8e236da::function_abdf062(0, #"hash_6b58b12eb08e0288");
+      if(!promptlist::function_295a2a9e(#"hash_6b58b12eb08e0288")) {
+        promptlist::function_abdf062(0, #"hash_6b58b12eb08e0288");
       }
     }
-  } else if(namespace_c8e236da::function_295a2a9e(#"hash_6b58b12eb08e0288") || namespace_c8e236da::function_295a2a9e(#"hash_2d06159224a47a18")) {
-    namespace_c8e236da::function_bf642b41(0);
+  } else if(promptlist::function_295a2a9e(#"hash_6b58b12eb08e0288") || promptlist::function_295a2a9e(#"hash_2d06159224a47a18")) {
+    promptlist::clearprompt(0);
   }
 
   if(oldindex >= 0) {
@@ -1642,13 +1642,13 @@ function private function_3db40935(params) {
     scripted_widgets::remove(#"hash_afc09dfd34bcde0");
     blackboard.var_bcd1e3f9 = undefined;
     player clientfield::set_to_player("eboard_review_handle_viewmodel", 0);
-    namespace_c8e236da::removelist();
+    promptlist::removelist();
     waitframe(1);
     return;
   }
 
   if(scripted_widgets::exists(#"hash_afc09dfd34bcde0")) {
-    scripted_widgets::function_73c9a490(#"hash_afc09dfd34bcde0", 0);
+    scripted_widgets::set_focus(#"hash_afc09dfd34bcde0", 0);
   }
 }
 
@@ -1673,7 +1673,7 @@ function private function_b3f7df56(collectibledata) {
   player = getPlayers()[0];
   player endon(#"death");
   assert(isDefined(collectibledata.var_5eeb1ad0));
-  namespace_c8e236da::function_ebf737f8(#"hash_412ac8802ccc592d");
+  promptlist::addprompt(#"hash_412ac8802ccc592d");
   scripted_widgets::create(#"hash_2ee86a814f89b7c1", #"hash_6ad4f1126c3ec0e1");
   scripted_widgets::function_d3c3e5c3(#"hash_2ee86a814f89b7c1", #"interactive_map");
   scripted_widgets::function_9ade1d9b(#"hash_2ee86a814f89b7c1", "title", collectibledata.var_812bb4e9, 0);
@@ -1702,7 +1702,7 @@ function private function_e14ba795() {
 
 function function_5f8cfb0f(var_88e62a80) {
   if(self gamepadusedlast()) {
-    namespace_c8e236da::function_ebf737f8(#"hash_1bf05148cc28df3c");
+    promptlist::addprompt(#"hash_1bf05148cc28df3c");
   }
 
   self thread function_f1d97432(var_88e62a80);
@@ -1719,11 +1719,11 @@ function function_f1d97432(var_88e62a80) {
       isusinggamepad = var_92e26cfc;
 
       if(isusinggamepad) {
-        if(!namespace_c8e236da::function_295a2a9e(#"hash_1bf05148cc28df3c")) {
-          namespace_c8e236da::function_abdf062(var_88e62a80, #"hash_1bf05148cc28df3c");
+        if(!promptlist::function_295a2a9e(#"hash_1bf05148cc28df3c")) {
+          promptlist::function_abdf062(var_88e62a80, #"hash_1bf05148cc28df3c");
         }
-      } else if(namespace_c8e236da::function_295a2a9e(#"hash_1bf05148cc28df3c")) {
-        namespace_c8e236da::function_bf642b41(var_88e62a80);
+      } else if(promptlist::function_295a2a9e(#"hash_1bf05148cc28df3c")) {
+        promptlist::clearprompt(var_88e62a80);
       }
     }
 

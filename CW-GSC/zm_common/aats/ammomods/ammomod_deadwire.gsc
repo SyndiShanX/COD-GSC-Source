@@ -50,7 +50,7 @@ function init_deadwire() {
   level.var_6f993f47.no_fx = 1;
   level.var_6f993f47.clientside_fx = 0;
   level.var_6f993f47.str_mod = "MOD_AAT";
-  level.var_6f993f47.var_a9255d36 = #"hash_ff52504bb0aceb9";
+  level.var_6f993f47.var_a9255d36 = #"deadwire_stun_end";
   level.var_6f993f47.stun_duration = 2;
   level.var_6f993f47.tier = 0;
   level.var_620d4080.head_gib_chance = 0;
@@ -60,7 +60,7 @@ function init_deadwire() {
   level.var_620d4080.no_fx = 1;
   level.var_620d4080.clientside_fx = 0;
   level.var_620d4080.str_mod = "MOD_AAT";
-  level.var_620d4080.var_a9255d36 = #"hash_ff52504bb0aceb9";
+  level.var_620d4080.var_a9255d36 = #"deadwire_stun_end";
   level.var_620d4080.stun_duration = 4;
   level.var_620d4080.tier = 1;
   level.var_8ec0ca14.head_gib_chance = 0;
@@ -70,7 +70,7 @@ function init_deadwire() {
   level.var_8ec0ca14.no_fx = 1;
   level.var_8ec0ca14.clientside_fx = 0;
   level.var_8ec0ca14.str_mod = "MOD_AAT";
-  level.var_8ec0ca14.var_a9255d36 = #"hash_ff52504bb0aceb9";
+  level.var_8ec0ca14.var_a9255d36 = #"deadwire_stun_end";
   level.var_8ec0ca14.stun_duration = 4;
   level.var_8ec0ca14.tier = 2;
   level.var_b347489f.head_gib_chance = 0;
@@ -80,7 +80,7 @@ function init_deadwire() {
   level.var_b347489f.no_fx = 1;
   level.var_b347489f.clientside_fx = 0;
   level.var_b347489f.str_mod = "MOD_AAT";
-  level.var_b347489f.var_a9255d36 = #"hash_ff52504bb0aceb9";
+  level.var_b347489f.var_a9255d36 = #"deadwire_stun_end";
   level.var_b347489f.stun_duration = 4;
   level.var_b347489f.tier = 3;
   level.var_9d477dfa.head_gib_chance = 0;
@@ -90,7 +90,7 @@ function init_deadwire() {
   level.var_9d477dfa.no_fx = 1;
   level.var_9d477dfa.clientside_fx = 0;
   level.var_9d477dfa.str_mod = "MOD_AAT";
-  level.var_9d477dfa.var_a9255d36 = #"hash_ff52504bb0aceb9";
+  level.var_9d477dfa.var_a9255d36 = #"deadwire_stun_end";
   level.var_9d477dfa.stun_duration = 4;
   level.var_9d477dfa.tier = 4;
   level.var_7659ca85.head_gib_chance = 0;
@@ -100,7 +100,7 @@ function init_deadwire() {
   level.var_7659ca85.no_fx = 1;
   level.var_7659ca85.clientside_fx = 0;
   level.var_7659ca85.str_mod = "MOD_AAT";
-  level.var_7659ca85.var_a9255d36 = #"hash_ff52504bb0aceb9";
+  level.var_7659ca85.var_a9255d36 = #"deadwire_stun_end";
   level.var_7659ca85.stun_duration = 4;
   level.var_7659ca85.tier = 5;
   callback::add_callback(#"hash_210adcf09e99fba1", &function_ffe2bb2f);

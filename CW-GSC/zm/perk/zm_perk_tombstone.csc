@@ -24,9 +24,9 @@ function private preinit() {
 }
 
 function function_27473e44() {
-  zm_perks::register_perk_clientfields(#"hash_38c08136902fd553", &client_field_func, &callback_func);
-  zm_perks::register_perk_effects(#"hash_38c08136902fd553", "tombstone_light");
-  zm_perks::register_perk_init_thread(#"hash_38c08136902fd553", &init_staminup);
+  zm_perks::register_perk_clientfields(#"talent_tombstone", &client_field_func, &callback_func);
+  zm_perks::register_perk_effects(#"talent_tombstone", "tombstone_light");
+  zm_perks::register_perk_init_thread(#"talent_tombstone", &init_staminup);
   zm_perks::function_f3c80d73("zombie_perk_bottle_tombstone");
   callback::on_spawned(&on_spawned);
   function_12f0cc0d("xanim_pb_tombstone_idle");

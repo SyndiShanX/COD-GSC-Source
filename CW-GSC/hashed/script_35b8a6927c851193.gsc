@@ -227,9 +227,9 @@ function private zombie_gib_on_damage(params) {
 }
 
 function private function_197fdaee(entity) {
-  if(entity asmgetstatus() != "asm_status_complete" && isDefined(entity.projectile_model) && isDefined(entity.var_1087b4ab) && entity isattached(entity.projectile_model, entity.var_1087b4ab)) {
-    entity detach(entity.projectile_model, entity.var_1087b4ab);
-    entity.var_1087b4ab = undefined;
+  if(entity asmgetstatus() != "asm_status_complete" && isDefined(entity.projectile_model) && isDefined(entity.projectile_attach_tag) && entity isattached(entity.projectile_model, entity.projectile_attach_tag)) {
+    entity detach(entity.projectile_model, entity.projectile_attach_tag);
+    entity.projectile_attach_tag = undefined;
     entity.projectile_model = undefined;
   }
 
@@ -247,25 +247,25 @@ function private function_c142ffd7(entity) {
 function private function_a7d522bd(entity) {
   model = array::random(array("c_t9_gore_chunk_03", "c_t9_gore_chunk_03_a", "c_t9_gore_chunk_03_b", "c_t9_gore_chunk_03_c", "c_t9_gore_chunk_03_d"));
   entity.projectile_model = model;
-  entity.var_1087b4ab = "tag_weapon_left";
+  entity.projectile_attach_tag = "tag_weapon_left";
 
-  if(!entity haspart(entity.var_1087b4ab)) {
-    entity.var_1087b4ab = "j_indexbase_le";
+  if(!entity haspart(entity.projectile_attach_tag)) {
+    entity.projectile_attach_tag = "j_indexbase_le";
   }
 
   if(gibserverutils::isgibbed(self, 32) || is_true(entity.missinglegs)) {
-    entity.var_1087b4ab = "tag_weapon_right";
+    entity.projectile_attach_tag = "tag_weapon_right";
 
-    if(!entity haspart(entity.var_1087b4ab)) {
-      entity.var_1087b4ab = "j_indexbase_ri";
+    if(!entity haspart(entity.projectile_attach_tag)) {
+      entity.projectile_attach_tag = "j_indexbase_ri";
     }
   }
 
-  if(entity isattached(entity.projectile_model, entity.var_1087b4ab)) {
-    entity detach(entity.projectile_model, entity.var_1087b4ab);
+  if(entity isattached(entity.projectile_model, entity.projectile_attach_tag)) {
+    entity detach(entity.projectile_model, entity.projectile_attach_tag);
   }
 
-  entity attach(entity.projectile_model, entity.var_1087b4ab);
+  entity attach(entity.projectile_model, entity.projectile_attach_tag);
 }
 
 function function_be5f206(start_pos, target_pos, var_22041b45) {
@@ -291,12 +291,12 @@ function function_be5f206(start_pos, target_pos, var_22041b45) {
 }
 
 function private function_f45f4725(entity) {
-  if(isDefined(entity.var_1087b4ab) && isDefined(entity.projectile_model)) {
-    entity detach(entity.projectile_model, entity.var_1087b4ab);
+  if(isDefined(entity.projectile_attach_tag) && isDefined(entity.projectile_model)) {
+    entity detach(entity.projectile_model, entity.projectile_attach_tag);
   }
 
-  if(isDefined(entity.var_1087b4ab) && namespace_85745671::is_player_valid(entity.enemy) && entity haspart(entity.var_1087b4ab) && entity.enemy haspart("j_spine4")) {
-    start_pos = entity gettagorigin(entity.var_1087b4ab);
+  if(isDefined(entity.projectile_attach_tag) && namespace_85745671::is_player_valid(entity.enemy) && entity haspart(entity.projectile_attach_tag) && entity.enemy haspart("j_spine4")) {
+    start_pos = entity gettagorigin(entity.projectile_attach_tag);
     target_pos = entity.enemy gettagorigin("j_spine4");
 
     if(isDefined(level.var_83869c31)) {
@@ -322,7 +322,7 @@ function private function_f45f4725(entity) {
     launch_speed = (0.5 * getdvarfloat(#"bg_lowgravity", 400) * sqr(time) + to_target[2]) / time;
     to_target = vectorNormalize((to_target[0], to_target[1], 0));
     grenade = entity magicgrenademanual(start_pos, (to_target[0] * 700, to_target[1] * 700, launch_speed), 6);
-    grenade.angles = entity gettagangles(entity.var_1087b4ab);
+    grenade.angles = entity gettagangles(entity.projectile_attach_tag);
     grenade thread function_6f78caa9();
 
     if(isDefined(entity.projectile_model)) {
@@ -334,7 +334,7 @@ function private function_f45f4725(entity) {
   }
 
   entity.projectile_model = undefined;
-  entity.var_1087b4ab = undefined;
+  entity.projectile_attach_tag = undefined;
   entity.var_8c4d3e5d = undefined;
 }
 

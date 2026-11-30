@@ -295,10 +295,10 @@ function private initzmbehaviorsandasm() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"disablepowerups", &disablepowerups);
   assert(isscriptfunctionptr(&enablepowerups));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"enablepowerups", &enablepowerups);
-  assert(isscriptfunctionptr(&function_77a0b45d));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_7acebd497b8032d5", &function_77a0b45d);
-  assert(isscriptfunctionptr(&function_fa2814ae));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6f98de025a95b79a", &function_fa2814ae);
+  assert(isscriptfunctionptr(&disableitems));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"disableitems", &disableitems);
+  assert(isscriptfunctionptr(&enableitems));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"enableitems", &enableitems);
   assert(!isDefined(&zombiemovetoentranceaction) || isscriptfunctionptr(&zombiemovetoentranceaction));
   assert(!isDefined(undefined) || isscriptfunctionptr(undefined));
   assert(!isDefined(&zombiemovetoentranceactionterminate) || isscriptfunctionptr(&zombiemovetoentranceactionterminate));
@@ -336,7 +336,7 @@ function private initzmbehaviorsandasm() {
   assert(!isDefined(&zombiegrabboardactionterminate) || isscriptfunctionptr(&zombiegrabboardactionterminate));
   behaviortreenetworkutility::registerbehaviortreeaction(#"grabboardaction", &zombiegrabboardaction, undefined, &zombiegrabboardactionterminate);
   assert(isscriptfunctionptr(&function_66a8aef2));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_2c6c8e7fbe32827d", &function_66a8aef2);
+  behaviorstatemachine::registerbsmscriptapiinternal(#"grabboard", &function_66a8aef2);
   assert(isscriptfunctionptr(&function_16251b30));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_7b8b6e4f20e7c65c", &function_16251b30);
   assert(!isDefined(&zombiepullboardaction) || isscriptfunctionptr(&zombiepullboardaction));
@@ -344,7 +344,7 @@ function private initzmbehaviorsandasm() {
   assert(!isDefined(&zombiepullboardactionterminate) || isscriptfunctionptr(&zombiepullboardactionterminate));
   behaviortreenetworkutility::registerbehaviortreeaction(#"pullboardaction", &zombiepullboardaction, undefined, &zombiepullboardactionterminate);
   assert(isscriptfunctionptr(&function_aa76355a));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_6e6a6ae6dbfda8b6", &function_aa76355a);
+  behaviorstatemachine::registerbsmscriptapiinternal(#"pullboard", &function_aa76355a);
   assert(isscriptfunctionptr(&function_76d619c8));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_61d9bc9bf2de7261", &function_76d619c8);
   assert(isscriptfunctionptr(&barricadebreakterminate));
@@ -361,8 +361,8 @@ function private initzmbehaviorsandasm() {
   assert(!isDefined(undefined) || isscriptfunctionptr(undefined));
   assert(!isDefined(&zombietauntactionterminate) || isscriptfunctionptr(&zombietauntactionterminate));
   behaviortreenetworkutility::registerbehaviortreeaction(#"zombietauntaction", &zombietauntaction, undefined, &zombietauntactionterminate);
-  assert(isscriptfunctionptr(&function_eb270aac));
-  behaviorstatemachine::registerbsmscriptapiinternal(#"hash_5d23aebf14e71bd5", &function_eb270aac);
+  assert(isscriptfunctionptr(&zombietaunt));
+  behaviorstatemachine::registerbsmscriptapiinternal(#"zombietaunt", &zombietaunt);
   assert(isscriptfunctionptr(&function_ba06c8a0));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_5e8abe4da3ebfbd4", &function_ba06c8a0);
   assert(!isDefined(&zombiemantleaction) || isscriptfunctionptr(&zombiemantleaction));
@@ -1312,7 +1312,7 @@ function function_8396494f(behaviortreeentity) {
   return false;
 }
 
-function function_77a0b45d(behaviortreeentity) {
+function disableitems(behaviortreeentity) {
   behaviortreeentity.var_98f1f37c = 1;
 }
 
@@ -1320,7 +1320,7 @@ function disablepowerups(behaviortreeentity) {
   behaviortreeentity.no_powerups = 1;
 }
 
-function function_fa2814ae(behaviortreeentity) {
+function enableitems(behaviortreeentity) {
   behaviortreeentity.var_98f1f37c = 0;
 }
 
@@ -1526,7 +1526,7 @@ function zombietraverseaction(behaviortreeentity, asmstatename) {
   aiutility::traverseactionstart(behaviortreeentity, asmstatename);
   behaviortreeentity.old_powerups = behaviortreeentity.no_powerups;
   disablepowerups(behaviortreeentity);
-  function_77a0b45d(behaviortreeentity);
+  disableitems(behaviortreeentity);
   behaviortreeentity.var_9ed3cc11 = behaviortreeentity function_e827fc0e();
   behaviortreeentity pushplayer(1);
   behaviortreeentity callback::callback(#"hash_1518febf00439d5");
@@ -2092,12 +2092,12 @@ function function_28b47cc8(behaviortreeentity) {
 }
 
 function zombietauntaction(behaviortreeentity, asmstatename) {
-  function_eb270aac(behaviortreeentity);
+  zombietaunt(behaviortreeentity);
   animationstatenetworkutility::requeststate(behaviortreeentity, asmstatename);
   return 5;
 }
 
-function function_eb270aac(behaviortreeentity) {
+function zombietaunt(behaviortreeentity) {
   aiutility::keepclaimnode(behaviortreeentity);
   return true;
 }
@@ -2502,7 +2502,7 @@ function function_671249fb(weakpoint, eattacker, var_3cddb028, var_a8ea4441 = 1)
     destructserverutils::function_8475c53a(self, weakpoint.var_f371ebb0);
 
     if(isPlayer(eattacker)) {
-      eattacker zm_stats::increment_challenge_stat(#"hash_2805701e53ce32a1");
+      eattacker zm_stats::increment_challenge_stat(#"armor_destroyed_s1");
 
       if(var_a8ea4441) {
         level scoreevents::doscoreeventcallback("scoreEventZM", {
@@ -2819,13 +2819,13 @@ function function_4a99b560(entity, enemy) {
 
     var_8a34a513 = isDefined(enemy) && isarray(enemy.var_f904e440);
     var_79637724 = var_8a34a513 && isinarray(enemy.var_f904e440, entity);
-    var_b295b952 = !isDefined(enemy) || !zm_utility::is_classic() && distance2dsquared(entity.origin, enemy.origin) <= sqr(100);
+    is_too_close = !isDefined(enemy) || !zm_utility::is_classic() && distance2dsquared(entity.origin, enemy.origin) <= sqr(100);
     var_6c2051ca = !isDefined(enemy) || !entity function_92dcde87(start_pos, target_pos, (to_target[0], to_target[1], launch_speed), time, enemy);
     record3dtext("<dev string:x137>", entity.origin, var_8a34a513 ? (0, 1, 0) : (1, 0, 0), "<dev string:x109>", entity);
     record3dtext("<dev string:x152>", entity.origin, var_79637724 ? (0, 1, 0) : (1, 0, 0), "<dev string:x109>", entity);
-    record3dtext("<dev string:x16c>", entity.origin, var_b295b952 ? (1, 0, 0) : (0, 1, 0), "<dev string:x109>", entity);
+    record3dtext("<dev string:x16c>", entity.origin, is_too_close ? (1, 0, 0) : (0, 1, 0), "<dev string:x109>", entity);
     record3dtext("<dev string:x185>", entity.origin, var_6c2051ca ? (1, 0, 0) : (0, 1, 0), "<dev string:x109>", entity);
-    return (var_8a34a513 && var_79637724 && !var_b295b952 && !var_6c2051ca);
+    return (var_8a34a513 && var_79637724 && !is_too_close && !var_6c2051ca);
   }
 
   if(!isDefined(enemy.var_f904e440)) {

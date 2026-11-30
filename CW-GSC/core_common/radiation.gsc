@@ -235,7 +235,7 @@ function function_6ade1bbf(timedelay) {
   if(self.radiation.var_32adf91d >= 2) {
     self.heal.var_c8777194 = 1;
     self.n_regen_delay = 9;
-    radiation_ui::function_59621e3c(self, #"hash_53d8a06b13ec49d9");
+    radiation_ui::function_59621e3c(self, #"delay_health_regen");
   } else {
     self.n_regen_delay = 1;
   }

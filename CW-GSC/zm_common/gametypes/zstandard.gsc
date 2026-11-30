@@ -817,9 +817,9 @@ function function_c48750b() {
     self function_cd6476e(s_waitresult.n_points);
 
     if(self.score >= 20000 * var_273349fe) {
-      var_7b2ac985 = zm_laststand::function_618fd37e();
-      self zm_laststand::function_3d685b5f(var_7b2ac985 + 1);
-      self zm_utility::function_846eb7dd(#"zombie_notification_extra_life", #"hash_3d34018a57f83b7c");
+      var_7b2ac985 = zm_laststand::get_self_revive_count();
+      self zm_laststand::set_self_revive_count(var_7b2ac985 + 1);
+      self zm_utility::function_846eb7dd(#"zombie_notification_extra_life", #"zombie/powerup_extra_life");
       level thread zm_audio::sndannouncerplayvox(#"extra_life", self, undefined, undefined, 1);
       var_273349fe = function_4e9a2af4(var_273349fe);
     }
@@ -987,7 +987,7 @@ function function_bfa1bab7() {
   self showzbarrierpiece(4);
   self setzbarrierpiecestate(3, "opening", 0.25);
   self setzbarrierpiecestate(4, "opening", 0.25);
-  self playSound(#"hash_59a4ec7cb3de7d13");
+  self playSound(#"zmb_box_weapon_spin_short");
   self waittill(#"randomization_done");
   self setzbarrierpiecestate(3, "open");
   self setzbarrierpiecestate(4, "open");
@@ -1501,7 +1501,7 @@ function set_door_hint_string(e_door) {
     } else if(zm_utility::get_story() == 1) {
       e_door setHintString(#"zombie/need_power");
     } else {
-      e_door setHintString(#"hash_3dc033ef1e67a5c0");
+      e_door setHintString(#"zombie/need_power_sentinel_trial");
     }
 
     return;
@@ -1600,14 +1600,14 @@ function function_dcba938b() {
 
   switch (self.var_4a24e8f0) {
     case 0:
-      self zm_laststand::function_3d685b5f(level.numlives);
+      self zm_laststand::set_self_revive_count(level.numlives);
       break;
     case 1:
-      self zm_laststand::function_3d685b5f(1);
+      self zm_laststand::set_self_revive_count(1);
       self thread function_9850b18();
       break;
     default:
-      self zm_laststand::function_3d685b5f(0);
+      self zm_laststand::set_self_revive_count(0);
       self thread function_9850b18();
       break;
   }
@@ -1620,11 +1620,11 @@ function function_3166e32b() {
   self function_10c7411b();
   self playsoundtoplayer(#"zmb_laststand_enter_plr", self);
 
-  if(zm_laststand::function_618fd37e() > 0) {
+  if(zm_laststand::get_self_revive_count() > 0) {
     level thread zm_audio::sndannouncerplayvox(#"player_down", self);
     zm_utility::function_3e549e65();
     self.var_d6229296 = 1;
-    self zm_laststand::function_409dc98e();
+    self zm_laststand::decrement_self_revive_count();
 
     if(!level.var_b9f167ba self_revive_visuals_rush::is_open(self)) {
       level.var_b9f167ba self_revive_visuals_rush::open(self);
@@ -1724,13 +1724,13 @@ function function_9850b18() {
   self val::set("zm_arcade", "takedamage", 0);
   self val::set("zm_arcade", "ignoreme", 1);
   self.var_800f306a = 1;
-  self clientfield::set_to_player("" + #"hash_321b58d22755af74", 1);
+  self clientfield::set_to_player("" + #"zm_bgb_in_plain_sight_postfx", 1);
   self playSound(#"zmb_bgb_plainsight_start");
   self playLoopSound(#"zmb_bgb_plainsight_loop", 1);
   wait 6;
   self stoploopsound(1);
   self playSound(#"zmb_bgb_plainsight_end");
-  self clientfield::set_to_player("" + #"hash_321b58d22755af74", 0);
+  self clientfield::set_to_player("" + #"zm_bgb_in_plain_sight_postfx", 0);
   self val::reset("zm_arcade", "takedamage");
   self val::reset("zm_arcade", "ignoreme");
   self.var_800f306a = undefined;
@@ -1739,7 +1739,7 @@ function function_9850b18() {
 function function_4faf4020(str_notify) {
   foreach(player in level.players) {
     if(is_true(player.var_800f306a)) {
-      player clientfield::set_to_player("" + #"hash_321b58d22755af74", 0);
+      player clientfield::set_to_player("" + #"zm_bgb_in_plain_sight_postfx", 0);
       player stoploopsound(1);
       player.var_800f306a = undefined;
     }
@@ -1772,7 +1772,7 @@ function function_a76ea907() {
 function function_3928d86(params) {
   clientfield::set_world_uimodel("PlayerList.client" + self.entity_num + ".playerIsDowned", 0);
 
-  if(zm_laststand::function_618fd37e() >= 0) {
+  if(zm_laststand::get_self_revive_count() >= 0) {
     self thread function_9850b18();
   }
 }
@@ -1816,7 +1816,7 @@ function function_21669ebc(restart = 0) {
     zombie_utility::set_zombie_var("rebuild_barrier_cap_per_round", min(500, 50 * level.round_number));
     level.pro_tips_start_time = gettime();
     level.zombie_last_run_time = gettime();
-    callback::callback(#"hash_6df5348c2fb9a509");
+    callback::callback(#"on_round_begin");
 
     level thread function_ec53cb2c();
 

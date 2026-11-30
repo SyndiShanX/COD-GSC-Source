@@ -100,11 +100,11 @@ function event_handler[level_init] main(eventstruct) {
   namespace_8dac58da::init();
   namespace_13fefac0::init();
   clientfield::register_clientuimodel("player_lives", 1, 2, "int");
-  clientfield::register("toplayer", "" + #"hash_697cae64fbcf81f8", 1, 1, "int");
+  clientfield::register("toplayer", "" + #"minimap_firebase", 1, 1, "int");
   clientfield::register("world", "" + #"hash_7d7dcebcb0511b14", 1, 1, "int");
   clientfield::register("world", "" + #"hash_5368b2aa337a0ec3", 16000, 2, "int");
   clientfield::register("world", "" + #"hash_4c60439fcb3b4056", 16000, 1, "int");
-  zm_perks::function_9760a58b(#"hash_38c08136902fd553");
+  zm_perks::function_9760a58b(#"talent_tombstone");
   level.var_7f72eddd = "default_zombies_gold";
   level.var_dafeed10 = "exfil_gold_";
   level.var_26ed6a07 = 600;
@@ -144,7 +144,7 @@ function event_handler[level_init] main(eventstruct) {
   level.var_ce7af4fa = 1;
   level.var_6f6cc58 = &function_6f6cc58;
   level.var_68e3cf24 = 1;
-  namespace_207ea311::function_c6b98f73(["zone_village_house", "zone_armory", "zone_weapon_lab", "zone_chopper_gunner2", "zone_chopper_gunner3", "zone_artillery_strike", "zone_artillery_strike2", "zone_napalm_strike2", "zone_colonel_office", "zone_radio_room", "zone_walkway", "zone_tents_b", "zone_tents_a", "zone_field_hospital", "zone_trenches_office", "zone_armory", "zone_armory2"]);
+  zm_flashlight::function_c6b98f73(["zone_village_house", "zone_armory", "zone_weapon_lab", "zone_chopper_gunner2", "zone_chopper_gunner3", "zone_artillery_strike", "zone_artillery_strike2", "zone_napalm_strike2", "zone_colonel_office", "zone_radio_room", "zone_walkway", "zone_tents_b", "zone_tents_a", "zone_field_hospital", "zone_trenches_office", "zone_armory", "zone_armory2"]);
   callback::on_spawned(&on_player_spawned);
   spawner::add_archetype_spawn_function(#"mimic", &function_64ed78df);
   level thread function_e0a4ccda();
@@ -464,22 +464,22 @@ function function_b2ad70b7() {
 
 function function_5e9f7ede(flag_name, zones) {
   if(level flag::get(flag_name)) {
-    namespace_207ea311::function_c6b98f73(array::exclude(level.var_b80c4ecc, zones));
+    zm_flashlight::function_c6b98f73(array::exclude(level.var_b80c4ecc, zones));
 
     foreach(player in getPlayers()) {
       if(player zm_zonemgr::is_player_in_zone(zones)) {
-        player clientfield::set("" + #"hash_63af42145e260fb5", 0);
+        player clientfield::set("" + #"control_flashlight", 0);
       }
     }
 
     return;
   }
 
-  namespace_207ea311::function_c6b98f73(arraycombine(level.var_b80c4ecc, zones));
+  zm_flashlight::function_c6b98f73(arraycombine(level.var_b80c4ecc, zones));
 
   foreach(player in getPlayers()) {
     if(player zm_zonemgr::is_player_in_zone(zones)) {
-      player clientfield::set("" + #"hash_63af42145e260fb5", 1);
+      player clientfield::set("" + #"control_flashlight", 1);
     }
   }
 }
@@ -492,15 +492,15 @@ function function_23c31b4e() {
     return;
   }
 
-  self endoncallback(&namespace_207ea311::function_31b6f21e, #"death");
+  self endoncallback(&zm_flashlight::function_31b6f21e, #"death");
   var_ac9c3e75 = ["zone_village_house", "zone_radio_room"];
 
   while(true) {
     if(level flag::get(#"power_on")) {
-      namespace_207ea311::function_c6b98f73(array::exclude(level.var_b80c4ecc, var_ac9c3e75));
-      self clientfield::set("" + #"hash_63af42145e260fb5", 0);
+      zm_flashlight::function_c6b98f73(array::exclude(level.var_b80c4ecc, var_ac9c3e75));
+      self clientfield::set("" + #"control_flashlight", 0);
     } else {
-      namespace_207ea311::function_c6b98f73(arraycombine(level.var_b80c4ecc, var_ac9c3e75));
+      zm_flashlight::function_c6b98f73(arraycombine(level.var_b80c4ecc, var_ac9c3e75));
     }
 
     self childthread function_3ba2978d();
@@ -513,11 +513,11 @@ function function_3ba2978d() {
 
   while(true) {
     if(self zm_zonemgr::is_player_in_zone(level.var_b80c4ecc)) {
-      self clientfield::set("" + #"hash_63af42145e260fb5", 1);
+      self clientfield::set("" + #"control_flashlight", 1);
     } else if(self zm_zonemgr::is_player_in_zone(["zone_bunny_room_1", "zone_bunny_room_2"])) {
-      self clientfield::set("" + #"hash_63af42145e260fb5", 2);
+      self clientfield::set("" + #"control_flashlight", 2);
     } else {
-      self clientfield::set("" + #"hash_63af42145e260fb5", 0);
+      self clientfield::set("" + #"control_flashlight", 0);
     }
 
     self waittill(#"zone_change");
@@ -834,7 +834,7 @@ function function_8937f221(a_str_zone_names) {
 }
 
 function function_64ed78df() {
-  self callback::function_d8abfc3d(#"hash_29cb63a7ebb5d699", &function_b7bf6e96);
+  self callback::function_d8abfc3d(#"on_entity_hidden_in_prop", &function_b7bf6e96);
   self callback::function_d8abfc3d(#"on_entity_revealed", &function_64515cbe);
 }
 

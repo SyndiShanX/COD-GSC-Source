@@ -156,7 +156,7 @@ function function_b06af8e3(destination, var_2923cf48, category, variant) {
     return false;
   }
 
-  if(isDefined(destination.var_cd5ba489[category]) && !var_2923cf48) {
+  if(isDefined(destination.spawnedobjectives[category]) && !var_2923cf48) {
     return false;
   }
 
@@ -164,7 +164,7 @@ function function_b06af8e3(destination, var_2923cf48, category, variant) {
 
   if(is_true(getdvarint(#"hash_c05968dc8f1a0f", 0)) && category === #"hunt" && level.var_cf558bf < 1) {
     foreach(s_instance in instances) {
-      if(s_instance.variant === #"hash_7ecff86523884e12") {
+      if(s_instance.variant === #"hunt_abom") {
         instance = s_instance;
         break;
       }
@@ -180,7 +180,7 @@ function function_b06af8e3(destination, var_2923cf48, category, variant) {
     }
   } else if(!var_2923cf48 && level.var_cf558bf < 1 && (category === #"hunt" || category === #"payload")) {
     foreach(s_instance in instances) {
-      if(s_instance.variant !== #"hash_7ecff86523884e12" && s_instance.variant !== #"hunt_steiner" && s_instance.variant !== #"hunt_mechz" && s_instance.variant !== #"payload_teleport") {
+      if(s_instance.variant !== #"hunt_abom" && s_instance.variant !== #"hunt_steiner" && s_instance.variant !== #"hunt_mechz" && s_instance.variant !== #"payload_teleport") {
         instance = s_instance;
         break;
       }
@@ -210,7 +210,7 @@ function function_a8ad6895(destination, var_2923cf48 = 0) {
     } else if(category === #"payload_teleport" || category === #"payload_noteleport") {
       variant = category;
       category = #"payload";
-    } else if(category === #"hash_7ecff86523884e12" || category === #"hunt_steiner" || category === #"hunt_mechz" || category === #"hunt_raz" || category === #"hunt_mimic") {
+    } else if(category === #"hunt_abom" || category === #"hunt_steiner" || category === #"hunt_mechz" || category === #"hunt_raz" || category === #"hunt_mimic") {
       variant = category;
       category = #"hunt";
     } else if(category === #"defend_prime" || category === #"defend_alt") {

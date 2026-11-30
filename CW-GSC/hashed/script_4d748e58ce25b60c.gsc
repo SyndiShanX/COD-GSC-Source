@@ -196,12 +196,12 @@ function function_2858dd5a() {
 
     self.var_248bd83 = var_9a24b67c.roundnumber;
     self.doa.var_87c1cd32 = var_9a24b67c.var_87c1cd32;
-    self thread doa_fate::function_edfc9233(var_9a24b67c.var_484cc88b);
+    self thread doa_fate::function_edfc9233(var_9a24b67c.fatemask);
 
     if(isDefined(var_9a24b67c.lastscore) && var_9a24b67c.lastscore > self.doa.score.var_1397c196) {
       self.doa.score.var_1397c196 = var_9a24b67c.lastscore;
       self.doa.score.points = var_9a24b67c.lastscore;
-      self.doa.score.var_5eac81d0 = var_9a24b67c.var_e239d6ea;
+      self.doa.score.var_5eac81d0 = var_9a24b67c.nextlife;
     }
 
     if(isDefined(var_9a24b67c.var_5229d36f) && var_9a24b67c.var_5229d36f > self.doa.score.var_a928c52e) {
@@ -210,7 +210,7 @@ function function_2858dd5a() {
   }
 
   var_46460109 = {
-    #roundnumber: self.var_248bd83, #var_484cc88b: self.doa.var_484cc88b, #var_87c1cd32: self.doa.var_87c1cd32, #lastscore: self.doa.score.var_1397c196, #var_5229d36f: self.doa.score.var_a928c52e, #var_e239d6ea: self.doa.score.var_5eac81d0
+    #roundnumber: self.var_248bd83, #fatemask: self.doa.fatemask, #var_87c1cd32: self.doa.var_87c1cd32, #lastscore: self.doa.score.var_1397c196, #var_5229d36f: self.doa.score.var_a928c52e, #nextlife: self.doa.score.var_5eac81d0
   };
   level.var_73ffa220[self.name] = var_46460109;
 
@@ -461,7 +461,7 @@ function function_7310b24f() {
 
   self function_a8cdc084();
 
-  if(is_true(self.doa.var_a5eb0385)) {
+  if(is_true(self.doa.blockinput)) {
     profilestop();
     return;
   }
@@ -850,7 +850,7 @@ function function_ba8327d7() {
     return;
   }
 
-  if(is_true(self.doa.var_c026f7c9)) {
+  if(is_true(self.doa.isboosting)) {
     time = gettime();
 
     if(time < self.doa.var_fdc612e3) {
@@ -858,7 +858,7 @@ function function_ba8327d7() {
       namespace_1e25ad94::debugmsg("Player(" + self.doa.color + ") BOOSTING active");
 
       if(self.doa.var_c0f32380 < time) {
-        level notify(#"hash_50be6fd0db982086", {
+        level notify(#"boostlane", {
           #origin: self.origin
         });
         self.doa.var_c0f32380 = time + 250;
@@ -867,7 +867,7 @@ function function_ba8327d7() {
       return;
     }
 
-    self.doa.var_c026f7c9 = 0;
+    self.doa.isboosting = 0;
     self thread doa_player_utility::turnplayershieldon();
 
     if(isDefined(self.doa.boosttrigger)) {
@@ -890,7 +890,7 @@ function function_ba8327d7() {
     self.doa.var_48d0af86 = 1;
 
     if(self.doa.score.boosts > 0) {
-      self.doa.var_c026f7c9 = 1;
+      self.doa.isboosting = 1;
       self.doa.score.boosts--;
       self thread doa_player_utility::turnplayershieldon();
       forward = anglesToForward(self.angles);
@@ -904,7 +904,7 @@ function function_ba8327d7() {
         self.doa.boosttrigger.activetime = gettime() + 300;
         self.doa.boosttrigger thread doa_player_utility::shield_trigger_think(self, undefined, undefined, 1);
         self.doa.boosttrigger thread namespace_ec06fe4a::function_ae010bb4(self);
-        self.doa.boosttrigger thread namespace_ec06fe4a::function_52afe5df(0.3);
+        self.doa.boosttrigger thread namespace_ec06fe4a::deletemedelay(0.3);
       }
 
       self.doa.var_fdc612e3 = gettime() + 300;
@@ -973,7 +973,7 @@ function dropnuke() {
   self thread doa_player_utility::turnplayershieldon();
   self clientfield::set("bombDrop", 1);
   wait 0.4;
-  level notify(#"hash_c1cceae4479f2e5", {
+  level notify(#"nukedetonation", {
     #origin: player_org
   });
   playrumbleonposition("artillery_rumble", self.origin);
@@ -1011,7 +1011,7 @@ function dropnuke() {
 
   foreach(guy in guys) {
     if(isDefined(guy)) {
-      if(is_true(guy.var_c7121c91) || is_true(guy.boss)) {
+      if(is_true(guy.ignorenuke) || is_true(guy.boss)) {
         guy.nuked = gettime();
         guy ai::stun(randomfloatrange(3, 7));
         guy notify(#"nuked");

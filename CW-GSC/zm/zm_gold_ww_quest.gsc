@@ -94,7 +94,7 @@ function function_1b65b01d() {
   level zm_sq::register(#"gold_ww_quest", #"find_barrel", #"hash_3cfd6cdc67bdd482", &function_4ef5947, &function_c36925e7);
   level zm_sq::register(#"gold_ww_quest", #"hash_c6f3225f56517f9", #"hash_3cfd6ddc67bdd635", &function_a634505e, &function_33d6e713);
   level zm_sq::register(#"gold_ww_quest", #"hash_3540a78605fcb68f", #"hash_3cfd6adc67bdd11c", &function_8f2904c6, &function_230b550c);
-  level zm_sq::register(#"gold_ww_quest", #"hash_50c3abfaa73108ba", #"hash_3cfd6bdc67bdd2cf", &function_cd56635f, &function_63eefce1);
+  level zm_sq::register(#"gold_ww_quest", #"assemble_weapon", #"hash_3cfd6bdc67bdd2cf", &function_cd56635f, &function_63eefce1);
 }
 
 function function_47f32607() {
@@ -458,7 +458,7 @@ function function_33d6e713(b_skipped, var_19e802fa) {
     level clientfield::set("" + #"hash_6ad15545c118bf44", 0);
   }
 
-  level flag::clear(#"hash_23851dbffef298e1");
+  level flag::clear(#"hit_sector");
   level flag::clear(#"hit_bullseye");
   level flag::clear(#"hit_board");
 
@@ -554,13 +554,13 @@ function function_912a9d36(var_77d81993) {
   self notify("176317fcb3d53d71");
   self endon("176317fcb3d53d71");
   level.var_b0b63450 = function_b3e7ac72(#"p9_zm_gold_dart_board_clip_00", self.origin, self.angles, #"hit_bullseye");
-  level.var_1221f4ab = function_b3e7ac72(#"p9_zm_gold_dart_board_clip_01", self.origin - (0, 0.5, 0), self.angles, #"hash_23851dbffef298e1");
+  level.var_1221f4ab = function_b3e7ac72(#"p9_zm_gold_dart_board_clip_01", self.origin - (0, 0.5, 0), self.angles, #"hit_sector");
   level.var_82f3ced5 = function_b3e7ac72(#"p9_zm_gold_dart_board_clip_02", self.origin + (0, 0.5, 0), self.angles, #"hit_board");
   n_index = 0;
   level.var_1221f4ab function_a6d637ea(var_77d81993, n_index);
 
   while(true) {
-    if(level flag::get(#"hash_23851dbffef298e1")) {
+    if(level flag::get(#"hit_sector")) {
       n_index++;
 
       if(n_index < var_77d81993.size) {
@@ -586,7 +586,7 @@ function function_912a9d36(var_77d81993) {
       level.var_1221f4ab solid();
     }
 
-    level flag::clear(#"hash_23851dbffef298e1");
+    level flag::clear(#"hit_sector");
     level flag::clear(#"hit_bullseye");
     level flag::clear(#"hit_board");
     waitframe(1);
@@ -711,7 +711,7 @@ function function_6128f9d0() {
 }
 
 function function_cd56635f(b_skipped) {
-  level endon(#"end_game", #"hash_50c3abfaa73108ba" + "_ended_early");
+  level endon(#"end_game", #"assemble_weapon" + "_ended_early");
 
   if(b_skipped) {
     return;

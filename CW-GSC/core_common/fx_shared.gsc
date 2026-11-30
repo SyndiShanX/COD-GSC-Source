@@ -194,8 +194,8 @@ function fob_dof(f_fstop, f_fstop_time) {
 }
 
 function private function_13fa0731() {
-  self notify(#"hash_1481a83e14539c4");
-  self endon(#"hash_1481a83e14539c4");
+  self notify(#"end_dof_loops");
+  self endon(#"end_dof_loops");
   self endoncallback(&function_e592b635, #"death");
 
   while(true) {

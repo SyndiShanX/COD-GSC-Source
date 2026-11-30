@@ -73,7 +73,7 @@ function private function_b8c581fb(inflictor, attacker, damage, flags, meansofda
     orb = namespace_ec06fe4a::spawnmodel(self.origin + (0, 0, 40));
 
     if(isDefined(orb)) {
-      orb thread namespace_ec06fe4a::function_52afe5df(1);
+      orb thread namespace_ec06fe4a::deletemedelay(1);
       orb doa_fx::function_3ecfde67("electrical_explo");
       orb namespace_e32bb68::function_3a59ec34("zmb_doa_ai_ghost_explo");
     }

@@ -36,7 +36,7 @@ function init_clientfields() {
   clientfield::register("world", "wanted_client_num", 28000, 5, "int", &function_1e427c79, 0, 0);
   clientfield::register("world", "bomb_id", 28000, 2, "int", &function_50394a1c, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_732102339886b628", 28000, 1, "int", &function_9d843b2d, 0, 0);
-  clientfield::register("missile", "" + #"hash_7850e541b1606b4a", 28000, 1, "int", &function_9d843b2d, 0, 0);
+  clientfield::register("missile", "" + #"outline_listening_device", 28000, 1, "int", &function_9d843b2d, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_3b8f220452f1fe4c", 28000, 1, "int", &function_14082bc6, 0, 0);
   clientfield::register("scriptmover", "" + #"hash_3cb0242230f3f716", 28000, 2, "int", &function_d3bf8e92, 0, 0);
   clientfield::register("vehicle", "" + #"hash_508b8b3b9ba62e53", 28000, 1, "int", &function_ca974780, 0, 0);
@@ -126,7 +126,7 @@ function private function_cee5c029(localclientnum, oldval, newval, bnewent, bini
     data = self function_fb566490(fieldname, bwastimejump);
 
     if(isDefined(data)) {
-      function_c79ecd60(fieldname, data.text0, data.var_d86d7aad, data.icon0, data.text1, data.var_66b29739, data.icon1, data.text2, data.var_9c7902e5, data.var_7d9f780e, data.text3, data.var_cab95f65);
+      function_c79ecd60(fieldname, data.text0, data.var_d86d7aad, data.icon0, data.text1, data.var_66b29739, data.icon1, data.text2, data.var_9c7902e5, data.icon2, data.text3, data.var_cab95f65);
     }
   }
 }
@@ -169,7 +169,7 @@ function private function_fb566490(local_client_num, notification_id) {
   data.icon1 = undefined;
   data.text2 = undefined;
   data.var_9c7902e5 = -1;
-  data.var_7d9f780e = undefined;
+  data.icon2 = undefined;
   data.text3 = undefined;
   data.var_cab95f65 = -1;
 
@@ -223,7 +223,7 @@ function private function_fb566490(local_client_num, notification_id) {
           data.text2 = level.deadplayers[level.var_58624fd1];
         }
 
-        data.var_7d9f780e = function_30f7f6f8(level.var_7dfc60c);
+        data.icon2 = function_30f7f6f8(level.var_7dfc60c);
         var_5e8846d4 = self getentitynumber();
         var_c7901c77 = function_f714ed75(local_client_num, var_5e8846d4);
         data.var_66b29739 = function_ce46473d(level.var_7dfc60c, var_c7901c77, 1);

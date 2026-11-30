@@ -40,10 +40,10 @@ function function_d6863a3(inflictor, attacker, meansofdeath, weapon, aat, item) 
       }
 
       if(isDefined(item.var_e91aba42)) {
-        var_c3317960 = gibserverutils::function_de4d9d(weapon, item.var_e91aba42);
+        dismembermenttype = gibserverutils::function_de4d9d(weapon, item.var_e91aba42);
 
-        if(isDefined(var_c3317960)) {
-          switch (var_c3317960) {
+        if(isDefined(dismembermenttype)) {
+          switch (dismembermenttype) {
             case 1:
               element = #"cold";
               break;

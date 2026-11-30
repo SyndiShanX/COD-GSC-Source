@@ -63,7 +63,7 @@ function function_b299c6ec(eattacker, weapon) {
   }
 
   if(isPlayer(eattacker)) {
-    scoreevents::processscoreevent(#"hash_7b5132f56f758d9", eattacker, self, weapon);
+    scoreevents::processscoreevent(#"destroyed_body_armor", eattacker, self, weapon);
   }
 }
 
@@ -83,7 +83,7 @@ function on_player_killed(params) {
     weapon = params.weapon;
 
     if(isPlayer(eattacker) && eattacker != self) {
-      scoreevents::processscoreevent(#"hash_7b5132f56f758d9", eattacker, self, weapon);
+      scoreevents::processscoreevent(#"destroyed_body_armor", eattacker, self, weapon);
     }
   }
 }

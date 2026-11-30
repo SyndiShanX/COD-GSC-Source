@@ -162,7 +162,7 @@ function function_beae80f9(rawspawns) {
       array::add(var_2014d551[spawn.group_index], spawn);
     }
 
-    if(is_true(spawn.var_4a7883fa)) {
+    if(is_true(spawn.ishqspawn)) {
       array::add(var_22a1f7c8[spawn.group_index], spawn);
     }
   }

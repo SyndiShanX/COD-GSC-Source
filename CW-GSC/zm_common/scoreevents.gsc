@@ -237,7 +237,7 @@ function function_970a97b2(params) {
     var_a0345f37.var_5f6261a5 = params.enemy.var_5f6261a5;
     var_a0345f37.last_phase_time = params.enemy.last_phase_time;
     var_a0345f37.var_c3e92aaf = params.enemy.var_c3e92aaf;
-    var_a0345f37.var_2bd7ca9d = params.enemy flag::get(#"hash_5047ba8da693e1c5");
+    var_a0345f37.abom_bull_charge_hit = params.enemy flag::get(#"abom_bull_charge_hit");
   }
 
   if(!isPlayer(params.eattacker)) {
@@ -279,7 +279,7 @@ function function_970a97b2(params) {
       function_8fb658e2(params);
     }
 
-    if(is_true(params.eattacker.var_b1164fd0) || is_true(var_a0345f37.var_25e2200c) || isDefined(var_a0345f37.var_991315b5)) {
+    if(is_true(params.eattacker.aether_shroud_active) || is_true(var_a0345f37.var_25e2200c) || isDefined(var_a0345f37.var_991315b5)) {
       params.eattacker zm_challenges::function_d6b32ad3(params.weapon, #"hash_c95b11060979bcb", 1);
     }
 
@@ -415,7 +415,7 @@ function function_970a97b2(params) {
         if(params.eattacker.var_4d3653eb >= 10) {
           params.eattacker.var_4d3653eb = -1000;
           processscoreevent("frenzied_guard_multikill_zm", params.eattacker, undefined, params.weapon, undefined, params);
-          params.eattacker stats::function_622feb0d(#"hash_55569355da0f0f68", #"hash_7bf29fa438d54aad", 1);
+          params.eattacker stats::function_622feb0d(#"frenzied_guard", #"hash_7bf29fa438d54aad", 1);
           params.eattacker function_deb933ff();
         }
       } else if(zm_utility::is_player_valid(var_a0345f37.var_8a3828c6, 0, 0)) {
@@ -425,7 +425,7 @@ function function_970a97b2(params) {
       params.eattacker.var_4d3653eb = undefined;
     }
 
-    if(is_true(params.eattacker.var_b1164fd0)) {
+    if(is_true(params.eattacker.aether_shroud_active)) {
       params.eattacker zm_stats::function_17ee4529(#"hash_513bcb963a91d81b", 1, #"hash_735ace6b22542a65");
 
       if(!isDefined(params.eattacker.var_edae10c)) {
@@ -461,7 +461,7 @@ function function_970a97b2(params) {
       params.eattacker.var_edae10c = undefined;
     }
 
-    if(var_a0345f37.archetype === #"abom" && is_true(var_a0345f37.var_2bd7ca9d)) {
+    if(var_a0345f37.archetype === #"abom" && is_true(var_a0345f37.abom_bull_charge_hit)) {
       processscoreevent("abomination_kill_while_stunned_from_charge_zm", params.eattacker, var_a0345f37, params.weapon, undefined, params);
     }
 
@@ -502,7 +502,7 @@ function function_970a97b2(params) {
     }
 
     if(params.smeansofdeath === "MOD_MELEE") {
-      if(is_true(params.eattacker.var_b1164fd0)) {
+      if(is_true(params.eattacker.aether_shroud_active)) {
         params.eattacker zm_challenges::function_d6b32ad3(params.weapon, #"meleecombo", 1);
       }
 
@@ -956,7 +956,7 @@ function function_f2ce8b86(params) {
         }
 
         if(var_c2dcab66.signature_weapon === 1) {
-          var_c2dcab66.player zm_stats::increment_challenge_stat(#"hash_1ceaeed13ab4546b");
+          var_c2dcab66.player zm_stats::increment_challenge_stat(#"signature_kills");
         }
 
         if(var_c2dcab66.var_b8fea68d === 1) {
@@ -1070,15 +1070,15 @@ function function_f2ce8b86(params) {
           var_c2dcab66.player zm_challenges::function_d6b32ad3(var_c2dcab66.weapon, #"eliteeliminations", 1);
         }
 
-        if(is_true(var_c2dcab66.player.var_b1164fd0)) {
+        if(is_true(var_c2dcab66.player.aether_shroud_active)) {
           var_c2dcab66.player stats::function_622feb0d(#"aether_shroud", #"kills", 1);
           var_c2dcab66.player stats::function_6fb0b113(#"aether_shroud", #"best_ekia");
         }
 
         if(isDefined(params.enemy.var_8a3828c6)) {
           if(params.enemy.var_8a3828c6 === var_c2dcab66.player) {
-            var_c2dcab66.player stats::function_622feb0d(#"hash_55569355da0f0f68", #"kills", 1);
-            var_c2dcab66.player stats::function_6fb0b113(#"hash_55569355da0f0f68", #"best_ekia");
+            var_c2dcab66.player stats::function_622feb0d(#"frenzied_guard", #"kills", 1);
+            var_c2dcab66.player stats::function_6fb0b113(#"frenzied_guard", #"best_ekia");
           }
         }
 
@@ -1770,7 +1770,7 @@ function updatemultikill(params) {
         if(params.eattacker.var_4927d3d[params.weapon.name].multikills === 3 && isDefined(params.weapon.name)) {
           switch (params.weapon.name) {
             case #"eq_sticky_grenade":
-              params.eattacker zm_stats::increment_challenge_stat(#"hash_60594d8f8bc8764b");
+              params.eattacker zm_stats::increment_challenge_stat(#"equipment_multi_kills");
               processscoreevent("semtex_multikill_zm", params.eattacker, undefined, params.weapon);
               params.eattacker stats::function_622feb0d(#"eq_sticky_grenade", #"hash_7bf29fa438d54aad", 1);
               params.eattacker contracts::increment_zm_contract(#"hash_2a3b30f3663d00ed");
@@ -1778,7 +1778,7 @@ function updatemultikill(params) {
               reset_values = 1;
               break;
             case #"satchel_charge":
-              params.eattacker zm_stats::increment_challenge_stat(#"hash_60594d8f8bc8764b");
+              params.eattacker zm_stats::increment_challenge_stat(#"equipment_multi_kills");
               processscoreevent("satchel_charge_multikill_zm", params.eattacker, undefined, params.weapon);
               params.eattacker stats::function_622feb0d(#"satchel_charge", #"hash_7bf29fa438d54aad", 1);
               params.eattacker contracts::increment_zm_contract(#"hash_4382dd5d9e99a17a");
@@ -1786,7 +1786,7 @@ function updatemultikill(params) {
               reset_values = 1;
               break;
             case #"frag_grenade":
-              params.eattacker zm_stats::increment_challenge_stat(#"hash_60594d8f8bc8764b");
+              params.eattacker zm_stats::increment_challenge_stat(#"equipment_multi_kills");
               processscoreevent("frag_multikill_zm", params.eattacker, undefined, params.weapon);
               params.eattacker stats::function_622feb0d(#"eq_frag_grenade", #"hash_7bf29fa438d54aad", 1);
               params.eattacker contracts::increment_zm_contract(#"hash_52f740ced65f6ee1");
@@ -1794,14 +1794,14 @@ function updatemultikill(params) {
               reset_values = 1;
               break;
             case #"cymbal_monkey":
-              params.eattacker zm_stats::increment_challenge_stat(#"hash_60594d8f8bc8764b");
+              params.eattacker zm_stats::increment_challenge_stat(#"equipment_multi_kills");
               processscoreevent("monkey_bomb_multikill_zm", params.eattacker, undefined, params.weapon);
               params.eattacker stats::function_622feb0d(#"cymbal_monkey", #"hash_7bf29fa438d54aad", 1);
               params.eattacker contracts::increment_zm_contract(#"hash_331f341976ba7749");
               reset_values = 1;
               break;
             case #"molotov_fire":
-              params.eattacker zm_stats::increment_challenge_stat(#"hash_60594d8f8bc8764b");
+              params.eattacker zm_stats::increment_challenge_stat(#"equipment_multi_kills");
               params.eattacker contracts::increment_zm_contract(#"hash_57299228edd7d8ad");
               params.eattacker stats::function_622feb0d(#"eq_molotov", #"hash_7bf29fa438d54aad", 1);
               processscoreevent("molotov_multikill_zm", params.eattacker, undefined, params.weapon);
@@ -1810,14 +1810,14 @@ function updatemultikill(params) {
               reset_values = 1;
               break;
             case #"eq_slow_grenade":
-              params.eattacker zm_stats::increment_challenge_stat(#"hash_60594d8f8bc8764b");
+              params.eattacker zm_stats::increment_challenge_stat(#"equipment_multi_kills");
               params.eattacker contracts::increment_zm_contract(#"hash_3b1aea9829803ac1");
               params.eattacker stats::function_622feb0d(#"eq_slow_grenade", #"hash_7bf29fa438d54aad", 1);
               processscoreevent("concussion_grenade_multikill_zm", params.eattacker, undefined, params.weapon);
               reset_values = 1;
               break;
             case #"hatchet":
-              params.eattacker zm_stats::increment_challenge_stat(#"hash_60594d8f8bc8764b");
+              params.eattacker zm_stats::increment_challenge_stat(#"equipment_multi_kills");
               params.eattacker stats::function_622feb0d(#"hatchet", #"hash_7bf29fa438d54aad", 1);
               params.eattacker function_5fb97568();
 
@@ -1832,7 +1832,7 @@ function updatemultikill(params) {
               break;
             case #"hash_6a4dd5ed56f6e3f6":
               params.eattacker stats::function_622feb0d(#"hash_6a4dd5ed56f6e3f6", #"hash_7bf29fa438d54aad", 1);
-              params.eattacker zm_stats::increment_challenge_stat(#"hash_60594d8f8bc8764b");
+              params.eattacker zm_stats::increment_challenge_stat(#"equipment_multi_kills");
               params.eattacker zm_stats::increment_challenge_stat(#"hash_7ae5fe673f863826");
               processscoreevent("lt53_kazimir_multikill_zm", params.eattacker, undefined, params.weapon);
               reset_values = 1;
@@ -2016,7 +2016,7 @@ function updatemultikill(params) {
           params.eattacker.var_4927d3d[#"concussed_kills"].time = gettime() + 2000;
 
           if(params.eattacker.var_4927d3d[#"concussed_kills"].var_ae122a53 >= 3) {
-            params.eattacker zm_stats::increment_challenge_stat(#"hash_2ad38b3cd161c0e8");
+            params.eattacker zm_stats::increment_challenge_stat(#"concussed_multi_kills");
             processscoreevent("concussion_grenade_multikill_zm", params.eattacker, undefined, params.weapon);
             params.eattacker stats::function_622feb0d(#"eq_slow_grenade", #"hash_7bf29fa438d54aad", 1);
             params.eattacker contracts::increment_zm_contract(#"hash_3b1aea9829803ac1");

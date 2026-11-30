@@ -139,7 +139,7 @@ function function_650cdcc9() {
   self.var_ba1eee16.s_tree dialog_tree::function_9e36808(#"hash_5a2243e88dd63e13", undefined, ["dt_1a_2_part1", "dt_1a_2_part2"], "waiting_idle");
   var_169ba887 = undefined;
 
-  if(level.player namespace_70eba6e6::function_33bf99f8(1) == 2) {
+  if(level.player personnel_profile::function_33bf99f8(1) == 2) {
     var_169ba887 = self.var_ba1eee16.s_tree dialog_tree::add_option(#"hash_4ac1c50d7b52e3c6", undefined, ["dt_1b", "dt_1b_alt_fem"], "waiting_idle");
   } else {
     var_169ba887 = self.var_ba1eee16.s_tree dialog_tree::add_option(#"hash_4ac1c50d7b52e3c6", undefined, "dt_1b", "waiting_idle");
@@ -218,19 +218,19 @@ function function_5312ebff() {
   self.var_ba1eee16.s_tree dialog_tree::function_9e36808(#"hash_228f02eaa5e569a0", undefined, ["dt_2a_5_part1", "dt_2a_5_part2", "dt_2a_5_part3"], "waiting_idle", 0, undefined, undefined, &function_3a2c335c);
   self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("unlock_sims_options", #"hash_42051f541b73e4ed", undefined, ["dt_2b_part1", "dt_2b_part2"], "waiting_idle", 0, undefined, undefined, &function_3a2c335c);
 
-  if(level.player namespace_70eba6e6::function_b6a02677() == 1) {
+  if(level.player personnel_profile::function_b6a02677() == 1) {
     level.var_9727ef13[2] = self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("unlock_sims_options", #"hash_42051e541b73e33a", undefined, ["dt_2c_cia_part1", "dt_2c_cia_part2"], "waiting_idle", 0, undefined, undefined, &function_3a2c335c);
   }
 
-  if(level.player namespace_70eba6e6::function_b6a02677() == 2) {
+  if(level.player personnel_profile::function_b6a02677() == 2) {
     level.var_9727ef13[2] = self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("unlock_sims_options", #"hash_42051e541b73e33a", undefined, ["dt_2c_mi6_part1", "dt_2c_mi6_part2"], "waiting_idle", 0, undefined, undefined, &function_3a2c335c);
   }
 
-  if(level.player namespace_70eba6e6::function_b6a02677() == 3) {
+  if(level.player personnel_profile::function_b6a02677() == 3) {
     level.var_9727ef13[2] = self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("unlock_sims_options", #"hash_42051e541b73e33a", undefined, ["dt_2c_kgb_part1", "dt_2c_kgb_part2"], "waiting_idle", 0, undefined, undefined, &function_3a2c335c);
   }
 
-  if(level.player namespace_70eba6e6::function_b6a02677() == 0) {
+  if(level.player personnel_profile::function_b6a02677() == 0) {
     level.var_9727ef13[2] = self.var_ba1eee16.s_tree dialog_tree::function_6bbbf87("unlock_sims_options", #"hash_42051e541b73e33a", undefined, ["dt_2c_classified_part1", "dt_2c_classified_part2"], "waiting_idle", 0, undefined, undefined, &function_3a2c335c);
   }
 
@@ -332,7 +332,7 @@ function function_3a2c335c() {
   if(!level flag::get("flag_adler_telephone_scene")) {
     self.end_dialog = 1;
     level flag::set("flag_adler_telephone_scene");
-    level.sims waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+    level.sims waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
     level flag::clear("flag_player_in_dialog");
     self flag::clear("flag_in_dialog");
     self.var_ba1eee16.var_6edf22e1 = 1;
@@ -348,7 +348,7 @@ function function_6a63db65() {
   level.sims notify(#"kill_dialog");
   level.sims thread function_c8bbb8b0("scene_hub_ambient_back_room_phone_call_sims", "enter_from_adler", "scene_hub_post_armada_dialog_sims");
   level util::delay(var_8ed19362, undefined, &flag::set, "adler_take_call");
-  level.adler waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.adler waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   waitframe(1);
   level.adler lookatentity();
   level flag::wait_till("adler_take_call");

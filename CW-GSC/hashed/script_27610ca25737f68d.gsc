@@ -19,7 +19,7 @@
 #namespace namespace_797fe2e7;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_607f0336b64df630", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_607f0336b64df630", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {
@@ -27,18 +27,18 @@ function private preinit() {
   clientfield::register("missile", "" + #"hash_2d55ead1309349bc", 1, 3, "int");
   level.var_887c77a4 = "destroyed_armor_zm";
   callback::on_ai_killed(&function_9b6145a);
-  namespace_1b527536::function_36e0540e(#"energy_mine", 1, 30, "field_upgrade_energy_mine_item_sr");
-  namespace_1b527536::function_36e0540e(#"energy_mine_1", 2, 30, "field_upgrade_energy_mine_1_item_sr");
-  namespace_1b527536::function_36e0540e(#"energy_mine_2", 2, 30, "field_upgrade_energy_mine_2_item_sr");
-  namespace_1b527536::function_36e0540e(#"energy_mine_3", 2, 30, "field_upgrade_energy_mine_3_item_sr");
-  namespace_1b527536::function_36e0540e(#"energy_mine_4", 2, 30, "field_upgrade_energy_mine_4_item_sr");
-  namespace_1b527536::function_36e0540e(#"energy_mine_5", 2, 30, "field_upgrade_energy_mine_5_item_sr");
-  namespace_1b527536::function_dbd391bf(#"energy_mine", &function_a6da15be);
-  namespace_1b527536::function_dbd391bf(#"energy_mine_1", &function_a6da15be);
-  namespace_1b527536::function_dbd391bf(#"energy_mine_2", &function_a6da15be);
-  namespace_1b527536::function_dbd391bf(#"energy_mine_3", &function_a6da15be);
-  namespace_1b527536::function_dbd391bf(#"energy_mine_4", &function_a6da15be);
-  namespace_1b527536::function_dbd391bf(#"energy_mine_5", &function_a6da15be);
+  zm_field_upgrades::function_36e0540e(#"energy_mine", 1, 30, "field_upgrade_energy_mine_item_sr");
+  zm_field_upgrades::function_36e0540e(#"energy_mine_1", 2, 30, "field_upgrade_energy_mine_1_item_sr");
+  zm_field_upgrades::function_36e0540e(#"energy_mine_2", 2, 30, "field_upgrade_energy_mine_2_item_sr");
+  zm_field_upgrades::function_36e0540e(#"energy_mine_3", 2, 30, "field_upgrade_energy_mine_3_item_sr");
+  zm_field_upgrades::function_36e0540e(#"energy_mine_4", 2, 30, "field_upgrade_energy_mine_4_item_sr");
+  zm_field_upgrades::function_36e0540e(#"energy_mine_5", 2, 30, "field_upgrade_energy_mine_5_item_sr");
+  zm_field_upgrades::function_dbd391bf(#"energy_mine", &function_a6da15be);
+  zm_field_upgrades::function_dbd391bf(#"energy_mine_1", &function_a6da15be);
+  zm_field_upgrades::function_dbd391bf(#"energy_mine_2", &function_a6da15be);
+  zm_field_upgrades::function_dbd391bf(#"energy_mine_3", &function_a6da15be);
+  zm_field_upgrades::function_dbd391bf(#"energy_mine_4", &function_a6da15be);
+  zm_field_upgrades::function_dbd391bf(#"energy_mine_5", &function_a6da15be);
   zm_weapons::function_404c3ad5(getweapon(#"energy_mine"), &function_1ac47afc);
   zm_weapons::function_404c3ad5(getweapon(#"energy_mine_1"), &function_1ac47afc);
   zm_weapons::function_404c3ad5(getweapon(#"energy_mine_2"), &function_1ac47afc);
@@ -49,7 +49,7 @@ function private preinit() {
 }
 
 function function_a6da15be(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   weapon = params.weapon;
   e_mine = params.projectile;
   var_f61738a0 = 0;

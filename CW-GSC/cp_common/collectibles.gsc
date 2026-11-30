@@ -173,18 +173,18 @@ function function_ab921f3d(var_2a51713) {
   return 0;
 }
 
-function function_316c48a3(var_d13a0347, collectible_index, var_bfb1faa4 = 1) {
+function function_316c48a3(var_d13a0347, collectible_index, is_earned = 1) {
   assert(isDefined(var_d13a0347));
   assert(isDefined(collectible_index));
   player = getPlayers()[0];
   assert(isPlayer(player));
 
-  if(var_bfb1faa4 == function_1fe63475(var_d13a0347, collectible_index)) {
+  if(is_earned == function_1fe63475(var_d13a0347, collectible_index)) {
     return;
   }
 
-  player stats::set_stat(#"mapdata", var_d13a0347, #"evidence", collectible_index, var_bfb1faa4);
-  player stats::set_stat(#"mapdata", var_d13a0347, #"hash_42b984266100b32", collectible_index, var_bfb1faa4);
+  player stats::set_stat(#"mapdata", var_d13a0347, #"evidence", collectible_index, is_earned);
+  player stats::set_stat(#"mapdata", var_d13a0347, #"evidencebreadcrumbs", collectible_index, is_earned);
   uploadstats(player);
 }
 
@@ -202,7 +202,7 @@ function function_ee216b9e(var_d13a0347, collectible_index) {
   assert(isDefined(collectible_index));
   player = getPlayers()[0];
   assert(isPlayer(player));
-  isnew = is_true(player stats::get_stat(#"mapdata", var_d13a0347, #"hash_42b984266100b32", collectible_index));
+  isnew = is_true(player stats::get_stat(#"mapdata", var_d13a0347, #"evidencebreadcrumbs", collectible_index));
   return isnew;
 }
 
@@ -216,7 +216,7 @@ function function_55fb73ea(var_d13a0347, collectible_index) {
     return;
   }
 
-  player stats::set_stat(#"mapdata", var_d13a0347, #"hash_42b984266100b32", collectible_index, 0);
+  player stats::set_stat(#"mapdata", var_d13a0347, #"evidencebreadcrumbs", collectible_index, 0);
   uploadstats(player);
 }
 

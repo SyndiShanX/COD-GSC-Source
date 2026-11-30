@@ -370,11 +370,11 @@ function function_ef9d58d0(item, weapon) {
   return false;
 }
 
-function function_d2b370d7(aat_name, var_c3317960) {
+function function_d2b370d7(aat_name, dismembermenttype) {
   var_4f0c684c = zm_aat::function_296cde87(aat_name);
 
-  if(isDefined(var_c3317960)) {
-    switch (var_c3317960) {
+  if(isDefined(dismembermenttype)) {
+    switch (dismembermenttype) {
       case 1:
         if(var_4f0c684c != "ammomod_cryofreeze") {
           return true;
@@ -470,7 +470,7 @@ function function_4609e67c(machine, trigger) {
 
     weapon = self getcurrentweapon();
     item = item_inventory::function_230ceec4(weapon);
-    var_c3317960 = gibserverutils::function_de4d9d(weapon, item.var_e91aba42);
+    dismembermenttype = gibserverutils::function_de4d9d(weapon, item.var_e91aba42);
     var_9f40587a = 0;
 
     if(isDefined(weapon)) {
@@ -517,7 +517,7 @@ function function_4609e67c(machine, trigger) {
           var_42a3b8a3 = self function_10e802ad();
 
           if(isDefined(item) && !killstreaks::is_killstreak_weapon(weapon) && !var_9f40587a) {
-            var_2bbbcbe = function_d2b370d7(aat_name, var_c3317960);
+            var_2bbbcbe = function_d2b370d7(aat_name, dismembermenttype);
 
             if(!var_2bbbcbe && !is_true(item.itementry.var_6e136726) && var_3069fe3 && !aat::is_exempt_weapon(weapon) && var_42a3b8a3 != aat_name && item.networkid != 32767) {
               var_4f0c684c = zm_aat::function_296cde87(aat_name);
@@ -659,5 +659,5 @@ function function_80287c83(weapon, str_ammo_mod) {
   var_5503dd3 = {
     #var_c08f8ddc: gettime(), #var_671a4a8f: zm_utility::function_e3025ca5(), #var_19b950db: zm_utility::get_round_number(), #weapon: weapon.name, #ammo_mod: str_ammo_mod
   };
-  self function_678f57c8(#"hash_6856c2164be3f8db", var_5503dd3);
+  self function_678f57c8(#"dlog_event_zm_pack_a_punch", var_5503dd3);
 }

@@ -104,8 +104,8 @@ function private postinit() {
   }
 }
 
-function function_fcbfc7e9(item, var_11d03b9a, var_6197f314) {
-  level.var_a619f078[item] = var_6197f314;
+function function_fcbfc7e9(item, var_11d03b9a, validation_function) {
+  level.var_a619f078[item] = validation_function;
   level.var_940d400a[item] = var_11d03b9a;
 }
 
@@ -615,7 +615,7 @@ function trigger_visible_to_player(player) {
 }
 
 function play_crazi_sound() {
-  self playlocalsound(#"hash_7d764f09cd3dea92");
+  self playlocalsound(#"zmb_magicbox_leave_2d");
 }
 
 function function_2db086bf() {
@@ -2255,9 +2255,9 @@ function treasure_chest_weapon_spawn(chest, player, respin) {
     v_float = anglestoup(self.angles) * 40;
   }
 
-  var_f05b52fe = anglesToForward(self.angles) * -1 * (isDefined(rand.itementry.var_bbdaa6b7) ? rand.itementry.var_bbdaa6b7 : 0) + anglestoright(self.angles) * -1 * (isDefined(rand.itementry.var_c96041c2) ? rand.itementry.var_c96041c2 : 0) + anglestoup(self.angles) * (isDefined(rand.itementry.var_e6b47c6a) ? rand.itementry.var_e6b47c6a : 0);
+  itemoffset = anglesToForward(self.angles) * -1 * (isDefined(rand.itementry.var_bbdaa6b7) ? rand.itementry.var_bbdaa6b7 : 0) + anglestoright(self.angles) * -1 * (isDefined(rand.itementry.var_c96041c2) ? rand.itementry.var_c96041c2 : 0) + anglestoup(self.angles) * (isDefined(rand.itementry.var_e6b47c6a) ? rand.itementry.var_e6b47c6a : 0);
   self.model_dw = undefined;
-  var_eb2b60e6 = self.origin + v_float + var_f05b52fe;
+  var_eb2b60e6 = self.origin + v_float + itemoffset;
 
   if(isDefined(player)) {
     buildkitweapon = rand.itementry.weapon;
@@ -2553,10 +2553,10 @@ function treasure_chest_give_weapon(item, var_75c86f89, e_chest) {
     weapon_item.mystery_box_weapon = 1;
   } else {
     var_bcc2655a = undefined;
-    var_16f12c31 = self.inventory.items[17];
+    scorestreakitem = self.inventory.items[17];
 
-    if(var_16f12c31.networkid !== 32767) {
-      var_bcc2655a = var_16f12c31.itementry;
+    if(scorestreakitem.networkid !== 32767) {
+      var_bcc2655a = scorestreakitem.itementry;
       var_bcc2655a.mystery_box_weapon = 1;
     }
   }
@@ -2635,12 +2635,12 @@ function magic_box_do_weapon_rise(var_f91a62a4) {
   self setzbarrierpiecestate(4, "opening", var_f91a62a4);
 
   if(var_f91a62a4 != 1) {
-    self playSound(#"hash_59a4ec7cb3de7d13");
+    self playSound(#"zmb_box_weapon_spin_short");
     self waittill(#"randomization_done");
     self setzbarrierpiecestate(3, "open");
     self setzbarrierpiecestate(4, "open");
   } else {
-    self playSound(#"hash_1530a7e6184b9b2e");
+    self playSound(#"zmb_box_weapon_spin");
 
     while(self getzbarrierpiecestate(3) != "open") {
       wait 0.5;

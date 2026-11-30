@@ -186,7 +186,7 @@ function resetbombzone() {
 
   self gameobjects::set_use_time(level.planttime);
   self gameobjects::set_use_text(#"mp/planting_explosive");
-  self gameobjects::set_use_hint_text(#"hash_10c61997a0f3235");
+  self gameobjects::set_use_hint_text(#"platform/hold_to_plant_explosives");
   self gameobjects::set_2d_icon(#"group_friendly", "waypoint_defend" + self.label);
   self gameobjects::set_3d_icon(#"group_friendly", "waypoint_defend" + self.label);
   self gameobjects::set_2d_icon(#"group_enemy", "waypoint_target" + self.label);

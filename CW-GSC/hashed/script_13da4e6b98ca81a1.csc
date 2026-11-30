@@ -199,12 +199,12 @@ function private function_1cc61419(localclientnum, settings) {
       ent = getentbynum(localclientnum, entity.var_eec7f99d);
 
       if(isDefined(ent)) {
-        if(ent is_friendly(localclientnum, entity.var_7c69bb09)) {
-          var_f2a410c9[var_f2a410c9.size] = [ent, #"hash_2476e7ae62469f70", #"hash_39109749d54991e4", entity.var_7c69bb09];
+        if(ent is_friendly(localclientnum, entity.objectiveteam)) {
+          var_f2a410c9[var_f2a410c9.size] = [ent, #"hash_2476e7ae62469f70", #"hash_39109749d54991e4", entity.objectiveteam];
           continue;
         }
 
-        var_f2a410c9[var_f2a410c9.size] = [ent, #"hash_2476eaae6246a489", #"hash_39109a49d54996fd", entity.var_7c69bb09];
+        var_f2a410c9[var_f2a410c9.size] = [ent, #"hash_2476eaae6246a489", #"hash_39109a49d54996fd", entity.objectiveteam];
       }
     }
   }
@@ -289,7 +289,7 @@ function function_89106df8(localclientnum, robkey, rob, var_4724c867, settings) 
     alpha = 0;
   }
 
-  self renderoverridebundle::function_c8d97b8e(localclientnum, #"hash_7e51b929877df918", robkey);
+  self renderoverridebundle::function_c8d97b8e(localclientnum, #"codcaster_flag", robkey);
 
   if(!self function_d2503806(rob)) {
     return;
@@ -305,8 +305,8 @@ function function_89106df8(localclientnum, robkey, rob, var_4724c867, settings) 
 }
 
 function function_6d9b84d9(rob) {
-  if(self flag::exists(#"hash_7e51b929877df918")) {
-    self renderoverridebundle::stop_bundle(#"hash_7e51b929877df918", rob, 1);
+  if(self flag::exists(#"codcaster_flag")) {
+    self renderoverridebundle::stop_bundle(#"codcaster_flag", rob, 1);
   }
 }
 

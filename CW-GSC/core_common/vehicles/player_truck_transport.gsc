@@ -28,8 +28,8 @@ function private function_3391a69f() {
   self.var_84fed14b = 40;
   self.var_d6691161 = 175;
   self.var_5d662124 = 2;
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &player_enter);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &player_exit);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &player_enter);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &player_exit);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &function_379a71bd);
   callback::function_d8abfc3d(#"hash_551381cffdc79048", &player_vehicle::function_948f0984);
   self vehicle::toggle_control_bone_group(1, 1);

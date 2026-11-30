@@ -46,8 +46,8 @@ function init() {
   level thread function_cd7a3de4();
   level thread function_8d8c6876();
 
-  level zm_sq::register(#"hash_6ab89cd32fd14628", #"step_1", #"hash_6ab89cd32fd14628", &function_dac6c069, &function_ea7dccdf);
-  level zm_sq::start(#"hash_6ab89cd32fd14628", 1);
+  level zm_sq::register(#"klaus_quest", #"step_1", #"klaus_quest", &function_dac6c069, &function_ea7dccdf);
+  level zm_sq::start(#"klaus_quest", 1);
   level.var_7636dd99 disconnectPaths();
   level.var_dd86d7a7 = 2000;
   level thread function_c3447490();
@@ -261,7 +261,7 @@ function function_c8b7a7da() {
       point = function_4ba8fde(#"item_zmquest_platinum_klaus_battery");
       var_169eb568 = item_drop::drop_item(0, undefined, 1, 0, point.id, waitresult.position, undefined, 2);
       var_169eb568.var_dd21aec2 = 1 | 16;
-      var_169eb568.itementry.var_4cd830a = 1;
+      var_169eb568.itementry.dontcleanup = 1;
       break;
     }
   }
@@ -571,7 +571,7 @@ function function_3691fd0b(a_ents) {
     level.var_86967fca = a_ents[#"weapon"];
     level.klaus clientfield::set("" + #"hash_703543ca871a0f75", 0);
     level.klaus flag::set(#"hash_2ba0c8dec55ab3f2");
-    level flag::set(#"hash_720384d338d58cf4");
+    level flag::set(#"klaus_spawned");
     level.klaus hidepart("J_Wrist_LE", "c_t9_zmb_dlc4_battle_klaus_body", 1);
     level.klaus hidepart("J_Wrist_RI", "c_t9_zmb_dlc4_battle_klaus_body", 1);
   }
@@ -703,13 +703,13 @@ function function_b88fcac5() {
 }
 
 function function_a8333f44(override_time = undefined) {
-  level endon(#"hash_5eb0053f75fee299", #"end_game", #"hash_7c60044f6a90f7f5", #"hash_3e5422d0a468ceb8", #"hash_2394f251215a8fae");
+  level endon(#"klaus_gone", #"end_game", #"hash_7c60044f6a90f7f5", #"hash_3e5422d0a468ceb8", #"hash_2394f251215a8fae");
   self notify("75d1cf60a23ea155");
   self endon("75d1cf60a23ea155");
 
   if(isDefined(override_time)) {
     wait override_time;
-  } else if(level flag::get(#"hash_75f07aed08b6bb5e")) {
+  } else if(level flag::get(#"klaus_upgraded")) {
     wait 168;
   } else {
     wait 120;
@@ -723,7 +723,7 @@ function function_55bd650c() {
     return;
   }
 
-  if(level flag::get(#"hash_279a97271de2b7e1")) {
+  if(level flag::get(#"klaus_activated")) {
     level function_b10f9033();
     level flag::clear(#"hash_6d16c284cbb301d1");
     level notify(#"hash_2304a1d24bb8597f");
@@ -749,7 +749,7 @@ function private function_c7a25b76() {
   self endon(#"death");
 
   while(isDefined(self.leader)) {
-    if(!level flag::get(#"hash_279a97271de2b7e1")) {
+    if(!level flag::get(#"klaus_activated")) {
       return;
     }
 
@@ -824,7 +824,7 @@ function private function_8d5c5a84(follow_player, var_1e447653 = 0) {
     }
 
     level thread namespace_33c196c8::function_e7136ed2(follow_player);
-    level flag::set(#"hash_279a97271de2b7e1");
+    level flag::set(#"klaus_activated");
   }
 
   if(isDefined(level.klaus)) {
@@ -842,7 +842,7 @@ function private function_5df1db76(var_ba86b46) {
   var_ba86b46 endon(#"disconnect");
   level waittill(#"hash_71df321b5441bd94");
   level thread namespace_33c196c8::function_e7136ed2(var_ba86b46);
-  level flag::set(#"hash_279a97271de2b7e1");
+  level flag::set(#"klaus_activated");
   var_ba86b46 waittill(#"hash_7b63ce1ec3e195b4");
 
   if(isDefined(level.klaus)) {
@@ -853,7 +853,7 @@ function private function_5df1db76(var_ba86b46) {
 }
 
 function private function_8f45af77(follow_player) {
-  level flag::wait_till(#"hash_720384d338d58cf4");
+  level flag::wait_till(#"klaus_spawned");
 
   if(isDefined(level.klaus)) {
     level.klaus zodcompanionutility::function_3fb3f41e(follow_player);
@@ -933,7 +933,7 @@ function private function_b10f9033() {
     level.klaus flag::wait_till_clear(#"reviving_a_player");
   }
 
-  level flag::clear(#"hash_279a97271de2b7e1");
+  level flag::clear(#"klaus_activated");
   function_c94afb95();
 }
 
@@ -965,8 +965,8 @@ function on_item_pickup(params) {
 }
 
 function private function_d805df4d() {
-  level endon(#"end_game", #"hash_279a97271de2b7e1");
-  level waittill(#"hash_16edc834907a3c69");
+  level endon(#"end_game", #"klaus_activated");
+  level waittill(#"klaus_landing");
   self thread function_75de6325();
   self thread function_d2653f4c();
 }
@@ -1125,8 +1125,8 @@ function function_cd7a3de4() {
 
 function cmd(cmd) {
   switch (cmd) {
-    case #"hash_4ce575885ab4acea":
-      level flag::set(#"hash_75f07aed08b6bb5e");
+    case #"upgrade_klaus":
+      level flag::set(#"klaus_upgraded");
       break;
     case #"collect_hands":
       level flag::set(#"hash_392c756e6906b2a2");
@@ -1150,7 +1150,7 @@ function cmd(cmd) {
         level flag::clear(#"hash_57651acabc979ef4");
         function_b503a4ce(1);
       }
-    case #"hash_54da172330d6643a":
+    case #"highlight_klaus":
       if(is_true(level.var_5f8aa169)) {
         level notify(#"hash_212022a63900fb38");
       } else {
@@ -1204,8 +1204,8 @@ function private function_8d8c6876() {
   while(true) {
     if(isDefined(level.klaus) && level flag::get(#"hash_5503fb2f49e6a242")) {
       if(getdvarint(#"hash_2090a496be9714aa", 0)) {
-        iprintln("<dev string:x454>" + level flag::get(#"hash_6d16c284cbb301d1") + "<dev string:x46a>" + "<dev string:x471>" + level flag::get(#"hash_279a97271de2b7e1") + "<dev string:x46a>" + "<dev string:x486>" + level flag::get(#"hash_57651acabc979ef4"));
-        iprintln("<dev string:x498>" + level flag::get(#"hash_66eb1b5632f46da8") + "<dev string:x46a>" + "<dev string:x4b3>" + level flag::get(#"hash_75f07aed08b6bb5e"));
+        iprintln("<dev string:x454>" + level flag::get(#"hash_6d16c284cbb301d1") + "<dev string:x46a>" + "<dev string:x471>" + level flag::get(#"klaus_activated") + "<dev string:x46a>" + "<dev string:x486>" + level flag::get(#"hash_57651acabc979ef4"));
+        iprintln("<dev string:x498>" + level flag::get(#"hash_66eb1b5632f46da8") + "<dev string:x46a>" + "<dev string:x4b3>" + level flag::get(#"klaus_upgraded"));
 
         if(isDefined(level.klaus.exhausted)) {
           iprintln("<dev string:x4c7>" + level.klaus.exhausted);

@@ -2130,7 +2130,7 @@ function private function_48ca0bbb(localclientnum) {
 
           if(self hastalent(localclientnum, #"hash_afdcb7f440fc052") || self hastalent(localclientnum, #"hash_afdc67f440fb7d3") || self hastalent(localclientnum, #"hash_afdc57f440fb620")) {
             var_5255ad35 = 100;
-          } else if(self hastalent(localclientnum, #"hash_47d7a8105237c88") || self hastalent(localclientnum, #"hash_afdc97f440fbcec") || self hastalent(localclientnum, #"hash_afdcc7f440fc205")) {
+          } else if(self hastalent(localclientnum, #"talent_juggernog") || self hastalent(localclientnum, #"hash_afdc97f440fbcec") || self hastalent(localclientnum, #"hash_afdcc7f440fc205")) {
             var_5255ad35 = 50;
           }
 
@@ -2173,7 +2173,7 @@ function private function_48ca0bbb(localclientnum) {
           weaponitem = item_inventory::function_15d578f4(localclientnum, networkid);
           paplv = self clientfield::get_player_uimodel("pap_current");
           aat_name = aat::get_string(self clientfield::get_to_player("aat_current"));
-          var_c3317960 = self clientfield::get_player_uimodel("hud_items.gibDismembermentType");
+          dismembermenttype = self clientfield::get_player_uimodel("hud_items.gibDismembermentType");
 
           switch (itementry.name) {
             case #"aether_tool_item_sr":
@@ -2215,7 +2215,7 @@ function private function_48ca0bbb(localclientnum) {
 
               break;
             case #"brainrot_item_sr":
-              if(var_c3317960 != 0 && var_c3317960 != 6 && var_c3317960 != 8 && var_c3317960 != 16) {
+              if(dismembermenttype != 0 && dismembermenttype != 6 && dismembermenttype != 8 && dismembermenttype != 16) {
                 var_77055f15 = 65536;
               }
 
@@ -2231,7 +2231,7 @@ function private function_48ca0bbb(localclientnum) {
 
               break;
             case #"cryofreeze_item_sr":
-              if(var_c3317960 != 0 && var_c3317960 != 1) {
+              if(dismembermenttype != 0 && dismembermenttype != 1) {
                 var_77055f15 = 65536;
               }
 
@@ -2247,7 +2247,7 @@ function private function_48ca0bbb(localclientnum) {
 
               break;
             case #"deadwire_item_sr":
-              if(var_c3317960 != 0 && var_c3317960 != 4 && var_c3317960 != 14 && var_c3317960 != 15) {
+              if(dismembermenttype != 0 && dismembermenttype != 4 && dismembermenttype != 14 && dismembermenttype != 15) {
                 var_77055f15 = 65536;
               }
 
@@ -2263,7 +2263,7 @@ function private function_48ca0bbb(localclientnum) {
 
               break;
             case #"napalmburst_item_sr":
-              if(var_c3317960 != 0 && var_c3317960 != 3 && var_c3317960 != 10 && var_c3317960 != 12) {
+              if(dismembermenttype != 0 && dismembermenttype != 3 && dismembermenttype != 10 && dismembermenttype != 12) {
                 var_77055f15 = 65536;
               }
 
@@ -2279,7 +2279,7 @@ function private function_48ca0bbb(localclientnum) {
 
               break;
             case #"shatterblast_item_sr":
-              if(var_c3317960 != 0 && var_c3317960 != 7 && var_c3317960 != 9) {
+              if(dismembermenttype != 0 && dismembermenttype != 7 && dismembermenttype != 9) {
                 var_77055f15 = 65536;
               }
 

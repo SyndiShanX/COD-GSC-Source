@@ -985,12 +985,12 @@ function wasproximityalarmactivatedbyself() {
   return isDefined(self.owner.var_4cd6885) && self.owner.var_4cd6885 == self;
 }
 
-function proximityalarmactivate(active, watcher, var_af12fba0) {
+function proximityalarmactivate(active, watcher, triggeringentity) {
   if(!isPlayer(self.owner)) {
     return;
   }
 
-  var_9292c6b5 = var_af12fba0.var_82aa8ec4 === 1;
+  var_9292c6b5 = triggeringentity.var_82aa8ec4 === 1;
 
   if(watcher && !isDefined(self.owner.var_4cd6885)) {
     self.owner.var_4cd6885 = self;
@@ -1078,7 +1078,7 @@ function proximityalarmloop(watcher, owner) {
   self.proximity_deployed = 1;
   alarmstatusold = "notify";
   alarmstatus = "off";
-  var_af12fba0 = undefined;
+  triggeringentity = undefined;
 
   while(true) {
     wait 0.05;
@@ -1096,7 +1096,7 @@ function proximityalarmloop(watcher, owner) {
       self proximityalarmactivate(0, watcher);
     } else if(alarmstatus != alarmstatusold || alarmstatus == "on" && !isDefined(self.owner.var_4cd6885)) {
       if(alarmstatus == "on") {
-        self proximityalarmactivate(1, watcher, var_af12fba0);
+        self proximityalarmactivate(1, watcher, triggeringentity);
       } else {
         self proximityalarmactivate(0, watcher);
       }
@@ -1105,7 +1105,7 @@ function proximityalarmloop(watcher, owner) {
     }
 
     alarmstatus = "off";
-    var_af12fba0 = undefined;
+    triggeringentity = undefined;
     actors = getactorarray();
     players = getPlayers();
     detectentities = arraycombine(players, actors, 0, 0);
@@ -1178,7 +1178,7 @@ function proximityalarmloop(watcher, owner) {
       }
 
       alarmstatus = "on";
-      var_af12fba0 = entity;
+      triggeringentity = entity;
       break;
     }
   }
@@ -2462,7 +2462,7 @@ function function_23b0aea9(watcher, player) {
 }
 
 function function_ac27aef5(watcher, player, origin) {
-  self.pickuptrigger = function_c7cdf243(origin, watcher.var_7ce4e9ab, watcher.var_a889e2cb, watcher.var_2fd8b883);
+  self.pickuptrigger = function_c7cdf243(origin, watcher.pickuptriggerradius, watcher.var_a889e2cb, watcher.var_2fd8b883);
   self.pickuptrigger setinvisibletoall();
   self.pickuptrigger setvisibletoplayer(player);
   self.pickuptrigger setteamfortrigger(player.pers[#"team"]);

@@ -46,8 +46,8 @@ function autoexec registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_116da7e421d7a68a", &function_79c0ab14);
   assert(isscriptfunctionptr(&function_bdba5c4));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2c78dc566cc6dc6c", &function_bdba5c4);
-  assert(isscriptfunctionptr(&function_9d8b22d8));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6981f2035bc41f65", &function_9d8b22d8);
+  assert(isscriptfunctionptr(&shouldthrowgrenadecondition));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"shouldthrowgrenadecondition", &shouldthrowgrenadecondition);
   assert(isscriptfunctionptr(&coverpreparetothrowgrenade));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"coverpreparetothrowgrenade", &coverpreparetothrowgrenade);
   assert(isscriptfunctionptr(&covercleanuptothrowgrenade));
@@ -74,7 +74,7 @@ function private function_9c20a620(parms) {
   level.var_6324e9e5[parms.name] = int(parms.value);
 }
 
-function function_9d8b22d8(entity, throwifpossible = 0, var_f06df42 = 1) {
+function shouldthrowgrenadecondition(entity, throwifpossible = 0, var_f06df42 = 1) {
   if(is_true(self.hero) && is_true(self.var_6fe3ea59)) {
     throwifpossible = 1;
   }

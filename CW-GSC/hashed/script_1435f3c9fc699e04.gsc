@@ -394,7 +394,7 @@ function function_abe3458c() {
   return false;
 }
 
-function function_abb86400() {
+function is_owned() {
   if(self.ownerteam != #"neutral" && self.ownerteam != #"none") {
     return true;
   }

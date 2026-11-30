@@ -335,7 +335,7 @@ function function_d9f8f32b(killstreaktype) {
 
   var_f66fab06 = owner function_3859ee41(killstreaktype);
 
-  if(level.var_5b544215 === 1 || level.var_5b544215 === 2) {
+  if(level.killstreakearn === 1 || level.killstreakearn === 2) {
     if(!isDefined(var_f66fab06)) {
       cooldownendtime = owner.var_8b9b1bba[killstreaktype];
 
@@ -351,7 +351,7 @@ function function_d9f8f32b(killstreaktype) {
 }
 
 function function_9f635a5(cooldowntime = 0, killstreaktype) {
-  if(level.var_5b544215 !== 1 && level.var_5b544215 !== 2) {
+  if(level.killstreakearn !== 1 && level.killstreakearn !== 2) {
     return;
   }
 
@@ -391,7 +391,7 @@ function function_9f635a5(cooldowntime = 0, killstreaktype) {
     return;
   }
 
-  if(level.var_5b544215 === 1) {
+  if(level.killstreakearn === 1) {
     if(self function_40451ab0(killstreaktype)) {
       self killstreaks::add_to_notification_queue(level.killstreaks[killstreaktype].menuname, undefined, killstreaktype, 0, 0);
       self.pers[#"hash_b05d8e95066f3ce"][killstreaktype] = 1;
@@ -402,7 +402,7 @@ function function_9f635a5(cooldowntime = 0, killstreaktype) {
     return;
   }
 
-  if(level.var_5b544215 === 2) {
+  if(level.killstreakearn === 2) {
     weapon = killstreaks::get_killstreak_weapon(killstreaktype);
 
     if((isDefined(self.pers[#"killstreak_quantity"][weapon]) ? self.pers[#"killstreak_quantity"][weapon] : 0) >= level.scorestreaksmaxstacking) {
@@ -450,11 +450,11 @@ function private function_3859ee41(killstreaktype) {
 
   killstreakweapon = killstreaks::get_killstreak_weapon(killstreaktype);
 
-  if(level.var_5b544215 === 1) {
+  if(level.killstreakearn === 1) {
     var_f66fab06 = level.var_b29e45cf[killstreakweapon.statname];
   }
 
-  if(level.var_5b544215 === 2) {
+  if(level.killstreakearn === 2) {
     var_f66fab06 = level.var_b3c95dd8[killstreakweapon.statname];
   }
 

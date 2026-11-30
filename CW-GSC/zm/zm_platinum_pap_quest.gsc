@@ -284,7 +284,7 @@ function function_96aac543(ents) {
   ai_zombie = ents[#"actor 1"];
 
   if(isalive(level.var_1ceed659) && isalive(ai_zombie)) {
-    namespace_19c99142::function_e8a2d39a(level.var_1ceed659, ai_zombie);
+    archetype_soa::function_e8a2d39a(level.var_1ceed659, ai_zombie);
   }
 }
 
@@ -497,7 +497,7 @@ function function_4df61aed(b_teleport) {
   }
 
   self clientfield::set("" + #"hash_3e4641a9ea00d061", 0);
-  self val::reset(#"hash_2892ab448df38143", "allowdeath");
+  self val::reset(#"disciple_intro", "allowdeath");
   self.var_306ee014 = undefined;
   aiutility::removeaioverridedamagecallback(self, &function_5d4aa7f8);
 
@@ -526,7 +526,7 @@ function function_4df61aed(b_teleport) {
     var_1c583a11 = 1;
   }
 
-  self namespace_19c99142::function_fc7356e3(self, a_s_loc[var_1c583a11].origin);
+  self archetype_soa::function_fc7356e3(self, a_s_loc[var_1c583a11].origin);
   level.var_d1e5ed10++;
 
   if(!isDefined(level.var_7ff7eaf9)) {
@@ -547,7 +547,7 @@ function function_5fc5de3e(ents) {
 
   level.var_1ceed659 = var_e8cb6c46;
   var_e8cb6c46 clientfield::set("" + #"hash_3e4641a9ea00d061", 1);
-  var_e8cb6c46 val::set(#"hash_2892ab448df38143", "allowdeath", 0);
+  var_e8cb6c46 val::set(#"disciple_intro", "allowdeath", 0);
   var_e8cb6c46.var_306ee014 = &function_1a49126a;
   aiutility::addaioverridedamagecallback(var_e8cb6c46, &function_5d4aa7f8);
 }

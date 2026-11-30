@@ -135,7 +135,7 @@ function function_a7dc18f3() {
 }
 
 function function_f4ac4681() {
-  level endon(#"hash_4f6dc93101e62ff5");
+  level endon(#"at_gas_station");
 
   while(true) {
     wait randomintrange(4, 6);

@@ -96,7 +96,7 @@ function function_4c27ed84() {
   while(true) {
     if(istouching(level.player.origin, vol_forest_branch_reveal)) {
       if(!var_2b8afaa2) {
-        level.player val::set(#"hash_22754d9885e308f0", "disable_weapons", 1);
+        level.player val::set(#"branch_interact", "disable_weapons", 1);
         var_2b8afaa2 = 1;
       }
 
@@ -111,7 +111,7 @@ function function_4c27ed84() {
         break;
       }
     } else if(is_true(var_2b8afaa2)) {
-      level.player val::reset(#"hash_22754d9885e308f0", "disable_weapons");
+      level.player val::reset(#"branch_interact", "disable_weapons");
       var_2b8afaa2 = 0;
     }
 
@@ -120,7 +120,7 @@ function function_4c27ed84() {
 
   level.player util::delay(0.25, undefined, &util::set_low_ready, 0);
   level scene::play("scene_amk_1030_per_reveal", "player_start");
-  level.player val::reset_all(#"hash_22754d9885e308f0");
+  level.player val::reset_all(#"branch_interact");
   level flag::set("flg_forest_player_past_branch");
 }
 
@@ -157,7 +157,7 @@ function function_54afad46() {
       wait 0.25;
       level scene::play(#"hash_20c92577942d1dee", var_fc46a079[0]);
       arrayremoveindex(var_fc46a079, 0);
-    } else if(s_waitresult.event == #"hash_43d27ac2611ccdc2" && var_9060dfc9.size != 0) {
+    } else if(s_waitresult.event == #"woods_photo" && var_9060dfc9.size != 0) {
       wait 0.25;
       level scene::play(#"hash_20c92577942d1dee", var_9060dfc9[0]);
       arrayremoveindex(var_9060dfc9, 0);
@@ -170,10 +170,10 @@ function function_54afad46() {
 function private function_19534163() {
   level endon(#"hash_1c978bceb82ac69e");
   level.woods waittillmatch({
-    #var_aad36d51: 0, #fieldvalue: 1
-  }, #"hash_72a5fe161eb7a0ce");
+    #fieldenum: 0, #fieldvalue: 1
+  }, #"fieldenum");
   level notify(#"hash_1c978bceb82ac69e", {
-    #event: #"hash_43d27ac2611ccdc2"});
+    #event: #"woods_photo"});
 }
 
 function private function_bc29dab9(var_2503a21f) {

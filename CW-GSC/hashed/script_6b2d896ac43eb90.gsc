@@ -38,7 +38,7 @@
 #using scripts\zm_common\zm_vo;
 #using scripts\zm_common\zm_vote;
 
-#namespace namespace_dbb31ff3;
+#namespace sr_teleport;
 
 function event_handler[level_init] main(eventstruct) {
   level.var_8bef1f53 = sr_beacon_menu::register();
@@ -72,7 +72,7 @@ function function_e28ce6d9(struct) {
   }
 
   if(is_true(level.var_53bc31ad)) {
-    mdl_beacon thread namespace_73df937d::function_67cbc98f();
+    mdl_beacon thread sr_safehouse::function_67cbc98f();
     level thread destroy_beacon(mdl_beacon, 120, struct.parent);
     return;
   }
@@ -215,7 +215,7 @@ function warp(mdl_beacon) {
     }
   }
 
-  if(isDefined(level.var_fdcaf3a6)) {
+  if(isDefined(level.exfil_instance)) {
     level flag::clear(#"beacon_trigger_used");
     return;
   }
@@ -249,7 +249,7 @@ function warp(mdl_beacon) {
   level flag::clear(#"beacon_trigger_used");
   level notify(#"portal_activated");
   level.var_fe6ca5e8 = undefined;
-  namespace_9b972177::function_5a47adab("capsule_teleport");
+  sr_music::function_5a47adab("capsule_teleport");
 
   if(!isDefined(level.var_16fecec8)) {
     level.var_16fecec8 = 1;
@@ -258,7 +258,7 @@ function warp(mdl_beacon) {
   foreach(player in getPlayers()) {
     if(isalive(player)) {
       player player_free_fall::allow_player_basejumping(0);
-      player val::set(#"hash_7bb41176a4b58056", "takedamage", 0);
+      player val::set(#"sr_teleport", "takedamage", 0);
       player thread function_e12efc1f();
 
       if(zm_utility::is_survival() && player laststand::player_is_in_laststand()) {
@@ -308,7 +308,7 @@ function function_e12efc1f() {
   wait 10;
 
   if(isDefined(self)) {
-    self val::reset(#"hash_7bb41176a4b58056", "takedamage");
+    self val::reset(#"sr_teleport", "takedamage");
   }
 }
 
@@ -459,7 +459,7 @@ function destroy_beacon(mdl_beacon, var_fcfc4edd = 10, var_495727a3) {
 }
 
 function function_22aada64() {
-  if(level.star_rating > 4 || isDefined(level.var_fdcaf3a6)) {
+  if(level.star_rating > 4 || isDefined(level.exfil_instance)) {
     return;
   }
 

@@ -18,7 +18,7 @@
 #namespace battlechatter;
 
 function event_handler[weapon_change] onweaponchange(eventstruct) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 
@@ -35,7 +35,7 @@ function event_handler[weapon_change] onweaponchange(eventstruct) {
 }
 
 function event_handler[grenade_fire] function_8dc76d15(eventstruct) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 
@@ -44,7 +44,7 @@ function event_handler[grenade_fire] function_8dc76d15(eventstruct) {
 }
 
 function event_handler[missile_fire] function_6b98cd96(eventstruct) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 
@@ -60,7 +60,7 @@ function event_handler[missile_fire] function_6b98cd96(eventstruct) {
 }
 
 function event_handler[grenade_launcher_fire] function_523f5c2e(eventstruct) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 
@@ -74,7 +74,7 @@ function event_handler[grenade_launcher_fire] function_523f5c2e(eventstruct) {
 }
 
 function event_handler[bulletwhizby] function_e77b4f15(eventstruct) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 
@@ -114,7 +114,7 @@ function event_handler[bulletwhizby] function_e77b4f15(eventstruct) {
       self playkillstreakthreat(source.killstreaktype);
     }
   } else if(isDefined(source.weapon)) {
-    if(isDefined(level.var_24de8afe) && isDefined(source.ai) && is_true(source.ai.swat_gunner) && source.weapon.name == #"hash_6c1be4b025206124") {
+    if(isDefined(level.var_24de8afe) && isDefined(source.ai) && is_true(source.ai.swat_gunner) && source.weapon.name == #"sniper_powerbolt_swat_t8") {
       source[[level.var_24de8afe]](self, source.script_owner);
       source.var_87b1ba00 = 1;
     }
@@ -128,7 +128,7 @@ function event_handler[bulletwhizby] function_e77b4f15(eventstruct) {
 }
 
 function event_handler[event_bf57d5bb] function_4540ef25(eventstruct) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 
@@ -211,7 +211,7 @@ function event_handler[event_bf57d5bb] function_4540ef25(eventstruct) {
 }
 
 function event_handler[grenade_stuck] function_de1402a2(eventstruct) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 
@@ -302,7 +302,7 @@ function private function_b18b0b7b(attacker, inflictor, weapon, mod) {
 }
 
 function event_handler[player_killed] onplayerkilled(eventstruct) {
-  if(!function_e1983f22()) {
+  if(!isbattlechatterenabled()) {
     return;
   }
 

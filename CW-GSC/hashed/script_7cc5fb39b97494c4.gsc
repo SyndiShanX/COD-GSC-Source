@@ -68,26 +68,26 @@ class class_9e71c1a2 {
     var_2be76207 = util::get_team_mapping(s_minigame.script_team);
     var_9e3fdeff = s_minigame.script_difficulty;
 
-    switch (tolower(s_minigame.var_4e0f62f3)) {
+    switch (tolower(s_minigame.script_access_mode)) {
       case #"open":
         var_8b53fab0 = 0;
         break;
       case #"exclusive":
         var_8b53fab0 = 1;
         break;
-      case #"hash_65a466c611c44a94":
+      case #"teamexclusive":
         var_8b53fab0 = 2;
         break;
     }
 
-    var_6dfc35a = isDefined(s_minigame.var_3b6bc456) ? s_minigame.var_3b6bc456 : 0;
+    var_6dfc35a = isDefined(s_minigame.script_puzzle_index) ? s_minigame.script_puzzle_index : 0;
 
-    if(is_true(s_minigame.var_a92a2cc0)) {
+    if(is_true(s_minigame.script_objective_during_use)) {
       var_fcc5a4dd = 1;
     }
 
-    if(isDefined(var_b5a03b21.var_5ebe1cc1)) {
-      var_d411c5b6 = var_b5a03b21.var_5ebe1cc1;
+    if(isDefined(var_b5a03b21.script_minigame_weapon)) {
+      var_d411c5b6 = var_b5a03b21.script_minigame_weapon;
     }
 
     var_678a6f36 = is_true(s_minigame.var_3093fd62);
@@ -202,7 +202,7 @@ class class_9e71c1a2 {
           e_player waittill(#"weapon_change_complete", #"death");
         }
       } else if(isDefined(interact_location.var_f8f0466c) && isalive(e_player) && !e_player inlaststand()) {
-        if(is_true(var_b5a03b21.var_b0dfc0a2)) {
+        if(is_true(var_b5a03b21.script_thread_exit_scene)) {
           self thread function_1633032e(e_player, interact_location, b_success);
         } else {
           self function_1633032e(e_player, interact_location, b_success);
@@ -314,7 +314,7 @@ class class_9e71c1a2 {
     _fail(e_player);
     self function_dc915c86(#"on_fail", e_player);
 
-    if(is_true(var_b5a03b21.var_8f001ddb)) {
+    if(is_true(var_b5a03b21.script_delete_on_fail)) {
       self thread clean_up(0, 0, var_f8d01c02);
       return true;
     }
@@ -1486,9 +1486,9 @@ function notify_progress(oldval, newval) {
 
   if(is_true(e_player.var_f4f7edb2) && e_player == e_player.var_97c1c267.last_player) {
     s_minigame = e_player.var_97c1c267;
-    var_847964c = float(newval) / float(8 - 1);
+    n_percent_complete = float(newval) / float(8 - 1);
     s_minigame.var_ff3c99c5 notify(#"minigame_progress", {
-      #e_player: e_player, #minigame: e_player.var_97c1c267, #var_477d921d: var_847964c
+      #e_player: e_player, #minigame: e_player.var_97c1c267, #percent_complete: n_percent_complete
     });
   }
 }

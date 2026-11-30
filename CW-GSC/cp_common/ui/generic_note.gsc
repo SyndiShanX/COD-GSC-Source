@@ -50,9 +50,9 @@ function private function_32402e29(notetype, noteid) {
 
   scripted_widgets::create(#"generic_note", #"hash_77979ca92bd3cc85");
   scripted_widgets::function_28027c42(#"generic_note", #"generic_note");
-  namespace_c8e236da::function_ebf737f8(#"hash_1aefb4de625039be");
+  promptlist::addprompt(#"hash_1aefb4de625039be");
   level waittill(#"note_closed");
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   scripted_widgets::remove(#"generic_note");
   scripted_widgets::function_4279fd02(#"generic_note");
 }

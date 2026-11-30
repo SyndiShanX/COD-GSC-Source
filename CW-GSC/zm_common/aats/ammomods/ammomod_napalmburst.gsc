@@ -256,15 +256,15 @@ function function_be5234be(attacker, mod, weapon, var_fd90b0bb, tier = 0) {
 }
 
 function zombie_death_gib(e_attacker, w_weapon, var_fd90b0bb) {
-  var_c3317960 = gibserverutils::function_de4d9d(w_weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(w_weapon, var_fd90b0bb);
   self clientfield::set("zm_ammomod_napalmburst_burn", 1);
-  gibserverutils::gibhead(self, var_c3317960);
+  gibserverutils::gibhead(self, dismembermenttype);
 
   if(math::cointoss()) {
-    gibserverutils::gibleftarm(self, var_c3317960);
+    gibserverutils::gibleftarm(self, dismembermenttype);
   } else {
-    gibserverutils::gibrightarm(self, var_c3317960);
+    gibserverutils::gibrightarm(self, dismembermenttype);
   }
 
-  gibserverutils::giblegs(self, var_c3317960);
+  gibserverutils::giblegs(self, dismembermenttype);
 }

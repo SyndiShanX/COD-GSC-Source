@@ -91,7 +91,7 @@ function main(str_objective, b_skipto) {
 
   level.adler = spawner::simple_spawn_single("adler_wounded_ending");
   level.adler setteam(#"axis");
-  level.adler val::set(#"hash_1fb077ac0e51edb6", "take_weapons", 1);
+  level.adler val::set(#"adler_wounded", "take_weapons", 1);
   level.adler.var_c681e4c1 = 1;
   level.adler ai::gun_remove();
   level.adler.skipdeath = 1;
@@ -406,7 +406,7 @@ function function_3babb313() {
       level.adler thread animation::play(var_6969be79, s_org, undefined, abs(var_f01a6b5d), undefined, undefined, undefined, level.adler getanimtime(var_6969be79));
     }
 
-    level notify(#"hash_5af8d085be324dbd", {
+    level notify(#"struggle_loop", {
       #var_9b3e2106: var_9b3e2106
     });
     waitframe(1);
@@ -478,7 +478,7 @@ function function_a444d829() {
   savegame::checkpoint_save(1);
   level.var_3b2b8e1f prompts::create(#"use", #"hash_7ae9240d49eb6672");
   level.var_3b2b8e1f waittill(#"trigger");
-  objectives::complete(#"hash_5b3068f26c6db392");
+  objectives::complete(#"obj_lighter");
   level flag::set("flag_lighter_prompt_used");
 }
 
@@ -496,7 +496,7 @@ function function_699d75f9() {
   if(isDefined(self)) {
     level scene::stop("scene_duga_loose_ends_adler");
     level thread scene::play("scene_duga_loose_ends_adler", "death", [self]);
-    level.player val::set(#"hash_36cb7096582b221d", "show_hit_marker", 0);
+    level.player val::set(#"adler_killed", "show_hit_marker", 0);
     self stopsounds();
     level flag::set("flag_adler_killed_no_tappy");
     level.var_3b2b8e1f util::remove_cursor_hint();
@@ -505,10 +505,10 @@ function function_699d75f9() {
 
 function function_5235e07c() {
   self endon(#"death");
-  self waittill(#"hash_4c606409d590ec9c");
+  self waittill(#"player_damage_1");
   self clientfield::set_to_player("pstfx_player_stabbed", 1);
   self dodamage(self.health * 0.5, level.adler.origin, level.adler, level.adler);
-  self waittill(#"hash_4c606709d590f1b5");
+  self waittill(#"player_damage_2");
   self dodamage(self.health * 0.3, level.adler.origin, level.adler, level.adler);
 }
 
@@ -587,7 +587,7 @@ function function_e0799719(a_ents) {
 
 function function_69d490da() {
   level endon(#"flag_adler_dead");
-  level waittill(#"hash_64d9dd69bbc846e9");
+  level waittill(#"perseus_nag");
   level thread scene::play("scene_duga_loose_ends", "nag", [level.perseus]);
 }
 
@@ -654,7 +654,7 @@ function function_dbe8c8f4(str_objective, b_skipto) {
   level flag::set(#"hash_62d033072bf4254b");
   level.adler = spawner::simple_spawn_single("adler_wounded_ending");
   level.adler setteam(#"axis");
-  level.adler val::set(#"hash_1fb077ac0e51edb6", "take_weapons", 1);
+  level.adler val::set(#"adler_wounded", "take_weapons", 1);
   level.adler.var_c681e4c1 = 1;
   level.adler setCanDamage(1);
   level.adler ai::gun_remove();

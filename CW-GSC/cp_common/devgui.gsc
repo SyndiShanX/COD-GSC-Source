@@ -238,10 +238,10 @@ function devgui_think() {
       case #"hash_62c2f3a35c11cebf":
         devgui_handle_player_command(cmd, &devgui_unlock_all_outfits);
         break;
-      case #"hash_3e24fbcff4d4b1eb":
+      case #"openaar":
         devgui_handle_player_command(cmd, &function_895ead7c);
         break;
-      case #"hash_7d67399c1e80c90f":
+      case #"completedifficulties":
         devgui_handle_player_command(cmd, &function_38ea35b);
         break;
       case #"hash_67a420615cfa783d":
@@ -250,7 +250,7 @@ function devgui_think() {
       case #"hash_22e23b36dec9f72e":
         devgui_handle_player_command(cmd, &function_b729c951);
         break;
-      case #"hash_27b8b67661308678":
+      case #"forcelevel20":
         devgui_handle_player_command(cmd, &devgui_add_rankxp, 1000000);
         break;
       case #"hash_17ae6e19e0c5fdd2":

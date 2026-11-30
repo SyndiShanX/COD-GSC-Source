@@ -218,16 +218,16 @@ function function_cf7ffedf(str_skipto) {
   a_ents[#"buddy"] = level.buddy;
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"copilot"] = level.copilot;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level scene::init(#"hash_45e2dd5c24266fcf", a_ents);
   a_ents = [];
   a_ents[#"buddy"] = level.buddy;
   a_ents[#"pilot"] = level.pilot;
   a_ents[#"copilot"] = level.copilot;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level thread scene::play(#"hash_69b8e06afe12b8f9", "idle", a_ents);
   level thread armada_code::function_5a637552(#"hash_760fd21e9907ff11", "flag_intro_chopper_guys_go", "flag_play_gear_up_pt02");
-  level thread armada_code::function_6b21ec6d();
+  level thread armada_code::att_t10_wm_p21_sm_pparis90_rec_prestige();
   level thread armada_code::function_3705ef2f("flag_intro_player_boarded_chopper");
   level.player thread armada_code::function_2549ca47();
   level.player thread armada_code::function_4c403681();
@@ -4255,7 +4255,7 @@ function function_aaa7f178(var_79de6b64) {
   var_79de6b64 = array::sort_by_script_int(var_79de6b64, 1);
 
   foreach(s_mortar in var_79de6b64) {
-    s_mortar notify(#"hash_e34d6cf64d19bda");
+    s_mortar notify(#"mortars_fire");
     wait randomfloatrange(0.5, 1);
   }
 }
@@ -4810,7 +4810,7 @@ function function_86506afc() {
 
 function function_94edfe20() {
   self endon(#"destroyed");
-  self waittill(#"hash_e34d6cf64d19bda");
+  self waittill(#"mortars_fire");
   var_972f9755 = array::randomize(self.var_972f9755);
 
   foreach(i, var_a2d4664b in var_972f9755) {
@@ -6209,7 +6209,7 @@ function function_6a618669(str_name) {
 }
 
 function function_2176dc7e() {
-  self endon(#"death", #"hash_276eb2b6c51bf236");
+  self endon(#"death", #"drone_reached_goal");
 
   while(true) {
     wait randomfloatrange(0.5, 1);
@@ -6234,7 +6234,7 @@ function function_21cf9a54(var_2df413d3) {
 
   var_2b7aa68e = randomfloatrange(1, 5);
   self thread function_49bddccd(var_2b7aa68e);
-  self waittill(#"hash_276eb2b6c51bf236");
+  self waittill(#"drone_reached_goal");
   var_e57270d7 = randomfloatrange(1, 4);
   self thread function_49bddccd(var_e57270d7);
 }
@@ -6924,7 +6924,7 @@ function function_2870229e(str_skipto, b_starting) {
   scene::function_27f5972e(#"hash_72c6c90c740fc9de");
   scene::function_27f5972e(#"armada_crash_start");
   level clientfield::set("" + #"hash_4ee03d623b77b0c2", 1);
-  var_96c2a0a6 = struct::get_array(#"hash_4483879458d31dab", "ripcord_ambient");
+  var_96c2a0a6 = struct::get_array(#"nuke_lz", "ripcord_ambient");
 
   foreach(var_bd01b58f in var_96c2a0a6) {
     var_bd01b58f flag::set(#"paused");
@@ -7015,13 +7015,13 @@ function function_2870229e(str_skipto, b_starting) {
   level.gunner val::reset(#"hash_16f344886ca07918", "takedamage");
   level.pilot val::reset(#"hash_16f344886ca07918", "takedamage");
   level.copilot val::reset(#"hash_16f344886ca07918", "takedamage");
-  level.vip val::set(#"hash_3bb822ac59ad80", "take_weapons", 1);
-  level.buddy val::set(#"hash_3bb822ac59ad80", "take_weapons", 1);
+  level.vip val::set(#"nuke_take_weapons", "take_weapons", 1);
+  level.buddy val::set(#"nuke_take_weapons", "take_weapons", 1);
   friendlyfire::turnbackon();
   level.buddy val::set(#"nuke_transition", "hide", 1);
   a_ents = [];
   a_ents[#"vip"] = level.vip;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level thread scene::play(#"hash_ee8053ecf9e94ed", a_ents);
   level flag::set(#"hash_1836f795cbffc399");
   level thread helicopter::function_437dfc97();
@@ -7035,7 +7035,7 @@ function function_2870229e(str_skipto, b_starting) {
 
   scene::add_scene_func(#"hash_768798e8e7be9fe1", &function_62f48e6c, "play");
   a_ents = [];
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level.var_7466d419 scene::play(#"hash_768798e8e7be9fe1", a_ents);
 
   if(isDefined(level.var_7466d419.var_b01889cd)) {
@@ -7048,7 +7048,7 @@ function function_2870229e(str_skipto, b_starting) {
   a_ents = [];
   a_ents[#"buddy"] = level.buddy;
   a_ents[#"vip"] = level.vip;
-  a_ents[#"hash_4972abe0166bbc73"] = level.var_7466d419;
+  a_ents[#"playerchopper"] = level.var_7466d419;
   level scene::play(#"hash_72c6c90c740fc9de", a_ents);
   var_539110f3.b_completed = 1;
   player_decision::function_8c0836dd(0);
@@ -7650,7 +7650,7 @@ function function_2ea27496(str_skipto, b_starting, b_direct, e_player) {
   level.overrideplayerdamage = undefined;
   level.var_f5ebfda9 = undefined;
   level.var_bde3d03 = undefined;
-  var_96c2a0a6 = struct::get_array(#"hash_4483879458d31dab", "ripcord_ambient");
+  var_96c2a0a6 = struct::get_array(#"nuke_lz", "ripcord_ambient");
 
   foreach(var_bd01b58f in var_96c2a0a6) {
     var_bd01b58f flag::clear(#"paused");

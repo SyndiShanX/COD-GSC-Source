@@ -705,7 +705,7 @@ function locksighttest(target, subtarget, var_27cdcb1 = 0) {
     return false;
   }
 
-  if(is_true(target.var_e8ec304d)) {
+  if(is_true(target.nolockon)) {
     return false;
   }
 

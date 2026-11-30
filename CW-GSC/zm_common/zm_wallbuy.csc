@@ -541,7 +541,7 @@ function function_8f12abec(localclientnum) {
   }
 
   var_4972e475 = util::spawn_model(localclientnum, var_254469d1, self.origin, self.angles);
-  var_4972e475.var_fc558e74 = "wallbuy";
+  var_4972e475.pingable_targetname = "wallbuy";
 
   if(var_9ac76ba3) {
     var_4972e475.var_ed875153 = name_hash;

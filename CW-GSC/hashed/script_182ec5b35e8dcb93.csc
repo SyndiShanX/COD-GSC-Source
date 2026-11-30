@@ -13,10 +13,10 @@
 #using scripts\core_common\system_shared;
 #using scripts\core_common\util_shared;
 
-#namespace namespace_19c99142;
+#namespace archetype_soa;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2f2eba883d5db256", &preinit, undefined, undefined, undefined);
+  system::register(#"archetype_soa", &preinit, undefined, undefined, undefined);
 }
 
 function preinit() {

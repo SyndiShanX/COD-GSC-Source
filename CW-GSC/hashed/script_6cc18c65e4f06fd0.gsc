@@ -991,7 +991,7 @@ function function_386e82a(var_f6cc9550, var_25febefa) {
       b_dead = level.n_total_damage >= var_f6cc9550;
 
       if(b_dead || level.n_total_damage >= level.var_c962047c) {
-        level notify(#"hash_38f29f9cb03586ea");
+        level notify(#"boss_fight_stage_complete");
 
         if(b_dead) {
           return;
@@ -1046,7 +1046,7 @@ function get_weapon_damage(inflictor, attacker, damage, flags, meansofdeath, wea
     damage += var_fd72ea28;
   }
 
-  damage = namespace_1b527536::actor_damage_override(inflictor, attacker, damage, flags, meansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, psoffsettime, boneindex, surfacetype);
+  damage = zm_field_upgrades::actor_damage_override(inflictor, attacker, damage, flags, meansofdeath, weapon, var_fd90b0bb, vpoint, vdir, shitloc, psoffsettime, boneindex, surfacetype);
   return int(damage);
 }
 
@@ -1078,11 +1078,11 @@ function function_995832fb() {
   wait 8;
   level thread function_2b6b4a44();
   level thread function_d6270518();
-  level waittill(#"hash_38f29f9cb03586ea");
+  level waittill(#"boss_fight_stage_complete");
   wait 8;
   level thread function_2b6b4a44();
   level thread function_e3dda085();
-  level waittill(#"hash_38f29f9cb03586ea");
+  level waittill(#"boss_fight_stage_complete");
   wait 8;
   level thread function_2b6b4a44();
   level thread function_d6c80686();
@@ -1124,7 +1124,7 @@ function function_732f7da0() {
 }
 
 function function_de60e752(var_533ac894, a_s_spawnpoints) {
-  level endon(#"hash_38f29f9cb03586ea", #"spawn_zombies", #"intermission");
+  level endon(#"boss_fight_stage_complete", #"spawn_zombies", #"intermission");
   n_round = level.var_d6f059f7;
 
   switch (level.var_f3c4bd00) {
@@ -1260,7 +1260,7 @@ function on_ai_killed(params) {
 }
 
 function function_a42d50ad() {
-  level endon(#"hash_38f29f9cb03586ea", #"spawn_zombies", #"intermission");
+  level endon(#"boss_fight_stage_complete", #"spawn_zombies", #"intermission");
   spawner = array::random(level.zombie_spawners);
   n_round = level.var_d6f059f7;
 
@@ -1273,7 +1273,7 @@ function function_a42d50ad() {
 }
 
 function function_11cc0e55() {
-  level endon(#"hash_38f29f9cb03586ea", #"spawn_zombies", #"intermission");
+  level endon(#"boss_fight_stage_complete", #"spawn_zombies", #"intermission");
   n_round = level.var_d6f059f7;
 
   for(ai_mimic = undefined; !isDefined(ai_mimic); ai_mimic = zm_ai_mimic::spawn_single()) {
@@ -1285,15 +1285,15 @@ function function_11cc0e55() {
 }
 
 function function_c658f846() {
-  level endon(#"hash_38f29f9cb03586ea", #"spawn_zombies", #"intermission");
+  level endon(#"boss_fight_stage_complete", #"spawn_zombies", #"intermission");
   n_round = level.var_d6f059f7;
 
-  for(var_7e46a1cf = undefined; !isDefined(var_7e46a1cf); var_7e46a1cf = zm_ai_raz::spawn_single(1, undefined, n_round)) {
+  for(ai_mangler = undefined; !isDefined(ai_mangler); ai_mangler = zm_ai_raz::spawn_single(1, undefined, n_round)) {
     level waittill(#"hash_7d77b8df9833a574");
   }
 
-  var_7e46a1cf.maxhealth = var_7e46a1cf zm_ai_utility::function_b5fe98(n_round);
-  var_7e46a1cf.health = var_7e46a1cf.maxhealth;
+  ai_mangler.maxhealth = ai_mangler zm_ai_utility::function_b5fe98(n_round);
+  ai_mangler.health = ai_mangler.maxhealth;
 }
 
 function function_62b1d725(s_loc) {
@@ -1334,7 +1334,7 @@ function boss_cleanup_zombie() {
 }
 
 function function_e4db583b(var_238eb6ec, var_bce45f4a = 0, var_533ac894, var_cb579f71) {
-  level endon(#"hash_38f29f9cb03586ea", #"hash_52f503364125cc1a", #"spawn_zombies", #"intermission");
+  level endon(#"boss_fight_stage_complete", #"hash_52f503364125cc1a", #"spawn_zombies", #"intermission");
   n_round = level.var_d6f059f7;
   var_12ce7e88 = 0;
   var_3a8c1407 = 0;
@@ -1459,7 +1459,7 @@ function function_23fa277f(s_loc) {
 }
 
 function function_c7f8bea5(var_238eb6ec, var_9919554c = 0, var_533ac894, var_29173f01) {
-  level endon(#"hash_38f29f9cb03586ea", #"hash_201d82405c5ec44f", #"spawn_zombies", #"intermission");
+  level endon(#"boss_fight_stage_complete", #"hash_201d82405c5ec44f", #"spawn_zombies", #"intermission");
   n_round = level.var_d6f059f7;
   var_a6bf7be8 = 0;
   var_71fc7983 = 0;
@@ -1492,7 +1492,7 @@ function function_c7f8bea5(var_238eb6ec, var_9919554c = 0, var_533ac894, var_291
   var_1e8caeb1 = var_5dc704a7;
   n_max_active_ai = 19 + level.var_f3c4bd00;
   var_f9ded159 = level.var_f3c4bd00 + 2;
-  var_7e46a1cf = undefined;
+  ai_mangler = undefined;
 
   if(!isarray(var_29173f01)) {
     s_zone = level.zones[#"zone_village"];
@@ -1529,13 +1529,13 @@ function function_c7f8bea5(var_238eb6ec, var_9919554c = 0, var_533ac894, var_291
     while(level.var_197697e8 < var_f9ded159) {
       level.var_197697e8++;
 
-      while(!isDefined(var_7e46a1cf)) {
+      while(!isDefined(ai_mangler)) {
         level waittill(#"hash_7d77b8df9833a574");
-        var_7e46a1cf = zm_ai_raz::spawn_single(1, array::random(var_29173f01), n_round);
+        ai_mangler = zm_ai_raz::spawn_single(1, array::random(var_29173f01), n_round);
       }
 
-      var_7e46a1cf.maxhealth = var_7e46a1cf zm_ai_utility::function_b5fe98(n_round);
-      var_7e46a1cf.health = var_7e46a1cf.maxhealth;
+      ai_mangler.maxhealth = ai_mangler zm_ai_utility::function_b5fe98(n_round);
+      ai_mangler.health = ai_mangler.maxhealth;
       var_71fc7983++;
 
       while(getaiteamarray(level.zombie_team).size >= n_max_active_ai) {
@@ -1552,7 +1552,7 @@ function function_c7f8bea5(var_238eb6ec, var_9919554c = 0, var_533ac894, var_291
       }
 
       wait randomfloatrange(var_f36d4571, var_e7987a1);
-      var_7e46a1cf = undefined;
+      ai_mangler = undefined;
       var_c99b0541++;
       level flag::wait_till(#"hash_3bdcbb902730e623");
     }
@@ -1606,7 +1606,7 @@ function function_98198f98(str_archetype) {
 }
 
 function function_2b6b4a44() {
-  level endon(#"hash_38f29f9cb03586ea", #"spawn_zombies", #"intermission");
+  level endon(#"boss_fight_stage_complete", #"spawn_zombies", #"intermission");
 
   while(true) {
     level notify(#"hash_6986218d09dc1cb2");
@@ -1663,7 +1663,7 @@ function cmd(cmd) {
       level.var_cc4817d7 = undefined;
       break;
     case #"hash_264ec163f16c435b":
-      level notify(#"hash_38f29f9cb03586ea");
+      level notify(#"boss_fight_stage_complete");
       level notify(#"hash_3807e7b1086e4aa0");
       break;
     default:

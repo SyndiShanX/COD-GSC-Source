@@ -43,7 +43,7 @@ function function_acd83a15() {
   level endon(#"game_over");
 
   while(true) {
-    waitresult = level waittill(#"musroundend", #"hash_350a3e373494a400");
+    waitresult = level waittill(#"musroundend", #"musroundstart");
 
     if(waitresult._notify === "musRoundEnd") {
       level thread function_e2901362();

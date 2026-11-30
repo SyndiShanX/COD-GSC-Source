@@ -48,7 +48,7 @@ function open_door(a_str_door_names, var_47eb646a = 0, var_91ccb2d7, b_play_audi
   }
 
   if(b_play_audio) {
-    util::playsoundonplayers(#"hash_5eca7fc11b300dd1");
+    util::playsoundonplayers(#"zmb_key_spawn_2d");
   }
 
   var_6e4ed9cd = 0;
@@ -438,7 +438,7 @@ function drop_key(v_start_pos, var_b545186e = 0) {
   level.var_eaaa1d75[level.var_eaaa1d75.size] = e_key;
 
   if(!var_b545186e) {
-    e_key playSound(#"hash_5eca7fc11b300dd1");
+    e_key playSound(#"zmb_key_spawn_2d");
     e_key.var_428d1cb1 = 1;
   }
 
@@ -653,7 +653,7 @@ function function_11101458(str_next_defend, var_6cc77d4e = #"hash_3a35084ee8c333
 }
 
 function function_428cfaae(var_679cd7a8, var_6cc77d4e, hide_notify, n_obj_id, var_e1feb2f6) {
-  level endon(#"end_game", #"hash_1dabaf25a56177a1");
+  level endon(#"end_game", #"dynamic_objective_ended");
   self endon(#"disconnect");
   self thread zm_equipment::show_hint_text(hide_notify.var_16a34df0, 10, 1.75, 120);
 
@@ -673,7 +673,7 @@ function function_428cfaae(var_679cd7a8, var_6cc77d4e, hide_notify, n_obj_id, va
 function function_9704c82e(s_defend, var_e1feb2f6) {
   level endon(#"end_game");
   level waittill(#"end_defend_area");
-  level notify(#"hash_1dabaf25a56177a1");
+  level notify(#"dynamic_objective_ended");
   wait 0.1;
   gameobjects::release_obj_id(var_e1feb2f6);
 }
@@ -1028,7 +1028,7 @@ function function_766eff6(var_31721422, a_str_zones, var_de0f1997, var_f7c3c527)
   if(self zm_zonemgr::is_player_in_zone(a_str_zones)) {
     self function_ba39d198(level.var_35da2d77, 0);
     self.var_fd3dfced = 1;
-    self playsoundtoplayer(#"hash_519872be58d1c467", self);
+    self playsoundtoplayer(#"zmb_rush_defend_enter", self);
     self thread zm_equipment::show_hint_text(#"hash_215c2a48351115a1");
   } else {
     self function_ba39d198(level.var_35da2d77, 1);
@@ -1076,7 +1076,7 @@ function function_7042bcf9(a_str_zones) {
     if(!self.var_fd3dfced && self zm_zonemgr::is_player_in_zone(a_str_zones)) {
       self function_ba39d198(level.var_35da2d77, 0);
       self.var_fd3dfced = 1;
-      self playsoundtoplayer(#"hash_519872be58d1c467", self);
+      self playsoundtoplayer(#"zmb_rush_defend_enter", self);
       self clientfield::set_to_player("zm_zone_out_of_bounds", 0);
       self thread zm_equipment::show_hint_text(#"hash_215c2a48351115a1", 1);
 

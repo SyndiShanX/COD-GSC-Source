@@ -45,7 +45,7 @@ function preinit() {
   level.var_2a994cc0 = sr_armor_menu::register();
   level.var_ade77b07 = array(#"hash_6c055e078965b4e3", #"armor_item_lv1_t9_sr", #"armor_item_lv2_t9_sr", #"armor_item_lv3_t9_sr");
   level.var_3a2e321c = array(250, 500, 1000, 250);
-  level.weaponrarities = array(#"hash_1bce1d027595650f", #"green", #"blue", #"purple", #"orange");
+  level.weaponrarities = array(#"rerollattachments", #"green", #"blue", #"purple", #"orange");
   level.var_9d209b60 = array(250, 500, 1000, 500, 1000);
   level.var_1b95a5be = array(0, 0, 0, 1, 1);
 
@@ -426,12 +426,12 @@ function function_cb2d9b9b(machine, trigger) {
             var_372067dc = level.var_1b95a5be[intpayload];
 
             if(isDefined(var_35d31714) && isDefined(var_9b05d455)) {
-              if(var_35d31714 === #"hash_1bce1d027595650f") {
+              if(var_35d31714 === #"rerollattachments") {
                 if(weapon.weapclass === "melee" || weapon.weapclass === "rocketlauncher" || weapon.weapclass === "grenade" || weapon.name === #"special_ballisticknife_t9_dw" || weapon.name === #"special_ballisticknife_t9_dw_upgraded" || weapon.name === #"special_nailgun_t9" || weapon.name === #"special_nailgun_t9_upgraded") {
                   machine playsoundtoplayer(#"uin_default_action_denied", self);
                 } else {
                   item_weapon = function_44368952(weapon, item.itementry.rarity);
-                  var_79770f09 = function_137f88c6(item.itementry.rarity);
+                  rarity_color = function_137f88c6(item.itementry.rarity);
                   var_3069fe3 = self namespace_2a9f256a::function_c29a8aa1(250);
 
                   if(var_3069fe3) {
@@ -444,7 +444,7 @@ function function_cb2d9b9b(machine, trigger) {
                     }
 
                     weaponoptions = self function_ade49959(currentweapon);
-                    self zm_weapons::function_8fdfe5e4(weapon, item, item_weapon, var_79770f09, clipsize, var_9839b3b1, var_7fa2b50b);
+                    self zm_weapons::function_8fdfe5e4(weapon, item, item_weapon, rarity_color, clipsize, var_9839b3b1, var_7fa2b50b);
 
                     if(isPlayer(self)) {
                       var_cedbe5e5 = item_inventory::function_d768ea30();
@@ -524,10 +524,10 @@ function function_cb2d9b9b(machine, trigger) {
   }
 }
 
-function function_f3ce6afc(var_cc87b623) {
+function function_f3ce6afc(newarmor) {
   if(isPlayer(self)) {
     var_bb1797ae = {
-      #var_7ebcde3b: hash(var_cc87b623), #var_7d003586: function_f8d53445(), #var_159283d5: zm_utility::get_round_number(), #var_500db157: zm_utility::function_e3025ca5()
+      #var_7ebcde3b: hash(newarmor), #var_7d003586: function_f8d53445(), #var_159283d5: zm_utility::get_round_number(), #var_500db157: zm_utility::function_e3025ca5()
     };
     self function_678f57c8(#"hash_653ddf74d3ce14d0", var_bb1797ae);
   }
@@ -541,15 +541,15 @@ function private on_item_pickup(params) {
   }
 }
 
-function give_armor(var_cc87b623) {
-  point = function_4ba8fde(var_cc87b623);
+function give_armor(newarmor) {
+  point = function_4ba8fde(newarmor);
 
   if(isDefined(point) && isDefined(point.itementry)) {
     self function_b2f69241();
     var_fa3df96 = self item_inventory::function_e66dcff5(point);
     self item_inventory::give_inventory_item(point, 1, point.itementry.amount, var_fa3df96);
     self item_inventory::equip_armor(point);
-    self function_f3ce6afc(var_cc87b623);
+    self function_f3ce6afc(newarmor);
   }
 
   self.armor = self.maxarmor;

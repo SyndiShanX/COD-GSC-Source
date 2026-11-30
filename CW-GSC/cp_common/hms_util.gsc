@@ -187,7 +187,7 @@ function display_player_health() {
   }
 }
 
-function dialogue(var_8a9a3456, var_e7ee33b4, str_team_override, str_name_override) {
+function dialogue(str_dialogue, var_e7ee33b4, str_team_override, str_name_override) {
   if(!isDefined(self)) {
     print("<dev string:x260>");
 
@@ -206,7 +206,7 @@ function dialogue(var_8a9a3456, var_e7ee33b4, str_team_override, str_name_overri
     self.var_2a7c06e0 = self.name;
   }
 
-  if(soundexists(var_8a9a3456)) {
+  if(soundexists(str_dialogue)) {
     if(!isDefined(var_e7ee33b4) || var_e7ee33b4 == 0) {
       speaker = undefined;
 
@@ -216,20 +216,20 @@ function dialogue(var_8a9a3456, var_e7ee33b4, str_team_override, str_name_overri
         speaker = spawn("script_model", self.origin);
       }
 
-      speaker dialogue::queue(var_8a9a3456);
+      speaker dialogue::queue(str_dialogue);
     } else {
-      self dialogue::radio(var_8a9a3456);
+      self dialogue::radio(str_dialogue);
     }
 
     return;
   }
 
-  self function_4fbbdb3a(var_8a9a3456);
+  self debug_dialogue(str_dialogue);
 }
 
-function function_4fbbdb3a(var_8a9a3456) {
+function debug_dialogue(str_dialogue) {
   assert(isDefined(self.var_e18a578d));
-  level notify(#"hash_c994d2af0329db3");
+  level notify(#"debug_dialogue");
   var_1a057205 = newdebughudelem();
   var_1a057205 thread function_3b240a04();
   var_b246b91d = getdvarint(#"hash_526c340ae912bbd0", 1080);
@@ -269,8 +269,8 @@ function function_4fbbdb3a(var_8a9a3456) {
     assertmsg("<dev string:x2e0>");
   }
 
-  var_1a057205 settext(var_ac6f8704 + str_name + "<dev string:x32a>" + "<dev string:x330>" + var_8a9a3456);
-  var_69ddbb87 = 2 + var_8a9a3456.size * 0.05;
+  var_1a057205 settext(var_ac6f8704 + str_name + "<dev string:x32a>" + "<dev string:x330>" + str_dialogue);
+  var_69ddbb87 = 2 + str_dialogue.size * 0.05;
   var_1a057205 thread function_b9afa497(var_69ddbb87);
   var_1a057205 waittill(#"dialogue_complete");
 }
@@ -298,7 +298,7 @@ function function_3b240a04() {
   self endon(#"dialogue_complete");
 
   while(true) {
-    level waittill(#"hash_c994d2af0329db3");
+    level waittill(#"debug_dialogue");
     self thread function_52f38f72();
   }
 }
@@ -414,14 +414,14 @@ function function_d291d5c2(var_ebc9fa6c = 0) {
   vo_knockout_manager("test_knockout_dialogue", var_ffbbfc35, var_ebc9fa6c);
 }
 
-function function_e1449992(e_speaker, var_8a9a3456, var_cb47fc62) {
+function function_e1449992(e_speaker, str_dialogue, var_cb47fc62) {
   assert(isDefined(e_speaker));
-  assert(isDefined(var_8a9a3456) || isDefined(var_cb47fc62));
+  assert(isDefined(str_dialogue) || isDefined(var_cb47fc62));
   s = spawnStruct();
   s.e_speaker = e_speaker;
 
-  if(isDefined(var_8a9a3456)) {
-    s.var_8a9a3456 = var_8a9a3456;
+  if(isDefined(str_dialogue)) {
+    s.str_dialogue = str_dialogue;
   }
 
   if(isDefined(var_cb47fc62)) {
@@ -485,7 +485,7 @@ function vo_knockout_manager_dialogue(str_id, var_ebc9fa6c, var_d9930d91) {
     }
 
     if(!isDefined(var_ebc9fa6c) || var_ebc9fa6c == 0) {
-      e_speaker thread dialogue(level.var_2f6b8bdb[str_id][i].var_8a9a3456);
+      e_speaker thread dialogue(level.var_2f6b8bdb[str_id][i].str_dialogue);
       return;
     }
 
@@ -883,7 +883,7 @@ function function_b649cf93() {
   return anglesToForward(v_angles);
 }
 
-function function_23271c2f(str_team) {
+function set_ai_team(str_team) {
   assert(isai(self), "<dev string:x438>");
   self.team = str_team;
 }
@@ -1484,13 +1484,13 @@ function function_52791e07(var_a5a6c25b = "default") {
   var_4bc3c7b8 = 0.2;
   var_23058d7f = 20;
   var_12588ac8 = 3;
-  var_651ba909 = 100;
+  t10_furniture_shelf_wall_03 = 100;
   var_539ee6be = 0;
   var_7c968886 = 50;
   var_41e56412 = 0;
   var_34175fc3 = 10;
   var_ee8c7f3 = 0;
-  var_a0d9a106 = 100;
+  n_max_offset = 100;
   v_offset = (0, 0, 0);
   self.fire_mode = var_a5a6c25b;
   b_seeplayer = 0;
@@ -1506,8 +1506,8 @@ function function_52791e07(var_a5a6c25b = "default") {
       var_a6be6a4f = undefined;
       b_seeplayer = sighttracepassed(var_1c8839e, level.player getplayercamerapos(), 0, undefined);
       var_41e56412 = math::clamp(var_41e56412 + function_a1bfd89d(b_seeplayer), var_34175fc3 * -1, var_34175fc3);
-      var_7c968886 = math::clamp(var_7c968886 + var_41e56412, var_539ee6be, var_651ba909);
-      var_ee8c7f3 = var_a0d9a106 - var_7c968886;
+      var_7c968886 = math::clamp(var_7c968886 + var_41e56412, var_539ee6be, t10_furniture_shelf_wall_03);
+      var_ee8c7f3 = n_max_offset - var_7c968886;
       v_offset = var_ee8c7f3 == 0 ? (0, 0, 0) : math::random_vector(var_ee8c7f3);
       var_a6be6a4f = level.player getplayercamerapos() + v_offset;
 
@@ -1560,7 +1560,7 @@ function function_b5da96ca(var_a6be6a4f, var_94e307c = undefined, bdodamage = 1,
     var_230ef93a = self gettagangles(var_c197f9aa);
     var_f8fbe014 = anglesToForward(var_230ef93a);
     var_1c8839e = var_8035574f + var_f8fbe014 * 200;
-    playFXOnTag(level._effect[#"hash_7fa91cf654f23aa0"], self, var_c197f9aa);
+    playFXOnTag(level._effect[#"fx_muz_veh_minigun_xlg_3p"], self, var_c197f9aa);
     magicbullet(var_e3dd3903, var_1c8839e, var_a6be6a4f, self);
   }
 

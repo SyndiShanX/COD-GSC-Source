@@ -107,7 +107,7 @@ function function_dbdedd18(attacker, victim, var_3d1ed4bd, weapon, meansofdeath,
   victim contracts::increment_contract(#"hash_d9376f51d3c734c");
 
   if(meansofdeath != weapon) {
-    level scoreevents::function_2a2e1723(#"hash_5a02ff4e546b68f1", victim, var_3d1ed4bd);
+    level scoreevents::function_2a2e1723(#"gas_trap_kill", victim, var_3d1ed4bd);
     victim stats::function_dad108fa(#"hash_6e9f9d0d3ae59765", 1);
     victim stats::function_dad108fa(#"hash_24b8c6ce81fdead6", 1);
     victim stats::function_dad108fa(#"hash_24b8c5ce81fde923", 1);
@@ -155,7 +155,7 @@ function function_f82566e8(attacker, weapon, target) {
   if(is_true(self.wasdamaged)) {
     if(self.owner util::isenemyplayer(attacker)) {
       attacker challenges::destroyedexplosive(weapon);
-      scoreevents::processscoreevent(#"hash_6913b395f1030cd3", attacker, self.owner, weapon);
+      scoreevents::processscoreevent(#"gas_trap_shutdown", attacker, self.owner, weapon);
       self thread battlechatter::function_d2600afc(attacker, self.owner, var_7e6e7f9f, weapon);
       self.owner globallogic_score::function_5829abe3(attacker, weapon, var_7e6e7f9f);
       var_f3ab6571 = self.owner weaponobjects::function_8481fc06(var_7e6e7f9f) > 1;

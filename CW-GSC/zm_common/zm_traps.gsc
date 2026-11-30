@@ -616,7 +616,7 @@ function player_elec_damage(trigger) {
 
     self shellshock(str_elec_shellshock, shocktime);
     self playRumbleOnEntity("damage_heavy");
-    self playSound(#"hash_5af2a9d11f007b9");
+    self playSound(#"zmb_player_electrocuted_oneshot");
 
     if(zm_utility::is_standard()) {
       self dodamage(50, self.origin, undefined, trigger);
@@ -643,7 +643,7 @@ function player_fire_damage() {
 
     self notify(#"burned");
 
-    if(!self hasperk(#"hash_47d7a8105237c88") || self.health - 100 < 1) {
+    if(!self hasperk(#"talent_juggernog") || self.health - 100 < 1) {
       radiusdamage(self.origin, 10, self.health + 100, self.health + 100);
       self.is_burning = undefined;
       return;

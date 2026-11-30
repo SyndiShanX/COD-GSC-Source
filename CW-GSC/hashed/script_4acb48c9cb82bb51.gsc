@@ -251,7 +251,7 @@ function private function_7de91713() {
   var_1b3b480b = getEntArray("war_zone", "targetname");
 
   foreach(warzone in var_1b3b480b) {
-    if(!isDefined(warzone.var_4259567e)) {
+    if(!isDefined(warzone.isovertimezone)) {
       continue;
     }
 
@@ -269,7 +269,7 @@ function private function_7c88d456() {
   var_1b3b480b = getEntArray("war_zone", "targetname");
 
   foreach(warzone in var_1b3b480b) {
-    if(is_true(warzone.var_fbe444f9)) {
+    if(is_true(warzone.ignoreregular)) {
       continue;
     }
 
@@ -296,11 +296,11 @@ function private function_15b6cb2b(capturezone) {
   var_6b67c295 gameobjects::set_use_text(#"mp/capturing_flag");
   capturetime = getgametypesetting(#"capturetime");
   maxusers = getgametypesetting(#"maxusers");
-  var_1bac6a8e = getgametypesetting(#"hash_130d127406ab976e");
-  var_1bac6a8e = var_1bac6a8e <= capturetime ? var_1bac6a8e : capturetime / maxusers;
+  mincapturetime = getgametypesetting(#"mincapturetime");
+  mincapturetime = mincapturetime <= capturetime ? mincapturetime : capturetime / maxusers;
   var_6b67c295 gameobjects::set_use_time(capturetime);
   var_6b67c295 gameobjects::function_3dc7107c(maxusers);
-  var_6b67c295 gameobjects::function_e887a9d0(var_1bac6a8e);
+  var_6b67c295 gameobjects::function_e887a9d0(mincapturetime);
   var_6b67c295 gameobjects::function_5ea37c7c(&gameobjects::function_83eda4c0);
   var_6b67c295 gameobjects::set_decay_time(capturetime);
   var_6b67c295 gameobjects::set_use_multiplier_callback(&getuseratemultiplier);
@@ -1001,8 +1001,8 @@ function function_15cbf89(gameobject) {
 
   while(true) {
     currentprogress = gameobject.curprogress;
-    var_f802a6b1 = gameobject.usetime;
-    currentpercentage = currentprogress / var_f802a6b1;
+    maxprogress = gameobject.usetime;
+    currentpercentage = currentprogress / maxprogress;
     var_5b37f77b = gameobject.claimant;
     iscontested = (isDefined(gameobject.var_6e4f06e2) ? gameobject.var_6e4f06e2 : 0) === 3;
 

@@ -75,7 +75,7 @@ function function_2a2e1723(event, player, victim, weapon) {
   return scoregiven;
 }
 
-function processscoreevent(event, player, victim, weapon, playersaffected, var_dbaa74e2, var_28e349dc, var_6d2812ce, inflictor) {
+function processscoreevent(event, player, victim, weapon, playersaffected, notificationparams, var_28e349dc, var_6d2812ce, inflictor) {
   scoregiven = 0;
 
   if(is_true(victim.var_12745932)) {
@@ -136,7 +136,7 @@ function processscoreevent(event, player, victim, weapon, playersaffected, var_d
 
   if(isregisteredevent(event)) {
     if(isDefined(level.scoreongiveplayerscore) && !is_true(var_28e349dc)) {
-      scoregiven = [[level.scoreongiveplayerscore]](event, player, victim, undefined, weapon, playersaffected, var_dbaa74e2);
+      scoregiven = [[level.scoreongiveplayerscore]](event, player, victim, undefined, weapon, playersaffected, notificationparams);
 
       if(scoregiven > 0) {
         player ability_power::power_gain_event_score(event, victim, scoregiven, weapon);
@@ -305,7 +305,7 @@ function uninterruptedobitfeedkills(attacker, weapon) {
   if(isDefined(attacker)) {
     processscoreevent(#"uninterrupted_obit_feed_kills", attacker, self, weapon);
     attacker contracts::increment_contract(#"contract_mp_quad_feed");
-    attacker stats::function_dad108fa(#"hash_3b7d759c8864b5d8", 1);
+    attacker stats::function_dad108fa(#"quad_feed_s1", 1);
   }
 }
 

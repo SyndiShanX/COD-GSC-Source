@@ -64,7 +64,7 @@ function on_player_spawned() {
   if(isDefined(self.var_b7cc4567)) {
     self.var_b7cc4567 = undefined;
     waitframe(1);
-    self player_free_fall::function_7705a7fc(0);
+    self player_free_fall::start_free_fall(0);
   }
 }
 

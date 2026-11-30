@@ -9,7 +9,7 @@
 #namespace telemetry;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_53528dbbf6cd15c4", &preinit, undefined, undefined, undefined);
+  system::register(#"telemetry_system", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {

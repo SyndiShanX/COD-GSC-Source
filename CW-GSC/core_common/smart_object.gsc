@@ -82,12 +82,12 @@ function private function_b3ec7529() {
       obj.var_2edb5d76 = undefined;
     }
 
-    if(!isDefined(obj.var_dd0284ce)) {
-      obj.var_dd0284ce = "patrol";
+    if(!isDefined(obj.script_valid_demeanor)) {
+      obj.script_valid_demeanor = "patrol";
     }
 
-    if(!isDefined(obj.var_a15f12c2)) {
-      obj.var_a15f12c2 = 0;
+    if(!isDefined(obj.script_use_flashlight)) {
+      obj.script_use_flashlight = 0;
     }
 
     obj thread scene::init();
@@ -162,11 +162,11 @@ function private function_3b013edc(shotname) {
 function private function_27844fc(debounce) {
   assert(function_1631909f(self));
 
-  if(!isDefined(self.var_715fc83d)) {
-    self.var_715fc83d = -1;
+  if(!isDefined(self.script_debounce)) {
+    self.script_debounce = -1;
   }
 
-  self.nextusetime = isDefined(debounce) ? debounce : self.var_715fc83d;
+  self.nextusetime = isDefined(debounce) ? debounce : self.script_debounce;
 
   if(self.nextusetime > 0) {
     self.nextusetime = gettime() + self.nextusetime * 1000;
@@ -229,7 +229,7 @@ function function_5e77c231(ai) {
     }
   }
 
-  if(!is_true(self.var_6491f35f) && isDefined(intro) && distancesquared(intro.origin, ai.origin) > sqr(4 + 1)) {
+  if(!is_true(self.script_no_reach) && isDefined(intro) && distancesquared(intro.origin, ai.origin) > sqr(4 + 1)) {
     self thread function_b150ae10(ai);
     self scene::anim_reach(self.scriptbundlename, intro.shot, ai);
     self notify(#"hash_5c09ebcc2e6a88a3");
@@ -485,7 +485,7 @@ function can_use(obj) {
     return false;
   }
 
-  if(isai(self) && obj.var_dd0284ce != self ai::get_behavior_attribute("demeanor")) {
+  if(isai(self) && obj.script_valid_demeanor != self ai::get_behavior_attribute("demeanor")) {
     return false;
   }
 
@@ -603,7 +603,7 @@ function is_player_near(obj) {
   return false;
 }
 
-function function_a49ba261(startpos, endpos, region, volume, var_9da4df29, var_aea7aa5b, var_a3a26744) {
+function function_a49ba261(startpos, endpos, region, volume, var_9da4df29, preferreddistdownline, var_a3a26744) {
   assert(issentient(self));
 
   if(!isDefined(level.smartobjectpoints)) {
@@ -742,15 +742,15 @@ function function_a49ba261(startpos, endpos, region, volume, var_9da4df29, var_a
     }
 
     adjustedlinelen = linelen - var_9da4df29;
-    var_1f6e7bb3 = distdownline - var_9da4df29;
-    var_429175fd = var_aea7aa5b - var_9da4df29;
+    adjusteddistdownline = distdownline - var_9da4df29;
+    var_429175fd = preferreddistdownline - var_9da4df29;
 
-    if(var_1f6e7bb3 < var_429175fd) {
-      score = var_fafda79b + var_c7d9d665 * (1 - (var_429175fd - var_1f6e7bb3) / var_429175fd);
+    if(adjusteddistdownline < var_429175fd) {
+      score = var_fafda79b + var_c7d9d665 * (1 - (var_429175fd - adjusteddistdownline) / var_429175fd);
     } else {
-      adjustedlinelen = linelen - var_aea7aa5b + var_d01a742;
-      var_1f6e7bb3 = distdownline - var_aea7aa5b;
-      score = var_fafda79b + var_c7d9d665 * (adjustedlinelen - var_1f6e7bb3) / adjustedlinelen;
+      adjustedlinelen = linelen - preferreddistdownline + var_d01a742;
+      adjusteddistdownline = distdownline - preferreddistdownline;
+      score = var_fafda79b + var_c7d9d665 * (adjustedlinelen - adjusteddistdownline) / adjustedlinelen;
     }
 
     if(distfromline > var_26653e4b) {
@@ -830,8 +830,8 @@ function function_2677ed08(smartobj) {
   self endon("68a833247978732c");
   self endon(#"death", #"hash_6b1e2ef3367a9c8b");
   self.var_bf549417 = self.flashlightoverride;
-  self.flashlightoverride = smartobj.var_a15f12c2;
-  self.var_3ed929ba = smartobj.var_a15f12c2;
+  self.flashlightoverride = smartobj.script_use_flashlight;
+  self.var_3ed929ba = smartobj.script_use_flashlight;
   smartobj waittill(#"hash_3a2c70ba8c45838e");
   function_bd54ea4c();
 }

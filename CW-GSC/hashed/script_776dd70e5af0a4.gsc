@@ -1042,7 +1042,7 @@ function function_3c0bc573() {
   self.holdfire = 1;
   self namespace_631d466b::function_57a875b1(0);
   self val::set(#"elevator_jugg", "magic_bullet_shield", 1);
-  level.player val::set(#"hash_9ca6389832f4abf", "ignoreme", 1);
+  level.player val::set(#"jugg_intro", "ignoreme", 1);
   self thread function_d30dfbf8();
   level thread namespace_4bd68414::function_163c82e7();
   self thread function_538bceed();
@@ -1069,7 +1069,7 @@ function function_3c0bc573() {
 
   self thread namespace_4bd68414::function_9ab4952e();
   self function_9ae1c50();
-  level.player val::set(#"hash_9ca6389832f4abf", "ignoreme", 0);
+  level.player val::set(#"jugg_intro", "ignoreme", 0);
   self.favoriteenemy = level.player;
   level flag::wait_till("flg_elevator_fight_jugg_intro_complete");
   self val::reset_all(#"elevator_jugg");
@@ -1205,7 +1205,7 @@ function function_b1c9c908() {
 function function_4b1daaaa() {
   self endon(#"death");
   self.grenadeammo = 0;
-  s_notify = self waittill(#"anim_pose = crouch", #"hash_236a61d135bc2b0e");
+  s_notify = self waittill(#"anim_pose = crouch", #"exiting_elevator");
 
   if(s_notify._notify == "anim_pose = crouch") {
     self allowedstances("crouch");

@@ -101,8 +101,8 @@ function event_handler[gametype_init] main(eventstruct) {
   level.var_a8b23f5a = 1;
   level.mission_bundle = getscriptbundle("mission_settings_control");
   game.strings[#"all_zones_captured_winner"] = #"hash_15294f07ee519376";
-  game.strings[#"hash_5db475ae2d5164e1"] = #"hash_3a9b595d0bf81f13";
-  hud_message::function_36419c2(1, game.strings[#"all_zones_captured_winner"], game.strings[#"hash_5db475ae2d5164e1"]);
+  game.strings[#"all_zones_captured_loser"] = #"hash_3a9b595d0bf81f13";
+  hud_message::function_36419c2(1, game.strings[#"all_zones_captured_winner"], game.strings[#"all_zones_captured_loser"]);
   level.audioplaybackthrottle = int(level.mission_bundle.msaudioplaybackthrottle);
 
   if(!isDefined(level.audioplaybackthrottle)) {
@@ -431,13 +431,13 @@ function on_player_killed(einflictor, attacker, idamage, smeansofdeath, weapon, 
   }
 
   if(psoffsettime != self && psoffsettime.team != self.team) {
-    if(isDefined(psoffsettime.pers) && isDefined(psoffsettime.pers[#"hash_22770dcff96626d2"]) && isDefined(psoffsettime.pers[#"hash_2d873e8313116c20"])) {
+    if(isDefined(psoffsettime.pers) && isDefined(psoffsettime.pers[#"hash_22770dcff96626d2"]) && isDefined(psoffsettime.pers[#"defensekills"])) {
       if(psoffsettime.team == game.attackers) {
         psoffsettime.pers[#"hash_22770dcff96626d2"]++;
         psoffsettime function_ef823e71(13, psoffsettime.pers[#"hash_22770dcff96626d2"]);
       } else if(psoffsettime.team == game.defenders) {
-        psoffsettime.pers[#"hash_2d873e8313116c20"]++;
-        psoffsettime function_ef823e71(12, psoffsettime.pers[#"hash_2d873e8313116c20"]);
+        psoffsettime.pers[#"defensekills"]++;
+        psoffsettime function_ef823e71(12, psoffsettime.pers[#"defensekills"]);
       }
     }
 
@@ -538,14 +538,14 @@ function function_27138bf1(victim, weapon, inflictor, gameobject) {
 
   if(isDefined(self.playerrole) && var_1cfdf798) {
     if(self.team == game.attackers) {
-      self.pers[#"hash_281165a5744a0185"]++;
-      self function_ef823e71(14, self.pers[#"hash_281165a5744a0185"]);
+      self.pers[#"offenseobjectivekills"]++;
+      self function_ef823e71(14, self.pers[#"offenseobjectivekills"]);
       return;
     }
 
     if(self.team == game.defenders) {
-      self.pers[#"hash_a8c7a84a8f7e333"]++;
-      self function_ef823e71(10, self.pers[#"hash_a8c7a84a8f7e333"]);
+      self.pers[#"defenseobjectivekills"]++;
+      self function_ef823e71(10, self.pers[#"defenseobjectivekills"]);
     }
   }
 }
@@ -1207,8 +1207,8 @@ function private on_zone_capture(sentient) {
             player challenges::killedlastcontester();
           }
 
-          player.pers[#"hash_156cd38474282f8d"]++;
-          player function_ef823e71(11, player.pers[#"hash_156cd38474282f8d"]);
+          player.pers[#"objectivetiers"]++;
+          player function_ef823e71(11, player.pers[#"objectivetiers"]);
         }
       }
     }
@@ -1828,8 +1828,8 @@ function score_capture_progress(var_277695bd) {
 
       if(player istouching(trig)) {
         scoreevents::processscoreevent(#"war_capture_progress", player);
-        player.pers[#"hash_156cd38474282f8d"]++;
-        player function_ef823e71(11, player.pers[#"hash_156cd38474282f8d"]);
+        player.pers[#"objectivetiers"]++;
+        player function_ef823e71(11, player.pers[#"objectivetiers"]);
 
         if(!isDefined(var_2a493d33)) {
           var_2a493d33 = player;
@@ -2174,10 +2174,10 @@ function private function_7996e36d() {
       game.var_629fe99f[player.playername][#"timealive"] = player.pers[#"timealive"];
       game.var_629fe99f[player.playername][#"shotsfired"] = player.pers[#"shotsfired"];
       game.var_629fe99f[player.playername][#"shotshit"] = player.pers[#"shotshit"];
-      game.var_629fe99f[player.playername][#"hash_281165a5744a0185"] = player.pers[#"hash_281165a5744a0185"];
-      game.var_629fe99f[player.playername][#"hash_a8c7a84a8f7e333"] = player.pers[#"hash_a8c7a84a8f7e333"];
+      game.var_629fe99f[player.playername][#"offenseobjectivekills"] = player.pers[#"offenseobjectivekills"];
+      game.var_629fe99f[player.playername][#"defenseobjectivekills"] = player.pers[#"defenseobjectivekills"];
       game.var_629fe99f[player.playername][#"hash_22770dcff96626d2"] = player.pers[#"hash_22770dcff96626d2"];
-      game.var_629fe99f[player.playername][#"hash_2d873e8313116c20"] = player.pers[#"hash_2d873e8313116c20"];
+      game.var_629fe99f[player.playername][#"defensekills"] = player.pers[#"defensekills"];
       game.var_629fe99f[player.playername][#"captureInArea"] = player.pers[#"captureInArea"];
       game.var_629fe99f[player.playername][#"cur_total_kill_streak"] = player.pers[#"cur_total_kill_streak"];
       game.var_629fe99f[player.playername][#"best_kill_streak"] = player.pers[#"best_kill_streak"];
@@ -2199,20 +2199,20 @@ function private function_f9bfc5ca(player) {
       player.pers[#"shotshit"] = 0;
     }
 
-    if(!isDefined(player.pers[#"hash_281165a5744a0185"])) {
-      player.pers[#"hash_281165a5744a0185"] = 0;
+    if(!isDefined(player.pers[#"offenseobjectivekills"])) {
+      player.pers[#"offenseobjectivekills"] = 0;
     }
 
-    if(!isDefined(player.pers[#"hash_a8c7a84a8f7e333"])) {
-      player.pers[#"hash_a8c7a84a8f7e333"] = 0;
+    if(!isDefined(player.pers[#"defenseobjectivekills"])) {
+      player.pers[#"defenseobjectivekills"] = 0;
     }
 
     if(!isDefined(player.pers[#"hash_22770dcff96626d2"])) {
       player.pers[#"hash_22770dcff96626d2"] = 0;
     }
 
-    if(!isDefined(player.pers[#"hash_2d873e8313116c20"])) {
-      player.pers[#"hash_2d873e8313116c20"] = 0;
+    if(!isDefined(player.pers[#"defensekills"])) {
+      player.pers[#"defensekills"] = 0;
     }
 
     if(!isDefined(player.pers[#"captureInArea"])) {
@@ -2225,10 +2225,10 @@ function private function_f9bfc5ca(player) {
   player.pers[#"timealive"] = game.var_629fe99f[player.playername][#"timealive"];
   player.pers[#"shotsfired"] = game.var_629fe99f[player.playername][#"shotsfired"];
   player.pers[#"shotshit"] = game.var_629fe99f[player.playername][#"shotshit"];
-  player.pers[#"hash_281165a5744a0185"] = game.var_629fe99f[player.playername][#"hash_281165a5744a0185"];
-  player.pers[#"hash_a8c7a84a8f7e333"] = game.var_629fe99f[player.playername][#"hash_a8c7a84a8f7e333"];
+  player.pers[#"offenseobjectivekills"] = game.var_629fe99f[player.playername][#"offenseobjectivekills"];
+  player.pers[#"defenseobjectivekills"] = game.var_629fe99f[player.playername][#"defenseobjectivekills"];
   player.pers[#"hash_22770dcff96626d2"] = game.var_629fe99f[player.playername][#"hash_22770dcff96626d2"];
-  player.pers[#"hash_2d873e8313116c20"] = game.var_629fe99f[player.playername][#"hash_2d873e8313116c20"];
+  player.pers[#"defensekills"] = game.var_629fe99f[player.playername][#"defensekills"];
   player.pers[#"captureInArea"] = game.var_629fe99f[player.playername][#"captureInArea"];
   player.pers[#"cur_total_kill_streak"] = game.var_629fe99f[player.playername][#"cur_total_kill_streak"];
   player.pers[#"best_kill_streak"] = game.var_629fe99f[player.playername][#"best_kill_streak"];
@@ -2262,8 +2262,8 @@ function function_15cbf89(gameobject) {
 
   while(true) {
     currentprogress = gameobject.curprogress;
-    var_f802a6b1 = gameobject.usetime;
-    currentpercentage = currentprogress / var_f802a6b1;
+    maxprogress = gameobject.usetime;
+    currentpercentage = currentprogress / maxprogress;
     var_5b37f77b = gameobject.claimant;
     iscontested = isDefined(gameobject.contested) ? gameobject.contested : 0;
 

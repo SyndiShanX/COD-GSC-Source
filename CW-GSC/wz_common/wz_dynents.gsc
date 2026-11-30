@@ -368,7 +368,7 @@ function elevator_move(elevator) {
 
   elevator.moving = 1;
   elevator.button playSound("evt_elevator_button_bell");
-  elevator callback::callback(#"hash_5a18bf6aa6ae81c6", {
+  elevator callback::callback(#"on_elevator_move_start", {
     #current_position: struct::get(elevator.currentfloor.target, "targetname")
   });
   wait 0.5;

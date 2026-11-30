@@ -142,15 +142,15 @@ function function_245cb231(var_8fb24641, objectiveid) {
     function_de7ee873(spawnfilter.handle, var_8ad31d96.id);
   }
 
-  var_7c69bb09 = objective_team(objectiveid);
+  objectiveteam = objective_team(objectiveid);
 
   if(isDefined(var_8fb24641.friendlyinfluencer)) {
-    spawnfilter.friendlyinfluencer = influencers::create_friendly_influencer(var_8fb24641.friendlyinfluencer, (0, 0, 0), var_7c69bb09);
+    spawnfilter.friendlyinfluencer = influencers::create_friendly_influencer(var_8fb24641.friendlyinfluencer, (0, 0, 0), objectiveteam);
     function_964b011(spawnfilter.friendlyinfluencer, spawnfilter.handle);
   }
 
   if(isDefined(var_8fb24641.enemyinfluencer)) {
-    spawnfilter.enemyinfluencer = influencers::create_enemy_influencer(var_8fb24641.enemyinfluencer, (0, 0, 0), var_7c69bb09);
+    spawnfilter.enemyinfluencer = influencers::create_enemy_influencer(var_8fb24641.enemyinfluencer, (0, 0, 0), objectiveteam);
     function_964b011(spawnfilter.enemyinfluencer, spawnfilter.handle);
   }
 
@@ -168,7 +168,7 @@ function function_245cb231(var_8fb24641, objectiveid) {
   }
 
   level.var_e1a685a6[objectiveid] = spawnfilter;
-  function_9b36f6dc(spawnfilter, var_7c69bb09);
+  function_9b36f6dc(spawnfilter, objectiveteam);
 }
 
 function function_89e9e213() {

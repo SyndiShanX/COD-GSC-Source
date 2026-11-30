@@ -28,7 +28,7 @@ class cluielem {
   }
 
   function function_7bfd10e6(player) {
-    return player function_3fc81484(hash(var_d5213cbb), var_bf9c8c95);
+    return player isluielemopenforplayer(hash(var_d5213cbb), var_bf9c8c95);
   }
 
   function open_luielem(player, flags = 0) {

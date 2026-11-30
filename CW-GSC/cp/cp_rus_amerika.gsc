@@ -73,7 +73,7 @@ function setup_skiptos() {
   skipto::add("main_street", &namespace_b767a37e::function_c5b43ce, &namespace_b767a37e::function_bc754782, "Main Street", &namespace_b767a37e::function_c76d36b0);
   skipto::add_saved("elevator_fight", &namespace_b767a37e::function_f7a489fd, &namespace_b767a37e::function_e169c9d8, "Elevator Fight", &namespace_b767a37e::function_5ce25b5);
   skipto::add_saved("elevator", &namespace_be0b7a4::elevator_main, &namespace_be0b7a4::function_cc475eed, "Elevator", &namespace_be0b7a4::function_987cb73);
-  skipto::add_saved("terminal", &namespace_be0b7a4::function_da9636d5, &namespace_be0b7a4::function_4254583f, "Terminal", &namespace_be0b7a4::function_207b0552);
+  skipto::add_saved("terminal", &namespace_be0b7a4::function_da9636d5, &namespace_be0b7a4::function_4254583f, "Terminal", &namespace_be0b7a4::terminal_cleanup);
   skipto::add_saved("observation", &namespace_be0b7a4::function_7ff0a4d3, &namespace_be0b7a4::function_170cfeb3, "Observation", &namespace_be0b7a4::function_123e9b38);
   skipto::add_saved("facades", &namespace_4c1dd357::function_bb5a40cc, &namespace_4c1dd357::function_ad51fa26, "Facades", &namespace_4c1dd357::function_7c8934a0);
   skipto::add("rooftops", &namespace_4c1dd357::rooftops_main, &namespace_4c1dd357::function_3c9f8a88, "Rooftops", &namespace_4c1dd357::function_21fbbfb2);

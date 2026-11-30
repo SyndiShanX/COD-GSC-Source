@@ -18,7 +18,7 @@
 
 function event_handler[level_init] main(eventstruct) {
   clientfield::register("scriptmover", "neon_rob", 1, 1, "counter");
-  namespace_66d6aa44::function_3f3466c9();
+  intro_cinematics::function_3f3466c9();
   callback::on_end_game(&on_end_game);
   scene::function_497689f6(#"cin_mp_miami_intro_cia", "intro_kgb_van", "tag_probe_attach", "probe_miami_van_igc");
   killstreaks::function_257a5f13("straferun", 40);

@@ -94,9 +94,9 @@ function event_severity_shift(severity, direction) {
   assert(isDefined(level.stealth.event_priority[severity]));
   priority = level.stealth.event_priority[severity] + direction;
 
-  foreach(var_64cba2ea, priorityval in level.stealth.event_priority) {
+  foreach(severitykey, priorityval in level.stealth.event_priority) {
     if(priorityval == priority) {
-      return var_64cba2ea;
+      return severitykey;
     }
   }
 

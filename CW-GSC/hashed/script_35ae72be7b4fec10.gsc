@@ -637,11 +637,11 @@ function should_hide(uid) {
   return var_bbf85716;
 }
 
-function function_73c9a490(uid, focus) {
+function set_focus(uid, focus) {
   function_3efa2f37(uid, "focus", focus);
 }
 
-function function_46df0bc7(uid, priority) {
+function set_priority(uid, priority) {
   function_3efa2f37(uid, "priority", priority);
 }
 

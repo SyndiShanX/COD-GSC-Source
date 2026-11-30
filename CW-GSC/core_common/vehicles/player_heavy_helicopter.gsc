@@ -19,9 +19,9 @@ function private preinit() {
   clientfield::register("toplayer", "hind_gunner_postfx_active", 1, 1, "int");
   clientfield::register("vehicle", "hind_compass_icon", 1, 2, "int");
   vehicle::add_main_callback("helicopter_heavy", &function_8220feb0);
-  callback::function_d8abfc3d(#"hash_666d48a558881a36", &function_8f37f11);
+  callback::function_d8abfc3d(#"on_player_vehicle_enter", &function_8f37f11);
   callback::function_d8abfc3d(#"hash_2c1cafe2a67dfef8", &change_seat);
-  callback::function_d8abfc3d(#"hash_55f29e0747697500", &function_1ec626d7);
+  callback::function_d8abfc3d(#"on_player_vehicle_exit", &function_1ec626d7);
 }
 
 function private function_8220feb0() {

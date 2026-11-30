@@ -400,11 +400,11 @@ function private function_213a12e4() {
   return b_occupied;
 }
 
-function private function_3703bc36(entity, origin, radius, var_7e2f7f1f = 0) {
+function private function_3703bc36(entity, origin, radius, additionalradius = 0) {
   if(!isDefined(entity) || !isDefined(origin) || !isDefined(radius)) {
     return false;
   }
 
-  var_be38b475 = var_7e2f7f1f ? 5000 : 0;
+  var_be38b475 = additionalradius ? 5000 : 0;
   return distance2dsquared(entity.origin, origin) >= sqr(radius + var_be38b475);
 }

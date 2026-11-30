@@ -26,7 +26,7 @@ function private preinit() {
   function_5ae4a10c(5, "power_double_door", #"hash_59bd96ed40a5975e", undefined, #"ui_icon_minimap_powerdoors");
   function_5ae4a10c(6, "intel", #"hash_1f02d183075803d9", #"zmpingitemintel", undefined, 1);
   function_5ae4a10c(12, "barricade", #"hash_6bd049dac126e3d7", undefined, #"uie_ui_hud_barricade_ping", 1, 98);
-  function_5ae4a10c(array(#"p9_usa_large_ammo_crate_01", #"p9_usa_large_ammo_crate_01_sur"), "ammocache", #"hash_6d999ac22537eeb7", #"hash_e98c059b131f86c", #"ui_icon_minimap_ammocache");
+  function_5ae4a10c(array(#"p9_usa_large_ammo_crate_01", #"p9_usa_large_ammo_crate_01_sur"), "ammocache", #"hash_6d999ac22537eeb7", #"zmammocache", #"ui_icon_minimap_ammocache");
   function_5ae4a10c(array(#"p9_fxanim_zm_gp_dac_xmodel", #"p9_fxanim_zm_gp_dac_low_xmodel"), "pc_terminal", #"hash_393d988e963356ec", #"hash_2e657370192514b5", #"hash_5c22f831283cbe0d", 0, -20);
   function_5ae4a10c(array(#"p9_fxanim_zm_gp_wunderfizz_on_xmodel", #"p9_fxanim_zm_gp_wunderfizz_on_low_xmodel"), "fizz_machine", #"hash_a8b446447be6cb5", #"hash_307d328d2ca73346", #"ui_icon_minimap_wunderfizz");
   function_5ae4a10c(array(#"p9_fxanim_zm_gp_crafting_xmodel", #"p9_fxanim_zm_gp_crafting_low_xmodel"), "crafting_table", #"hash_27a696fe263f18f5", #"hash_4990f9c23cc9c32a", #"ui_icon_minimap_craftingtable");
@@ -81,16 +81,16 @@ function private preinit() {
   function_5ae4a10c(array(#"p9_sur_machine_phd_slider"), "perk_phd_slider", #"hash_79fbaba94cc08a3d", #"hash_2be744903390f195", #"ui_icon_minimap_phdslider", 1, -20);
   function_5ae4a10c(#"p9_fxanim_zm_tungsten_pn_full_mod", "aetherium_neutralizer", #"hash_348e920f379ab2a8", undefined, #"ui_icon_general_feedback_full_mod", 1, 0);
   function_5ae4a10c(undefined, "mimic_prop_spawn");
-  clientfield::register("scriptmover", "" + #"hash_dfecc4e02f58398", 1, 3, "int", &function_3ed2984b, 0, 0);
-  clientfield::register("zbarrier", "" + #"hash_dfecc4e02f58398", 1, 2, "int", &function_1bcf5171, 0, 0);
+  clientfield::register("scriptmover", "" + #"pingable_targetname", 1, 3, "int", &function_3ed2984b, 0, 0);
+  clientfield::register("zbarrier", "" + #"pingable_targetname", 1, 2, "int", &function_1bcf5171, 0, 0);
 }
 
 function function_3ed2984b(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
-  self.var_fc558e74 = level.var_a0b1f787[bwastimejump];
+  self.pingable_targetname = level.var_a0b1f787[bwastimejump];
 }
 
 function function_1bcf5171(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
-  self.var_fc558e74 = level.var_a0b1f787[10 + bwastimejump];
+  self.pingable_targetname = level.var_a0b1f787[10 + bwastimejump];
 }
 
 function function_5ae4a10c(modelname, targetname, displayname, var_7382ea8b, icon, var_b5a47119 = 0, zoffset = 0) {

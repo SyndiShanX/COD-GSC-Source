@@ -16,13 +16,13 @@ function private autoexec __init__system__() {
 }
 
 function private preinit() {
-  clientfield::register("world", "" + #"hash_59ec82b1a72deb72", 1, 1, "int", &function_c668b489, 0, 0);
+  clientfield::register("world", "" + #"remotemissile_streaming", 1, 1, "int", &remotemissile_streaming, 0, 0);
   clientfield::register("toplayer", "" + #"remotemissile_fov", 6000, 1, "int", &remotemissile_fov, 0, 1);
   clientfield::register("toplayer", "" + #"hash_4241f7b51f8c144", 8000, 1, "int", &function_73155fe5, 0, 0);
   init_shared();
 }
 
-function function_c668b489(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function remotemissile_streaming(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   if(bwastimejump) {
     function_3385d776(#"hash_320dd60f8482919f");
     function_3385d776(#"hash_55c5552fc2e0f419");

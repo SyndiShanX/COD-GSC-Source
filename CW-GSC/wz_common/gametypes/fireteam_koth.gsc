@@ -22,7 +22,7 @@ function private autoexec __init__system__() {
 }
 
 function event_handler[gametype_init] main(eventstruct) {
-  level.var_71f9a7ea = #"hash_7ef67720e2eb965a";
+  level.var_71f9a7ea = #"hardpoint_fireteam";
   level.var_84a07819 = &onstartgametype;
   namespace_2938acdc::init();
   namespace_d150537f::init();

@@ -29,8 +29,8 @@
 #namespace namespace_631d466b;
 
 function autoexec registerbehaviorscriptfunctions() {
-  assert(isscriptfunctionptr(&function_79851615));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_47be693473e9692c", &function_79851615);
+  assert(isscriptfunctionptr(&juggernautmove));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"juggernautmove", &juggernautmove);
   assert(isscriptfunctionptr(&function_7824de4c));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_654ce4348b98bfde", &function_7824de4c);
   assert(isscriptfunctionptr(&function_77665587));
@@ -39,8 +39,8 @@ function autoexec registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1ff6aa5c2e418bc8", &function_d1c62181);
   assert(isscriptfunctionptr(&function_688012ea));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2b53ff05d478313b", &function_688012ea);
-  assert(isscriptfunctionptr(&function_5b111fb9));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_15601f0c63b984a6", &function_5b111fb9);
+  assert(isscriptfunctionptr(&juggernautshouldchoosespecialpain));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"juggernautshouldchoosespecialpain", &juggernautshouldchoosespecialpain);
   assert(isscriptfunctionptr(&function_1a2603c6));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6c3bde7eb37cdc74", &function_1a2603c6);
   assert(isscriptfunctionptr(&function_80e2cf4f));
@@ -55,12 +55,12 @@ function autoexec registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_503a578ed715f79d", &function_910f816c);
   assert(isscriptfunctionptr(&function_23828655));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_62e92c17d57b75c8", &function_23828655);
-  assert(isscriptfunctionptr(&function_7e8e056c));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_2a3755babdf15b3c", &function_7e8e056c);
-  assert(isscriptfunctionptr(&function_5364406f));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_157f5426deea01a7", &function_5364406f);
-  assert(isscriptfunctionptr(&function_1d556d92));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_cfcee0fc40b300b", &function_1d556d92);
+  assert(isscriptfunctionptr(&juggernautcoverpreparetothrowgrenade));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"juggernautcoverpreparetothrowgrenade", &juggernautcoverpreparetothrowgrenade);
+  assert(isscriptfunctionptr(&juggernautcovercleanuptothrowgrenade));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"juggernautcovercleanuptothrowgrenade", &juggernautcovercleanuptothrowgrenade);
+  assert(isscriptfunctionptr(&juggernautlocomotionbehaviorcondition));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"juggernautlocomotionbehaviorcondition", &juggernautlocomotionbehaviorcondition);
   assert(isscriptfunctionptr(&function_23828655));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_62e92c17d57b75c8", &function_23828655);
   assert(isscriptfunctionptr(&function_d086ffd3));
@@ -613,16 +613,16 @@ function private function_7d6831f7(enemy) {
   } else {
     if(!(isDefined(self.var_61ec1050) && isDefined(self.var_6d5624e1) && isDefined(self.var_2295e0e8))) {
       cylinder = ai::t_cylinder(enemy.origin, 700, 64);
-      var_e0995b29 = enemy.origin;
+      cylindercenter = enemy.origin;
     } else {
       cylinder = ai::t_cylinder(self.var_6d5624e1, self.var_61ec1050, self.var_2295e0e8 / 2);
-      var_e0995b29 = self.var_6d5624e1;
+      cylindercenter = self.var_6d5624e1;
     }
 
     if(isDefined(self.var_90791fca)) {
-      tacpoints = tacticalquery(self.var_f87cb2a2, enemy, self, self.var_90791fca, cylinder, var_e0995b29);
+      tacpoints = tacticalquery(self.var_f87cb2a2, enemy, self, self.var_90791fca, cylinder, cylindercenter);
     } else {
-      tacpoints = tacticalquery(self.var_882d3d5, enemy, self, cylinder, var_e0995b29);
+      tacpoints = tacticalquery(self.var_882d3d5, enemy, self, cylinder, cylindercenter);
     }
   }
 
@@ -874,11 +874,11 @@ function private function_ff58993b() {
   self setgoal(self.origin, 0, 2000, 2000);
 }
 
-function private function_1d556d92(entity) {
+function private juggernautlocomotionbehaviorcondition(entity) {
   return !aiutility::shouldstopmoving(entity) && btapi_locomotionbehaviorcondition(entity);
 }
 
-function private function_79851615(entity) {
+function private juggernautmove(entity) {
   if(!isalive(self)) {
     return;
   }
@@ -1028,19 +1028,19 @@ function private function_79851615(entity) {
     self.script_accuracy = var_b2fdaac3 * var_a5c59559;
 
     if(getdvarint(#"hash_7362b665dd679b46", 0) == 1) {
-      var_bfcfaf12 = "<dev string:x141>";
+      movetext = "<dev string:x141>";
 
       if(is_true(self.var_104bdc52.backup)) {
-        var_bfcfaf12 = "<dev string:x14c>";
+        movetext = "<dev string:x14c>";
       } else if(is_true(self.var_104bdc52.stopping)) {
-        var_bfcfaf12 = "<dev string:x156>";
+        movetext = "<dev string:x156>";
       } else if(is_true(self.var_104bdc52.running)) {
-        var_bfcfaf12 = "<dev string:x162>";
+        movetext = "<dev string:x162>";
       }
 
-      var_bfcfaf12 = var_bfcfaf12 + "<dev string:x16d>" + self.var_104bdc52.currentmovespeed;
-      print3d(self.origin + (0, 0, 100), var_bfcfaf12);
-      record3dtext(var_bfcfaf12, self.origin + (0, 0, 100), (1, 1, 1), "<dev string:x38>", self, 1);
+      movetext = movetext + "<dev string:x16d>" + self.var_104bdc52.currentmovespeed;
+      print3d(self.origin + (0, 0, 100), movetext);
+      record3dtext(movetext, self.origin + (0, 0, 100), (1, 1, 1), "<dev string:x38>", self, 1);
       record3dtext("<dev string:x177>" + var_b2fdaac3 + "<dev string:x18a>" + var_a5c59559, self.origin + (0, 0, 50), (1, 1, 1), "<dev string:x38>", self, 1);
     }
 
@@ -1072,7 +1072,7 @@ function private function_d086ffd3(entity) {
   return entity hasvalidinterrupt("pain") && entity function_7824de4c(entity) && entity archetypehuman::function_3e09cbf3(entity);
 }
 
-function private function_5b111fb9(entity) {
+function private juggernautshouldchoosespecialpain(entity) {
   if(self.var_dfbbb21e == 6 && isDefined(entity.var_40543c03)) {
     return true;
   }
@@ -1412,7 +1412,7 @@ function private function_23828655(entity) {
   return true;
 }
 
-function private function_7e8e056c(entity) {
+function private juggernautcoverpreparetothrowgrenade(entity) {
   aiutility::keepclaimednodeandchoosecoverdirection(entity);
   entity.grenadethrowposition = entity.var_38754eac;
   grenadethrowinfo = spawnStruct();
@@ -1426,7 +1426,7 @@ function private function_7e8e056c(entity) {
   entity.preparegrenadeammo = entity.grenadeammo;
 }
 
-function private function_5364406f(entity) {
+function private juggernautcovercleanuptothrowgrenade(entity) {
   aiutility::resetcoverparameters(entity);
   aiutility::releaseclaimnode(entity);
 
@@ -1503,7 +1503,7 @@ function private function_77665587(entity) {
 
 function private function_d1c62181(entity) {
   entity battlechatter::bc_makeline(self, "action_reloading", undefined, undefined, undefined);
-  aiutility::function_43a090a8(entity);
+  aiutility::reloadstart(entity);
 }
 
 function private function_688012ea(entity) {
@@ -1544,7 +1544,7 @@ function private function_d3b23b75() {
     self.var_121392a1 = [];
   }
 
-  var_20653505 = getweapon(#"hash_3b8965a9728db4e1");
+  var_20653505 = getweapon(#"concussion_grenade_juggernaut");
 
   foreach(effect in self.var_121392a1) {
     if(effect.var_3d1ed4bd === var_20653505) {

@@ -393,12 +393,12 @@ function function_11648e12(str_objective, b_starting) {
   savegame::checkpoint_save(1);
   level.player.is_ziplining = 0;
   var_75c2d324.var_dc6e66ea = 2;
-  objectives::goto(#"hash_164cecb161e0109b", var_7f7daf16.origin + (0, 0, 15));
+  objectives::goto(#"first_zipline", var_7f7daf16.origin + (0, 0, 15));
   level.player waittill(#"player_zipline_start");
   namespace_b73b9191::function_ee83e03a("cull_inside_satcom");
   level thread namespace_7468806b::function_32d5f643();
   level namespace_5d7a2dac::music("4.1_zipline");
-  objectives::complete(#"hash_164cecb161e0109b");
+  objectives::complete(#"first_zipline");
   level flag::set("flg_zipline_intro_used");
   level.ai_woods val::set(#"woods", "ignoreall", 1);
   level.ai_woods.var_dfd2d506 = 0;
@@ -417,7 +417,7 @@ function function_11648e12(str_objective, b_starting) {
   level.ai_woods thread hms_util::function_2f50100e("stay_behind", var_80d333e3.origin, "flg_satcom_approached");
   level.ai_woods pushplayer(0);
   level.ai_woods.pushable = 1;
-  objectives::complete(#"hash_164cecb161e0109b");
+  objectives::complete(#"first_zipline");
   level flag::wait_till("flg_mountains_zipline_end");
   skipto::objective_completed("zipline_intro");
 }
@@ -651,7 +651,7 @@ function function_ac7492ff(ai) {
 }
 
 function function_d32cd800() {
-  self endon(#"hash_4c1bc0b351b4a76f", #"death");
+  self endon(#"ai_zipline_attach", #"death");
   level flag::wait_till("flg_zipline_intro_stealth_broken");
   nd_zipliner = getnode("nd_zipliner_combat", "targetname");
   self setgoal(nd_zipliner, 1);

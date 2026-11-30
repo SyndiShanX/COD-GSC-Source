@@ -307,14 +307,14 @@ function private function_2550ab3e(localclientnum, state) {
   }
 
   println("<dev string:x1c3>");
-  self notify(#"hash_28344e38d8947eea");
+  self notify(#"stop_tracking_fx");
   self notify(#"stop_blink_fx");
 }
 
 function private function_7dc13ec9(localclientnum) {
   self notify("4486f93a90fd6e7");
   self endon("4486f93a90fd6e7");
-  self endon(#"death", #"fx_death", #"hash_28344e38d8947eea");
+  self endon(#"death", #"fx_death", #"stop_tracking_fx");
 
   if(isDefined(level._fx.cargo_plane)) {
     var_3b16b806 = sqr(400);

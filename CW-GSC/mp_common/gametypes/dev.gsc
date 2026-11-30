@@ -1848,7 +1848,7 @@ function set_grenade_list() {
   level.dev_grenade[10] = getweapon(#"sensor_grenade");
   level.dev_grenade[11] = getweapon(#"incendiary_grenade");
   level.dev_grenade[12] = getweapon(#"sprint_boost_grenade");
-  level.dev_grenade[13] = getweapon(#"hash_5287190a1612cbd2");
+  level.dev_grenade[13] = getweapon(#"tear_gas_grenade");
 }
 
 function take_all_grenades_and_equipment(player) {

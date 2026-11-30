@@ -39,9 +39,9 @@ function function_76433e31() {
   self.var_1c0eb62a = 180;
   self.var_97ca51c7 = 4;
   self flag::set(#"hash_7b1f9f26f086bf39");
-  self.melee_distance_check = &namespace_e292b080::function_e8983bf3;
+  self.melee_distance_check = &sr_behavior::function_e8983bf3;
   setup_awareness(self);
-  self callback::function_d8abfc3d(#"hash_29cb63a7ebb5d699", &function_5c2b66f6);
+  self callback::function_d8abfc3d(#"on_entity_hidden_in_prop", &function_5c2b66f6);
   self callback::function_d8abfc3d(#"on_entity_revealed", &on_entity_revealed);
 }
 
@@ -162,7 +162,7 @@ function function_bc29cf28() {
   return isDefined(spawn_structs) ? spawn_structs : [];
 }
 
-function function_64aa9d51(origin, var_783fc5e) {
+function function_64aa9d51(origin, num_spawn_points) {
   return [];
 }
 

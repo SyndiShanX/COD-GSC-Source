@@ -586,7 +586,7 @@ function private function_6c660df4(scalefunc) {
   var_5a2568f4 = 0;
   scalestring = undefined;
   self endon(#"death");
-  self waittill(#"hash_2178ab9046055607");
+  self waittill(#"snd_scale_completed");
   assert(isDefined(scalefunc) == 1, "<dev string:x192>");
 
   if(scalefunc == &function_5803da43) {
@@ -637,9 +637,9 @@ function private function_48e190dd(curve, scale, time, scalefunc, callbackfunc) 
     }
 
     if(var_e971cedf == 1) {
-      self notify(#"hash_2178ab9046055607");
+      self notify(#"snd_scale_completed");
       waittillframeend();
-      self notify(#"hash_6e1c0f8335cc603c");
+      self notify(#"snd_scale_interrupted");
     }
   }
 
@@ -707,7 +707,7 @@ function private function_48e190dd(curve, scale, time, scalefunc, callbackfunc) 
   }
 
   if(isDefined(self) == 1) {
-    self notify(#"hash_2178ab9046055607", scalefunc);
+    self notify(#"snd_scale_completed", scalefunc);
   }
 
   if(isDefined(callbackfunc) == 1) {
@@ -774,8 +774,8 @@ function snd_scale(soundobject, scalewhat, value, time, curve, callbackfunc) {
   if(isDefined(time) == 0 || time == 0) {
     [[scalefunc]](soundobject, clampedvalue, 0);
     function_d72fc2b9(soundobject, clampedvalue, scalefunc);
-    soundobject notify(#"hash_2178ab9046055607", scalefunc);
-    soundobject notify(#"hash_6e1c0f8335cc603c");
+    soundobject notify(#"snd_scale_completed", scalefunc);
+    soundobject notify(#"snd_scale_interrupted");
     soundobject notify("snd_stop_scale_" + scalestring);
     return;
   }

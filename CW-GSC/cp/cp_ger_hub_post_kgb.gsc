@@ -125,14 +125,14 @@ function function_937dad6a() {
 }
 
 function function_d67f91df() {
-  level.woods waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.woods waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   level flag::set("woods_sub_tree");
   level dialog_tree::function_21780fc5(level.var_d9ba130a, self.var_ba1eee16.var_30dc5656);
   level.var_d9ba130a thread dialog_tree::run(level.woods);
 }
 
 function function_854a536d() {
-  level.woods waittill(#"hash_48ace2900075b6e8", #"hash_12324459eb2bc76d");
+  level.woods waittill(#"dialog_tree_vo_response_complete", #"dialog_tree_scene_response_complete");
   level.woods.var_ba1eee16.s_tree thread dialog_tree::run(level.woods);
 }
 

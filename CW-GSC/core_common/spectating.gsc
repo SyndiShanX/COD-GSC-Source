@@ -576,7 +576,7 @@ function on_player_killed(params) {
   if(level.spectatetype == 4 || level.spectatetype == 5) {
     self thread function_2b728d67(params.eattacker);
 
-    if(level.var_1ba484ad == 2 || self spectate_view::function_500047aa(1)) {
+    if(level.deadspectatetype == 2 || self spectate_view::function_500047aa(1)) {
       self spectate_view::function_86df9236();
       return;
     }

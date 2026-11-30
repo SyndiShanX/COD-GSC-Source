@@ -19,7 +19,7 @@ function init() {
   level thread function_d88ded8(#"dark_aether_active", "dark_aether_active");
   level thread function_d88ded8(array("terminal_1_is_on", "terminal_2_is_on"), "terminal_on");
   level thread function_d88ded8(#"hash_94bda7ad49639f5", "center_zone_lights_off");
-  level thread function_d88ded8(#"hash_6dae739b31c68d72", "exfil_begin");
+  level thread function_d88ded8(#"exfil_begins", "exfil_begin");
   level thread function_d88ded8(#"exfil_aether_trigger", "exfil_aether_trigger");
   level thread function_b5bdf435();
   clientfield::register("world", "helping_hand_room_light", 1, 3, "int");

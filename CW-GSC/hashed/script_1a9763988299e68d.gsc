@@ -263,7 +263,7 @@ function function_6c4d9896(var_9de8aead, weaponpickup = 0) {
   }
 
   if(self.doa.var_fd5fcb75 !== var_9de8aead) {
-    self notify(#"hash_6edec00b6bae610a");
+    self notify(#"new_weapon_pack");
     self.doa.weaponpack = function_dc699ae6(var_9de8aead);
     self.doa.var_fd5fcb75 = var_9de8aead;
     self.doa.weapontype = [[self.doa.weaponpack]] - > gettype();
@@ -332,7 +332,7 @@ function function_a5a7bbb7(weapon, data) {
     return;
   }
 
-  self notify(#"hash_5939a17bc20f2010");
+  self notify(#"new_weapon_given");
 
   if(is_true(level.var_b08350e5)) {
     if(isDefined(self.doa.oldweapon)) {
@@ -367,7 +367,7 @@ function function_6b6cc0a8() {
   self notify("1d455bdfc1fd3f13");
   self endon("1d455bdfc1fd3f13");
   self endon(#"disconnect");
-  self endon(#"hash_6edec00b6bae610a");
+  self endon(#"new_weapon_pack");
 
   while(true) {
     result = self waittill(#"missile_fire");
@@ -485,7 +485,7 @@ function function_a0a68431() {
   self doa_fx::function_3ecfde67("ammo_unlimited");
 
   while(isDefined(self) && self.doa.var_909a4dd5 > gettime()) {
-    result = self waittilltimeout(0.25, #"hash_6edec00b6bae610a", #"player_died");
+    result = self waittilltimeout(0.25, #"new_weapon_pack", #"player_died");
 
     if(result._notify === "timeout") {
       continue;

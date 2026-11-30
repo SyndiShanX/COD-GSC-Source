@@ -24,16 +24,16 @@ function init() {
     level.var_5fafe5ac = [];
   }
 
-  if(!isDefined(level.var_b7a636c9)) {
-    level.var_b7a636c9 = [];
+  if(!isDefined(level.mimic_trap_props)) {
+    level.mimic_trap_props = [];
   }
 
   if(!isDefined(level.var_70d37ee0)) {
     level.var_70d37ee0 = [];
   }
 
-  if(!isDefined(level.var_6e175eb)) {
-    level.var_6e175eb = struct::get_array("mimic_spawn_point", "variantname");
+  if(!isDefined(level.mimic_prop_spawn_points)) {
+    level.mimic_prop_spawn_points = struct::get_array("mimic_spawn_point", "variantname");
   }
 
   if(!isDefined(level.var_5a6d7d3e)) {
@@ -45,11 +45,11 @@ function init() {
   level thread function_8be6cc92();
 }
 
-function function_b309db61(&var_b103a71c, entity, var_d1cd7a80, var_75f9ae2d) {
-  var_491e08a8 = var_d1cd7a80;
+function function_b309db61(&prop_spawn_points, entity, trap_prop_point, var_75f9ae2d) {
+  var_491e08a8 = trap_prop_point;
 
-  if(var_b103a71c.size > 1) {
-    assist_theia_50 = array::randomize(var_b103a71c);
+  if(prop_spawn_points.size > 1) {
+    assist_theia_50 = array::randomize(prop_spawn_points);
 
     if(!isDefined(var_491e08a8)) {
       var_491e08a8 = array::pop_front(assist_theia_50);
@@ -61,7 +61,7 @@ function function_b309db61(&var_b103a71c, entity, var_d1cd7a80, var_75f9ae2d) {
     prop_array = [];
 
     if(!isDefined(var_491e08a8)) {
-      var_491e08a8 = var_b103a71c[0];
+      var_491e08a8 = prop_spawn_points[0];
     }
   }
 
@@ -74,15 +74,15 @@ function function_b309db61(&var_b103a71c, entity, var_d1cd7a80, var_75f9ae2d) {
   return function_913ecbbc(prop_array, entity, var_491e08a8, undefined, var_75f9ae2d);
 }
 
-function function_51012821(origin, entity, var_d1cd7a80, num_props = 1, search_radius = 1000) {
+function function_51012821(origin, entity, trap_prop_point, num_props = 1, search_radius = 1000) {
   spawn_points = function_d8f63afd(origin, search_radius, num_props);
 
-  if(spawn_points.size || isDefined(var_d1cd7a80)) {
+  if(spawn_points.size || isDefined(trap_prop_point)) {
     if(!spawn_points.size) {
-      spawn_points[spawn_points.size] = var_d1cd7a80;
+      spawn_points[spawn_points.size] = trap_prop_point;
     }
 
-    return function_b309db61(spawn_points, entity, var_d1cd7a80);
+    return function_b309db61(spawn_points, entity, trap_prop_point);
   }
 }
 
@@ -93,7 +93,7 @@ function function_913ecbbc(&prop_array, mimic, trap_prop, var_c3962187, var_75f9
 
       if(isDefined(var_6f50b277)) {
         trap_prop = var_6f50b277.prop;
-        var_d56229a9 = var_6f50b277.activation_func;
+        reveal_condition_func = var_6f50b277.activation_func;
       }
     } else {
       trap_prop = spawn_prop(trap_prop, var_75f9ae2d);
@@ -109,17 +109,17 @@ function function_913ecbbc(&prop_array, mimic, trap_prop, var_c3962187, var_75f9
   }
 
   if(!isDefined(trap_prop)) {
-    var_faa3dbdd = array::randomize(prop_array);
+    random_prop_array = array::randomize(prop_array);
 
-    foreach(prop in var_faa3dbdd) {
-      if(is_true(prop.var_3e64167)) {
+    foreach(prop in random_prop_array) {
+      if(is_true(prop.is_trap_prop)) {
         trap_prop = prop;
         break;
       }
     }
 
     if(!isDefined(trap_prop)) {
-      trap_prop = var_faa3dbdd[0];
+      trap_prop = random_prop_array[0];
     }
   }
 
@@ -127,42 +127,42 @@ function function_913ecbbc(&prop_array, mimic, trap_prop, var_c3962187, var_75f9
     return;
   }
 
-  if(!isinarray(level.var_b7a636c9, trap_prop)) {
-    level.var_b7a636c9[level.var_b7a636c9.size] = trap_prop;
+  if(!isinarray(level.mimic_trap_props, trap_prop)) {
+    level.mimic_trap_props[level.mimic_trap_props.size] = trap_prop;
   }
 
   if(isDefined(var_c3962187)) {
     trap_prop.origin = var_c3962187;
   }
 
-  function_55657fb4(mimic, trap_prop, prop_array, var_d56229a9);
+  function_55657fb4(mimic, trap_prop, prop_array, reveal_condition_func);
   return trap_prop;
 }
 
 function function_2e8c33f6() {
-  arrayremovevalue(level.var_b7a636c9, undefined);
-  return level.var_b7a636c9;
+  arrayremovevalue(level.mimic_trap_props, undefined);
+  return level.mimic_trap_props;
 }
 
 function function_e82cee4e() {
-  arrayremovevalue(level.var_b7a636c9, undefined);
-  var_da43492e = [];
+  arrayremovevalue(level.mimic_trap_props, undefined);
+  a_active_traps = [];
 
-  foreach(prop in level.var_b7a636c9) {
+  foreach(prop in level.mimic_trap_props) {
     if(!prop ishidden()) {
-      if(!isDefined(var_da43492e)) {
-        var_da43492e = [];
-      } else if(!isarray(var_da43492e)) {
-        var_da43492e = array(var_da43492e);
+      if(!isDefined(a_active_traps)) {
+        a_active_traps = [];
+      } else if(!isarray(a_active_traps)) {
+        a_active_traps = array(a_active_traps);
       }
 
-      if(!isinarray(var_da43492e, prop)) {
-        var_da43492e[var_da43492e.size] = prop;
+      if(!isinarray(a_active_traps, prop)) {
+        a_active_traps[a_active_traps.size] = prop;
       }
     }
   }
 
-  return var_da43492e;
+  return a_active_traps;
 }
 
 function function_bc29cf28() {
@@ -173,42 +173,42 @@ function function_bc29cf28() {
   var_526e473a = [];
 
   foreach(key in getarraykeys(level.var_6939ebc1)) {
-    var_526e473a = arraycombine(var_526e473a, function_7b8e26b3(level.var_6e175eb, key, "lure_prop_type"));
+    var_526e473a = arraycombine(var_526e473a, function_7b8e26b3(level.mimic_prop_spawn_points, key, "lure_prop_type"));
   }
 
   return var_526e473a;
 }
 
 function function_d8f63afd(origin, radius, num_props, filter_claimed = 1) {
-  var_79422067 = level.var_6e175eb;
-  var_79422067 = function_72d3bca6(var_79422067, origin, undefined, undefined, radius);
+  prop_spawn_locs = level.mimic_prop_spawn_points;
+  prop_spawn_locs = function_72d3bca6(prop_spawn_locs, origin, undefined, undefined, radius);
 
-  foreach(index, spawn_point in var_79422067) {
+  foreach(index, spawn_point in prop_spawn_locs) {
     if(isDefined(level.var_6939ebc1[spawn_point.lure_prop_type].validator) && ![[level.var_6939ebc1[spawn_point.lure_prop_type].validator]](spawn_point)) {
-      var_79422067[index] = undefined;
+      prop_spawn_locs[index] = undefined;
     }
   }
 
-  arrayremovevalue(var_79422067, undefined);
+  arrayremovevalue(prop_spawn_locs, undefined);
 
-  if(var_79422067.size > num_props) {
-    var_79422067 = array::randomize(var_79422067);
-    array_size = var_79422067.size;
+  if(prop_spawn_locs.size > num_props) {
+    prop_spawn_locs = array::randomize(prop_spawn_locs);
+    array_size = prop_spawn_locs.size;
 
     for(i = 0; i < array_size; i++) {
       if(i >= num_props) {
-        arrayremoveindex(var_79422067, i, 1);
+        arrayremoveindex(prop_spawn_locs, i, 1);
       }
     }
   }
 
-  if(var_79422067.size < num_props && isDefined(level.var_64aa9d51)) {
-    var_79422067 = arraycombine(var_79422067, [[level.var_64aa9d51]](origin, num_props - var_79422067.size), 0, 0);
+  if(prop_spawn_locs.size < num_props && isDefined(level.var_64aa9d51)) {
+    prop_spawn_locs = arraycombine(prop_spawn_locs, [[level.var_64aa9d51]](origin, num_props - prop_spawn_locs.size), 0, 0);
   }
 
   var_9d369002 = [];
 
-  foreach(spawn_point in var_79422067) {
+  foreach(spawn_point in prop_spawn_locs) {
     if(filter_claimed && is_true(spawn_point.claimed)) {
       continue;
     }
@@ -219,7 +219,7 @@ function function_d8f63afd(origin, radius, num_props, filter_claimed = 1) {
   return var_9d369002;
 }
 
-function function_1541ff3a(num_props = 1, entity) {
+function can_spawn_props(num_props = 1, entity) {
   in_array = isDefined(entity) && isinarray(level.var_70d37ee0, entity);
   return 20 - level.var_5fafe5ac.size + level.var_70d37ee0.size - in_array >= num_props;
 }
@@ -228,7 +228,7 @@ function spawn_props(&spawn_points, num_props, entity, var_75f9ae2d) {
   arrayremovevalue(level.var_5fafe5ac, undefined);
   prop_array = [];
 
-  if(!function_1541ff3a(num_props, entity)) {
+  if(!can_spawn_props(num_props, entity)) {
     in_array = isDefined(entity) && isinarray(level.var_70d37ee0, entity);
 
     if(is_true(level.var_bce8fb65)) {
@@ -306,7 +306,7 @@ function function_c4504c49(spawn_loc, var_75f9ae2d) {
     }
   }
 
-  if(is_true(model_entry.var_83556f31)) {
+  if(is_true(model_entry.mimic_prop_solid)) {
     var_e9f8015d = 1;
   } else {
     var_e9f8015d = 0;
@@ -323,15 +323,15 @@ function function_c4504c49(spawn_loc, var_75f9ae2d) {
   };
 }
 
-function spawn_prop(spawn_loc, var_75f9ae2d, var_18840a20, var_1690a7c1 = 0) {
-  var_4d71cea4 = function_c4504c49(spawn_loc, var_75f9ae2d);
-  model_name = var_4d71cea4.prop_name;
+function spawn_prop(spawn_loc, var_75f9ae2d, model_name_override, var_1690a7c1 = 0) {
+  prop_spawn_info = function_c4504c49(spawn_loc, var_75f9ae2d);
+  model_name = prop_spawn_info.prop_name;
   var_95970e62 = 1;
 
-  if(is_true(var_4d71cea4.is_itemspawnentry)) {
-    itemspawnentry = getscriptbundle(var_4d71cea4.prop_name);
-    var_4d71cea4.pos_offset = (isDefined(itemspawnentry.positionoffsetx) ? itemspawnentry.positionoffsetx : 0, isDefined(itemspawnentry.positionoffsety) ? itemspawnentry.positionoffsety : 0, isDefined(itemspawnentry.positionoffsetz) ? itemspawnentry.positionoffsetz : 0);
-    var_4d71cea4.angle_offset = (isDefined(itemspawnentry.angleoffsetx) ? itemspawnentry.angleoffsetx : 0, isDefined(itemspawnentry.angleoffsety) ? itemspawnentry.angleoffsety : 0, isDefined(itemspawnentry.angleoffsetz) ? itemspawnentry.angleoffsetz : 0);
+  if(is_true(prop_spawn_info.is_itemspawnentry)) {
+    itemspawnentry = getscriptbundle(prop_spawn_info.prop_name);
+    prop_spawn_info.pos_offset = (isDefined(itemspawnentry.positionoffsetx) ? itemspawnentry.positionoffsetx : 0, isDefined(itemspawnentry.positionoffsety) ? itemspawnentry.positionoffsety : 0, isDefined(itemspawnentry.positionoffsetz) ? itemspawnentry.positionoffsetz : 0);
+    prop_spawn_info.angle_offset = (isDefined(itemspawnentry.angleoffsetx) ? itemspawnentry.angleoffsetx : 0, isDefined(itemspawnentry.angleoffsety) ? itemspawnentry.angleoffsety : 0, isDefined(itemspawnentry.angleoffsetz) ? itemspawnentry.angleoffsetz : 0);
 
     if(isDefined(itemspawnentry.modelscale)) {
       var_95970e62 = itemspawnentry.modelscale;
@@ -348,25 +348,25 @@ function spawn_prop(spawn_loc, var_75f9ae2d, var_18840a20, var_1690a7c1 = 0) {
     }
   }
 
-  if(isDefined(var_18840a20)) {
-    model_name = var_18840a20;
+  if(isDefined(model_name_override)) {
+    model_name = model_name_override;
   }
 
   if(!var_1690a7c1) {
-    playFX("zm_ai/fx9_mimic_prop_spawn_in", spawn_loc.origin + var_4d71cea4.pos_offset);
+    playFX("zm_ai/fx9_mimic_prop_spawn_in", spawn_loc.origin + prop_spawn_info.pos_offset);
   }
 
   if(!isDefined(spawn_loc.angles)) {
     spawn_loc.angles = (0, 0, 0);
   }
 
-  model = util::spawn_anim_model(model_name, spawn_loc.origin + var_4d71cea4.pos_offset, spawn_loc.angles + var_4d71cea4.angle_offset);
+  model = util::spawn_anim_model(model_name, spawn_loc.origin + prop_spawn_info.pos_offset, spawn_loc.angles + prop_spawn_info.angle_offset);
   model playSound(#"zmb_mimic_prop_spawn");
   spawn_loc.claimed = 1;
   model.spawn_loc = spawn_loc;
-  model.rattle_sound = var_4d71cea4.rattle_sound;
-  model.var_99ae5a60 = var_4d71cea4.var_b9cdfa83;
-  model.var_c39008ae = var_4d71cea4.var_c39008ae;
+  model.rattle_sound = prop_spawn_info.rattle_sound;
+  model.var_99ae5a60 = prop_spawn_info.var_b9cdfa83;
+  model.var_c39008ae = prop_spawn_info.var_c39008ae;
 
   if(is_true(model.var_99ae5a60)) {
     model disconnectPaths();
@@ -421,12 +421,12 @@ function spawn_prop(spawn_loc, var_75f9ae2d, var_18840a20, var_1690a7c1 = 0) {
     model clientfield::set("mimic_prop_rob", var_9bed58c1);
   }
 
-  model callback::function_d8abfc3d(#"on_entity_deleted", &function_e85d511c);
+  model callback::function_d8abfc3d(#"on_entity_deleted", &on_prop_deleted);
   level.var_5fafe5ac[level.var_5fafe5ac.size] = model;
   return model;
 }
 
-function function_e85d511c(params) {
+function on_prop_deleted(params) {
   self connectpaths();
 
   if(isDefined(self.spawn_loc)) {
@@ -441,21 +441,21 @@ function function_e85d511c(params) {
 }
 
 function function_861757a2(entity) {
-  var_1541ff3a = function_1541ff3a(1, entity);
+  can_spawn_props = can_spawn_props(1, entity);
 
-  if(var_1541ff3a && !isinarray(level.var_70d37ee0, entity)) {
+  if(can_spawn_props && !isinarray(level.var_70d37ee0, entity)) {
     level.var_70d37ee0[level.var_70d37ee0.size] = entity;
   }
 
   if(is_true(level.var_bce8fb65)) {
-    println("<dev string:x38>" + "<dev string:xeb>" + entity getentitynumber() + (var_1541ff3a ? "<dev string:xf5>" : "<dev string:x10e>") + "<dev string:x123>");
+    println("<dev string:x38>" + "<dev string:xeb>" + entity getentitynumber() + (can_spawn_props ? "<dev string:xf5>" : "<dev string:x10e>") + "<dev string:x123>");
   }
 
   if(is_true(level.var_bce8fb65)) {
     println("<dev string:x38>" + "<dev string:x139>" + level.var_70d37ee0.size + "<dev string:x157>" + 20);
   }
 
-  return var_1541ff3a;
+  return can_spawn_props;
 }
 
 function function_8c7b02b0(entity) {
@@ -474,8 +474,8 @@ function function_b714128e(trap_prop, &prop_array) {
   trap_prop.prop_array = prop_array;
 }
 
-function function_80335b6(prop, &prop_array, condition_func = &function_708fe162) {
-  prop.var_3e64167 = 1;
+function setup_trap_prop(prop, &prop_array, condition_func = &function_708fe162) {
+  prop.is_trap_prop = 1;
   var_7cfc32e1 = function_9cc082d2(prop.origin, 200);
 
   if(isDefined(var_7cfc32e1)) {
@@ -519,7 +519,7 @@ function function_80335b6(prop, &prop_array, condition_func = &function_708fe162
   prop callback::function_d8abfc3d(#"on_scriptmover_damage", &function_24811d29);
 
   if(is_true(prop.var_c39008ae)) {
-    level thread function_8f0687e(prop);
+    level thread spawn_lure_model(prop);
   }
 }
 
@@ -533,7 +533,7 @@ function function_92ba7baa() {
   }
 }
 
-function function_8f0687e(prop) {
+function spawn_lure_model(prop) {
   queryresult = positionquery_source_navigation(prop.origin, 48, 128, 64, 32);
 
   if(!queryresult.data.size) {
@@ -550,10 +550,10 @@ function function_8f0687e(prop) {
     return;
   }
 
-  var_8b84b3ce = groundtrace(loc.origin + (0, 0, 32) + (0, 0, 8), loc.origin + (0, 0, 32) + (0, 0, -100000), 0, undefined)[#"position"];
+  v_spawn_loc = groundtrace(loc.origin + (0, 0, 32) + (0, 0, 8), loc.origin + (0, 0, 32) + (0, 0, -100000), 0, undefined)[#"position"];
   model1 = #"p9_sur_junk_parts_rare";
   model2 = #"p9_sur_junk_parts_pile";
-  lure_model = util::spawn_model(array::random([model1, model2]), var_8b84b3ce, (0, 0, 0));
+  lure_model = util::spawn_model(array::random([model1, model2]), v_spawn_loc, (0, 0, 0));
 
   if(isDefined(lure_model)) {
     lure_model clientfield::set("mimic_prop_lure_fx", 1);
@@ -561,7 +561,7 @@ function function_8f0687e(prop) {
   }
 }
 
-function function_55657fb4(mimic, trap_prop, &prop_array, var_d56229a9) {
+function function_55657fb4(mimic, trap_prop, &prop_array, reveal_condition_func) {
   assert(isinarray(prop_array, trap_prop), "<dev string:x198>");
   function_b714128e(trap_prop, prop_array);
 
@@ -569,7 +569,7 @@ function function_55657fb4(mimic, trap_prop, &prop_array, var_d56229a9) {
     function_4540d40c(mimic, trap_prop);
   }
 
-  function_80335b6(trap_prop, prop_array, var_d56229a9);
+  setup_trap_prop(trap_prop, prop_array, reveal_condition_func);
 }
 
 function function_708fe162() {
@@ -618,7 +618,7 @@ function function_708fe162() {
       traceresult = physicstraceex(self.origin + (0, 0, 23), player.origin + (0, 0, 36), (-15, -15, -15), (15, 15, 15), [self, player]);
 
       if(traceresult[#"fraction"] >= 1) {
-        self notify(#"hash_7fb506f40bcf5962");
+        self notify(#"stop_shake_tell");
         return player;
       }
 
@@ -680,7 +680,7 @@ function function_6a447863(notifyhash) {
 }
 
 function function_e77fca72() {
-  self endoncallback(&function_6a447863, #"death", #"hash_7fb506f40bcf5962");
+  self endoncallback(&function_6a447863, #"death", #"stop_shake_tell");
   self.var_624e969b = 1;
   self.original_angles = self.angles;
 
@@ -725,7 +725,7 @@ function function_8be6cc92() {
         continue;
       }
 
-      if(!isDefined(arraygetclosest(player.origin, level.var_b7a636c9, 400))) {
+      if(!isDefined(arraygetclosest(player.origin, level.mimic_trap_props, 400))) {
         player clientfield::set_to_player("mimic_force_stream", 0);
       } else {
         player clientfield::set_to_player("mimic_force_stream", 1);
@@ -854,7 +854,7 @@ function transform_spawn(prop, &activators, activation_info) {
 function function_4540d40c(entity, prop) {
   assert(!is_true(entity.hidden_in_prop), "<dev string:x1f8>");
   entity.trap_prop = prop;
-  entity.var_83fa6083 = 1;
+  entity.b_skip_spawn_anim = 1;
   entity val::set(#"hash_263a780666aef25", "hide", 2);
   entity notsolid();
   entity pathmode("dont move", 1);
@@ -864,7 +864,7 @@ function function_4540d40c(entity, prop) {
   entity.hidden_in_prop = 1;
   entity.var_e8920729 = 1;
   entity.var_9d11c76e = 1;
-  entity callback::callback(#"hash_29cb63a7ebb5d699", {
+  entity callback::callback(#"on_entity_hidden_in_prop", {
     #prop: prop
   });
 
@@ -908,7 +908,7 @@ function clean_up_prop(prop, var_38acf8bf = 1) {
   }
 
   arrayremovevalue(level.var_5fafe5ac, prop);
-  arrayremovevalue(level.var_b7a636c9, prop);
+  arrayremovevalue(level.mimic_trap_props, prop);
 
   if(isDefined(prop.var_3c964886)) {
     [[prop.var_3c964886]](prop);
@@ -1023,26 +1023,26 @@ function function_6f514803(vehicle_struct) {
 }
 
 function function_7826507(params) {
-  self notify(#"hash_1e8aabc2641542e", {
+  self notify(#"mimic_prop_activated", {
     #activator: params.attacker
   });
 }
 
 function function_55d49380(trigger_info, trap_prop) {
-  trap_prop notify(#"hash_1e8aabc2641542e", {
+  trap_prop notify(#"mimic_prop_activated", {
     #activator: trigger_info.activator
   });
 }
 
 function function_95f8029e(player_activator) {
   self.is_mimic = 0;
-  self notify(#"hash_1e8aabc2641542e", {
+  self notify(#"mimic_prop_activated", {
     #activator: player_activator
   });
 }
 
 function function_204a610e(params) {
-  waitresult = self waittill(#"hash_1e8aabc2641542e");
+  waitresult = self waittill(#"mimic_prop_activated");
   return waitresult.activator;
 }
 
@@ -1061,10 +1061,10 @@ function function_f78a8a69(trigger, scriptmodel, restore_wait) {
   level endon(#"game_ended");
   trigger endon(#"death");
   scriptmodel endon(#"death");
-  scriptmodel val::set(#"hash_b71e2a9baaa9c62", "hide", 2);
+  scriptmodel val::set(#"mimic_lure_transform", "hide", 2);
   scriptmodel notsolid();
   wait restore_wait;
-  scriptmodel val::reset(#"hash_b71e2a9baaa9c62", "hide");
+  scriptmodel val::reset(#"mimic_lure_transform", "hide");
   scriptmodel solid();
   trigger._callbacks[#"on_trigger"] = arraycopy(trigger.var_d5434bfe);
   trigger.var_d5434bfe = undefined;
@@ -1076,7 +1076,7 @@ function function_6bb0d769(trap_vehicle) {
 
 function private restore_vehicle(vehicle, restore_wait) {
   level endon(#"game_ended");
-  vehicle val::set(#"hash_b71e2a9baaa9c62", "hide", 2);
+  vehicle val::set(#"mimic_lure_transform", "hide", 2);
   vehicle notsolid();
   wait restore_wait;
 
@@ -1084,6 +1084,6 @@ function private restore_vehicle(vehicle, restore_wait) {
     return;
   }
 
-  vehicle val::reset(#"hash_b71e2a9baaa9c62", "hide");
+  vehicle val::reset(#"mimic_lure_transform", "hide");
   vehicle solid();
 }

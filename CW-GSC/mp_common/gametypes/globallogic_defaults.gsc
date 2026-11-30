@@ -156,7 +156,7 @@ function default_onroundscorelimit() {
 function private function_85d45b4b(origin, angles) {
   self spawn(origin, angles);
 
-  if(self.pers[#"team"] != #"spectator" && level.var_1ba484ad === 2) {
+  if(self.pers[#"team"] != #"spectator" && level.deadspectatetype === 2) {
     self spectate_view::function_86df9236();
   }
 }

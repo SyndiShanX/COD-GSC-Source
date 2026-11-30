@@ -268,15 +268,15 @@ function private function_6f24d732(params) {
 function private on_dog_killed(params) {
   if(!isDefined(self.subarchetype)) {
     blast_radius = 150;
-    var_83f35abe = 20;
-    var_6927cfa0 = 1;
+    blast_inner_damage = 20;
+    blast_outer_damage = 1;
 
     if(zm_utility::is_survival()) {
       blast_radius = 100;
-      var_83f35abe = 5;
+      blast_inner_damage = 5;
     }
 
-    radiusdamage(self.origin + (0, 0, 18), blast_radius, var_83f35abe, var_6927cfa0, undefined, "MOD_PROJECTILE_SPLASH");
+    radiusdamage(self.origin + (0, 0, 18), blast_radius, blast_inner_damage, blast_outer_damage, undefined, "MOD_PROJECTILE_SPLASH");
     self clientfield::set("sr_dog_fx", 0);
     self ghost();
     self notsolid();
@@ -441,7 +441,7 @@ function function_d005c417(entity) {
   }
 
   if(isDefined(entity.var_b238ef38) && isDefined(entity.var_b238ef38.position) && is_true(entity.var_b238ef38.slot.on_navmesh)) {
-    entity namespace_e292b080::zombieupdategoal(entity.var_b238ef38.position);
+    entity sr_behavior::zombieupdategoal(entity.var_b238ef38.position);
     return;
   }
 
@@ -450,7 +450,7 @@ function function_d005c417(entity) {
 
     if(isDefined(goal)) {
       entity setgoal(goal);
-      entity namespace_e292b080::zombieupdategoal(goal);
+      entity sr_behavior::zombieupdategoal(goal);
       return;
     }
   }
@@ -472,7 +472,7 @@ function function_d005c417(entity) {
       }
 
       if(isvec(goal)) {
-        entity namespace_e292b080::zombieupdategoal(goal);
+        entity sr_behavior::zombieupdategoal(goal);
       }
     }
 
@@ -483,7 +483,7 @@ function function_d005c417(entity) {
     goal = getclosestpointonnavmesh(entity.origin, 200, entity getpathfindingradius() * 1.2);
 
     if(isDefined(goal)) {
-      entity namespace_e292b080::zombieupdategoal(goal);
+      entity sr_behavior::zombieupdategoal(goal);
       return;
     }
 

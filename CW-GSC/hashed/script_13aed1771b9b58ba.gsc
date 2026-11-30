@@ -16,24 +16,24 @@
 #namespace namespace_ce9594c1;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_49946b57ce6e712f", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_49946b57ce6e712f", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {
   clientfield::register("allplayers", "fx_frenzied_guard_player_clientfield", 9000, 1, "int");
   clientfield::register("actor", "fx_frenzied_guard_actor_clientfield", 9000, 1, "int");
-  namespace_1b527536::function_36e0540e(#"hash_55569355da0f0f68", 1, 60, #"field_upgrade_frenzied_guard_item_sr");
-  namespace_1b527536::function_36e0540e(#"hash_43e326396554e18c", 1, 60, #"field_upgrade_frenzied_guard_1_item_sr");
-  namespace_1b527536::function_36e0540e(#"hash_43e329396554e6a5", 1, 60, #"field_upgrade_frenzied_guard_2_item_sr");
-  namespace_1b527536::function_36e0540e(#"hash_43e328396554e4f2", 1, 60, #"field_upgrade_frenzied_guard_3_item_sr");
-  namespace_1b527536::function_36e0540e(#"hash_43e323396554dc73", 1, 60, #"field_upgrade_frenzied_guard_4_item_sr");
-  namespace_1b527536::function_36e0540e(#"hash_43e322396554dac0", 1, 60, #"field_upgrade_frenzied_guard_5_item_sr");
-  namespace_1b527536::function_dbd391bf(#"hash_55569355da0f0f68", &function_d798ebd7);
-  namespace_1b527536::function_dbd391bf(#"hash_43e326396554e18c", &function_fd0036a5);
-  namespace_1b527536::function_dbd391bf(#"hash_43e329396554e6a5", &function_f03b1d1b);
-  namespace_1b527536::function_dbd391bf(#"hash_43e328396554e4f2", &function_1eacf9fe);
-  namespace_1b527536::function_dbd391bf(#"hash_43e323396554dc73", &function_b1f02082);
-  namespace_1b527536::function_dbd391bf(#"hash_43e322396554dac0", &function_a93e0f1e);
+  zm_field_upgrades::function_36e0540e(#"frenzied_guard", 1, 60, #"field_upgrade_frenzied_guard_item_sr");
+  zm_field_upgrades::function_36e0540e(#"hash_43e326396554e18c", 1, 60, #"field_upgrade_frenzied_guard_1_item_sr");
+  zm_field_upgrades::function_36e0540e(#"hash_43e329396554e6a5", 1, 60, #"field_upgrade_frenzied_guard_2_item_sr");
+  zm_field_upgrades::function_36e0540e(#"hash_43e328396554e4f2", 1, 60, #"field_upgrade_frenzied_guard_3_item_sr");
+  zm_field_upgrades::function_36e0540e(#"hash_43e323396554dc73", 1, 60, #"field_upgrade_frenzied_guard_4_item_sr");
+  zm_field_upgrades::function_36e0540e(#"hash_43e322396554dac0", 1, 60, #"field_upgrade_frenzied_guard_5_item_sr");
+  zm_field_upgrades::function_dbd391bf(#"frenzied_guard", &function_d798ebd7);
+  zm_field_upgrades::function_dbd391bf(#"hash_43e326396554e18c", &function_fd0036a5);
+  zm_field_upgrades::function_dbd391bf(#"hash_43e329396554e6a5", &function_f03b1d1b);
+  zm_field_upgrades::function_dbd391bf(#"hash_43e328396554e4f2", &function_1eacf9fe);
+  zm_field_upgrades::function_dbd391bf(#"hash_43e323396554dc73", &function_b1f02082);
+  zm_field_upgrades::function_dbd391bf(#"hash_43e322396554dac0", &function_a93e0f1e);
   callback::on_ai_killed(&function_7995eedf);
   level.var_54c1ba2b = [];
 }
@@ -148,7 +148,7 @@ function function_feb87e34() {
 }
 
 function function_d798ebd7(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   self function_feb87e34();
 
   if(!isDefined(level.var_54c1ba2b)) {
@@ -166,7 +166,7 @@ function function_d798ebd7(params) {
 }
 
 function function_fd0036a5(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   self function_feb87e34();
   self repair_armor();
 
@@ -185,7 +185,7 @@ function function_fd0036a5(params) {
 }
 
 function function_f03b1d1b(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   self function_feb87e34();
   self repair_armor();
 
@@ -205,7 +205,7 @@ function function_f03b1d1b(params) {
 }
 
 function function_1eacf9fe(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   self function_feb87e34();
   self repair_armor();
 
@@ -226,7 +226,7 @@ function function_1eacf9fe(params) {
 }
 
 function function_b1f02082(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   self function_feb87e34();
   self repair_armor();
 
@@ -247,7 +247,7 @@ function function_b1f02082(params) {
 }
 
 function function_a93e0f1e(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
   self function_feb87e34();
   self repair_armor();
 

@@ -140,7 +140,7 @@ function function_53721fc4(player, ...) {
 }
 
 function function_594ed048(map_name, category) {
-  function_c484a9be(#"hash_501fca63bac8cf9", map_name, #"hash_51416992d6e52e2d", category, 1);
+  function_c484a9be(#"destinationstates", map_name, #"spawnedobjectives", category, 1);
 }
 
 function function_42f98bb6(player) {
@@ -152,7 +152,7 @@ function function_42f98bb6(player) {
   function_53721fc4(player, #"valid", 1);
   function_53721fc4(player, #"classnum", player.class_num);
   function_53721fc4(player, #"selectedloadout", player.var_afe4efeb);
-  function_53721fc4(player, #"selfrevivecount", player zm_laststand::function_618fd37e());
+  function_53721fc4(player, #"selfrevivecount", player zm_laststand::get_self_revive_count());
   function_53721fc4(player, #"deaths", player.deaths);
   function_53721fc4(player, #"kills", player.kills);
   function_53721fc4(player, #"score", player.pers[#"score"]);
@@ -212,7 +212,7 @@ function function_f859a82d(player) {
       function_53721fc4(player, #"hash_5e1b2fdec911ccdf", #"isloadoutweapon", is_true(var_fcee4e8f.isloadoutweapon));
       function_53721fc4(player, #"hash_5e1b2fdec911ccdf", #"hash_4696d1f524b4b683", is_true(var_fcee4e8f.mystery_box_weapon));
       function_53721fc4(player, #"hash_5e1b2fdec911ccdf", #"hash_5b4b4e5cc381eb9b", is_true(var_fcee4e8f.var_96c71057));
-      function_53721fc4(player, #"hash_5e1b2fdec911ccdf", #"hash_98bbe4497a6c326", is_true(var_fcee4e8f.var_d688ad29));
+      function_53721fc4(player, #"hash_5e1b2fdec911ccdf", #"iszombiedropweapon", is_true(var_fcee4e8f.var_d688ad29));
       function_53721fc4(player, #"hash_5e1b2fdec911ccdf", #"hash_4071d18f7d9f2e36", is_true(var_fcee4e8f.var_387e74f4));
       function_53721fc4(player, #"hash_5e1b2fdec911ccdf", #"hash_4090fe15080f2da0", is_true(var_fcee4e8f.var_569199b9));
       function_53721fc4(player, #"hash_5e1b2fdec911ccdf", #"weaponoptions", string(isDefined(var_fcee4e8f.weaponoptions) ? var_fcee4e8f.weaponoptions : 0));
@@ -266,7 +266,7 @@ function function_f859a82d(player) {
       function_53721fc4(player, #"weapons", weapon_index, #"isloadoutweapon", is_true(item.isloadoutweapon));
       function_53721fc4(player, #"weapons", weapon_index, #"hash_4696d1f524b4b683", is_true(item.mystery_box_weapon));
       function_53721fc4(player, #"weapons", weapon_index, #"hash_5b4b4e5cc381eb9b", is_true(item.var_96c71057));
-      function_53721fc4(player, #"weapons", weapon_index, #"hash_98bbe4497a6c326", is_true(item.var_d688ad29));
+      function_53721fc4(player, #"weapons", weapon_index, #"iszombiedropweapon", is_true(item.var_d688ad29));
       function_53721fc4(player, #"weapons", weapon_index, #"hash_4071d18f7d9f2e36", is_true(item.var_387e74f4));
       function_53721fc4(player, #"weapons", weapon_index, #"hash_4090fe15080f2da0", is_true(item.var_569199b9));
       function_53721fc4(player, #"weapons", weapon_index, #"weaponoptions", string(isDefined(item.weaponoptions) ? item.weaponoptions : 0));
@@ -306,8 +306,8 @@ function function_dc928114(player, weapon, weapon_index) {
     }
   }
 
-  function_53721fc4(player, #"weapons", weapon_index, #"hash_63f0851f53ab627c", #"bundlename", hash(var_f4eb4a50.name));
-  function_53721fc4(player, #"weapons", weapon_index, #"hash_63f0851f53ab627c", #"statvalue", var_8d729f1b);
+  function_53721fc4(player, #"weapons", weapon_index, #"activecamostate", #"bundlename", hash(var_f4eb4a50.name));
+  function_53721fc4(player, #"weapons", weapon_index, #"activecamostate", #"statvalue", var_8d729f1b);
 }
 
 function function_2728bf09(player) {
@@ -326,8 +326,8 @@ function function_2728bf09(player) {
 
 function function_10248eb0(player) {
   if(isDefined(player.var_87f72f8)) {
-    function_53721fc4(player, #"hash_fffea0defd338fe", player.var_8da24ed0);
-    function_53721fc4(player, #"hash_4118467bee30e606", player.var_87f72f8);
+    function_53721fc4(player, #"fieldupgradekills", player.var_8da24ed0);
+    function_53721fc4(player, #"fieldupgradeitem", player.var_87f72f8);
   }
 
   if(player.inventory.items[12].networkid !== 32767) {
@@ -353,7 +353,7 @@ function function_b8d9713(player) {
     function_53721fc4(player, #"killstreakitem", hash(item.itementry.name));
 
     if(isint(player.pers[#"held_killstreak_ammo_count"][item.itementry.weapon])) {
-      function_53721fc4(player, #"hash_76d7fda5546b7d", player.pers[#"held_killstreak_ammo_count"][item.itementry.weapon]);
+      function_53721fc4(player, #"killstreakammo", player.pers[#"held_killstreak_ammo_count"][item.itementry.weapon]);
     }
   }
 }
@@ -374,10 +374,10 @@ function function_92ce0b73(player) {
 }
 
 function function_bddd882e(player) {
-  function_53721fc4(player, #"hash_7cd550c023e602c2", #"hash_67fa39d03fd168d9", isDefined(player.var_6b3806e8) ? player.var_6b3806e8 : 0);
+  function_53721fc4(player, #"hash_7cd550c023e602c2", #"challengepoints", isDefined(player.var_6b3806e8) ? player.var_6b3806e8 : 0);
   function_53721fc4(player, #"hash_7cd550c023e602c2", #"hash_f0eccd443684741", isDefined(player.var_207f01b0) ? player.var_207f01b0 : 0);
   function_53721fc4(player, #"hash_7cd550c023e602c2", #"tribute", int(isDefined(player.n_tribute) ? player.n_tribute : 0));
-  function_53721fc4(player, #"hash_7cd550c023e602c2", #"hash_183357499f14d5b7", int(isDefined(player.var_9e09931e) ? player.var_9e09931e : 0));
+  function_53721fc4(player, #"hash_7cd550c023e602c2", #"tributephase", int(isDefined(player.var_9e09931e) ? player.var_9e09931e : 0));
   function_53721fc4(player, #"hash_7cd550c023e602c2", #"hash_115e695af69d2e5c", int(isDefined(player.var_c8413949) ? player.var_c8413949 : 0));
 }
 
@@ -530,8 +530,8 @@ function function_642cc595(player) {
   player flag::set(#"hash_4e456290f8bfa93c");
   self_revive_count = function_48b5c403(player, #"selfrevivecount");
 
-  if(player zm_laststand::function_618fd37e() < 1) {
-    player zm_laststand::function_3a00302e(self_revive_count);
+  if(player zm_laststand::get_self_revive_count() < 1) {
+    player zm_laststand::increment_self_revive_count(self_revive_count);
   }
 
   player.var_42dd3eba = function_48b5c403(player, #"hash_2c7dccb1d75c9993");
@@ -625,7 +625,7 @@ function function_7695efd4(player, index, var_d17eb4df) {
   lastequipped = function_48b5c403(player, #"weapons", index, #"lastequipped");
   var_2448ba23 = function_48b5c403(player, #"weapons", index, #"hash_4696d1f524b4b683");
   var_caea3e78 = function_48b5c403(player, #"weapons", index, #"hash_5b4b4e5cc381eb9b");
-  var_570e79a0 = function_48b5c403(player, #"weapons", index, #"hash_98bbe4497a6c326");
+  iszombiedropweapon = function_48b5c403(player, #"weapons", index, #"iszombiedropweapon");
   var_1f86291a = function_48b5c403(player, #"weapons", index, #"hash_4071d18f7d9f2e36");
   var_f997f47 = function_48b5c403(player, #"weapons", index, #"hash_4090fe15080f2da0");
 
@@ -713,7 +713,7 @@ function function_7695efd4(player, index, var_d17eb4df) {
     return;
   }
 
-  item zm_weapons::function_9aaa198a(isloadoutweapon, var_2448ba23, var_caea3e78, var_570e79a0, var_1f86291a, var_f997f47);
+  item zm_weapons::function_9aaa198a(isloadoutweapon, var_2448ba23, var_caea3e78, iszombiedropweapon, var_1f86291a, var_f997f47);
 
   if(aat !== #"") {
     if(getDvar(#"hash_64ed0f72b786103", 0) !== 0) {
@@ -770,7 +770,7 @@ function function_77e8e806(player) {
       isloadoutweapon = function_48b5c403(player, #"hash_5e1b2fdec911ccdf", #"isloadoutweapon");
       var_2448ba23 = function_48b5c403(player, #"hash_5e1b2fdec911ccdf", #"hash_4696d1f524b4b683");
       var_caea3e78 = function_48b5c403(player, #"hash_5e1b2fdec911ccdf", #"hash_5b4b4e5cc381eb9b");
-      var_570e79a0 = function_48b5c403(player, #"hash_5e1b2fdec911ccdf", #"hash_98bbe4497a6c326");
+      iszombiedropweapon = function_48b5c403(player, #"hash_5e1b2fdec911ccdf", #"iszombiedropweapon");
       var_1f86291a = function_48b5c403(player, #"hash_5e1b2fdec911ccdf", #"hash_4071d18f7d9f2e36");
       var_f997f47 = function_48b5c403(player, #"hash_5e1b2fdec911ccdf", #"hash_4090fe15080f2da0");
 
@@ -800,7 +800,7 @@ function function_77e8e806(player) {
 
       player zm_weapons::function_7df0d6b2(var_7aa8c3c7, var_7aa8c3c7.var_627c698b, weaponoptions, var_e91aba42, var_908f65ca);
       player.var_3e8da229 = var_7aa8c3c7;
-      var_7aa8c3c7 zm_weapons::function_9aaa198a(isloadoutweapon, var_2448ba23, var_caea3e78, var_570e79a0, var_1f86291a, var_f997f47);
+      var_7aa8c3c7 zm_weapons::function_9aaa198a(isloadoutweapon, var_2448ba23, var_caea3e78, iszombiedropweapon, var_1f86291a, var_f997f47);
       var_7aa8c3c7.hidetime = 1;
       var_7aa8c3c7.var_864ea466 = 1;
     }
@@ -849,11 +849,11 @@ function function_77e8e806(player) {
 }
 
 function function_4cec0a67(player, weapon_index) {
-  var_36ae553 = function_48b5c403(player, #"weapons", weapon_index, #"hash_63f0851f53ab627c", #"bundlename");
+  var_36ae553 = function_48b5c403(player, #"weapons", weapon_index, #"activecamostate", #"bundlename");
   var_36ae553 = hash(isDefined(var_36ae553) ? var_36ae553 : "");
 
   if(var_36ae553 !== #"") {
-    statvalue = function_48b5c403(player, #"weapons", weapon_index, #"hash_63f0851f53ab627c", #"statvalue");
+    statvalue = function_48b5c403(player, #"weapons", weapon_index, #"activecamostate", #"statvalue");
 
     if(!isDefined(player.var_7a8d78ac)) {
       player.var_7a8d78ac = [];
@@ -932,9 +932,9 @@ function function_65229c47(player) {
 }
 
 function function_3c54ba6f(player) {
-  kill_count = function_48b5c403(player, #"hash_fffea0defd338fe");
+  kill_count = function_48b5c403(player, #"fieldupgradekills");
   player.var_8da24ed0 = isDefined(kill_count) ? kill_count : 0;
-  player namespace_1b527536::function_1067f94c(player.class_num);
+  player zm_field_upgrades::function_1067f94c(player.class_num);
   var_91811618 = function_48b5c403(player, #"fieldupgrade", #"name");
   var_91811618 = hash(isDefined(var_91811618) ? var_91811618 : "");
 
@@ -943,7 +943,7 @@ function function_3c54ba6f(player) {
     player set_player_equipment(var_91811618, count);
   }
 
-  var_ab9b21b0 = function_48b5c403(player, #"hash_4118467bee30e606");
+  var_ab9b21b0 = function_48b5c403(player, #"fieldupgradeitem");
   var_ab9b21b0 = hash(isDefined(var_ab9b21b0) ? var_ab9b21b0 : "");
 
   if(var_ab9b21b0 !== #"" && player.var_87f72f8 != var_ab9b21b0) {
@@ -960,7 +960,7 @@ function function_fbf71e69(player) {
     perk_name = hash(isDefined(perk_name) ? perk_name : "");
 
     if(perk_name !== #"") {
-      player namespace_791d0451::function_3fecad82(perk_name, 0);
+      player sr_perks::function_3fecad82(perk_name, 0);
     }
   }
 
@@ -974,7 +974,7 @@ function function_390e2146(player) {
   if(killstreak_name !== #"") {
     player namespace_1cc7b406::give_item(killstreak_name, 1, 1, 1);
     item = player.inventory.items[17];
-    var_dff46cf7 = function_48b5c403(player, #"hash_76d7fda5546b7d");
+    var_dff46cf7 = function_48b5c403(player, #"killstreakammo");
 
     if(isDefined(item.itementry.weapon) && isDefined(var_dff46cf7) && var_dff46cf7 != 0) {
       player.pers[#"held_killstreak_ammo_count"][item.itementry.weapon] = var_dff46cf7;
@@ -1004,10 +1004,10 @@ function function_b0681676(player) {
 }
 
 function function_a1f42996(player) {
-  player.var_6b3806e8 = function_48b5c403(player, #"hash_7cd550c023e602c2", #"hash_67fa39d03fd168d9");
+  player.var_6b3806e8 = function_48b5c403(player, #"hash_7cd550c023e602c2", #"challengepoints");
   player.var_207f01b0 = function_48b5c403(player, #"hash_7cd550c023e602c2", #"hash_f0eccd443684741");
   player.n_tribute = function_48b5c403(player, #"hash_7cd550c023e602c2", #"tribute");
-  player.var_9e09931e = function_48b5c403(player, #"hash_7cd550c023e602c2", #"hash_183357499f14d5b7");
+  player.var_9e09931e = function_48b5c403(player, #"hash_7cd550c023e602c2", #"tributephase");
   player.var_c8413949 = function_48b5c403(player, #"hash_7cd550c023e602c2", #"hash_115e695af69d2e5c");
 }
 

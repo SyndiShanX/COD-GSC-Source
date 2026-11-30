@@ -61,14 +61,14 @@ function event_handler[level_init] main(eventstruct) {
 }
 
 function exfil_start(instance) {
-  if(isDefined(level.var_fdcaf3a6)) {
+  if(isDefined(level.exfil_instance)) {
     return;
   }
 
-  level.var_fdcaf3a6 = instance;
-  level.var_fdcaf3a6.useweapon = getweapon(#"hash_52ea38778c7d2fb3");
+  level.exfil_instance = instance;
+  level.exfil_instance.useweapon = getweapon(#"vip_harness");
   level.no_powerups = 1;
-  level.var_fdcaf3a6.var_de401243 = 0;
+  level.exfil_instance.var_de401243 = 0;
 
   if(!isDefined(level.var_4bc7192d)) {
     level.var_4bc7192d = #"hash_437293ae239af1ab";
@@ -103,7 +103,7 @@ function exfil_start(instance) {
     level.var_acd0f67e = 7;
   }
 
-  level callback::callback(#"hash_594217387367ebb4");
+  level callback::callback(#"on_exfil_start");
 
   if(isDefined(level.var_a353323e)) {
     level thread[[level.var_a353323e]]();
@@ -192,8 +192,8 @@ function function_c70a47c(var_3ec7083c) {
 
   level thread function_3919ed28();
   level flag::set("exfil_heli_arrived");
-  objective_setposition(level.var_fdcaf3a6.var_e55c8b4e, self.origin + (0, 0, -48));
-  objective_onentity(level.var_fdcaf3a6.var_e55c8b4e, self);
+  objective_setposition(level.exfil_instance.var_e55c8b4e, self.origin + (0, 0, -48));
+  objective_onentity(level.exfil_instance.var_e55c8b4e, self);
   self pathvariableoffset((5, 5, 0), 1);
   self sethoverparams(30, 50, 50);
   level flag::wait_till_any(array(#"hash_81da36e4389f10a", #"exfil_cleared"));
@@ -249,7 +249,7 @@ function function_c70a47c(var_3ec7083c) {
 
 function private function_6cd23697(var_2d5f5802) {
   self endon(#"death");
-  self waittill(#"hash_63190ea460ceb993");
+  self waittill(#"exfil_loop_exit");
   self vehicle::get_off_path();
   waitframe(1);
   self vehicle::get_on_and_go_path(var_2d5f5802);
@@ -257,13 +257,13 @@ function private function_6cd23697(var_2d5f5802) {
 
 function private function_2b530a78() {
   self endon(#"death");
-  level endon(#"objective_ended", #"hash_158779eefe4893d1", #"exfil_complete", #"end_game");
+  level endon(#"objective_ended", #"timer_exfil", #"exfil_complete", #"end_game");
   wait 3;
   level.var_31028c5d prototype_hud::set_active_objective_string(self, #"hash_1ea76eb37bb646db");
 }
 
 function private function_aee71618(var_3ec7083c) {
-  level endon(#"objective_ended", #"hash_158779eefe4893d1", #"exfil_complete", #"end_game");
+  level endon(#"objective_ended", #"timer_exfil", #"exfil_complete", #"end_game");
 
   if(isDefined(level.var_de28bf87)) {
     wait level.var_de28bf87;
@@ -280,8 +280,8 @@ function private function_aee71618(var_3ec7083c) {
     n_trigger_radius = 450;
   }
 
-  level.var_fdcaf3a6.trigger = content_manager::spawn_interact(s_interact, &function_39f35c4e, #"hash_1192710f818f1e47", undefined, n_trigger_radius, 400, undefined, (0, 0, 0));
-  level.var_fdcaf3a6.trigger useTriggerRequireLookAt(0);
+  level.exfil_instance.trigger = content_manager::spawn_interact(s_interact, &function_39f35c4e, #"hash_1192710f818f1e47", undefined, n_trigger_radius, 400, undefined, (0, 0, 0));
+  level.exfil_instance.trigger useTriggerRequireLookAt(0);
 }
 
 function private function_3919ed28() {
@@ -311,10 +311,10 @@ function private function_3919ed28() {
 }
 
 function function_39f35c4e(eventstruct) {
-  level.var_fdcaf3a6.trigger delete();
+  level.exfil_instance.trigger delete();
 
   foreach(player in getPlayers()) {
-    objective_setinvisibletoplayer(level.var_fdcaf3a6.var_e55c8b4e, player);
+    objective_setinvisibletoplayer(level.exfil_instance.var_e55c8b4e, player);
     level.var_31028c5d prototype_hud::function_817e4d10(player, 0);
   }
 
@@ -364,27 +364,27 @@ function function_1913632(helicopter) {
   helicopter waittill(#"hash_13b3aacf002f7c8f");
   var_4adc70ee = (0, 0, 825);
   var_e442adb8 = helicopter.rope gettagorigin("carabiner_jnt") + var_4adc70ee;
-  level.var_fdcaf3a6.trigger = spawn("trigger_radius_use", var_e442adb8, 0, 80, 100);
-  level.var_fdcaf3a6.trigger setCursorHint("HINT_NOICON");
-  level.var_fdcaf3a6.trigger setHintString(#"hash_611e948769ca0bdf");
-  level.var_fdcaf3a6.trigger triggerIgnoreTeam();
-  var_8e875f24 = gameobjects::create_use_object(#"none", level.var_fdcaf3a6.trigger, [], (0, 0, 0), #"hash_4339ca3866fea623", 1);
+  level.exfil_instance.trigger = spawn("trigger_radius_use", var_e442adb8, 0, 80, 100);
+  level.exfil_instance.trigger setCursorHint("HINT_NOICON");
+  level.exfil_instance.trigger setHintString(#"hash_611e948769ca0bdf");
+  level.exfil_instance.trigger triggerIgnoreTeam();
+  var_8e875f24 = gameobjects::create_use_object(#"none", level.exfil_instance.trigger, [], (0, 0, 0), #"hash_4339ca3866fea623", 1);
   var_8e875f24 gameobjects::set_visible(#"group_all");
   var_8e875f24 gameobjects::allow_use(#"group_all");
   var_8e875f24 gameobjects::set_use_time(1.5);
   var_8e875f24 gameobjects::set_onbeginuse_event(&onbeginuse);
   var_8e875f24 gameobjects::set_onenduse_event(&onenduse);
   var_8e875f24 gameobjects::set_onuse_event(&function_7c255771);
-  var_8e875f24.useweapon = getweapon(#"hash_52ea38778c7d2fb3");
+  var_8e875f24.useweapon = getweapon(#"vip_harness");
   var_8e875f24.var_dddda5d8 = 1;
   var_8e875f24.dontlinkplayertotrigger = 1;
   var_8e875f24 gameobjects::function_8f776dd0(1);
-  level.var_fdcaf3a6.gameobject = var_8e875f24;
+  level.exfil_instance.gameobject = var_8e875f24;
   level.var_b290ca72 = &function_d236f851;
 }
 
 function function_d236f851(player) {
-  if(isDefined(level.var_fdcaf3a6.trigger) && self istouching(level.var_fdcaf3a6.trigger)) {
+  if(isDefined(level.exfil_instance.trigger) && self istouching(level.exfil_instance.trigger)) {
     return false;
   }
 
@@ -398,7 +398,7 @@ function function_7c255771() {
     return;
   }
 
-  level.var_fdcaf3a6.gameobject gameobjects::set_visible(#"group_none");
+  level.exfil_instance.gameobject gameobjects::set_visible(#"group_none");
   level thread function_93ef48b(var_3a8b4ddf, level.var_117d5f10);
 }
 
@@ -460,15 +460,15 @@ function function_93ef48b(vip, helicopter) {
   helicopter usevehicle(vip, 2);
   b_in_vehicle = 1;
 
-  if(vip hasweapon(level.var_fdcaf3a6.useweapon)) {
-    vip takeweapon(level.var_fdcaf3a6.useweapon);
+  if(vip hasweapon(level.exfil_instance.useweapon)) {
+    vip takeweapon(level.exfil_instance.useweapon);
   }
 
   helicopter makevehicleunusable();
   level flag::set(#"hash_1442cccc0c2806d6");
 
-  if(isDefined(level.var_fdcaf3a6.trigger)) {
-    level.var_fdcaf3a6.trigger delete();
+  if(isDefined(level.exfil_instance.trigger)) {
+    level.exfil_instance.trigger delete();
   }
 
   vip function_9e79b1b7();
@@ -529,11 +529,11 @@ function function_d914539a(goalyaw) {
 }
 
 function function_9e79b1b7() {
-  objective_setinvisibletoplayer(level.var_fdcaf3a6.var_e55c8b4e, self);
+  objective_setinvisibletoplayer(level.exfil_instance.var_e55c8b4e, self);
   level.var_31028c5d prototype_hud::function_817e4d10(self, 0);
   self function_3a488e53(0);
   self.var_2c27f919 = 1;
-  self val::set(#"hash_4086023ba6ea23e2", "ignoreme", 1);
+  self val::set(#"exfil_ignore", "ignoreme", 1);
 }
 
 function exfil_complete(b_success = 0) {
@@ -563,7 +563,7 @@ function function_839b3d5a(s_exfil) {
     level.var_31028c5d prototype_hud::function_817e4d10(player, 2);
   }
 
-  n_time = function_385ab693(s_exfil.origin);
+  n_time = adjust_exfil_timer(s_exfil.origin);
 
   var_8e2567b1 = getdvarint(#"hash_1cd8f9d3f2b7a00e", 0);
 
@@ -594,7 +594,7 @@ function function_839b3d5a(s_exfil) {
     }
   } else {
     s_exfil.var_4cdbc624 waittill(#"trigger");
-    var_69c8822d = s_exfil.parent.contentgroups[#"hash_5819d8571ea7c838"][0];
+    var_69c8822d = s_exfil.parent.contentgroups[#"chopper_gunner_path"][0];
 
     if(isDefined(var_69c8822d.script_noteworthy)) {
       level.var_97e461d4 = var_69c8822d.script_noteworthy;
@@ -613,8 +613,8 @@ function function_bf33dd82(var_4cdbc624) {
   self.v_train_inbound_igc = 0;
 
   while(!level flag::get(#"exfil_cleared") || !level flag::get(#"hash_fdc24944f59c262")) {
-    if(isDefined(level.var_fdcaf3a6.var_d4245663)) {
-      var_4cdbc624 = level.var_fdcaf3a6.var_d4245663;
+    if(isDefined(level.exfil_instance.var_d4245663)) {
+      var_4cdbc624 = level.exfil_instance.var_d4245663;
     }
 
     if(is_true(self.var_2c27f919) || !self.v_train_inbound_igc && self function_591cb2f4(var_4cdbc624)) {
@@ -641,7 +641,7 @@ function function_bf33dd82(var_4cdbc624) {
 }
 
 function function_8fcb0a(var_3aeede0b) {
-  level endon(#"objective_ended", #"hash_158779eefe4893d1", #"exfil_complete", #"end_game", #"exfil_cleared");
+  level endon(#"objective_ended", #"timer_exfil", #"exfil_complete", #"end_game", #"exfil_cleared");
 
   if(var_3aeede0b >= 30) {
     var_cb54863d = max(var_3aeede0b - 30 - 1, 0);
@@ -720,7 +720,7 @@ function function_8fcb0a(var_3aeede0b) {
   }
 }
 
-function function_385ab693(var_fda8dff8) {
+function adjust_exfil_timer(var_fda8dff8) {
   if(isDefined(level.contentmanager.var_c4181ea)) {
     v_start = level.contentmanager.var_c4181ea.origin;
   } else {
@@ -738,17 +738,17 @@ function function_385ab693(var_fda8dff8) {
   var_6b68b20f = n_dist / 10000;
 
   if(isDefined(level.var_aaf7505f)) {
-    var_5dc3d377 = level.var_aaf7505f;
+    n_adjusted_time = level.var_aaf7505f;
   } else {
-    var_5dc3d377 = max(var_6b68b20f * 60, 60) + 45 + max(-30, min(30, 3 * level.star_rating));
+    n_adjusted_time = max(var_6b68b20f * 60, 60) + 45 + max(-30, min(30, 3 * level.star_rating));
   }
 
-  return int(min(900, var_5dc3d377));
+  return int(min(900, n_adjusted_time));
 }
 
 function function_c504b2d1() {
   level endon(#"objective_ended", #"exfil_complete");
-  level waittill(#"hash_158779eefe4893d1");
+  level waittill(#"timer_exfil");
   b_success = 0;
 
   if(level flag::get(#"exfil_cleared") && level flag::get(#"hash_fdc24944f59c262")) {
@@ -780,11 +780,11 @@ function function_31125f54() {
     music::setmusicstate("none");
   }
 
-  objective_setinvisibletoall(level.var_fdcaf3a6.var_e55c8b4e);
+  objective_setinvisibletoall(level.exfil_instance.var_e55c8b4e);
   level.var_117d5f10.animname = "helicopter";
 
-  if(isDefined(level.var_fdcaf3a6.trigger)) {
-    level.var_fdcaf3a6.trigger delete();
+  if(isDefined(level.exfil_instance.trigger)) {
+    level.exfil_instance.trigger delete();
   }
 
   b_success = waitresult.b_success;
@@ -804,8 +804,8 @@ function function_31125f54() {
         player zm_stats::function_fbce465a(#"hash_7208e7149645434d");
       }
 
-      player zm_stats::increment_challenge_stat(#"hash_1a7ff6d1e1ff03b0");
-      level.var_7c7c6c35 zm_game_over::set_state(player, isDefined(level.var_9f6064a4) ? level.var_9f6064a4 : #"hash_4677c7e6d02d1a65");
+      player zm_stats::increment_challenge_stat(#"successful_exfil");
+      level.var_7c7c6c35 zm_game_over::set_state(player, isDefined(level.var_9f6064a4) ? level.var_9f6064a4 : #"successfulexfil");
       player zm_stats::function_9daadcaa("survivalOutcome", isDefined(level.var_73677dfc) ? level.var_73677dfc : 1);
       player function_3a488e53(0);
       player function_8cf53a19();
@@ -843,7 +843,7 @@ function function_31125f54() {
 
       level scene::play(level.var_8bb7479c, level.var_117d5f10);
       array::thread_all(getPlayers(), &zm_utility::function_ee6da6f6);
-    } else if(!isDefined(level.var_fdcaf3a6.target2) || level flag::get(#"hash_69567098e4924a9c")) {
+    } else if(!isDefined(level.exfil_instance.target2) || level flag::get(#"hash_69567098e4924a9c")) {
       str_scene = #"aib_t9_vign_cust_sr_outro_success_01";
       s_scene = spawnStruct();
       s_scene.origin = level.var_117d5f10.origin;
@@ -851,7 +851,7 @@ function function_31125f54() {
       s_scene thread scene::play(str_scene, level.var_117d5f10);
       wait 5;
     } else {
-      a_s_scenes = struct::get_array(level.var_fdcaf3a6.target2);
+      a_s_scenes = struct::get_array(level.exfil_instance.target2);
       var_5770166f = [];
 
       foreach(s_scene in a_s_scenes) {
@@ -888,7 +888,7 @@ function function_31125f54() {
         player playerstreamerrequest("clear", player.var_231881b1[level.var_8bb7479c]);
       }
 
-      level.var_7c7c6c35 zm_game_over::set_state(player, isDefined(level.var_9f6064a4) ? level.var_9f6064a4 : #"hash_5f1b73095bbb3a7a");
+      level.var_7c7c6c35 zm_game_over::set_state(player, isDefined(level.var_9f6064a4) ? level.var_9f6064a4 : #"exfilfailed");
       player zm_stats::function_9daadcaa("survivalOutcome", isDefined(level.var_73677dfc) ? level.var_73677dfc : 2);
 
       if(is_true(player.var_1bee6f4b)) {
@@ -907,7 +907,7 @@ function function_31125f54() {
       level.var_117d5f10 show();
       level scene::play(level.var_72a3d8bc, level.var_117d5f10);
       array::thread_all(getPlayers(), &function_e0bf1963);
-    } else if(!isDefined(level.var_fdcaf3a6.target2)) {
+    } else if(!isDefined(level.exfil_instance.target2)) {
       str_scene = #"aib_t9_vign_cust_sr_outro_fail_01";
       s_scene = spawnStruct();
       s_scene.origin = level.var_117d5f10.origin;
@@ -915,7 +915,7 @@ function function_31125f54() {
       s_scene scene::play(str_scene, level.var_117d5f10);
       array::thread_all(getPlayers(), &zm_utility::function_ee6da6f6, 23);
     } else {
-      a_s_scenes = struct::get_array(level.var_fdcaf3a6.target2);
+      a_s_scenes = struct::get_array(level.exfil_instance.target2);
       var_cc790f89 = [];
 
       foreach(s_scene in a_s_scenes) {
@@ -948,7 +948,7 @@ function function_31125f54() {
     }
   }
 
-  objective_manager::objective_ended(level.var_fdcaf3a6, b_success);
+  objective_manager::objective_ended(level.exfil_instance, b_success);
 }
 
 function function_a7394b94(b_success) {
@@ -1036,13 +1036,13 @@ function function_17f88f7c(var_68cc0f1f) {
   }
 
   var_fda8dff8 = var_68cc0f1f.origin;
-  var_b538af19 = isDefined(level.var_fdcaf3a6.contentgroups[#"hash_1f59ed48456964e4"]) ? level.var_fdcaf3a6.contentgroups[#"hash_1f59ed48456964e4"] : [];
+  var_b538af19 = isDefined(level.exfil_instance.contentgroups[#"exfil_spawns"]) ? level.exfil_instance.contentgroups[#"exfil_spawns"] : [];
 
   foreach(spawn in var_b538af19) {
     level thread function_4b115eba(spawn);
   }
 
-  var_ca838126 = zm_utility::is_classic() ? level.zombie_ai_limit : getailimit();
+  n_max_ai = zm_utility::is_classic() ? level.zombie_ai_limit : getailimit();
 
   while(true) {
     if(level flag::get(#"hash_58df1e8b20eb71d2") && !level flag::get(#"hash_47ded767d48dfe83")) {
@@ -1055,7 +1055,7 @@ function function_17f88f7c(var_68cc0f1f) {
     if(zm_utility::is_classic()) {
       var_62455b3e = 5;
     } else {
-      var_62455b3e = min(var_ca838126 / (a_players.size + 1), var_ca838126 / 3);
+      var_62455b3e = min(n_max_ai / (a_players.size + 1), n_max_ai / 3);
     }
 
     foreach(player in a_players) {
@@ -1101,7 +1101,7 @@ function function_411bb920(player) {
 }
 
 function function_5ddbfe57(var_68cc0f1f) {
-  var_a789c878 = level.var_fdcaf3a6.contentgroups[#"hash_4c80dd6ba453f9f9"][0];
+  var_a789c878 = level.exfil_instance.contentgroups[#"hash_4c80dd6ba453f9f9"][0];
 
   if(isDefined(var_a789c878)) {
     n_radius = int(var_a789c878.radius);
@@ -1125,7 +1125,7 @@ function function_5ddbfe57(var_68cc0f1f) {
   }
 }
 
-function function_64df57fc(v_spawn, var_ca838126) {
+function function_64df57fc(v_spawn, n_max_ai) {
   self notify("25cf06a3b7b2f3f8");
   self endon("25cf06a3b7b2f3f8");
   self endon(#"death");
@@ -1135,7 +1135,7 @@ function function_64df57fc(v_spawn, var_ca838126) {
     return;
   }
 
-  var_5789be51 = 1024;
+  n_spawn_radius = 1024;
   var_4c93765a = 512;
   n_z_offset = 0;
 
@@ -1158,15 +1158,15 @@ function function_64df57fc(v_spawn, var_ca838126) {
 
   if(zm_utility::is_classic()) {
     var_4c93765a = 40;
-    var_5789be51 = 300;
+    n_spawn_radius = 300;
     var_51753f08 = 0;
-    var_5bec4f0e = var_ca838126 * 3;
+    var_5bec4f0e = n_max_ai * 3;
 
     if(is_true(level.var_7b24e6e4) && self === level.var_3c5bdfe7) {
       var_2041cc26 = struct::get(#"hash_5612e33fc1c84900");
       v_spawn = var_2041cc26.origin;
     } else {
-      s_smoke = level.var_fdcaf3a6.contentgroups[#"smoke"][0];
+      s_smoke = level.exfil_instance.contentgroups[#"smoke"][0];
       pathdata = generatenavmeshpath(self.origin, s_smoke.origin, undefined, self getpathfindingradius(), self function_6a9ae71());
 
       if(pathdata.status === "succeeded") {
@@ -1177,8 +1177,8 @@ function function_64df57fc(v_spawn, var_ca838126) {
         }
       } else {
         v_spawn = self.origin;
-        var_5bec4f0e = var_ca838126 * 5;
-        var_5789be51 = 400;
+        var_5bec4f0e = n_max_ai * 5;
+        n_spawn_radius = 400;
         var_51753f08 = 150;
       }
     }
@@ -1189,7 +1189,7 @@ function function_64df57fc(v_spawn, var_ca838126) {
   }
 
   self.var_36462255 = [];
-  var_2eb61c8a = namespace_85745671::function_e4791424(v_spawn, var_ca838126 + var_5bec4f0e, var_4c93765a + n_z_offset, var_5789be51, var_51753f08);
+  var_2eb61c8a = namespace_85745671::function_e4791424(v_spawn, n_max_ai + var_5bec4f0e, var_4c93765a + n_z_offset, n_spawn_radius, var_51753f08);
 
   if(!isarray(var_2eb61c8a) || var_2eb61c8a.size === 0) {
     return;
@@ -1206,7 +1206,7 @@ function function_64df57fc(v_spawn, var_ca838126) {
 
   var_6443acc = namespace_679a22ba::function_77be8a83(str_bundle);
 
-  while(var_2eb61c8a.size && n_ai_count < var_ca838126) {
+  while(var_2eb61c8a.size && n_ai_count < n_max_ai) {
     if(isDefined(level.var_9fbbf524)) {
       [[level.var_9fbbf524]]();
     } else {
@@ -1215,9 +1215,9 @@ function function_64df57fc(v_spawn, var_ca838126) {
 
     function_9782bc57();
     v_angles = vectortoangles(self.origin - v_spawn);
-    var_4bf95f4c = namespace_679a22ba::function_ca209564(str_bundle, var_6443acc);
+    s_spawn_info = namespace_679a22ba::function_ca209564(str_bundle, var_6443acc);
 
-    if(!isDefined(var_4bf95f4c)) {
+    if(!isDefined(s_spawn_info)) {
       break;
     }
 
@@ -1231,14 +1231,14 @@ function function_64df57fc(v_spawn, var_ca838126) {
       continue;
     }
 
-    if(var_4bf95f4c.aitype_name == #"spawner_bo5_avogadro_sr" && getaiarchetypearray(#"avogadro").size > getPlayers().size) {
-      var_4bf95f4c.aitype_name = #"hash_7cba8a05511ceedf";
+    if(s_spawn_info.aitype_name == #"spawner_bo5_avogadro_sr" && getaiarchetypearray(#"avogadro").size > getPlayers().size) {
+      s_spawn_info.aitype_name = #"hash_7cba8a05511ceedf";
     }
 
-    ai = namespace_85745671::function_9d3ad056(var_4bf95f4c.aitype_name, var_2eb61c8a[i].origin, (0, v_angles[1], 0), "exfil_ai");
+    ai = namespace_85745671::function_9d3ad056(s_spawn_info.aitype_name, var_2eb61c8a[i].origin, (0, v_angles[1], 0), "exfil_ai");
 
     if(isalive(ai)) {
-      namespace_679a22ba::function_266ee075(var_4bf95f4c.list_name, var_6443acc);
+      namespace_679a22ba::function_266ee075(s_spawn_info.list_name, var_6443acc);
 
       if(zm_utility::is_classic()) {
         ai.v_spawn_point = var_2eb61c8a[i].origin;
@@ -1319,13 +1319,13 @@ function function_4b115eba(struct) {
 
   while(n_ai_count < var_a77909d4 && a_v_points.size) {
     function_9782bc57();
-    var_4bf95f4c = namespace_679a22ba::function_ca209564(str_bundle);
+    s_spawn_info = namespace_679a22ba::function_ca209564(str_bundle);
 
-    if(!isDefined(var_4bf95f4c)) {
+    if(!isDefined(s_spawn_info)) {
       break;
     }
 
-    ai = namespace_85745671::function_9d3ad056(var_4bf95f4c.aitype_name, a_v_points[i].origin, (0, v_angles[1], 0), "exfil_ai");
+    ai = namespace_85745671::function_9d3ad056(s_spawn_info.aitype_name, a_v_points[i].origin, (0, v_angles[1], 0), "exfil_ai");
 
     if(isDefined(ai)) {
       n_ai_count++;
@@ -1359,11 +1359,11 @@ function function_9e722b25(speed) {
 }
 
 function function_9feae843(var_fda8dff8) {
-  var_3ec7083c = level.var_fdcaf3a6.contentgroups[#"exfil_loc"][0];
-  var_5789be51 = 850;
+  var_3ec7083c = level.exfil_instance.contentgroups[#"exfil_loc"][0];
+  n_spawn_radius = 850;
   var_4c93765a = var_3ec7083c.height;
   str_bundle = "exfil_realm_" + level.realm;
-  level.var_fdcaf3a6.var_1961f29a = luielemcounter::register();
+  level.exfil_instance.var_1961f29a = luielemcounter::register();
 
   if(isDefined(level.var_dafeed10)) {
     realm = math::clamp(level.star_rating - 1, 1, 4);
@@ -1371,7 +1371,7 @@ function function_9feae843(var_fda8dff8) {
   }
 
   if(isDefined(level.var_26ed6a07)) {
-    var_5789be51 = level.var_26ed6a07;
+    n_spawn_radius = level.var_26ed6a07;
   }
 
   if(isDefined(level.var_c86f12d4)) {
@@ -1382,7 +1382,7 @@ function function_9feae843(var_fda8dff8) {
   var_560dcc36 = 0;
 
   foreach(spawn_list in var_6443acc.var_7c88c117) {
-    var_bba6879d = namespace_679a22ba::function_b9ea4226(isDefined(spawn_list.var_cffbc08) ? spawn_list.var_cffbc08 : 0, var_6443acc.var_b0abb10e);
+    var_bba6879d = namespace_679a22ba::function_b9ea4226(isDefined(spawn_list.maxspawned) ? spawn_list.maxspawned : 0, var_6443acc.var_b0abb10e);
     var_560dcc36 += var_bba6879d;
   }
 
@@ -1390,7 +1390,7 @@ function function_9feae843(var_fda8dff8) {
   var_4ebe6ac0 = 0;
   b_force_spawn = 0;
   level.var_560dcc36 = int(var_560dcc36);
-  var_d6c33c06 = level.var_fdcaf3a6.contentgroups[#"hash_67801799a6276af4"][0];
+  var_d6c33c06 = level.exfil_instance.contentgroups[#"hash_67801799a6276af4"][0];
   var_bf2dd48a = struct::get_array(var_d6c33c06.targetname, "target");
   var_e17c6474 = int(var_560dcc36 * randomfloatrange(0.35, 0.45));
   var_52edf274 = [];
@@ -1412,14 +1412,14 @@ function function_9feae843(var_fda8dff8) {
     n++;
   }
 
-  var_f39e9df9 = level.var_fdcaf3a6.contentgroups[#"landing_zone"][0];
+  var_f39e9df9 = level.exfil_instance.contentgroups[#"landing_zone"][0];
   var_addaff1 = isDefined(var_f39e9df9) ? var_f39e9df9.origin : var_fda8dff8;
   var_16895360 = var_560dcc36 - var_52edf274.size;
-  var_fc44ef88 = namespace_85745671::function_e4791424(var_addaff1, var_16895360, var_4c93765a, var_5789be51);
+  var_fc44ef88 = namespace_85745671::function_e4791424(var_addaff1, var_16895360, var_4c93765a, n_spawn_radius);
   a_s_points = arraycombine(isDefined(var_fc44ef88) ? var_fc44ef88 : [], isDefined(array::randomize(var_52edf274)) ? array::randomize(var_52edf274) : []);
   var_9cc58c14 = zm_utility::is_classic() || level.realm !== 4 ? 0 : 1;
   i = 0;
-  level.var_fdcaf3a6.var_d4245663 = spawn("trigger_radius", var_fda8dff8 - (0, 0, var_4c93765a), 512 | 1, var_5789be51 + 1024, var_4c93765a * 2);
+  level.exfil_instance.var_d4245663 = spawn("trigger_radius", var_fda8dff8 - (0, 0, var_4c93765a), 512 | 1, n_spawn_radius + 1024, var_4c93765a * 2);
 
   if(isDefined(level.var_ad5e81fe)) {
     if(!zm_zonemgr::zone_is_enabled(level.var_ad5e81fe[0])) {
@@ -1432,9 +1432,9 @@ function function_9feae843(var_fda8dff8) {
 
   while(n_ai_count < var_560dcc36 && a_s_points.size) {
     function_9782bc57();
-    var_4bf95f4c = namespace_679a22ba::function_ca209564(str_bundle, var_6443acc);
+    s_spawn_info = namespace_679a22ba::function_ca209564(str_bundle, var_6443acc);
 
-    if(!isDefined(var_4bf95f4c)) {
+    if(!isDefined(s_spawn_info)) {
       break;
     }
 
@@ -1444,12 +1444,12 @@ function function_9feae843(var_fda8dff8) {
 
     var_e532fd36 = 0;
 
-    if(var_9cc58c14 && var_4bf95f4c.list_name == #"survival_ai_zombie") {
+    if(var_9cc58c14 && s_spawn_info.list_name == #"survival_ai_zombie") {
       str_ai_type = array::random(array(#"spawner_zm_steiner", #"spawner_bo5_mechz_sr"));
       b_force_spawn = 1;
       var_e532fd36 = 1;
     } else {
-      str_ai_type = var_4bf95f4c.aitype_name;
+      str_ai_type = s_spawn_info.aitype_name;
     }
 
     s_spawn_point = a_s_points[i];
@@ -1473,7 +1473,7 @@ function function_9feae843(var_fda8dff8) {
     }
 
     if(isDefined(ai)) {
-      namespace_679a22ba::function_266ee075(var_4bf95f4c.list_name, var_6443acc);
+      namespace_679a22ba::function_266ee075(s_spawn_info.list_name, var_6443acc);
       var_9cc58c14 = var_e532fd36 ? 0 : var_9cc58c14;
       n_ai_count++;
       var_4ebe6ac0 = 0;
@@ -1521,10 +1521,10 @@ function function_9feae843(var_fda8dff8) {
     }
 
     if(level flag::get(#"exfil_reached")) {
-      if(!zm_utility::is_classic() && n_ai_count < var_560dcc36 * 0.666 && level.var_fdcaf3a6.var_de401243 < var_560dcc36 * 0.333) {
+      if(!zm_utility::is_classic() && n_ai_count < var_560dcc36 * 0.666 && level.exfil_instance.var_de401243 < var_560dcc36 * 0.333) {
         var_9427911d = int(var_560dcc36);
       } else {
-        var_9427911d = function_9a11ff2(level.var_fdcaf3a6.var_d4245663);
+        var_9427911d = function_9a11ff2(level.exfil_instance.var_d4245663);
       }
 
       function_cad382ce(var_9427911d);
@@ -1537,20 +1537,20 @@ function function_9feae843(var_fda8dff8) {
     level.var_560dcc36 = n_ai_count;
   }
 
-  level thread function_6cbcd4dd(level.var_fdcaf3a6.var_d4245663);
+  level thread function_6cbcd4dd(level.exfil_instance.var_d4245663);
 }
 
 function function_9a11ff2(var_d4245663) {
   level flag::clear(#"hash_111df3215a630023");
 
   if(zm_utility::is_classic()) {
-    var_9427911d = level.var_560dcc36 + level.var_cd95afd4 - level.var_fdcaf3a6.var_de401243;
+    var_9427911d = level.var_560dcc36 + level.var_cd95afd4 - level.exfil_instance.var_de401243;
   } else {
-    var_c7597757 = getaiteamarray(#"axis");
-    function_1eaaceab(var_c7597757);
-    var_c7597757 = array::get_touching(var_c7597757, var_d4245663);
+    a_exfil_ai = getaiteamarray(#"axis");
+    function_1eaaceab(a_exfil_ai);
+    a_exfil_ai = array::get_touching(a_exfil_ai, var_d4245663);
 
-    foreach(ai in var_c7597757) {
+    foreach(ai in a_exfil_ai) {
       if(ai.archetype !== #"zombie" && ai.archetype !== #"zombie_dog") {
         level flag::set(#"hash_111df3215a630023");
       }
@@ -1560,7 +1560,7 @@ function function_9a11ff2(var_d4245663) {
       level flag::set(#"hash_111df3215a630023");
     }
 
-    var_9427911d = max(0, var_c7597757.size);
+    var_9427911d = max(0, a_exfil_ai.size);
   }
 
   return int(var_9427911d);
@@ -1615,17 +1615,17 @@ function function_9974f649(params) {
         ai callback::function_dfd4b1a0(&function_98a1d2ef);
       }
     } else {
-      level.var_fdcaf3a6.var_de401243++;
+      level.exfil_instance.var_de401243++;
     }
 
     return;
   }
 
-  level.var_fdcaf3a6.var_de401243++;
+  level.exfil_instance.var_de401243++;
 }
 
 function function_98a1d2ef(params) {
-  level.var_fdcaf3a6.var_de401243++;
+  level.exfil_instance.var_de401243++;
 }
 
 function function_6cbcd4dd(var_d4245663) {
@@ -1682,7 +1682,7 @@ function function_cad382ce(var_9427911d, var_d4245663) {
 
   if(!isDefined(var_9427911d)) {
     if(!isDefined(var_d4245663)) {
-      var_d4245663 = level.var_fdcaf3a6.var_d4245663;
+      var_d4245663 = level.exfil_instance.var_d4245663;
     }
 
     var_9427911d = function_9a11ff2(var_d4245663);
@@ -1711,10 +1711,10 @@ function function_5dd89100() {
     return;
   }
 
-  s_smoke = level.var_fdcaf3a6.contentgroups[#"smoke"][0];
+  s_smoke = level.exfil_instance.contentgroups[#"smoke"][0];
 
   if(!isDefined(s_smoke)) {
-    s_smoke = level.var_fdcaf3a6.contentgroups[#"exfil_loc"][0];
+    s_smoke = level.exfil_instance.contentgroups[#"exfil_loc"][0];
   }
 
   v_loc = s_smoke.origin;
@@ -1723,10 +1723,10 @@ function function_5dd89100() {
 }
 
 function function_b5019d74() {
-  s_smoke = level.var_fdcaf3a6.contentgroups[#"smoke"][0];
+  s_smoke = level.exfil_instance.contentgroups[#"smoke"][0];
 
   if(!isDefined(s_smoke)) {
-    s_smoke = level.var_fdcaf3a6.contentgroups[#"exfil_loc"][0];
+    s_smoke = level.exfil_instance.contentgroups[#"exfil_loc"][0];
   }
 
   v_loc = s_smoke.origin;
@@ -1784,42 +1784,42 @@ function private function_a99586e3(b_show, n_remaining) {
     return;
   }
 
-  if(!isDefined(level.var_fdcaf3a6.var_1961f29a)) {
+  if(!isDefined(level.exfil_instance.var_1961f29a)) {
     return;
   }
 
   if(b_show) {
-    if(!level.var_fdcaf3a6.var_1961f29a luielemcounter::is_open(self)) {
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::open(self, 1);
+    if(!level.exfil_instance.var_1961f29a luielemcounter::is_open(self)) {
+      level.exfil_instance.var_1961f29a luielemcounter::open(self, 1);
       waitframe(1);
 
-      if(!isclass(level.var_fdcaf3a6.var_1961f29a) || !isPlayer(self)) {
+      if(!isclass(level.exfil_instance.var_1961f29a) || !isPlayer(self)) {
         return;
       }
 
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_number(self, n_remaining);
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_x(self, int(10));
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_y(self, int(26.6667));
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_green(self, 1);
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_blue(self, 1);
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_red(self, 1);
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_alpha(self, 0.75);
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_horizontal_alignment(self, 1);
+      level.exfil_instance.var_1961f29a luielemcounter::set_number(self, n_remaining);
+      level.exfil_instance.var_1961f29a luielemcounter::set_x(self, int(10));
+      level.exfil_instance.var_1961f29a luielemcounter::set_y(self, int(26.6667));
+      level.exfil_instance.var_1961f29a luielemcounter::set_green(self, 1);
+      level.exfil_instance.var_1961f29a luielemcounter::set_blue(self, 1);
+      level.exfil_instance.var_1961f29a luielemcounter::set_red(self, 1);
+      level.exfil_instance.var_1961f29a luielemcounter::set_alpha(self, 0.75);
+      level.exfil_instance.var_1961f29a luielemcounter::set_horizontal_alignment(self, 1);
     } else {
-      level.var_fdcaf3a6.var_1961f29a luielemcounter::set_number(self, n_remaining);
+      level.exfil_instance.var_1961f29a luielemcounter::set_number(self, n_remaining);
     }
 
     return;
   }
 
-  if(level.var_fdcaf3a6.var_1961f29a luielemcounter::is_open(self)) {
+  if(level.exfil_instance.var_1961f29a luielemcounter::is_open(self)) {
     if(n_remaining === 0) {
-      level.var_fdcaf3a6.var_1961f29a thread function_ac6aac5d(3, self);
+      level.exfil_instance.var_1961f29a thread function_ac6aac5d(3, self);
       self function_3a488e53(1, 0);
       return;
     }
 
-    level.var_fdcaf3a6.var_1961f29a luielemcounter::close(self);
+    level.exfil_instance.var_1961f29a luielemcounter::close(self);
   }
 }
 
@@ -1871,7 +1871,7 @@ function function_7c05a985(destination) {
 }
 
 function function_5a957da0(destination) {
-  var_1dc01e72 = [];
+  a_exfil_instances = [];
 
   foreach(location in destination.locations) {
     instances = array::randomize(content_manager::get_children(location));
@@ -1899,20 +1899,20 @@ function function_5a957da0(destination) {
 
         if(!isDefined(instance.var_a07fca34) || instance.var_a07fca34 <= zm_utility::function_e3025ca5()) {
           if(!isDefined(var_df889249) || level.contentmanager.var_c4181ea.script_int === var_df889249) {
-            if(!isDefined(var_1dc01e72)) {
-              var_1dc01e72 = [];
-            } else if(!isarray(var_1dc01e72)) {
-              var_1dc01e72 = array(var_1dc01e72);
+            if(!isDefined(a_exfil_instances)) {
+              a_exfil_instances = [];
+            } else if(!isarray(a_exfil_instances)) {
+              a_exfil_instances = array(a_exfil_instances);
             }
 
-            var_1dc01e72[var_1dc01e72.size] = instance;
+            a_exfil_instances[a_exfil_instances.size] = instance;
           }
         }
       }
     }
   }
 
-  exfil = array::random(var_1dc01e72);
+  exfil = array::random(a_exfil_instances);
 
   if(!isDefined(exfil)) {
     exfil = var_60bfdf49;
@@ -2077,7 +2077,7 @@ function on_ai_spawned() {
       self.ignore_round_spawn_failsafe = 1;
       self.b_ignore_cleanup = 1;
       self.ignore_enemy_count = 1;
-      var_f39e9df9 = level.var_fdcaf3a6.contentgroups[#"landing_zone"][0];
+      var_f39e9df9 = level.exfil_instance.contentgroups[#"landing_zone"][0];
       self.v_spawn_point = var_f39e9df9.origin;
       self callback::function_dfd4b1a0(&function_98a1d2ef);
       self callback::function_d8abfc3d(#"on_ai_killed", &function_9974f649);
@@ -2160,7 +2160,7 @@ function do_cleanup_check(n_cleanup_dist_sq) {
     }
 
     if(n_dist_sq_min >= n_cleanup_dist_sq) {
-      self thread function_96f7787d();
+      self thread delete_zombie_noone_looking_wrapper();
     }
   }
 }
@@ -2179,7 +2179,7 @@ function function_268efd73() {
   return false;
 }
 
-function private function_96f7787d() {
+function private delete_zombie_noone_looking_wrapper() {
   self.var_61c270 = 1;
   self delete_zombie_noone_looking();
 

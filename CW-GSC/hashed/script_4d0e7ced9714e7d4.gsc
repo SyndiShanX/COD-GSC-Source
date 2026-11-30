@@ -214,7 +214,7 @@ function function_ae1eba32() {
   scripted_widgets::create(#"hash_26ccd69d3e6f3b56", #"hash_28d1565bae3236e");
   scripted_widgets::set_color(#"hash_26ccd69d3e6f3b56", 0, 0, 0);
   scripted_widgets::function_39710437(#"hash_26ccd69d3e6f3b56", "fullscreen");
-  scripted_widgets::function_46df0bc7(#"hash_26ccd69d3e6f3b56", 999);
+  scripted_widgets::set_priority(#"hash_26ccd69d3e6f3b56", 999);
   e_player = getPlayers()[0];
   e_player val::set(#"hash_75e1db7c3af8ae06", "freezecontrols", 1);
   e_player val::set(#"hash_383e66ab943657f9", "disable_weapons", 1);

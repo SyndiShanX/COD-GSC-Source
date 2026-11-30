@@ -43,16 +43,16 @@ function function_7eb604b9() {
 }
 
 function function_50989881(s_scene) {
-  var_257cdc92 = getEnt("hms_cap", "targetname");
-  var_257cdc92 setscale(1.25);
-  var_257cdc92 linkTo(s_scene.scene_ents[#"belikov"], "j_helmet", (2, 1, 0), (-140, -90, 0));
-  var_257cdc92 hide();
-  level waittill(#"hash_661c404db1017413");
-  var_257cdc92 show();
+  shadow_hat = getEnt("hms_cap", "targetname");
+  shadow_hat setscale(1.25);
+  shadow_hat linkTo(s_scene.scene_ents[#"belikov"], "j_helmet", (2, 1, 0), (-140, -90, 0));
+  shadow_hat hide();
+  level waittill(#"shadow_hat");
+  shadow_hat show();
   level flag::wait_till("flg_hel_intro_fly_away");
 
-  if(isDefined(var_257cdc92)) {
-    var_257cdc92 delete();
+  if(isDefined(shadow_hat)) {
+    shadow_hat delete();
   }
 }
 
@@ -525,10 +525,10 @@ function function_a8eb3579() {
 }
 
 function private function_7a78b143() {
-  self waittill(#"hash_77529bc902051bf2");
+  self waittill(#"begin_sim");
   self hide();
   level.e_server_cable_simmed show();
-  self waittill(#"hash_1e25067fe7bee87e");
+  self waittill(#"end_sim");
   self show();
   level.e_server_cable_simmed hide();
 }

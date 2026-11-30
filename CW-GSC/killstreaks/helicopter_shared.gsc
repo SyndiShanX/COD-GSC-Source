@@ -2494,8 +2494,8 @@ function function_83430362(hardpointtype) {
 
   var_f3b08e50 = isDefined(self.killstreakbundle.var_7bba276c) ? self.killstreakbundle.var_7bba276c : 10;
   var_9b40542d = isDefined(self.killstreakbundle.var_cce6aee8) ? self.killstreakbundle.var_cce6aee8 : 20;
-  var_f2c81dc3 = isDefined(self.killstreakbundle.var_3286050) ? self.killstreakbundle.var_3286050 : 2;
-  var_dca0680c = isDefined(self.killstreakbundle.var_fdfa0253) ? self.killstreakbundle.var_fdfa0253 : 5;
+  burstdelaymin = isDefined(self.killstreakbundle.var_3286050) ? self.killstreakbundle.var_3286050 : 2;
+  burstdelaymax = isDefined(self.killstreakbundle.var_fdfa0253) ? self.killstreakbundle.var_fdfa0253 : 5;
   targetcosine = cos((isDefined(self.killstreakbundle.var_96879013) ? self.killstreakbundle.var_96879013 : 30) / 2);
 
   for(;;) {
@@ -2569,7 +2569,7 @@ function function_83430362(hardpointtype) {
         self notify(#"turret reloading");
         self stoploopsound(1);
         self playSound("wpn_attack_helicopter_spin_stop_npc");
-        burstdelay = randomintrangeinclusive(var_f2c81dc3, var_dca0680c);
+        burstdelay = randomintrangeinclusive(burstdelaymin, burstdelaymax);
         wait burstdelay;
 
         if(!isDefined(self.var_8475558b) || isDefined(self.helitarget) && isDefined(self.var_8475558b) && self.var_8475558b != self.helitarget) {
@@ -2723,8 +2723,8 @@ function attack_primary(hardpointtype) {
   self turretsetontargettolerance(gunnerindex, 5);
   var_f3b08e50 = isDefined(self.killstreakbundle.var_cdd02f26) ? self.killstreakbundle.var_cdd02f26 : 10;
   var_9b40542d = isDefined(self.killstreakbundle.var_def96cd0) ? self.killstreakbundle.var_def96cd0 : 20;
-  var_f2c81dc3 = isDefined(self.killstreakbundle.var_43e0fae) ? self.killstreakbundle.var_43e0fae : 2;
-  var_dca0680c = isDefined(self.killstreakbundle.var_9770d1a6) ? self.killstreakbundle.var_9770d1a6 : 5;
+  burstdelaymin = isDefined(self.killstreakbundle.var_43e0fae) ? self.killstreakbundle.var_43e0fae : 2;
+  burstdelaymax = isDefined(self.killstreakbundle.var_9770d1a6) ? self.killstreakbundle.var_9770d1a6 : 5;
 
   for(;;) {
     if(isDefined(self.primarytarget) && !isDefined(self.helitarget)) {
@@ -2769,7 +2769,7 @@ function attack_primary(hardpointtype) {
         self notify(#"turret reloading");
         self stoploopsound(1);
         self playSound("wpn_attack_helicopter_spin_stop_npc");
-        burstdelay = randomintrangeinclusive(var_f2c81dc3, var_dca0680c);
+        burstdelay = randomintrangeinclusive(burstdelaymin, burstdelaymax);
         wait burstdelay;
 
         if(isDefined(self.turrettarget) && isalive(self.turrettarget)) {

@@ -10,7 +10,7 @@
 #namespace namespace_9357d2a2;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_51d1a9118f413cea", &preinit, undefined, undefined, #"hash_53528dbbf6cd15c4");
+  system::register(#"hash_51d1a9118f413cea", &preinit, undefined, undefined, #"telemetry_system");
 }
 
 function private preinit() {}

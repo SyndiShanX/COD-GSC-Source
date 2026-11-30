@@ -16,7 +16,7 @@ function autoexec __init__() {
     case #"fireteam_dirty_bomb":
       function_cbbf16a4();
       break;
-    case #"hash_6463dea5fa2dbea5":
+    case #"fireteam_intercept":
       function_e5d1b704();
       break;
     case #"fireteam_elimination":

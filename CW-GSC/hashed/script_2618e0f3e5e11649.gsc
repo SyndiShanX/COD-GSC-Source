@@ -62,23 +62,23 @@ function function_61f56bb6(hotzones) {
   var_c6d0eb25 = [];
 
   foreach(hotzone in hotzones) {
-    if(!isDefined(hotzone.var_c43420a)) {
+    if(!isDefined(hotzone.hotzone_group)) {
       var_be6053fa[var_be6053fa.size] = hotzone;
       continue;
     }
 
-    if(!isDefined(var_c6d0eb25[hotzone.var_c43420a])) {
-      var_c6d0eb25[hotzone.var_c43420a] = [];
-    } else if(!isarray(var_c6d0eb25[hotzone.var_c43420a])) {
-      var_c6d0eb25[hotzone.var_c43420a] = array(var_c6d0eb25[hotzone.var_c43420a]);
+    if(!isDefined(var_c6d0eb25[hotzone.hotzone_group])) {
+      var_c6d0eb25[hotzone.hotzone_group] = [];
+    } else if(!isarray(var_c6d0eb25[hotzone.hotzone_group])) {
+      var_c6d0eb25[hotzone.hotzone_group] = array(var_c6d0eb25[hotzone.hotzone_group]);
     }
 
-    var_c6d0eb25[hotzone.var_c43420a][var_c6d0eb25[hotzone.var_c43420a].size] = hotzone;
+    var_c6d0eb25[hotzone.hotzone_group][var_c6d0eb25[hotzone.hotzone_group].size] = hotzone;
   }
 
   foreach(group in var_c6d0eb25) {
     group = array::randomize(group);
-    var_7e24bb5a = group[0].var_d3455e4;
+    var_7e24bb5a = group[0].hotzone_group_num;
     assert(var_7e24bb5a <= group.size);
 
     for(i = 0; i < var_7e24bb5a; i++) {
@@ -147,7 +147,7 @@ function function_c43e2960(var_89bd79c0, tunables) {
   initial_spawn_points = function_3759eaa0(var_89bd79c0, initial_spawn_points, int((isDefined(tunables.var_e4de985f) ? tunables.var_e4de985f : 0) + (isDefined(tunables.var_e4de985f) ? tunables.var_e4de985f : 0) * (isDefined(tunables.var_4dc06056) ? tunables.var_4dc06056 : 0) * 3));
   var_d9c7b945 = function_7b8e26b3(spawn_points, "hotzone_spawn_point_hot", "variantname");
   function_ba8b8ba3(var_d9c7b945);
-  var_d9c7b945 = function_3759eaa0(var_89bd79c0, var_d9c7b945, isDefined(tunables.var_783fc5e) ? tunables.var_783fc5e : 0);
+  var_d9c7b945 = function_3759eaa0(var_89bd79c0, var_d9c7b945, isDefined(tunables.num_spawn_points) ? tunables.num_spawn_points : 0);
   var_89bd79c0.instance.initial_spawn_points = array::randomize(initial_spawn_points);
   var_89bd79c0.instance.var_d9c7b945 = array::randomize(var_d9c7b945);
   var_89bd79c0.instance.var_968f26a5 = [];
@@ -201,10 +201,10 @@ function function_ba8b8ba3(&spawn_points) {
 
 function function_3759eaa0(var_89bd79c0, var_9b694d6c, var_36a2355b) {
   if(var_9b694d6c.size <= var_36a2355b) {
-    if(!is_true(var_89bd79c0.var_19e89e4e)) {
+    if(!is_true(var_89bd79c0.use_volume_generation)) {
       var_53911b23 = namespace_85745671::function_e4791424(var_89bd79c0.origin, var_36a2355b - var_9b694d6c.size, var_89bd79c0.spawn_height, var_89bd79c0.spawn_radius, var_89bd79c0.var_243d78a7, 0, 1);
     } else {
-      var_53911b23 = namespace_85745671::function_7a1b21f6(var_89bd79c0.origin, var_89bd79c0.angles, var_36a2355b - var_9b694d6c.size, var_89bd79c0.var_499035e2, var_89bd79c0.var_81314a61, var_89bd79c0.spawn_height, 0, 1);
+      var_53911b23 = namespace_85745671::function_7a1b21f6(var_89bd79c0.origin, var_89bd79c0.angles, var_36a2355b - var_9b694d6c.size, var_89bd79c0.spawn_width, var_89bd79c0.spawn_length, var_89bd79c0.spawn_height, 0, 1);
     }
 
     if(!isarray(var_53911b23)) {
@@ -270,7 +270,7 @@ function function_3c977c4f(hotzone, state) {
       hotzone.instance.tier = getdvarint(#"hash_15ed4f1fab002e20", 0);
     }
 
-    hotzone.instance.var_1fb426c4 = function_e670bffd(hotzone.scriptbundlename, state);
+    hotzone.instance.max_active_ai = function_e670bffd(hotzone.scriptbundlename, state);
     hotzone.instance.var_735d3a6b = function_d0e4a026(hotzone.scriptbundlename);
     list_name = function_47ae367f(hotzone, hotzone.instance.tier, state);
 
@@ -433,15 +433,15 @@ function function_ddccdffa(archetype, func) {
 
 function function_e670bffd(var_f4a682a0, state) {
   tunables = getscriptbundle(var_f4a682a0);
-  var_1fb426c4 = 0;
+  max_active_ai = 0;
 
   if(state == 1) {
-    var_1fb426c4 = namespace_679a22ba::function_b9ea4226(isDefined(tunables.var_e4de985f) ? tunables.var_e4de985f : 0, isDefined(tunables.var_4dc06056) ? tunables.var_4dc06056 : 0);
+    max_active_ai = namespace_679a22ba::function_b9ea4226(isDefined(tunables.var_e4de985f) ? tunables.var_e4de985f : 0, isDefined(tunables.var_4dc06056) ? tunables.var_4dc06056 : 0);
   } else if(state == 2) {
-    var_1fb426c4 = namespace_679a22ba::function_b9ea4226(isDefined(tunables.var_b8fc9deb) ? tunables.var_b8fc9deb : 0, isDefined(tunables.var_a1208a9a) ? tunables.var_a1208a9a : 0);
+    max_active_ai = namespace_679a22ba::function_b9ea4226(isDefined(tunables.var_b8fc9deb) ? tunables.var_b8fc9deb : 0, isDefined(tunables.var_a1208a9a) ? tunables.var_a1208a9a : 0);
   }
 
-  return var_1fb426c4;
+  return max_active_ai;
 }
 
 function function_d0e4a026(var_f4a682a0) {
@@ -807,7 +807,7 @@ function function_9e0aba37() {
         continue;
       }
 
-      if(instance.active_ai.size < instance.var_1fb426c4) {
+      if(instance.active_ai.size < instance.max_active_ai) {
         new_ai = spawn_ai(hotzone);
 
         if(!isDefined(new_ai)) {
@@ -829,7 +829,7 @@ function function_9e0aba37() {
             }
           }
 
-          if(var_13a8c4ed >= instance.var_1fb426c4) {
+          if(var_13a8c4ed >= instance.max_active_ai) {
             instance.var_98957c00 = 1;
           }
         } else if(hotzone.instance.current_state == 2) {
@@ -1130,7 +1130,7 @@ function function_a3ad37ef(hotzone) {
     spawn_list = function_47ae367f(hotzone, hotzone.instance.tier, hotzone.instance.current_state);
     var_b47234f1 = namespace_679a22ba::function_ce65eab6(hotzone.instance.var_d36a24ed);
 
-    if(var_b47234f1.var_cffbc08 == -1 || var_b47234f1.spawned < var_b47234f1.var_cffbc08) {
+    if(var_b47234f1.maxspawned == -1 || var_b47234f1.spawned < var_b47234f1.maxspawned) {
       return;
     }
   }
@@ -1512,13 +1512,13 @@ function function_1a530376(hotzone, array_index, scale) {
     }
   }
 
-  if(is_true(options.var_3eef4d41) && !is_true(hotzone.var_19e89e4e)) {
+  if(is_true(options.var_3eef4d41) && !is_true(hotzone.use_volume_generation)) {
     draw_cylinder(hotzone.origin, hotzone.spawn_radius, hotzone.spawn_height, (1, 1, 0), 1);
     return;
   }
 
-  if(is_true(options.var_3eef4d41) && is_true(hotzone.var_19e89e4e)) {
-    draw_box(hotzone.origin, hotzone.angles, hotzone.var_499035e2, hotzone.var_81314a61, hotzone.spawn_height, (1, 1, 0));
+  if(is_true(options.var_3eef4d41) && is_true(hotzone.use_volume_generation)) {
+    draw_box(hotzone.origin, hotzone.angles, hotzone.spawn_width, hotzone.spawn_length, hotzone.spawn_height, (1, 1, 0));
   }
 }
 
@@ -1554,7 +1554,7 @@ function function_d937ea12(index, scale, alpha, color, hotzone, options) {
   index += 17 * scale * 0.75;
   print3d(hotzone.origin + (0, 0, index), "<dev string:x9ff>" + (is_true(hotzone.instance.var_4188d7c8) ? "<dev string:x9ee>" : "<dev string:x9f6>"), color, alpha, scale * 0.75, 1);
   index += 17 * scale * 0.75;
-  print3d(hotzone.origin + (0, 0, index), "<dev string:xa13>" + hotzone.instance.active_ai.size + "<dev string:xa21>" + hotzone.instance.var_1fb426c4, color, alpha, scale * 0.75, 1);
+  print3d(hotzone.origin + (0, 0, index), "<dev string:xa13>" + hotzone.instance.active_ai.size + "<dev string:xa21>" + hotzone.instance.max_active_ai, color, alpha, scale * 0.75, 1);
   index += 17 * scale * 0.75;
   print3d(hotzone.origin + (0, 0, index), "<dev string:xa26>" + hotzone.instance.spawned_ai + "<dev string:xa21>" + hotzone.instance.var_735d3a6b, color, alpha, scale * 0.75, 1);
   index += 17 * scale * 0.75;
@@ -1562,13 +1562,13 @@ function function_d937ea12(index, scale, alpha, color, hotzone, options) {
 
   if(isDefined(hotzone.instance.var_d36a24ed)) {
     spawn_info = namespace_679a22ba::function_ce65eab6(hotzone.instance.var_d36a24ed);
-    print3d(hotzone.origin + (0, 0, index), "<dev string:xa38>" + spawn_info.spawned + "<dev string:xa21>" + (spawn_info.var_cffbc08 == -1 ? "<dev string:xa4b>" : spawn_info.var_cffbc08), color, alpha, scale * 0.75, 1);
+    print3d(hotzone.origin + (0, 0, index), "<dev string:xa38>" + spawn_info.spawned + "<dev string:xa21>" + (spawn_info.maxspawned == -1 ? "<dev string:xa4b>" : spawn_info.maxspawned), color, alpha, scale * 0.75, 1);
     index += 17 * scale * 0.75;
 
     if(is_true(options.var_26ba38c4)) {
       for(i = hotzone.instance.var_d36a24ed.var_7c88c117.size - 1; i >= 0; i--) {
         entry = hotzone.instance.var_d36a24ed.var_7c88c117[i];
-        print3d(hotzone.origin + (0, 0, index), "<dev string:xa52>" + entry.name + "<dev string:x34f>" + entry.spawned + "<dev string:xa21>" + (entry.var_cffbc08 == -1 ? "<dev string:xa4b>" : entry.var_cffbc08), color, alpha, scale * 0.75, 1);
+        print3d(hotzone.origin + (0, 0, index), "<dev string:xa52>" + entry.name + "<dev string:x34f>" + entry.spawned + "<dev string:xa21>" + (entry.maxspawned == -1 ? "<dev string:xa4b>" : entry.maxspawned), color, alpha, scale * 0.75, 1);
         index += 17 * scale * 0.75;
       }
     }
@@ -1612,11 +1612,11 @@ function function_22dd41d8(index, scale, alpha, var_a7c842b3, hotzone, options) 
 }
 
 function function_42926dcf(index, scale, alpha, hotzone) {
-  if(!isDefined(hotzone.var_c43420a)) {
+  if(!isDefined(hotzone.hotzone_group)) {
     return index;
   }
 
-  print3d(hotzone.origin + (0, 0, index), "<dev string:xaaa>" + hotzone.var_c43420a + "<dev string:xab4>" + hotzone.var_d3455e4, (1, 0, 1), alpha, scale * 0.75, 1);
+  print3d(hotzone.origin + (0, 0, index), "<dev string:xaaa>" + hotzone.hotzone_group + "<dev string:xab4>" + hotzone.hotzone_group_num, (1, 0, 1), alpha, scale * 0.75, 1);
   index += 17 * scale * 0.75;
   return index;
 }
@@ -1678,8 +1678,8 @@ function draw_box(origin, angles, width, length, height, color, centered) {
   box(origin, mins, maxs, angles, color, 1, 1, 1);
 }
 
-function function_9c8936c1(&var_af4acf6e, origin, color) {
-  foreach(point in var_af4acf6e) {
+function function_9c8936c1(&spawn_point_array, origin, color) {
+  foreach(point in spawn_point_array) {
     index = 0;
     debugstar(point.origin, 1, color);
     line(point.origin, origin, color);

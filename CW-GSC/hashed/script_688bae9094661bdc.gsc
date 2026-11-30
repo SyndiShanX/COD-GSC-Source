@@ -129,7 +129,7 @@ function threat_sight_player_sight_audio(anycansee, maxthreat, willdebugprint) {
   var_999aef6a = 180;
   var_4d4a8597 = 0.01;
   var_f41a2c65 = 0.05;
-  var_c7f21015 = 0.125;
+  smoothing_alpha = 0.125;
   self endon(#"disconnect");
   self endon(#"death");
   self notify(#"threat_sight_player_sight_audio");
@@ -168,8 +168,8 @@ function threat_sight_player_sight_audio(anycansee, maxthreat, willdebugprint) {
   }
 
   if(isDefined(self.stealth.threat_sight_snd_ent)) {
-    self.stealth.threat_sight_snd_threat -= self.stealth.threat_sight_snd_threat * var_c7f21015;
-    self.stealth.threat_sight_snd_threat += maxthreat * var_c7f21015;
+    self.stealth.threat_sight_snd_threat -= self.stealth.threat_sight_snd_threat * smoothing_alpha;
+    self.stealth.threat_sight_snd_threat += maxthreat * smoothing_alpha;
 
     if(self.stealth.threat_sight_snd_threat < 0.0001) {
       self.stealth.threat_sight_snd_threat = 0;

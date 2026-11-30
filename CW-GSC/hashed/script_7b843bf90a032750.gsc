@@ -12,10 +12,10 @@
 #using scripts\zm_common\zm_trial;
 #using scripts\zm_common\zm_utility;
 
-#namespace namespace_a476311c;
+#namespace zm_trial_kill_enemies_for_health;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_7ceb08aa364e4596", &preinit, undefined, undefined, undefined);
+  system::register(#"zm_trial_kill_enemies_for_health", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {

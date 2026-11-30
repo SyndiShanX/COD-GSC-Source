@@ -412,7 +412,7 @@ function function_890b2784() {
 
 function function_827486aa(destroyedbyenemy, var_7497ba51 = 1) {
   self notify(#"end_damage_watcher");
-  self.var_ab0875aa = 1;
+  self.isbeingdestroyed = 1;
 
   if(isDefined(self.var_83d9bfb5) && self.var_83d9bfb5) {
     return;
@@ -914,7 +914,7 @@ function function_740ec27e() {
   foreach(weapon in primary_weapons) {
     var_2f9ea2b9 = weapons::getbaseweapon(weapon);
     baseweaponindex = getbaseweaponitemindex(var_2f9ea2b9);
-    player.pod_ammo[baseweaponindex] = (isDefined(getgametypesetting(#"hash_1441f7ad44e1cfd4")) ? getgametypesetting(#"hash_1441f7ad44e1cfd4") : 0) * weapon.clipsize;
+    player.pod_ammo[baseweaponindex] = (isDefined(getgametypesetting(#"supplypodclips")) ? getgametypesetting(#"supplypodclips") : 0) * weapon.clipsize;
   }
 
   player thread function_5bc9564e();
@@ -926,7 +926,7 @@ function function_bcf0dd99() {
 
   foreach(weapon in primary_weapons) {
     curammo = player getweaponammostock(weapon);
-    bonusammo = (isDefined(getgametypesetting(#"hash_1441f7ad44e1cfd4")) ? getgametypesetting(#"hash_1441f7ad44e1cfd4") : 0) * weapon.clipsize;
+    bonusammo = (isDefined(getgametypesetting(#"supplypodclips")) ? getgametypesetting(#"supplypodclips") : 0) * weapon.clipsize;
     player setweaponammostock(weapon, int(curammo + bonusammo));
   }
 

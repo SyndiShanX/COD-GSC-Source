@@ -679,14 +679,14 @@ function function_5eb57821() {
   }
 
   waitresult = self waittill(#"takedown_begin", #"damage", #"death", #"set_alert_level", #"stealth_investigate", #"stealth_combat");
-  objectives::remove(#"hash_683a895dcd45e961", self);
+  objectives::remove(#"obj_body_shield", self);
 
   if(waitresult._notify == "takedown_begin") {
     loc = struct::get("obj_ghost_station_door_bash", "targetname");
-    objectives::function_4eb5c04a(#"hash_3cf0d908a3c737c1", loc.origin, undefined, 0);
-    objectives::function_67f87f80(#"hash_3cf0d908a3c737c1", undefined, #"hash_7b11d2b59adb5e2a");
+    objectives::function_4eb5c04a(#"obj_bash", loc.origin, undefined, 0);
+    objectives::function_67f87f80(#"obj_bash", undefined, #"hash_7b11d2b59adb5e2a");
     util::waittill_any_ents(self, "death", level, "guard_door_bashed", level, "guard_door_opened");
-    objectives::remove(#"hash_3cf0d908a3c737c1");
+    objectives::remove(#"obj_bash");
   }
 }
 
@@ -787,7 +787,7 @@ function function_2ee13cfe() {
 }
 
 function function_48695888() {
-  level.var_2c3f2c7d = 0;
+  level.train_coming = 0;
   level.var_91ee8248 = [];
   level.var_5679f947 = 28;
   level.var_e0c474ad = 0;
@@ -917,7 +917,7 @@ function private function_2fb578af() {
     level.adler dialogue::queue("vox_cp_stkt_03024_adlr_letstakehimoutq_b5");
   }
 
-  objectives::follow(#"hash_683a895dcd45e961", level.var_da677ee8, undefined, undefined, 0, #"hash_1fc6531898d32c94");
+  objectives::follow(#"obj_body_shield", level.var_da677ee8, undefined, undefined, 0, #"hash_1fc6531898d32c94");
   level flag::wait_till("flag_vo_left_platform");
 
   if(!isDefined(level.adler.var_71c9458e) && !flag::get_all(array("ghost_station_left_platform_enemies_stealth_spotted", "ghost_station_flashlight_enemy_dead", "flag_vo_left_platform_2"))) {
@@ -1018,7 +1018,7 @@ function private function_b21f1c1b() {
 }
 
 function private function_d8910c69() {
-  ret = self waittill(#"damage", #"death", #"hash_295d670ae0fe711e", #"takedown_begin", #"stealth_combat", #"stealth_investigate");
+  ret = self waittill(#"damage", #"death", #"animating_death", #"takedown_begin", #"stealth_combat", #"stealth_investigate");
   self notify(#"hash_7bbdc350f2b82c6");
   self dialogue::function_47b06180();
 }

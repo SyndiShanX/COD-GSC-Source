@@ -35,7 +35,7 @@ function preinit(var_9dedc222) {
   init_shared();
   killstreaks::register_killstreak(var_9dedc222, &activatemaingunner);
   killstreaks::function_94c74046("ac130");
-  killcam::function_4789a39a(#"hash_17df39d53492b0bf", &function_91ba5c69);
+  killcam::function_4789a39a(#"ac130_main_cannon", &function_91ba5c69);
   killcam::function_4789a39a(#"ac130_autocannon", &function_91ba5c69);
   killcam::function_4789a39a(#"ac130_chaingun", &function_91ba5c69);
   profilestop();

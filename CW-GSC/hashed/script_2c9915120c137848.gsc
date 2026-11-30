@@ -176,7 +176,7 @@ function function_9592df27() {
 
           if(isDefined(pickupitem)) {
             pickupitem thread namespace_ec06fe4a::function_73d79e7d(self.script_model, 1, (0, 0, 20));
-            pickupitem notify(#"hash_2a866f50cc161ca8");
+            pickupitem notify(#"stoptimeout");
 
             if(!isDefined(self.var_152b081b)) {
               self.var_152b081b = [];
@@ -236,7 +236,7 @@ function function_92bae57c() {
 
           if(isDefined(pickupitem)) {
             pickupitem thread namespace_ec06fe4a::function_73d79e7d(self, 1, (0, 0, 20));
-            pickupitem notify(#"hash_2a866f50cc161ca8");
+            pickupitem notify(#"stoptimeout");
 
             if(!isDefined(self.var_152b081b)) {
               self.var_152b081b = [];

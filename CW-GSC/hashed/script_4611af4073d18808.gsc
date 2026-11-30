@@ -148,7 +148,7 @@ function function_1735c657(forced) {
   self clientfield::increment_to_player("setCompassVis");
   level clientfield::set("doafps", 0);
   self setOrigin(self.origin + (0, 0, 20));
-  self notify(#"hash_5a8ee2526fb3775b");
+  self notify(#"exitedfps");
 
   namespace_1e25ad94::debugmsg("<dev string:x38>" + self.name + "<dev string:x6a>" + gettime());
 }

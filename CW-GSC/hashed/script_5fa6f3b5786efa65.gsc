@@ -142,7 +142,7 @@ function function_465aaf09(player, origin) {
   }
 
   arcademachine doa_fx::function_3ecfde67("arcade_spark");
-  arcademachine notify(#"hash_7bf2519960a3852a");
+  arcademachine notify(#"stoprotate");
   arcademachine doa_fx::function_3ecfde67("wild_portal_radial_burst");
   arcademachine namespace_e32bb68::function_3a59ec34("evt_doa_teleporter_wilds_burst");
   arcademachine doa_fx::function_3ecfde67("turret_impact");

@@ -175,87 +175,87 @@ function private humangibkilledoverride(inflictor, attacker, damage, meansofdeat
 }
 
 function private trygibbinghead(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosive) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(isexplosive) {
-    gibserverutils::gibhead(damage, var_c3317960);
+    gibserverutils::gibhead(damage, dismembermenttype);
     return;
   }
 
   if(isinarray(array("head", "neck", "helmet"), hitloc)) {
-    gibserverutils::gibhead(damage, var_c3317960);
+    gibserverutils::gibhead(damage, dismembermenttype);
   }
 }
 
 function private trygibbinglimb(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosive) {
-  var_c3317960 = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
+  dismembermenttype = gibserverutils::function_de4d9d(weapon, var_fd90b0bb);
 
   if(isexplosive) {
     randomchance = randomfloatrange(0, 1);
 
     if(randomchance < 0.5) {
-      gibserverutils::gibrightarm(damage, var_c3317960);
+      gibserverutils::gibrightarm(damage, dismembermenttype);
     } else {
-      gibserverutils::gibleftarm(damage, var_c3317960);
+      gibserverutils::gibleftarm(damage, dismembermenttype);
     }
 
     return;
   }
 
   if(isinarray(array("left_hand", "left_arm_lower", "left_arm_upper"), hitloc)) {
-    gibserverutils::gibleftarm(damage, var_c3317960);
+    gibserverutils::gibleftarm(damage, dismembermenttype);
     return;
   }
 
   if(isinarray(array("right_hand", "right_arm_lower", "right_arm_upper"), hitloc)) {
-    gibserverutils::gibrightarm(damage, var_c3317960);
+    gibserverutils::gibrightarm(damage, dismembermenttype);
     return;
   }
 
   if(isinarray(array("torso_upper"), hitloc) && math::cointoss()) {
     if(math::cointoss()) {
-      gibserverutils::gibleftarm(damage, var_c3317960);
+      gibserverutils::gibleftarm(damage, dismembermenttype);
       return;
     }
 
-    gibserverutils::gibrightarm(damage, var_c3317960);
+    gibserverutils::gibrightarm(damage, dismembermenttype);
   }
 }
 
 function private trygibbinglegs(entity, damage, weapon, var_fd90b0bb, hitloc, isexplosive, attacker) {
-  var_c3317960 = gibserverutils::function_de4d9d(var_fd90b0bb, hitloc);
+  dismembermenttype = gibserverutils::function_de4d9d(var_fd90b0bb, hitloc);
 
   if(attacker) {
     randomchance = randomfloatrange(0, 1);
 
     if(randomchance < 0.33) {
-      gibserverutils::gibrightleg(weapon, var_c3317960);
+      gibserverutils::gibrightleg(weapon, dismembermenttype);
     } else if(randomchance < 0.66) {
-      gibserverutils::gibleftleg(weapon, var_c3317960);
+      gibserverutils::gibleftleg(weapon, dismembermenttype);
     } else {
-      gibserverutils::giblegs(weapon, var_c3317960);
+      gibserverutils::giblegs(weapon, dismembermenttype);
     }
 
     return;
   }
 
   if(isinarray(array("left_leg_upper", "left_leg_lower", "left_foot"), isexplosive)) {
-    gibserverutils::gibleftleg(weapon, var_c3317960);
+    gibserverutils::gibleftleg(weapon, dismembermenttype);
     return;
   }
 
   if(isinarray(array("right_leg_upper", "right_leg_lower", "right_foot"), isexplosive)) {
-    gibserverutils::gibrightleg(weapon, var_c3317960);
+    gibserverutils::gibrightleg(weapon, dismembermenttype);
     return;
   }
 
   if(isinarray(array("torso_lower"), isexplosive) && math::cointoss()) {
     if(math::cointoss()) {
-      gibserverutils::gibleftleg(weapon, var_c3317960);
+      gibserverutils::gibleftleg(weapon, dismembermenttype);
       return;
     }
 
-    gibserverutils::gibrightleg(weapon, var_c3317960);
+    gibserverutils::gibrightleg(weapon, dismembermenttype);
   }
 }
 
@@ -345,8 +345,8 @@ function registerbehaviorscriptfunctions() {
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_58f473f468ec50e8", &function_bbd29e0c);
   assert(isscriptfunctionptr(&function_3e09cbf3));
   behaviorstatemachine::registerbsmscriptapiinternal(#"hash_551ab6c678be0ac", &function_3e09cbf3);
-  assert(isscriptfunctionptr(&function_d5f8b410));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_118cb9e3912f8b36", &function_d5f8b410);
+  assert(isscriptfunctionptr(&locomotiondeath));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"locomotiondeath", &locomotiondeath);
   assert(isscriptfunctionptr(&function_4e71bfb4));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_6cc5acfe12a25320", &function_4e71bfb4);
   assert(isscriptfunctionptr(&function_2c95bf72));
@@ -609,7 +609,7 @@ function private function_fbc6c789() {
   self function_9b60b3a4();
 }
 
-function private function_d5f8b410(entity) {
+function private locomotiondeath(entity) {
   if(entity haspath()) {
     speedsqr = length2dsquared(entity getvelocity());
 
@@ -630,13 +630,13 @@ function private function_7d7cd25d(entity) {
 }
 
 function private function_405a8025() {
-  self endon(#"death", #"hash_8ec72b512d886d2");
+  self endon(#"death", #"flashbangterminated");
   wait self.var_b01e0de4;
   self asmsetanimationrate(1);
 }
 
 function private function_2c95bf72(entity) {
-  entity notify(#"hash_8ec72b512d886d2");
+  entity notify(#"flashbangterminated");
   entity.var_b01e0de4 = undefined;
   entity asmsetanimationrate(1);
   aiutility::releaseclaimnode(entity);

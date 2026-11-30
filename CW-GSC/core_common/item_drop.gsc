@@ -281,11 +281,11 @@ function private function_23b6897(player, position) {
     heightoffset = max(player getplayerviewheight() + -20, 18);
     var_891dc751 = (0, 0, heightoffset);
     centerpoint = player.origin;
-    var_bb96e272 = position - centerpoint;
-    var_bb96e272 = (var_bb96e272[0], var_bb96e272[1], 0);
-    var_bb96e272 = vectorNormalize(var_bb96e272);
+    todirection = position - centerpoint;
+    todirection = (todirection[0], todirection[1], 0);
+    todirection = vectorNormalize(todirection);
     forward = (1, 0, 0);
-    theta = vectortoangles(var_bb96e272)[1] - vectortoangles(forward)[1];
+    theta = vectortoangles(todirection)[1] - vectortoangles(forward)[1];
     var_9942a6e3 = 13;
     var_ed81de82 = sqr(var_9942a6e3);
     var_f6c0e955 = 25;
@@ -1084,7 +1084,7 @@ function function_30f75868(index = 0, weapon = undefined, count = 0, amount = 0,
     for(deleteindex = 0; deleteindex < level.var_18dc9d17.size; deleteindex++) {
       var_53b9fe70 = level.var_18dc9d17[deleteindex];
 
-      if(isDefined(var_53b9fe70) && isDefined(var_53b9fe70.itementry) && is_true(var_53b9fe70.itementry.var_4cd830a)) {
+      if(isDefined(var_53b9fe70) && isDefined(var_53b9fe70.itementry) && is_true(var_53b9fe70.itementry.dontcleanup)) {
         continue;
       }
 

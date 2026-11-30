@@ -66,11 +66,11 @@ function function_7dddb953(var_beee4994, hint_string, model) {
   }
 
   foreach(var_7d0e37f8 in model) {
-    function_db05041b(var_7d0e37f8, #"hash_1e1b751abcb0c5b6", &function_e3ad9f54);
+    spawn_crafting_table(var_7d0e37f8, #"hash_1e1b751abcb0c5b6", &function_e3ad9f54);
   }
 }
 
-function function_db05041b(struct, hint_string, callbackfunction) {
+function spawn_crafting_table(struct, hint_string, callbackfunction) {
   assert(isstruct(struct), "<dev string:x38>");
   assert(isfunctionptr(callbackfunction), "<dev string:x5e>");
   assert(isDefined(hint_string), "<dev string:x8b>");
@@ -269,13 +269,13 @@ function function_3c3d4f17(var_1a988176) {
 
       break;
     case #"semtex_t9_item_sr":
-      if(!is_true(getgametypesetting(#"hash_5d8dd9151ffe3c3f"))) {
+      if(!is_true(getgametypesetting(#"zmenablesemtex"))) {
         return false;
       }
 
       break;
     case #"molotov_t9_item_sr":
-      if(!is_true(getgametypesetting(#"hash_f8c884a70b46f1f"))) {
+      if(!is_true(getgametypesetting(#"zmenablemolotov"))) {
         return false;
       }
 
@@ -644,7 +644,7 @@ function function_18dfa93a(destination) {
       children = content_manager::get_children(crafting_table);
 
       foreach(child in children) {
-        function_db05041b(child, #"hash_1e1b751abcb0c5b6", &function_e3ad9f54);
+        spawn_crafting_table(child, #"hash_1e1b751abcb0c5b6", &function_e3ad9f54);
       }
     }
   }

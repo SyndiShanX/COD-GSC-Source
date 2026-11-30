@@ -102,9 +102,9 @@ function function_d5766919(var_4c42f7cf) {
   index = 0;
 
   foreach(weapon in weapons) {
-    var_16f12c31 = item_world_util::function_3531b9ba(weapon.name);
+    scorestreakitem = item_world_util::function_3531b9ba(weapon.name);
 
-    if(!isDefined(var_16f12c31)) {
+    if(!isDefined(scorestreakitem)) {
       continue;
     }
 
@@ -112,7 +112,7 @@ function function_d5766919(var_4c42f7cf) {
     hasammo = ammo > 0;
 
     if(hasammo) {
-      itempoint = function_4ba8fde(var_16f12c31);
+      itempoint = function_4ba8fde(scorestreakitem);
       killstreakbundle = getscriptbundle(itempoint.itementry.killstreak);
       killstreaks::take(killstreakbundle.kstype);
       var_f8ffe143 = 0;

@@ -471,19 +471,19 @@ function private function_961fe569(einflictor, eattacker, idamage, idflags, smea
         eattacker stats::function_dad108fa(#"hash_7175d03d46c6d815", int(damagedone));
       }
 
-      eattacker stats::function_dad108fa(#"hash_7ea1f7d46d889aff", int(damagedone));
+      eattacker stats::function_dad108fa(#"damage_done_s6", int(damagedone));
       eattacker stats::function_dad108fa(#"hash_1239a476be0ab35d", int(damagedone));
       eattacker function_ef823e71(1, eattacker.pers[#"damagedone"]);
       weaponclass = util::getweaponclass(weapon);
 
       if(weaponclass === #"weapon_assault" && !isDefined(eattacker.pers[#"hash_70c611f9f8df7631"])) {
-        if(!isDefined(eattacker.pers[#"hash_2e379ea1a9162a8f"])) {
-          eattacker.pers[#"hash_2e379ea1a9162a8f"] = 0;
+        if(!isDefined(eattacker.pers[#"ar_damage_done"])) {
+          eattacker.pers[#"ar_damage_done"] = 0;
         }
 
-        eattacker.pers[#"hash_2e379ea1a9162a8f"] += damagedone;
+        eattacker.pers[#"ar_damage_done"] += damagedone;
 
-        if(eattacker.pers[#"hash_2e379ea1a9162a8f"] >= 1000) {
+        if(eattacker.pers[#"ar_damage_done"] >= 1000) {
           eattacker stats::function_d0de7686(#"hash_59e07dd9354c6be6", 1, #"hash_a2304f8a8f31a95");
           eattacker.pers[#"hash_70c611f9f8df7631"] = 1;
         }

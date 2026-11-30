@@ -117,14 +117,14 @@ class class_d28acd06: class_9e71c1a2 {
 
   function _success(e_player) {
     if(isDefined(var_b5a03b21.target)) {
-      if(!isDefined(var_b5a03b21.var_42c5101)) {
-        var_b5a03b21.var_42c5101 = 1;
+      if(!isDefined(var_b5a03b21.script_lockpick_open)) {
+        var_b5a03b21.script_lockpick_open = 1;
       }
 
       if(isDefined(var_b5a03b21.var_ac5b22fa)) {
-        var_b5a03b21.var_ac5b22fa doors::unlock(undefined, undefined, var_b5a03b21.var_42c5101, e_player);
+        var_b5a03b21.var_ac5b22fa doors::unlock(undefined, undefined, var_b5a03b21.script_lockpick_open, e_player);
       } else {
-        doors::unlock(var_b5a03b21.target, "targetname", var_b5a03b21.var_42c5101, e_player);
+        doors::unlock(var_b5a03b21.target, "targetname", var_b5a03b21.script_lockpick_open, e_player);
       }
     }
 

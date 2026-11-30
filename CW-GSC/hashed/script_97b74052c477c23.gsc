@@ -108,7 +108,7 @@ function function_2e910b9e() {
   level.player val::reset(#"hash_4ee58d2f2fe9f3c2", "disable_weapons");
 }
 
-function function_bcdd0822(var_faa5f280) {
+function t10_food_bottle_glass_liquor_02_lod0_e1f412c1deee47a5003cc8a9d(var_faa5f280) {
   if(isarray(var_faa5f280)) {
     a_vols = var_faa5f280;
   } else {
@@ -124,7 +124,7 @@ function function_bcdd0822(var_faa5f280) {
       }
 
       switch (vol.script_noteworthy) {
-        case #"hash_1552d5a025d14bda":
+        case #"crouch_prone":
           return (stance == "crouch" || stance == "prone");
         case #"prone_only":
           return (stance == "prone");
@@ -177,21 +177,21 @@ function function_9cdd44af(str_flag_name, ai_ally, n_dist) {
 
 function function_112aa648(var_1aef8ba8) {
   if(var_1aef8ba8 == 1) {
-    self val::set(#"hash_6c0077ded8c51397", "show_weapon_hud", 0);
-    self val::set(#"hash_6c0077ded8c51397", "allow_jump", 0);
-    self val::set(#"hash_6c0077ded8c51397", "allow_sprint", 0);
-    self val::set(#"hash_6c0077ded8c51397", "allow_prone", 0);
-    self val::set(#"hash_6c0077ded8c51397", "disable_offhand_weapons", 1);
-    self val::set(#"hash_6c0077ded8c51397", "disable_offhand_special", 1);
+    self val::set(#"arcade_lowready", "show_weapon_hud", 0);
+    self val::set(#"arcade_lowready", "allow_jump", 0);
+    self val::set(#"arcade_lowready", "allow_sprint", 0);
+    self val::set(#"arcade_lowready", "allow_prone", 0);
+    self val::set(#"arcade_lowready", "disable_offhand_weapons", 1);
+    self val::set(#"arcade_lowready", "disable_offhand_special", 1);
     return;
   }
 
-  self val::reset(#"hash_6c0077ded8c51397", "show_weapon_hud");
-  self val::reset(#"hash_6c0077ded8c51397", "allow_jump");
-  self val::reset(#"hash_6c0077ded8c51397", "allow_sprint");
-  self val::reset(#"hash_6c0077ded8c51397", "allow_prone");
-  self val::reset(#"hash_6c0077ded8c51397", "disable_offhand_weapons");
-  self val::reset(#"hash_6c0077ded8c51397", "disable_offhand_special");
+  self val::reset(#"arcade_lowready", "show_weapon_hud");
+  self val::reset(#"arcade_lowready", "allow_jump");
+  self val::reset(#"arcade_lowready", "allow_sprint");
+  self val::reset(#"arcade_lowready", "allow_prone");
+  self val::reset(#"arcade_lowready", "disable_offhand_weapons");
+  self val::reset(#"arcade_lowready", "disable_offhand_special");
 }
 
 function function_4c2899e3() {
@@ -396,8 +396,8 @@ function function_7c239699() {
 
   while(isDefined(self)) {
     self waittillmatch({
-      #var_aad36d51: 0, #fieldvalue: 1
-    }, #"hash_72a5fe161eb7a0ce");
+      #fieldenum: 0, #fieldvalue: 1
+    }, #"fieldenum");
     level.player flag::clear("flg_random_photo_taken");
 
     if(!self function_5b19aae2() && !self flag::get("flg_pause_photo_react")) {
@@ -445,8 +445,8 @@ function function_e610d177() {
   }
 }
 
-function function_4bf8c9de(var_8a9a3456) {
-  level.park hms_util::dialogue(var_8a9a3456, 1);
+function function_4bf8c9de(str_dialogue) {
+  level.park hms_util::dialogue(str_dialogue, 1);
 }
 
 function function_2987fd4c(var_ad992a98, b_stealth = 0, b_sniper = 1) {
@@ -848,7 +848,7 @@ function function_55a81eeb(var_778920ed, a_array, var_3f01ab8a = 1, var_4762a02d
   }
 }
 
-function function_940ffdb0(str_flag_wait, var_758b7f39, var_69747751, var_ca838126, var_1140c6d6 = 1, var_2385fea0 = 1) {
+function function_940ffdb0(str_flag_wait, var_758b7f39, var_69747751, n_max_ai, var_1140c6d6 = 1, var_2385fea0 = 1) {
   level.player endon(#"death");
 
   if(isarray(str_flag_wait)) {
@@ -863,14 +863,14 @@ function function_940ffdb0(str_flag_wait, var_758b7f39, var_69747751, var_ca8381
     return;
   }
 
-  level thread function_8e158d78(var_758b7f39, var_69747751, var_ca838126, var_1140c6d6, var_2385fea0);
+  level thread function_8e158d78(var_758b7f39, var_69747751, n_max_ai, var_1140c6d6, var_2385fea0);
 }
 
-function function_8e158d78(var_758b7f39, var_69747751, var_ca838126, var_1140c6d6 = 1, var_2385fea0 = 1) {
+function function_8e158d78(var_758b7f39, var_69747751, n_max_ai, var_1140c6d6 = 1, var_2385fea0 = 1) {
   level.player endon(#"death");
 
-  if(!isDefined(var_ca838126)) {
-    var_ca838126 = var_758b7f39.size;
+  if(!isDefined(n_max_ai)) {
+    n_max_ai = var_758b7f39.size;
   }
 
   foreach(var_6f3ceb1f, ai in var_758b7f39) {
@@ -925,7 +925,7 @@ function function_8e158d78(var_758b7f39, var_69747751, var_ca838126, var_1140c6d
       ai ai::function_620eeb6b(level.player);
     }
 
-    if(var_6f3ceb1f > var_ca838126) {
+    if(var_6f3ceb1f > n_max_ai) {
       break;
     }
 
@@ -1300,7 +1300,7 @@ function private function_a8c8444c(var_a6be6a4f) {
   if(self function_bec6c171(var_a6be6a4f)) {
     var_9012c9b0 = getweapon(#"hash_161ca1bfb05ce95c");
     var_1c8839e = self gettagorigin("tag_gunner_flash1");
-    playFXOnTag(level._effect[#"hash_7fa91cf654f23aa0"], self, "tag_gunner_flash1");
+    playFXOnTag(level._effect[#"fx_muz_veh_minigun_xlg_3p"], self, "tag_gunner_flash1");
     magicbullet(var_9012c9b0, var_1c8839e, var_a6be6a4f);
     wait 0.05;
     magicbullet(var_9012c9b0, var_1c8839e, var_a6be6a4f);
@@ -1329,7 +1329,7 @@ function private function_c6dc514e() {
     level lui::screen_fade_out(0.5, "black");
     util::missionfailedwrapper(level.var_85b00b2b, level.var_30eb363);
   } else {
-    playFXOnTag(level._effect[#"hash_7fa91cf654f23aa0"], self, "tag_searchlight_fx");
+    playFXOnTag(level._effect[#"fx_muz_veh_minigun_xlg_3p"], self, "tag_searchlight_fx");
     magicbullet(var_9012c9b0, var_1c8839e, v_player_pos);
   }
 
@@ -1347,7 +1347,7 @@ function private function_c6dc514e() {
 }
 
 function private function_bec6c171(v_player_pos) {
-  if(level.player function_bcdd0822("vol_side_door_hidden")) {
+  if(level.player t10_food_bottle_glass_liquor_02_lod0_e1f412c1deee47a5003cc8a9d("vol_side_door_hidden")) {
     return 0;
   }
 
@@ -2034,7 +2034,7 @@ function private function_7741d5e0() {
 }
 
 function private function_e5f40709() {
-  self endon(#"hash_36e5ad51c63fc1c", #"death");
+  self endon(#"stop_motion", #"death");
 
   if(!isDefined(self.script_speed)) {
     self.script_speed = 80;
@@ -2112,7 +2112,7 @@ function private function_745817b2() {
 function function_4793fdc3() {
   self notify("5c033d2e5634ecbd");
   self endon("5c033d2e5634ecbd");
-  self endon(#"hash_36e5ad51c63fc1c", #"death");
+  self endon(#"stop_motion", #"death");
 
   if(!isDefined(self.var_f0979e33)) {
     self.var_f0979e33 = 90;
@@ -2140,7 +2140,7 @@ function private function_4ef22278(var_9eb20bae) {
     var_be5da59d = self waittill(#"damage", #"force_down");
 
     if(is_true(var_9eb20bae)) {
-      self notify(#"hash_36e5ad51c63fc1c");
+      self notify(#"stop_motion");
     }
 
     if(var_be5da59d._notify == "damage") {

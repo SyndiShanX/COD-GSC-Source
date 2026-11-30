@@ -61,7 +61,7 @@ function function_9af806be(var_c5b25bc5) {
       self perks::perk_setperk(#"specialty_faction_helmet");
       break;
     case 6:
-      self zm_laststand::function_3a00302e(1);
+      self zm_laststand::increment_self_revive_count(1);
 
       if(!isDefined(self.n_regen_delay)) {
         self.n_regen_delay = zombie_utility::get_zombie_var("player_health_regen_delay");
@@ -94,7 +94,7 @@ function function_2a94cd59() {
       self perks::perk_unsetperk(#"specialty_faction_helmet");
       break;
     case 6:
-      self zm_laststand::function_409dc98e(1, 0);
+      self zm_laststand::decrement_self_revive_count(1, 0);
       self.n_regen_delay -= 1;
       break;
   }
@@ -226,24 +226,24 @@ function devgui() {
         break;
       case #"player_4_tn1":
       case #"player_4_fl1":
-      case #"hash_138c6bb93906947e":
-      case #"hash_15ba4b3713a7633c":
+      case #"player_3_helmets1":
+      case #"player_1_helmets1":
       case #"player_4_bf1":
       case #"player_2_fl1":
       case #"player_2_tn1":
-      case #"hash_410061a21976fb0d":
+      case #"player_4_helmets1":
       case #"player_1_bf1":
-      case #"hash_41e44f4b44ea8a50":
+      case #"player_4_season1":
       case #"player_3_fl1":
       case #"player_1_tn1":
-      case #"hash_478329f218767aab":
+      case #"player_2_helmets1":
       case #"player_2_db1":
       case #"player_3_tn1":
-      case #"hash_4ebf4bdbdeca4671":
+      case #"player_3_season1":
       case #"player_1_db1":
       case #"player_3_db1":
-      case #"hash_546d41eb20e9ed47":
-      case #"hash_5642f90448974736":
+      case #"player_1_season1":
+      case #"player_2_season1":
       case #"player_2_bf1":
       case #"player_1_fl1":
       case #"player_3_bf1":
@@ -273,11 +273,11 @@ function on_player_connect() {
   self devgui_player_menu();
 }
 
-function function_c1ccd7f3(var_fc09f1a3, n_player, ...) {
+function function_c1ccd7f3(func_to_run, n_player, ...) {
   a_e_players = getPlayers();
 
   if(a_e_players.size >= n_player) {
-    util::single_func_argarray(a_e_players[n_player - 1], var_fc09f1a3, vararg);
+    util::single_func_argarray(a_e_players[n_player - 1], func_to_run, vararg);
   }
 }
 

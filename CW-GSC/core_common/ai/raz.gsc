@@ -429,7 +429,7 @@ function private razfinishgroundtorpedo(entity, asmstate) {
 }
 
 function private function_20e100b4(entity, mocompanim, mocompanimblendouttime, mocompanimflag, mocompduration) {
-  mocompanimflag notify(#"hash_6abeb88b076c8c04");
+  mocompanimflag notify(#"start_torpedo_attack");
 
   if(is_true(mocompanimflag.var_1fa24724)) {
     target = get_target_ent(mocompanimflag);
@@ -575,16 +575,16 @@ function private raztorpedodetonateifclosetotarget(torpedo_target, torpedo_targe
   }
 }
 
-function function_3848e282(var_14df4369) {
+function function_3848e282(torpedo_target_ent) {
   height_offset = (0, 0, 48);
-  torpedo_target_point = var_14df4369.origin + height_offset;
+  torpedo_target_point = torpedo_target_ent.origin + height_offset;
 
-  if(isPlayer(var_14df4369)) {
-    if(var_14df4369 isinvehicle()) {
-      vehicle = var_14df4369 getvehicleoccupied();
-      torpedo_target_point = (var_14df4369.origin[0], var_14df4369.origin[1], vehicle.origin[2]) + height_offset;
+  if(isPlayer(torpedo_target_ent)) {
+    if(torpedo_target_ent isinvehicle()) {
+      vehicle = torpedo_target_ent getvehicleoccupied();
+      torpedo_target_point = (torpedo_target_ent.origin[0], torpedo_target_ent.origin[1], vehicle.origin[2]) + height_offset;
     } else {
-      torpedo_target_point = var_14df4369 getplayercamerapos();
+      torpedo_target_point = torpedo_target_ent getplayercamerapos();
     }
   }
 
@@ -1288,7 +1288,7 @@ function private razdamagecallback(inflictor, attacker, damage, dflags, mod, wea
 }
 
 function function_1bdbe36c() {
-  self endon(#"death", #"hash_6abeb88b076c8c04");
+  self endon(#"death", #"start_torpedo_attack");
   level endon(#"end_game", #"game_ended");
   self.var_e7d6f7b4 = 1;
   waittillframeend();

@@ -187,7 +187,7 @@ function private function_daabc8cc(entity) {
 
 function private function_f5e4c85b(entity, asmstatename) {
   result = 5;
-  asmstatename notify(#"hash_4c1bc0b351b4a76f");
+  asmstatename notify(#"ai_zipline_attach");
 
   if(isDefined(asmstatename.var_660aa59f)) {
     asmstatename.zipline_start = getvehiclenode(asmstatename.traversestartnode.var_9a26509a, "targetname");
@@ -498,9 +498,9 @@ function private function_c0a3f837(entity, asmstatename) {
 
 function function_61418721(point, line_start, line_end) {
   var_13d62e0a = point - line_start;
-  var_1ad356b8 = vectorNormalize(line_end - line_start);
-  var_f6451fc1 = vectordot(var_13d62e0a, var_1ad356b8);
-  closest_point = line_start + var_1ad356b8 * var_f6451fc1;
+  line_direction = vectorNormalize(line_end - line_start);
+  var_f6451fc1 = vectordot(var_13d62e0a, line_direction);
+  closest_point = line_start + line_direction * var_f6451fc1;
   return closest_point;
 }
 

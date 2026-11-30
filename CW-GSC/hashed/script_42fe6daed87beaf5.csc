@@ -15,7 +15,7 @@ function private autoexec __init__system__() {
 }
 
 function private preinit() {
-  clientfield::register("scriptmover", "" + #"hash_547dd74a97b1fdba", 24000, 2, "int", &function_28f9f58c, 0, 0);
+  clientfield::register("scriptmover", "" + #"klaus_target_marker", 24000, 2, "int", &klaus_target_marker, 0, 0);
   level.var_75653eb2 = &function_288ebce4;
 }
 
@@ -58,7 +58,7 @@ function function_6a08eb03(localclientnum) {
   }
 }
 
-function function_28f9f58c(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
+function klaus_target_marker(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   player = function_27673a7(fieldname);
 
   if(!isPlayer(player)) {

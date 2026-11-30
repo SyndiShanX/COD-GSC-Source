@@ -23,7 +23,7 @@
 #namespace namespace_bf2d4e77;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_6be63b3e08b5ceb9", &preinit, undefined, undefined, #"hash_13a43d760497b54d");
+  system::register(#"hash_6be63b3e08b5ceb9", &preinit, undefined, undefined, #"zm_field_upgrades");
 }
 
 function private preinit() {
@@ -31,18 +31,18 @@ function private preinit() {
   clientfield::register("actor", "" + #"hash_13a6ddf6358f814", 11000, 1, "int");
   level.var_1765ad79 = 0;
   level.var_c23218c7 = [];
-  namespace_1b527536::function_36e0540e(#"toxic_growth", 1, 30, #"field_upgrade_toxic_growth_item_sr");
-  namespace_1b527536::function_36e0540e(#"toxic_growth_1", 1, 30, #"field_upgrade_toxic_growth_1_item_sr");
-  namespace_1b527536::function_36e0540e(#"toxic_growth_2", 2, 30, #"field_upgrade_toxic_growth_2_item_sr");
-  namespace_1b527536::function_36e0540e(#"toxic_growth_3", 2, 30, #"field_upgrade_toxic_growth_3_item_sr");
-  namespace_1b527536::function_36e0540e(#"toxic_growth_4", 3, 30, #"field_upgrade_toxic_growth_4_item_sr");
-  namespace_1b527536::function_36e0540e(#"toxic_growth_5", 3, 30, #"field_upgrade_toxic_growth_5_item_sr");
-  namespace_1b527536::function_dbd391bf(#"toxic_growth", &function_d763fd41);
-  namespace_1b527536::function_dbd391bf(#"toxic_growth_1", &function_d763fd41);
-  namespace_1b527536::function_dbd391bf(#"toxic_growth_2", &function_d763fd41);
-  namespace_1b527536::function_dbd391bf(#"toxic_growth_3", &function_d763fd41);
-  namespace_1b527536::function_dbd391bf(#"toxic_growth_4", &function_d763fd41);
-  namespace_1b527536::function_dbd391bf(#"toxic_growth_5", &function_d763fd41);
+  zm_field_upgrades::function_36e0540e(#"toxic_growth", 1, 30, #"field_upgrade_toxic_growth_item_sr");
+  zm_field_upgrades::function_36e0540e(#"toxic_growth_1", 1, 30, #"field_upgrade_toxic_growth_1_item_sr");
+  zm_field_upgrades::function_36e0540e(#"toxic_growth_2", 2, 30, #"field_upgrade_toxic_growth_2_item_sr");
+  zm_field_upgrades::function_36e0540e(#"toxic_growth_3", 2, 30, #"field_upgrade_toxic_growth_3_item_sr");
+  zm_field_upgrades::function_36e0540e(#"toxic_growth_4", 3, 30, #"field_upgrade_toxic_growth_4_item_sr");
+  zm_field_upgrades::function_36e0540e(#"toxic_growth_5", 3, 30, #"field_upgrade_toxic_growth_5_item_sr");
+  zm_field_upgrades::function_dbd391bf(#"toxic_growth", &function_d763fd41);
+  zm_field_upgrades::function_dbd391bf(#"toxic_growth_1", &function_d763fd41);
+  zm_field_upgrades::function_dbd391bf(#"toxic_growth_2", &function_d763fd41);
+  zm_field_upgrades::function_dbd391bf(#"toxic_growth_3", &function_d763fd41);
+  zm_field_upgrades::function_dbd391bf(#"toxic_growth_4", &function_d763fd41);
+  zm_field_upgrades::function_dbd391bf(#"toxic_growth_5", &function_d763fd41);
   weaponobjects::function_e6400478(#"toxic_growth", &function_464ccb73, 1);
   weaponobjects::function_e6400478(#"toxic_growth_1", &function_464ccb73, 1);
   weaponobjects::function_e6400478(#"toxic_growth_2", &function_464ccb73, 1);
@@ -174,7 +174,7 @@ function function_c355b189(origin, angles, player) {
       if(!ispointonnavmesh(angles, 8)) {
         return false;
       }
-    } else if(!ispointonnavmesh(angles, 8) || is_true(getgametypesetting(#"hash_59854c1f30538261")) && !namespace_d0ab5955::function_3824d2dc(angles)) {
+    } else if(!ispointonnavmesh(angles, 8) || is_true(getgametypesetting(#"srfogofwar")) && !namespace_d0ab5955::function_3824d2dc(angles)) {
       return false;
     }
   } else if(!zm_utility::function_c200446c()) {
@@ -452,5 +452,5 @@ function function_c3726ef3() {
 }
 
 function function_d763fd41(params) {
-  self namespace_1b527536::function_460882e2(1);
+  self zm_field_upgrades::function_460882e2(1);
 }

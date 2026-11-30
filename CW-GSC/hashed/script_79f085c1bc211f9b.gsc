@@ -451,9 +451,9 @@ function function_f1f4ca3e() {
     level.player takeweapon(w_primary);
   }
 
-  var_539ec778 = getweapon(#"hash_37426bfcc5bf02ac");
-  level.player giveweapon(var_539ec778);
-  level.player switchtoweapon(var_539ec778);
+  noweapon_cp = getweapon(#"noweapon_cp");
+  level.player giveweapon(noweapon_cp);
+  level.player switchtoweapon(noweapon_cp);
   level.player val::set("zip_fall", "show_weapon_hud", 0);
   level.player val::set("zip_fall", "show_crosshair", 0);
 
@@ -462,7 +462,7 @@ function function_f1f4ca3e() {
     wait 2;
   }
 
-  level.player takeweapon(var_539ec778);
+  level.player takeweapon(noweapon_cp);
   var_3f0059e8 = getweapon(#"knife_loadout");
   level.player giveweapon(var_3f0059e8);
   level.player switchtoweapon(var_3f0059e8);

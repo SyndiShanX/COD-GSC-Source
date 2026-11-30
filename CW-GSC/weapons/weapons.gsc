@@ -1014,7 +1014,7 @@ function watch_grenade_cancel() {
     }
 
     if(self isthrowinggrenade()) {
-      self waittill(#"weapon_change", #"hash_391799142463c3d4");
+      self waittill(#"weapon_change", #"xanim_gesture_stopped");
       continue;
     }
 

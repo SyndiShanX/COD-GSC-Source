@@ -52,7 +52,7 @@ function preinit() {
 function private function_8ebf52b6(instance) {
   instance flag::clear("cleanup");
   instance callback::function_d8abfc3d(#"portal_activated", &function_1226f6af);
-  level callback::add_callback(#"hash_594217387367ebb4", &function_1226f6af, instance);
+  level callback::add_callback(#"on_exfil_start", &function_1226f6af, instance);
   var_2b737124 = instance.contentgroups[#"corpses"][0];
 
   if(isDefined(var_2b737124.targetname)) {
@@ -174,24 +174,24 @@ function private function_8a9ecf71(instance, a_spawn_points, var_aa19ae, spawn_f
   var_ccd67daa = namespace_679a22ba::function_77be8a83(var_aa19ae);
 
   do {
-    var_4bf95f4c = namespace_679a22ba::function_ca209564(var_aa19ae, var_ccd67daa);
+    s_spawn_info = namespace_679a22ba::function_ca209564(var_aa19ae, var_ccd67daa);
 
-    if(!isDefined(var_4bf95f4c)) {
+    if(!isDefined(s_spawn_info)) {
       break;
     }
 
-    str_aitype = var_4bf95f4c.aitype_name;
+    str_aitype = s_spawn_info.aitype_name;
     spawn = a_spawn_points[0];
     ai = namespace_85745671::function_9d3ad056(str_aitype, spawn.origin, spawn.angles, #"hash_4085d77991160042");
 
     if(isDefined(ai)) {
       ai ghost();
       ai.var_a950813d = 1;
-      ai.var_83fa6083 = 1;
+      ai.b_skip_spawn_anim = 1;
       ai.var_7496eca2 = 1;
       ai.instance = instance;
       ai.spawn = spawn;
-      namespace_679a22ba::function_266ee075(var_4bf95f4c.list_name, var_ccd67daa);
+      namespace_679a22ba::function_266ee075(s_spawn_info.list_name, var_ccd67daa);
 
       if(!isDefined(a_ai)) {
         a_ai = [];
@@ -226,7 +226,7 @@ function private function_8a9ecf71(instance, a_spawn_points, var_aa19ae, spawn_f
     wait 0.5;
     var_5af17050 = namespace_679a22ba::function_ce65eab6(var_ccd67daa);
   }
-  while(a_spawn_points.size && var_5af17050.spawned < var_5af17050.var_cffbc08);
+  while(a_spawn_points.size && var_5af17050.spawned < var_5af17050.maxspawned);
 
   return a_ai;
 }
@@ -268,7 +268,7 @@ function private function_1b8f27ec() {
 
   foreach(ai in self.a_ai) {
     ai flag::clear(#"hash_576e1b7f4a5fe88e");
-    ai val::reset_all(#"hash_59345e23ee60c2dd");
+    ai val::reset_all(#"horde_beam");
   }
 
   self flag::set(#"hash_50b20165dfb09565");
@@ -401,7 +401,7 @@ function private function_ca46226a(instance, spawn) {
 
   if(isDefined(ai_leader)) {
     var_1b1eb410 = 360 - ai_leader.spawn.angles[1];
-    v_path_offset = namespace_77bd50da::rotate_vector(self.spawn.origin - ai_leader.spawn.origin, var_1b1eb410);
+    v_path_offset = sr_utils::rotate_vector(self.spawn.origin - ai_leader.spawn.origin, var_1b1eb410);
   }
 
   spawn flag::wait_till(#"hash_50b20165dfb09565");
@@ -416,7 +416,7 @@ function private function_ca46226a(instance, spawn) {
 
       if(isDefined(ai_leader)) {
         var_b41c0723 = (0, 360, 0) - ai_leader.spawn.angles;
-        v_path_offset = namespace_77bd50da::rotate_vector(self.spawn.origin - ai_leader.spawn.origin, var_1b1eb410);
+        v_path_offset = sr_utils::rotate_vector(self.spawn.origin - ai_leader.spawn.origin, var_1b1eb410);
       }
     }
 
@@ -435,7 +435,7 @@ function private function_ca46226a(instance, spawn) {
     v_goal = undefined;
 
     if(isDefined(v_path_offset)) {
-      v_goal = ai_leader.origin + namespace_77bd50da::rotate_vector(v_path_offset, var_18df63c9) + (randomintrange(32 * -1, 32), randomintrange(32 * -1, 32), 0);
+      v_goal = ai_leader.origin + sr_utils::rotate_vector(v_path_offset, var_18df63c9) + (randomintrange(32 * -1, 32), randomintrange(32 * -1, 32), 0);
     }
 
     if(!isDefined(v_goal) || distance2dsquared(self.origin, v_goal) < 10000) {
@@ -697,12 +697,12 @@ function private function_d3d7a798(ai) {
 
 function private function_f0abbc8b() {
   self endon(#"death");
-  self val::set(#"hash_59345e23ee60c2dd", "allowdeath", 0);
-  self val::set(#"hash_59345e23ee60c2dd", "ignoreall", 1);
+  self val::set(#"horde_beam", "allowdeath", 0);
+  self val::set(#"horde_beam", "ignoreall", 1);
   spawn = self.spawn;
-  var_55e11aa9 = util::spawn_model("tag_origin", self.origin, spawn.angles);
-  self linkTo(var_55e11aa9);
-  var_55e11aa9.origin = self.origin + (0, 0, 5000);
+  mdl_linker = util::spawn_model("tag_origin", self.origin, spawn.angles);
+  self linkTo(mdl_linker);
+  mdl_linker.origin = self.origin + (0, 0, 5000);
   level fx::play(#"hash_2520b0c56a09da9d", spawn.origin, undefined, 6);
   wait 0.25;
   str_anim = self function_4cb6cdb8();
@@ -712,10 +712,10 @@ function private function_f0abbc8b() {
   }
 
   self show();
-  var_55e11aa9 moveTo(spawn.origin, 6);
-  var_55e11aa9 rotatevelocity((0, 360 / 6, 0), 6);
-  var_55e11aa9 waittill(#"movedone");
-  var_55e11aa9 delete();
+  mdl_linker moveTo(spawn.origin, 6);
+  mdl_linker rotatevelocity((0, 360 / 6, 0), 6);
+  mdl_linker waittill(#"movedone");
+  mdl_linker delete();
 
   if(isDefined(str_anim)) {
     self animation::stop();
@@ -761,7 +761,7 @@ function private function_22e55954(instance) {
   }
 }
 
-function private function_1226f6af(var_273eefec) {
+function private function_1226f6af(callbackevent) {
   self flag::set("cleanup");
 
   if(isDefined(self.trigger)) {

@@ -17,8 +17,8 @@ function private autoexec function_6a8a6c0e() {
   gametype = getdvarstring(#"g_gametype");
 
   if(gametype != "zsurvival") {
-    setgametypesetting(#"hash_21ac269b4a3e7e37", 0);
-    setgametypesetting(#"hash_7fc70ca67b167d76", 0);
+    setgametypesetting(#"wzenabletankdrops", 0);
+    setgametypesetting(#"wzenablecargotruckdrops", 0);
   }
 }
 

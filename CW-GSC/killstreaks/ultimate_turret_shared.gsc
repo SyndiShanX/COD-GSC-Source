@@ -651,7 +651,7 @@ function pickup_turret(player) {
       player[[level.var_a27256f0]](killstreaktype);
     }
 
-    if(is_true(getgametypesetting(#"useitemspawns")) && is_true(getgametypesetting(#"hash_1cc3f98086d6f5dd"))) {
+    if(is_true(getgametypesetting(#"useitemspawns")) && is_true(getgametypesetting(#"disableinventory"))) {
       player killstreaks::give(killstreaktype);
     } else if(!is_true(getgametypesetting(#"useitemspawns"))) {
       player killstreaks::give(killstreaktype);
@@ -1089,14 +1089,14 @@ function function_c524c4c8() {
 }
 
 function get_target_offset(target) {
-  var_8134d046 = -12;
+  target_z_offset = -12;
   stance = target getstance();
 
   if(stance == "prone" || target.laststand === 1) {
-    var_8134d046 = -2;
+    target_z_offset = -2;
   }
 
-  return (0, 0, var_8134d046);
+  return (0, 0, target_z_offset);
 }
 
 function function_5acbddc8() {
@@ -1545,6 +1545,6 @@ function on_player_killed(params) {
   }
 
   foreach(player in var_f60ab10f) {
-    player playsoundtoplayer(#"hash_37ffaa04e3f898fa", player);
+    player playsoundtoplayer(#"mpl_turret_kill_assist", player);
   }
 }

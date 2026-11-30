@@ -189,8 +189,8 @@ function function_ac208f44() {
 function function_e2d2754d(a_ents) {
   level.var_66d27402 = [];
 
-  if(isDefined(a_ents[#"hash_2803d4ed0d4da90d"])) {
-    a_ents[#"hash_2803d4ed0d4da90d"] sethighdetail(1);
+  if(isDefined(a_ents[#"meet_table"])) {
+    a_ents[#"meet_table"] sethighdetail(1);
   }
 
   if(isDefined(a_ents[#"police_chief"])) {
@@ -263,47 +263,47 @@ function function_e2d2754d(a_ents) {
     level.var_66d27402[level.var_66d27402.size] = a_ents[#"civ8"];
   }
 
-  if(isDefined(a_ents[#"hash_79e171910f0e53c4"])) {
-    a_ents[#"hash_79e171910f0e53c4"] setModel(#"hash_7786218ec73583a8");
-    level.var_f0282ee = a_ents[#"hash_79e171910f0e53c4"];
-    level.var_f0282ee notsolid();
-    level.var_66d27402[level.var_66d27402.size] = a_ents[#"hash_79e171910f0e53c4"];
+  if(isDefined(a_ents[#"civ9"])) {
+    a_ents[#"civ9"] setModel(#"hash_7786218ec73583a8");
+    level.civ9 = a_ents[#"civ9"];
+    level.civ9 notsolid();
+    level.var_66d27402[level.var_66d27402.size] = a_ents[#"civ9"];
   }
 
-  if(isDefined(a_ents[#"hash_284c7d7c95412194"])) {
-    a_ents[#"hash_284c7d7c95412194"] setModel(#"hash_7786208ec73581f5");
-    level.var_65f41fdf = a_ents[#"hash_284c7d7c95412194"];
-    level.var_66d27402[level.var_66d27402.size] = a_ents[#"hash_284c7d7c95412194"];
+  if(isDefined(a_ents[#"civ10"])) {
+    a_ents[#"civ10"] setModel(#"hash_7786208ec73581f5");
+    level.civ10 = a_ents[#"civ10"];
+    level.var_66d27402[level.var_66d27402.size] = a_ents[#"civ10"];
   }
 
-  if(isDefined(a_ents[#"hash_284c7e7c95412347"])) {
-    a_ents[#"hash_284c7e7c95412347"] setModel(#"hash_7f953d115b946324");
-    level.var_37c2c37d = a_ents[#"hash_284c7e7c95412347"];
-    level.var_66d27402[level.var_66d27402.size] = a_ents[#"hash_284c7e7c95412347"];
+  if(isDefined(a_ents[#"civ11"])) {
+    a_ents[#"civ11"] setModel(#"hash_7f953d115b946324");
+    level.civ11 = a_ents[#"civ11"];
+    level.var_66d27402[level.var_66d27402.size] = a_ents[#"civ11"];
   }
 
-  if(isDefined(a_ents[#"hash_284c7f7c954124fa"])) {
-    a_ents[#"hash_284c7f7c954124fa"] setModel(#"hash_77861f8ec7358042");
-    level.var_8166d6c4 = a_ents[#"hash_284c7f7c954124fa"];
-    level.var_66d27402[level.var_66d27402.size] = a_ents[#"hash_284c7f7c954124fa"];
+  if(isDefined(a_ents[#"civ12"])) {
+    a_ents[#"civ12"] setModel(#"hash_77861f8ec7358042");
+    level.civ12 = a_ents[#"civ12"];
+    level.var_66d27402[level.var_66d27402.size] = a_ents[#"civ12"];
   }
 
-  if(isDefined(a_ents[#"hash_284c807c954126ad"])) {
-    a_ents[#"hash_284c807c954126ad"] setModel(#"hash_426c766ef4c2475d");
-    level.var_9330fa58 = a_ents[#"hash_284c807c954126ad"];
-    level.var_66d27402[level.var_66d27402.size] = a_ents[#"hash_284c807c954126ad"];
+  if(isDefined(a_ents[#"civ13"])) {
+    a_ents[#"civ13"] setModel(#"hash_426c766ef4c2475d");
+    level.civ13 = a_ents[#"civ13"];
+    level.var_66d27402[level.var_66d27402.size] = a_ents[#"civ13"];
   }
 
-  if(isDefined(a_ents[#"hash_284c797c95411ac8"])) {
-    level.var_9c278c41 = a_ents[#"hash_284c797c95411ac8"];
-    level.var_66d27402[level.var_66d27402.size] = a_ents[#"hash_284c797c95411ac8"];
+  if(isDefined(a_ents[#"civ14"])) {
+    level.civ14 = a_ents[#"civ14"];
+    level.var_66d27402[level.var_66d27402.size] = a_ents[#"civ14"];
   }
 
   level thread function_616d61c3();
   level thread function_8c455090();
   level thread function_4a906234();
   level thread function_9248227f();
-  level thread function_94005f3d(level.var_65f41fdf);
+  level thread function_94005f3d(level.civ10);
   level thread function_fa84c01d(level.civ5);
   level thread function_10254e69();
   level thread function_b252dec4();
@@ -372,18 +372,18 @@ function function_9248227f() {
 
   while(true) {
     wait 5;
-    level.var_37c2c37d dialogue::queue("vox_cp_tdwn_03200_dfc1_idontthinkyoure_15");
+    level.civ11 dialogue::queue("vox_cp_tdwn_03200_dfc1_idontthinkyoure_15");
     wait 2;
-    level.var_8166d6c4 dialogue::queue("vox_cp_tdwn_03200_dmc2_wellthatsrudewh_16");
+    level.civ12 dialogue::queue("vox_cp_tdwn_03200_dmc2_wellthatsrudewh_16");
     wait 2;
-    level.var_37c2c37d dialogue::queue("vox_cp_tdwn_03200_dfc1_sheswaytooyoung_e4");
+    level.civ11 dialogue::queue("vox_cp_tdwn_03200_dfc1_sheswaytooyoung_e4");
     wait 2;
-    level.var_8166d6c4 dialogue::queue("vox_cp_tdwn_03200_dmc2_soimtooold_a3");
+    level.civ12 dialogue::queue("vox_cp_tdwn_03200_dmc2_soimtooold_a3");
     wait 4;
-    level.var_37c2c37d dialogue::queue("vox_cp_tdwn_03200_dmc1_justtoolame_05");
+    level.civ11 dialogue::queue("vox_cp_tdwn_03200_dmc1_justtoolame_05");
     wait 1;
-    level.var_8166d6c4 thread dialogue::queue("vox_cp_tdwn_03200_dmc3_laughs_d5");
-    level.var_37c2c37d dialogue::queue("vox_cp_tdwn_03200_dfc2_laughs_d5");
+    level.civ12 thread dialogue::queue("vox_cp_tdwn_03200_dmc3_laughs_d5");
+    level.civ11 dialogue::queue("vox_cp_tdwn_03200_dfc2_laughs_d5");
   }
 }
 
@@ -433,15 +433,15 @@ function function_4a906234() {
   level endon(#"stop_bar");
 
   while(true) {
-    level.var_f0282ee dialogue::queue("vox_cp_tdwn_03200_dmc1_thatsjusttheway_a8");
+    level.civ9 dialogue::queue("vox_cp_tdwn_03200_dmc1_thatsjusttheway_a8");
     wait 2;
     level.civ8 dialogue::queue("vox_cp_tdwn_03200_dfc1_iwonderhowhetre_63");
     wait 3;
-    level.var_f0282ee dialogue::queue("vox_cp_tdwn_03200_dmc2_idontevenknowif_aa");
+    level.civ9 dialogue::queue("vox_cp_tdwn_03200_dmc2_idontevenknowif_aa");
     wait 2;
     level.civ8 dialogue::queue("vox_cp_tdwn_03200_dmc1_heprobablywontl_1f");
     wait 2;
-    level.var_f0282ee dialogue::queue("vox_cp_tdwn_03200_dmc1_atleasthegivesu_26");
+    level.civ9 dialogue::queue("vox_cp_tdwn_03200_dmc1_atleasthegivesu_26");
     wait 2;
     level.civ8 dialogue::queue("vox_cp_tdwn_03200_dfc1_cheerstothat_4f");
     wait 1;
@@ -454,40 +454,40 @@ function function_10254e69() {
   level endon(#"stop_bar");
 
   while(true) {
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc1_ithoughtthepoin_be");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc1_ithoughtthepoin_be");
     wait 2;
-    level.var_9c278c41 dialogue::queue("vox_cp_tdwn_03200_dmc2_bullseyesaregoo_4d");
+    level.civ14 dialogue::queue("vox_cp_tdwn_03200_dmc2_bullseyesaregoo_4d");
     wait 3;
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc1_andyouwaitedunt_cb");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc1_andyouwaitedunt_cb");
     wait 2;
-    level.var_9c278c41 dialogue::queue("vox_cp_tdwn_03200_dmc2_youwerehavingso_06");
+    level.civ14 dialogue::queue("vox_cp_tdwn_03200_dmc2_youwerehavingso_06");
     wait 2;
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc1_soyouresayingim_4b");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc1_soyouresayingim_4b");
     wait 2;
-    level.var_9c278c41 dialogue::queue("vox_cp_tdwn_03200_dmc2_ohnoyouregettin_36");
+    level.civ14 dialogue::queue("vox_cp_tdwn_03200_dmc2_ohnoyouregettin_36");
     wait 1;
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc1_timeforacomebac_bc");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc1_timeforacomebac_bc");
     wait 2;
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc1_anotherbullseye_77");
-    level.var_9c278c41 dialogue::queue("vox_cp_tdwn_03200_dmc1_doesthatcount_e4");
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc1_ahshitsoclose_14");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc1_anotherbullseye_77");
+    level.civ14 dialogue::queue("vox_cp_tdwn_03200_dmc1_doesthatcount_e4");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc1_ahshitsoclose_14");
     wait 2;
-    level.var_9c278c41 dialogue::queue("vox_cp_tdwn_03200_dmc1_igotit_d1");
+    level.civ14 dialogue::queue("vox_cp_tdwn_03200_dmc1_igotit_d1");
     wait 2;
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc2_illtakeit_0c");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc2_illtakeit_0c");
     wait 2;
-    level.var_9c278c41 dialogue::queue("vox_cp_tdwn_03200_dmc2_watchthemaster_32");
+    level.civ14 dialogue::queue("vox_cp_tdwn_03200_dmc2_watchthemaster_32");
     wait 1;
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc2_iguessthreesare_4e");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc2_iguessthreesare_4e");
     wait 1;
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc2_ifihitthisyoure_05");
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc3_comeon_a2");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc2_ifihitthisyoure_05");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc3_comeon_a2");
     wait 2;
-    level.var_9c278c41 dialogue::queue("vox_cp_tdwn_03200_dmc3_nonono_b8");
+    level.civ14 dialogue::queue("vox_cp_tdwn_03200_dmc3_nonono_b8");
     wait 1;
-    level.var_9330fa58 dialogue::queue("vox_cp_tdwn_03200_dmc3_alrightletsseew_42");
+    level.civ13 dialogue::queue("vox_cp_tdwn_03200_dmc3_alrightletsseew_42");
     wait 1;
-    level.var_9c278c41 dialogue::queue("vox_cp_tdwn_03200_dmc3_bringiton_0d");
+    level.civ14 dialogue::queue("vox_cp_tdwn_03200_dmc3_bringiton_0d");
   }
 }
 
@@ -612,7 +612,7 @@ function function_76052005(var_68f1c314) {
 }
 
 function function_a6d1922d() {
-  level endon(#"hash_77cacf3b22ba7d5c");
+  level endon(#"newsstand_complete");
   player = getPlayers()[0];
   player setlowready(0);
 

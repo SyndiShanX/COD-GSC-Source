@@ -137,12 +137,12 @@ function function_f998fa4c(localclientnum, oldval, newval, bnewent, binitialsnap
     self camerasetposition(s_teleport_room.origin);
     self camerasetlookat(s_teleport_room.angles);
     self cameraactivate(1);
-    self flag::set(#"hash_7151daf10b79dc1");
+    self flag::set(#"vortex_third_person");
     return;
   }
 
   self cameraactivate(0);
-  self flag::clear(#"hash_7151daf10b79dc1");
+  self flag::clear(#"vortex_third_person");
 }
 
 function fasttravel_teleport_sfx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
@@ -158,15 +158,15 @@ function fasttravel_teleport_sfx(localclientnum, oldval, newval, bnewent, biniti
 
   if(bwastimejump) {
     if(!isDefined(self.fasttravel_teleport_sfx)) {
-      self playSound(fieldname, #"hash_695df080bafaf6b7");
-      self.fasttravel_teleport_sfx = self playLoopSound(#"hash_337255a64f96457b");
+      self playSound(fieldname, #"zmb_fasttravel_teleport_start_plr");
+      self.fasttravel_teleport_sfx = self playLoopSound(#"zmb_fasttravel_teleport_lp_plr");
     }
 
     return;
   }
 
   if(isDefined(self.fasttravel_teleport_sfx)) {
-    self playSound(fieldname, #"hash_32def2a5219ba9ee");
+    self playSound(fieldname, #"zmb_fasttravel_teleport_end_plr");
     self stoploopsound(self.fasttravel_teleport_sfx);
     self.fasttravel_teleport_sfx = undefined;
   }
@@ -206,7 +206,7 @@ function fasttravel_end_fx(localclientnum, oldval, newval, bnewent, binitialsnap
   }
 }
 
-function play_fasttravel_end_fx(localclientnum, var_b8763ebc = "fasttravel_end") {
+function play_fasttravel_end_fx(localclientnum, str_fx_id = "fasttravel_end") {
   level endon(#"end_game");
   self endon(#"bled_out", #"disconnect");
 
@@ -214,7 +214,7 @@ function play_fasttravel_end_fx(localclientnum, var_b8763ebc = "fasttravel_end")
     v_angles = combineangles(self.angles, (-90, 0, 0));
     mdl_fx = util::spawn_model(localclientnum, "tag_origin", self.origin, v_angles);
     waitframe(1);
-    util::playFXOnTag(localclientnum, level._effect[var_b8763ebc], mdl_fx, "tag_origin");
+    util::playFXOnTag(localclientnum, level._effect[str_fx_id], mdl_fx, "tag_origin");
     wait 1.15;
     mdl_fx delete();
   }

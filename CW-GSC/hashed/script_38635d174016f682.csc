@@ -66,7 +66,7 @@ function debugpoint(point, timesec, size, color) {
 }
 
 function debugorigin(timesec, size, color) {
-  self endon(#"hash_60eabc6ae83239fe");
+  self endon(#"killdebugorigin");
   end = gettime() + timesec * 1000;
   halfwidth = int(size / 2);
 

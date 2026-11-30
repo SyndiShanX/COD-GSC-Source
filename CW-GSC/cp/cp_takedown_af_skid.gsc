@@ -48,7 +48,7 @@ function starting(str_skipto) {
 
 function main(str_skipto, b_starting) {
   player = getPlayers()[0];
-  setDvar(#"hash_3d9a09e7ecea2271", 0);
+  setDvar(#"cg_viewmotion_spring_enable", 0);
   level clientfield::set("crash_models", 1);
   vehs = getvehiclearray();
   function_def1eb14(["smash_veh", "crash_veh_l", "crash_veh_r"]);
@@ -63,7 +63,7 @@ function main(str_skipto, b_starting) {
     level.adler delete();
   }
 
-  setDvar(#"hash_3d9a09e7ecea2271", 1);
+  setDvar(#"cg_viewmotion_spring_enable", 1);
 
   if(isDefined(b_starting)) {
     skipto::objective_completed(b_starting);
@@ -132,7 +132,7 @@ function function_243c9d46(player) {
   level.fake_player hide();
   level.fake_player setinvisibletoall();
   player playerlinktodelta(level.fake_player, "tag_player", 1, 180, 180, 180, 180, 1, 0, 1);
-  level waittill(#"hash_2d945658a781d296");
+  level waittill(#"crash_gun_down");
   namespace_82bfe441::fade(1, "FadeImmediate");
   player playerlinktoblend(level.fake_player, "tag_player", 0.2, 0, 0, 0.2, 0, 0, 1);
   wait 0.2;
@@ -140,7 +140,7 @@ function function_243c9d46(player) {
   level.fake_player setvisibletoall();
   player val::set("crash", "disable_weapons", 2);
   player playerlinktodelta(level.fake_player, "tag_player", 1, 0, 0, 0, 0, 1, 0, 1);
-  level waittill(#"hash_360943c8eac07426");
+  level waittill(#"truck_lights_off");
   waitframe(1);
   level.chase_truck vehicle::lights_off();
   level.chase_truck vehicle::toggle_force_driver_taillights(0);

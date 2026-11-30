@@ -173,7 +173,7 @@ function panic_room_fleeing_civ() {
 
 function function_718b720f() {
   level.player endon(#"death");
-  level waittill(#"hash_16165b3f25c881f4");
+  level waittill(#"mine_disarmed");
   var_16bf64d2 = randomintrangeinclusive(0, 1);
 
   switch (var_16bf64d2) {
@@ -433,7 +433,7 @@ function function_82b2bc5e() {
   a_actors[#"actor 1"] val::set(#"door_kick", "takedamage", 0);
   a_actors[#"actor 2"] val::set(#"door_kick", "takedamage", 0);
   level thread scene::play("cctv_door_kick_scene", "targetname", a_actors);
-  a_actors[#"actor 1"] waittill(#"hash_553184e6c2383c0d");
+  a_actors[#"actor 1"] waittill(#"open_door_here");
   doors::open("cctv_entrance_door_01", "targetname", a_actors[#"actor 1"]);
   a_actors[#"actor 1"] val::reset(#"door_kick", "takedamage");
   a_actors[#"actor 2"] val::reset(#"door_kick", "takedamage");

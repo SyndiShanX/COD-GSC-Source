@@ -79,7 +79,7 @@ function function_99e99ffa(str_skipto) {
   level thread function_3bf9566c();
 
   if(isDefined(level.skipto_current_objective) && (array::contains(level.skipto_current_objective, "kgb_ins_activation") || array::contains(level.skipto_current_objective, "kgb_ins_briefing"))) {
-    level thread function_92a2f743();
+    level thread lobby_scene();
     level thread function_ea21fe3e();
     level thread function_92169709();
     level thread function_c2a433a();
@@ -363,7 +363,7 @@ function function_e21cd128() {
   level flag::set("flag_corner_talk_duo_out_of_sight");
 }
 
-function function_92a2f743() {
+function lobby_scene() {
   level endon(#"kgb_fail_mission");
 
   if(isDefined(level.skipto_current_objective) && array::contains(level.skipto_current_objective, "kgb_ins_activation")) {
@@ -1286,7 +1286,7 @@ function function_6feed719(var_c79d614f, var_b16d80e2, flag) {
   level.var_fdb0359e.section[var_c79d614f].var_cd964f83[level.var_fdb0359e.section[var_c79d614f].var_cd964f83.size] = var_15e1308b;
   level.var_fdb0359e.section[var_c79d614f].var_5a6384fe = 1;
   var_15e1308b thread function_13c0420d(flag);
-  waitresult = var_15e1308b waittill(#"hash_7b78d67b14e33012", #"reached_path_end", #"hash_4f8182e08dbeba2", #"hash_32280351cf5d49ba", #"death", #"entitydeleted");
+  waitresult = var_15e1308b waittill(#"hash_7b78d67b14e33012", #"reached_path_end", #"reached_scene", #"hash_32280351cf5d49ba", #"death", #"entitydeleted");
 
   if(!isDefined(var_15e1308b)) {
     return;
@@ -1371,10 +1371,10 @@ function function_ff82cb1a(a_ents) {
   self endon(#"death");
   self endon(#"entitydeleted");
   self endon(#"path_end");
-  self endon(#"hash_4f8182e08dbeba2");
+  self endon(#"reached_scene");
   level.player endon(#"death");
   var_ed8b22a4 = 0;
-  var_26a3b8ce = array::random(level.var_d31c810b);
+  var_26a3b8ce = array::random(level.vogroups);
 
   while(isDefined(level.player)) {
     if(istouching(self.origin, level.player, (18, 18, 100)) && var_ed8b22a4 < 2) {
@@ -1542,7 +1542,7 @@ function function_3cb2286e() {
   var_cf387c4b = ["vox_cp_rkgb_09850_rmc2_sorrycomrade_54", "vox_cp_rkgb_09850_rmc2_whatamorning_e7", "vox_cp_rkgb_09850_rmc2_clearingthroat_48"];
   var_9e0199de = ["vox_cp_rkgb_09850_rmc3_myapologies_d7", "vox_cp_rkgb_09850_rmc3_roughdaycomrade_a9", "vox_cp_rkgb_09850_rmc3_fakecough_1e"];
   var_cf1d7c19 = ["vox_cp_rkgb_09850_rmc3_imsorry_3e", "vox_cp_rkgb_09850_rmc3_thisisembarrass_e0", "vox_cp_rkgb_09850_rmc3_clearingthroat_48"];
-  level.var_d31c810b = [var_e18ea0f7, var_cf387c4b, var_9e0199de, var_cf1d7c19];
+  level.vogroups = [var_e18ea0f7, var_cf387c4b, var_9e0199de, var_cf1d7c19];
   level.var_b576483 = ["vox_cp_rkgb_09375_rmc2_cough_67", "vox_cp_rkgb_09375_rmc2_cough_67_1", "vox_cp_rkgb_09375_rmc2_hums_0e", "vox_cp_rkgb_09375_rmc2_hums_0e_1", "vox_cp_rkgb_09375_rmc2_sigh_fc", "vox_cp_rkgb_09375_rmc2_sigh_fc_1", "vox_cp_rkgb_09375_rmc2_howmuchlongerno_55", "vox_cp_rkgb_09375_rmc2_anytime_af"];
   level.var_da958300 = ["vox_cp_rkgb_09375_rmc3_cough_67", "vox_cp_rkgb_09375_rmc3_cough_67_1", "vox_cp_rkgb_09375_rmc3_hums_0e", "vox_cp_rkgb_09375_rmc3_hums_0e_1", "vox_cp_rkgb_09375_rmc3_sigh_fc", "vox_cp_rkgb_09375_rmc3_sigh_fc_1", "vox_cp_rkgb_09375_rmc3_hmmm_bd", "vox_cp_rkgb_09375_rmc3_hmmm_bd_1"];
   level.var_bb9797b9 = 120;
@@ -1649,23 +1649,23 @@ function function_f2359063(str_area) {
 function function_c257b422(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"hash_110f5a406d2a4c8e"];
-  var_6c6006 = a_ents[#"hash_6321012cb8c6dd17"];
+  civ_male_02 = a_ents[#"hash_6321012cb8c6dd17"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
-  civ_male waittill(#"hash_6f629dc582906c2e");
+  civ_male_02 endon(#"death", #"delete");
+  civ_male waittill(#"vox_cue");
 
   while(true) {
     civ_male dialogue::queue("vox_cp_rkgb_09205_rmc3_spartakkickedyo_89");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09205_rmc2_giveitarestwhat_de");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09205_rmc2_giveitarestwhat_de");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09205_rmc3_bettingonthewro_d9");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09205_rmc2_oksuregavrilovi_22");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09205_rmc2_oksuregavrilovi_22");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09205_rmc3_ohyesthoseweret_16");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09205_rmc2_yeahweneedtopus_48");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09205_rmc2_yeahweneedtopus_48");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
   }
 }
@@ -1673,11 +1673,11 @@ function function_c257b422(a_ents) {
 function function_382a2785(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"civ_male"];
-  var_6c6006 = a_ents[#"hash_6e83c9503d67b052"];
+  civ_male_02 = a_ents[#"civ_male_02"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
   civ_male thread function_3aa52402();
-  var_6c6006 thread function_3aa52402();
+  civ_male_02 thread function_3aa52402();
 
   if(!isDefined(level.var_a88fc2c9)) {
     trigger_struct = struct::get("scene_kgb_ambient_mailroom_triggerstruct", "targetname");
@@ -1701,29 +1701,29 @@ function function_382a2785(a_ents) {
 
     civ_male function_1e9f3294("vox_cp_rkgb_09210_rmc1_isthismanbritis_8b");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09210_rmc3_britishfromwhat_9c");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09210_rmc3_britishfromwhat_9c");
     wait randomfloatrange(0.5, 1.5);
     civ_male function_1e9f3294("vox_cp_rkgb_09210_rmc1_thatsanimportan_37");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09210_rmc3_okwherewerewe_11");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09210_rmc3_okwherewerewe_11");
     wait randomfloatrange(0.5, 1.5);
     civ_male function_1e9f3294("vox_cp_rkgb_09210_rmc1_andwiththatiwou_8f");
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09210_rmc3_holdonisntparty_e1");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09210_rmc3_holdonisntparty_e1");
     wait randomfloatrange(0.5, 1.5);
     civ_male function_1e9f3294("vox_cp_rkgb_09210_rmc1_imnotsurethatan_83");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09210_rmc3_fineletsjustgow_e5");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09210_rmc3_fineletsjustgow_e5");
     wait randomfloatrange(0.5, 1.5);
     civ_male function_1e9f3294("vox_cp_rkgb_09210_rmc1_the2ndofmaysir_49");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09210_rmc3_ofcoursethe2ndo_9e");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09210_rmc3_ofcoursethe2ndo_9e");
     civ_male function_1e9f3294("vox_cp_rkgb_09210_rmc1_incidentsir_04");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09210_rmc3_doyoureallyneed_d9");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09210_rmc3_doyoureallyneed_d9");
     wait randomfloatrange(0.5, 1.5);
     civ_male function_1e9f3294("vox_cp_rkgb_09210_rmc1_nosir_85");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09210_rmc3_imsorrythiswhol_0f");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09210_rmc3_imsorrythiswhol_0f");
     wait randomfloatrange(0.5, 1.5);
     civ_male function_1e9f3294("vox_cp_rkgb_09210_rmc1_understoodsir_ef");
     arrayremovevalue(level.var_f83c3b53.locations[#"mailroom"].var_a4ec1473, "scene_kgb_ambient_pc_typing_duo_a");
@@ -1783,7 +1783,7 @@ function function_3e91aa3d(a_ents) {
   var_e0ed1c83 = a_ents[#"hash_25c34aeb26f1938a"];
   var_ab67015 endon(#"death", #"delete");
   var_e0ed1c83 endon(#"death", #"delete");
-  var_ab67015 waittill(#"hash_6f629dc582906c2e");
+  var_ab67015 waittill(#"vox_cue");
 
   while(true) {
     var_ab67015 dialogue::queue("vox_cp_rkgb_09230_rms4_heyoleghaveyous_30");
@@ -1804,22 +1804,22 @@ function function_3e91aa3d(a_ents) {
 
 function function_4cc65f99(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
-  var_ce201c54 = a_ents[#"hash_1e4175ab2617aa0e"];
-  var_42a4ecb2 = a_ents[#"hash_19d610982dec579b"];
-  var_306b483f = a_ents[#"hash_19d611982dec594e"];
-  var_ce201c54 endon(#"death", #"delete");
+  prison_warden = a_ents[#"prison_warden"];
+  var_42a4ecb2 = a_ents[#"prison_guard01"];
+  var_306b483f = a_ents[#"prison_guard02"];
+  prison_warden endon(#"death", #"delete");
   var_42a4ecb2 endon(#"death", #"delete");
   var_306b483f endon(#"death", #"delete");
   level waittill(#"hash_55df6c0a103a9ce2");
-  var_ce201c54 dialogue::queue("vox_cp_rkgb_09235_rms1_didyouhearabout_dc");
+  prison_warden dialogue::queue("vox_cp_rkgb_09235_rms1_didyouhearabout_dc");
   wait 1;
   var_306b483f dialogue::queue("vox_cp_rkgb_09235_rms3_nowhathappened_61");
   wait 1;
-  var_ce201c54 dialogue::queue("vox_cp_rkgb_09235_rms1_hesinsurgery_71");
+  prison_warden dialogue::queue("vox_cp_rkgb_09235_rms1_hesinsurgery_71");
   wait 1;
   var_306b483f dialogue::queue("vox_cp_rkgb_09235_rms3_whathisheart_97");
   wait 1;
-  var_ce201c54 dialogue::queue("vox_cp_rkgb_09235_rms1_noheshavinghisc_16");
+  prison_warden dialogue::queue("vox_cp_rkgb_09235_rms1_noheshavinghisc_16");
   wait 0.1;
   var_306b483f dialogue::queue("vox_cp_rkgb_09235_rms3_snicker_40");
   wait 0.1;
@@ -2130,11 +2130,11 @@ function function_45eaefef(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_female = a_ents[#"civ_female"];
   civ_male = a_ents[#"civ_male"];
-  var_6c6006 = a_ents[#"hash_6e83c9503d67b052"];
+  civ_male_02 = a_ents[#"civ_male_02"];
   script_struct = struct::get("scene_kgb_ambient_talking_trio_standing_mixed_a_triggerstruct");
   civ_female endon(#"death", #"delete");
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
 
   while(!function_7042f8ce("scene_kgb_ambient_talking_trio_standing_mixed_a", "lobby")) {
     wait 1;
@@ -2158,13 +2158,13 @@ function function_45eaefef(a_ents) {
 
     civ_female dialogue::queue("vox_cp_rkgb_09265_rmc3_thecabshouldhav_d4");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09265_rmc2_iconfirmedthepi_78");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09265_rmc2_iconfirmedthepi_78");
     wait randomfloatrange(0.5, 1.5);
     civ_female dialogue::queue("vox_cp_rkgb_09265_rmc3_wecantkeepmrbog_6a");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09265_rfc1_ifwehadwalkedli_6b");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09265_rmc2_relaxfriendswhe_7c");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09265_rmc2_relaxfriendswhe_7c");
     arrayremovevalue(level.var_f83c3b53.locations[#"lobby"].var_a4ec1473, "scene_kgb_ambient_talking_trio_standing_mixed_a");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
 
@@ -2177,9 +2177,9 @@ function function_45eaefef(a_ents) {
 function function_5c2bc4eb(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"actor 1"];
-  var_6c6006 = a_ents[#"actor 2"];
+  civ_male_02 = a_ents[#"actor 2"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
   waitframe(1);
   trigger = spawn("trigger_radius", civ_male.origin, 0, level.var_9aa07a0, level.var_30b3395f);
   civ_male.trigger = trigger;
@@ -2194,15 +2194,15 @@ function function_5c2bc4eb(a_ents) {
   while(true) {
     civ_male dialogue::queue("vox_cp_rkgb_09270_rms4_heyvasilydidthe_d4");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09270_rms1_nonotyetithinkh_59");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09270_rms1_nonotyetithinkh_59");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09270_rms4_kravchenkosound_f3");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09270_rms1_everyonesbeenon_95");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09270_rms1_everyonesbeenon_95");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09270_rms4_thatwouldbesome_c7");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09270_rms1_hehasweputhimin_36");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09270_rms1_hehasweputhimin_36");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
   }
 }
@@ -2216,10 +2216,10 @@ function function_b31d08b0(a_ents) {
   }
 
   civ_male = a_ents[#"hash_318b8cfa118b1fa1"];
-  var_6c6006 = a_ents[#"hash_318b8bfa118b1dee"];
+  civ_male_02 = a_ents[#"hash_318b8bfa118b1dee"];
   script_struct = struct::get("scene_kgb_ambient_atrium_talk_bench_triggerstruct");
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
 
   if(isDefined(civ_male)) {
     if(isDefined(civ_male.model) && civ_male.model != "c_t9_ger_civ_male_urban_body6") {
@@ -2234,16 +2234,16 @@ function function_b31d08b0(a_ents) {
     }
   }
 
-  if(isDefined(var_6c6006)) {
+  if(isDefined(civ_male_02)) {
     if(isDefined(civ_male.model) && civ_male.model != "c_t9_ger_civ_male_urban_body8") {
-      var_6c6006 setModel("c_t9_ger_civ_male_urban_body8");
+      civ_male_02 setModel("c_t9_ger_civ_male_urban_body8");
     }
 
     waitframe(1);
 
-    if(!var_6c6006 isattached("c_t9_ger_civ_male_head03")) {
-      var_6c6006 detach(var_6c6006.head);
-      var_6c6006 attach("c_t9_ger_civ_male_head03");
+    if(!civ_male_02 isattached("c_t9_ger_civ_male_head03")) {
+      civ_male_02 detach(civ_male_02.head);
+      civ_male_02 attach("c_t9_ger_civ_male_head03");
     }
   }
 
@@ -2261,20 +2261,20 @@ function function_b31d08b0(a_ents) {
   while(true) {
     civ_male dialogue::queue("vox_cp_rkgb_09275_rmc4_haveyoueverbeen_42");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09275_rmc3_yeahonatripwith_11");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09275_rmc3_yeahonatripwith_11");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09275_rmc4_ahfundidyougett_d9");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09275_rmc3_weswamquiteabit_16");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09275_rmc3_weswamquiteabit_16");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09275_rmc4_ihearthepolesha_9a");
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09275_rmc3_laughthatsounds_5b");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09275_rmc3_laughthatsounds_5b");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09275_rmc3_haveyoubeenther_32");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09275_rmc3_haveyoubeenther_32");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09275_rmc4_yeponlyofficial_24");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09275_rmc3_pewexnottoodiff_13");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09275_rmc3_pewexnottoodiff_13");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
   }
 }
@@ -2356,12 +2356,12 @@ function function_792c3bbe(a_ents) {
 function function_a44bd33e(a_ents, str_shot) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"hash_318b89fa118b1a88"];
-  var_6c6006 = a_ents[#"hash_318b8cfa118b1fa1"];
-  var_f5b94aac = a_ents[#"hash_318b8bfa118b1dee"];
+  civ_male_02 = a_ents[#"hash_318b8cfa118b1fa1"];
+  civ_male_03 = a_ents[#"hash_318b8bfa118b1dee"];
   civ_female = a_ents[#"hash_39f8c33aac6f91c7"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
-  var_f5b94aac endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
+  civ_male_03 endon(#"death", #"delete");
   civ_female endon(#"death", #"delete");
 
   if(isDefined(civ_male)) {
@@ -2377,29 +2377,29 @@ function function_a44bd33e(a_ents, str_shot) {
     }
   }
 
-  if(isDefined(var_6c6006)) {
-    if(isDefined(var_6c6006.model) && var_6c6006.model != "c_t9_ger_civ_male_urban_body6") {
-      var_6c6006 setModel("c_t9_ger_civ_male_urban_body6");
+  if(isDefined(civ_male_02)) {
+    if(isDefined(civ_male_02.model) && civ_male_02.model != "c_t9_ger_civ_male_urban_body6") {
+      civ_male_02 setModel("c_t9_ger_civ_male_urban_body6");
     }
 
     waitframe(1);
 
-    if(!var_6c6006 isattached("c_t9_ger_civ_male_head02")) {
-      var_6c6006 detach(var_6c6006.head);
-      var_6c6006 attach("c_t9_ger_civ_male_head02");
+    if(!civ_male_02 isattached("c_t9_ger_civ_male_head02")) {
+      civ_male_02 detach(civ_male_02.head);
+      civ_male_02 attach("c_t9_ger_civ_male_head02");
     }
   }
 
-  if(isDefined(var_f5b94aac)) {
-    if(isDefined(var_f5b94aac.model) && var_f5b94aac.model != "c_t9_ger_civ_male_urban_body8") {
-      var_f5b94aac setModel("c_t9_ger_civ_male_urban_body8");
+  if(isDefined(civ_male_03)) {
+    if(isDefined(civ_male_03.model) && civ_male_03.model != "c_t9_ger_civ_male_urban_body8") {
+      civ_male_03 setModel("c_t9_ger_civ_male_urban_body8");
     }
 
     waitframe(1);
 
-    if(!var_f5b94aac isattached("c_t9_ger_civ_male_head03")) {
-      var_f5b94aac detach(var_f5b94aac.head);
-      var_f5b94aac attach("c_t9_ger_civ_male_head03");
+    if(!civ_male_03 isattached("c_t9_ger_civ_male_head03")) {
+      civ_male_03 detach(civ_male_03.head);
+      civ_male_03 attach("c_t9_ger_civ_male_head03");
     }
   }
 
@@ -2419,7 +2419,7 @@ function function_a44bd33e(a_ents, str_shot) {
   civ_male pushplayer(1);
 
   if(str_shot == "shot 2") {
-    civ_male waittill(#"hash_6f629dc582906c2e");
+    civ_male waittill(#"vox_cue");
   } else if(str_shot == "shot 3") {
     script_struct = struct::get("scene_kgb_ambient_atrium_talk_bench_triggerstruct");
     waitframe(1);
@@ -2439,18 +2439,18 @@ function function_a44bd33e(a_ents, str_shot) {
   while(true) {
     civ_male dialogue::queue("vox_cp_rkgb_09285_rmc2_okweshouldbeabl_af");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09285_rmc4_greatdowehavean_a7");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09285_rmc4_greatdowehavean_a7");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09285_rmc2_henrykcukierdau_7c");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09285_rmc3_okperfectdestin_42");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09285_rmc3_okperfectdestin_42");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09285_rmc2_yescomradelenin_e7");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09285_rmc3_doyouhavethegea_27");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09285_rmc3_doyouhavethegea_27");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09285_rmc4_whatdoyouthinki_f9");
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09285_rmc3_laughimsorryias_51");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09285_rmc4_whatdoyouthinki_f9");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09285_rmc3_laughimsorryias_51");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
   }
 }
@@ -2613,10 +2613,10 @@ function function_ae1c1004(a_ents) {
 function function_838eb65b(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"hash_466e7d5eb78abd77"];
-  var_6c6006 = a_ents[#"hash_466e7e5eb78abf2a"];
+  civ_male_02 = a_ents[#"hash_466e7e5eb78abf2a"];
   script_struct = struct::get("scene_kgb_ambient_talking_duo_standing_a_triggerstruct");
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
 
   while(!function_7042f8ce("scene_kgb_ambient_talking_duo_standing_a", "lobby")) {
     wait 1;
@@ -2640,11 +2640,11 @@ function function_838eb65b(a_ents) {
 
     civ_male dialogue::queue("vox_cp_rkgb_09305_rmc1_iwentelkhunting_c6");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09305_rmc4_thatright_0e");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09305_rmc4_thatright_0e");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09305_rmc1_hebuiltasmokeho_db");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09305_rmc4_imnotafanofhunt_43");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09305_rmc4_imnotafanofhunt_43");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09305_rmc1_igetitlookatitt_4c");
     wait randomfloatrange(0.5, 1.5);
@@ -2652,7 +2652,7 @@ function function_838eb65b(a_ents) {
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09305_rmc1_didyouknowthata_8f");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09305_rmc4_evseiilearnsome_18");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09305_rmc4_evseiilearnsome_18");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09305_rmc1_haveyouevergrow_cf");
     arrayremovevalue(level.var_f83c3b53.locations[#"lobby"].var_a4ec1473, "scene_kgb_ambient_talking_duo_standing_a");
@@ -2761,9 +2761,9 @@ function function_d99a120(a_ents) {
 function function_ac04ad89(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"actor 1"];
-  var_6c6006 = a_ents[#"actor 2"];
+  civ_male_02 = a_ents[#"actor 2"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
 
   if(isDefined(civ_male)) {
     if(isDefined(civ_male.model) && civ_male.model != "c_t9_ger_civ_male_urban_body7b") {
@@ -2778,29 +2778,29 @@ function function_ac04ad89(a_ents) {
     }
   }
 
-  if(isDefined(var_6c6006)) {
-    if(isDefined(var_6c6006.model) && var_6c6006.model != "c_t9_ger_civ_male_urban_body3") {
-      var_6c6006 setModel("c_t9_ger_civ_male_urban_body3");
+  if(isDefined(civ_male_02)) {
+    if(isDefined(civ_male_02.model) && civ_male_02.model != "c_t9_ger_civ_male_urban_body3") {
+      civ_male_02 setModel("c_t9_ger_civ_male_urban_body3");
     }
 
     waitframe(1);
 
-    if(!var_6c6006 isattached("c_t9_ger_civ_male_head04")) {
-      var_6c6006 detach(var_6c6006.head);
-      var_6c6006 attach("c_t9_ger_civ_male_head04");
+    if(!civ_male_02 isattached("c_t9_ger_civ_male_head04")) {
+      civ_male_02 detach(civ_male_02.head);
+      civ_male_02 attach("c_t9_ger_civ_male_head04");
     }
   }
 
   civ_male pushplayer(1);
-  var_6c6006 pushplayer(1);
+  civ_male_02 pushplayer(1);
 }
 
 function function_aebfcfbf(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"actor 1"];
-  var_6c6006 = a_ents[#"actor 2"];
+  civ_male_02 = a_ents[#"actor 2"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
 
   if(isDefined(civ_male)) {
     if(isDefined(civ_male.model) && civ_male.model != "c_t9_ger_civ_male_urban_body7b") {
@@ -2815,36 +2815,36 @@ function function_aebfcfbf(a_ents) {
     }
   }
 
-  if(isDefined(var_6c6006)) {
-    if(isDefined(var_6c6006.model) && var_6c6006.model != "c_t9_ger_civ_male_urban_body3") {
-      var_6c6006 setModel("c_t9_ger_civ_male_urban_body3");
+  if(isDefined(civ_male_02)) {
+    if(isDefined(civ_male_02.model) && civ_male_02.model != "c_t9_ger_civ_male_urban_body3") {
+      civ_male_02 setModel("c_t9_ger_civ_male_urban_body3");
     }
 
     waitframe(1);
 
-    if(!var_6c6006 isattached("c_t9_ger_civ_male_head04")) {
-      var_6c6006 detach(var_6c6006.head);
-      var_6c6006 attach("c_t9_ger_civ_male_head04");
+    if(!civ_male_02 isattached("c_t9_ger_civ_male_head04")) {
+      civ_male_02 detach(civ_male_02.head);
+      civ_male_02 attach("c_t9_ger_civ_male_head04");
     }
   }
 
   civ_male pushplayer(1);
-  var_6c6006 pushplayer(1);
+  civ_male_02 pushplayer(1);
 
   while(true) {
     wait 0.5;
     civ_male dialogue::queue("vox_cp_rkgb_09325_rmc1_idontknowyourqu_5b");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09325_rmc3_areyousurewecan_ee");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09325_rmc3_areyousurewecan_ee");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
     civ_male dialogue::queue("vox_cp_rkgb_09325_rmc1_andthisisasfara_94");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09325_rmc1_evenifsecretary_26");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09325_rmc3_doeshecomehereo_7b");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09325_rmc3_doeshecomehereo_7b");
     civ_male dialogue::queue("vox_cp_rkgb_09325_rmc1_laughnever_b0");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09325_rmc3_whythismorning_69");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09325_rmc3_whythismorning_69");
   }
 }
 
@@ -2893,20 +2893,20 @@ function function_acddd6ae(a_ents) {
 function function_9aeb9e94(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"hash_2b3d34c3eeb09572"];
-  var_6c6006 = a_ents[#"hash_2b3d33c3eeb093bf"];
-  var_f5b94aac = a_ents[#"hash_2b3d32c3eeb0920c"];
+  civ_male_02 = a_ents[#"hash_2b3d33c3eeb093bf"];
+  civ_male_03 = a_ents[#"hash_2b3d32c3eeb0920c"];
   script_struct = struct::get("scene_kgb_ambient_talking_trio_standing_armed_a_triggerstruct");
 
   if(isDefined(civ_male)) {
     civ_male endon(#"death", #"delete");
   }
 
-  if(isDefined(var_6c6006)) {
-    var_6c6006 endon(#"death", #"delete");
+  if(isDefined(civ_male_02)) {
+    civ_male_02 endon(#"death", #"delete");
   }
 
-  if(isDefined(var_f5b94aac)) {
-    var_f5b94aac endon(#"death", #"delete");
+  if(isDefined(civ_male_03)) {
+    civ_male_03 endon(#"death", #"delete");
   }
 
   while(!function_7042f8ce("scene_kgb_ambient_talking_trio_standing_armed_a", "atrium")) {
@@ -2937,27 +2937,27 @@ function function_9aeb9e94(a_ents) {
       arrayinsert(level.var_f83c3b53.locations[#"atrium"].var_a4ec1473, "scene_kgb_ambient_talking_trio_standing_armed_a", 0);
     }
 
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09335_rms4_icantwaittomeet_5e");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09335_rms4_icantwaittomeet_5e");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09335_rms2_howitsnotlikeyo_7e");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09335_rms4_nobutmaybewells_e3");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09335_rms4_nobutmaybewells_e3");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09335_rms2_iguessitiskindo_fb");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09335_rms3_itsdefinitelyha_be");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09335_rms3_itsdefinitelyha_be");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09335_rms2_younevergetanyt_0c");
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09335_rms3_thatsfair_ef");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09335_rms3_thatsfair_ef");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09335_rms4_comeonyoudontwa_14");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09335_rms4_comeonyoudontwa_14");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09335_rms2_suremaybehellpr_d4");
     civ_male thread dialogue::queue("vox_cp_rkgb_09335_rms2_laugh_62");
     wait randomfloatrange(0.1, 0.5);
-    var_6c6006 thread dialogue::queue("vox_cp_rkgb_09335_rms3_laugh_62");
+    civ_male_02 thread dialogue::queue("vox_cp_rkgb_09335_rms3_laugh_62");
     wait 0.1;
-    var_f5b94aac thread dialogue::queue("vox_cp_rkgb_09335_rms4_laugh_62");
+    civ_male_03 thread dialogue::queue("vox_cp_rkgb_09335_rms4_laugh_62");
     arrayremovevalue(level.var_f83c3b53.locations[#"atrium"].var_a4ec1473, "scene_kgb_ambient_talking_trio_standing_armed_a");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
 
@@ -2970,10 +2970,10 @@ function function_9aeb9e94(a_ents) {
 function function_28b6b100(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"civ_male"];
-  var_6c6006 = a_ents[#"hash_6e83c9503d67b052"];
+  civ_male_02 = a_ents[#"civ_male_02"];
   script_struct = struct::get("scene_kgb_ambient_railing_duo_triggerstruct");
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
   waitframe(1);
   trigger = spawn("trigger_radius", script_struct.origin, 0, script_struct.radius, script_struct.height);
   civ_male.trigger = trigger;
@@ -2988,15 +2988,15 @@ function function_28b6b100(a_ents) {
   while(true) {
     civ_male dialogue::queue("vox_cp_rkgb_09345_rmc2_areyoukiddingih_d1");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09345_rmc3_ithinknowisthet_9e");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09345_rmc3_ithinknowisthet_9e");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09345_rmc2_waitarewetalkin_81");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09345_rmc3_imjustsayingtak_66");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09345_rmc3_imjustsayingtak_66");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09345_rmc2_wellmywifecerta_ed");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09345_rmc3_ithinkweregoing_0e");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09345_rmc3_ithinkweregoing_0e");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
   }
 }
@@ -3004,31 +3004,31 @@ function function_28b6b100(a_ents) {
 function function_c2d37011(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"actor 1"];
-  var_6c6006 = a_ents[#"actor 2"];
+  civ_male_02 = a_ents[#"actor 2"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
-  civ_male waittill(#"hash_6f629dc582906c2e");
+  civ_male_02 endon(#"death", #"delete");
+  civ_male waittill(#"vox_cue");
 
   while(true) {
     civ_male dialogue::queue("vox_cp_rkgb_09350_rmc1_viktordidyouhea_16");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09350_rmc2_hearaboutititsm_f8");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09350_rmc2_hearaboutititsm_f8");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09350_rmc1_wonderfulaftera_00");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09350_rmc2_imamanofmyword_93");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09350_rmc2_imamanofmyword_93");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09350_rmc1_imgoingtogoturn_80");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09350_rmc2_notatall_ad");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09350_rmc2_notatall_ad");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09350_rmc1_canigetyoualast_e2");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09350_rmc2_ivealreadyeaten_6d");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09350_rmc2_ivealreadyeaten_6d");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09350_rmc1_alrightwellitwa_eb");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09350_rmc2_likewise_6b");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09350_rmc2_likewise_6b");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
   }
 }
@@ -3036,12 +3036,12 @@ function function_c2d37011(a_ents) {
 function function_18206d92(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"civ_male"];
-  var_6c6006 = a_ents[#"hash_6e83c9503d67b052"];
-  var_f5b94aac = a_ents[#"hash_6e83ca503d67b205"];
+  civ_male_02 = a_ents[#"civ_male_02"];
+  civ_male_03 = a_ents[#"civ_male_03"];
   script_struct = struct::get("scene_kgb_ambient_talking_trio_standing_a_triggerstruct");
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
-  var_f5b94aac endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
+  civ_male_03 endon(#"death", #"delete");
 
   while(!function_7042f8ce("scene_kgb_ambient_talking_trio_standing_a", "lobby")) {
     wait 1;
@@ -3065,21 +3065,21 @@ function function_18206d92(a_ents) {
 
     civ_male dialogue::queue("vox_cp_rkgb_09355_rmc1_youmeantheonewh_cd");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09355_rmc3_youmeanmaid_24");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09355_rmc3_youmeanmaid_24");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09355_rmc1_noimeanthebutle_50");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09355_rmc2_icanseeit_23");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09355_rmc2_icanseeit_23");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09355_rmc3_thatsnotthemovi_dd");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09355_rmc3_thatsnotthemovi_dd");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09355_rmc2_notringinganybe_07");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09355_rmc2_notringinganybe_07");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09355_rmc1_soundshilarious_9a");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09355_rmc2_notreallymycupo_c5");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09355_rmc2_notreallymycupo_c5");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09355_rmc3_remindmenottoge_22");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09355_rmc3_remindmenottoge_22");
     arrayremovevalue(level.var_f83c3b53.locations[#"lobby"].var_a4ec1473, "scene_kgb_ambient_talking_trio_standing_a");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
 
@@ -3092,12 +3092,12 @@ function function_18206d92(a_ents) {
 function function_cebe3d1b(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"hash_4bc9d223eb723333"];
-  var_6c6006 = a_ents[#"hash_4bc9d323eb7234e6"];
-  var_f5b94aac = a_ents[#"hash_4bc9d423eb723699"];
+  civ_male_02 = a_ents[#"hash_4bc9d323eb7234e6"];
+  civ_male_03 = a_ents[#"hash_4bc9d423eb723699"];
   script_struct = struct::get("scene_kgb_ambient_talking_trio_standing_armed_b_triggerstruct");
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
-  var_f5b94aac endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
+  civ_male_03 endon(#"death", #"delete");
 
   while(!function_7042f8ce("scene_kgb_ambient_talking_trio_standing_armed_b", "lobby")) {
     wait 1;
@@ -3121,17 +3121,17 @@ function function_cebe3d1b(a_ents) {
 
     civ_male dialogue::queue("vox_cp_rkgb_09360_rms2_mountyamantau_b2");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09360_rms3_idontknowwhatha_20");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09360_rms3_idontknowwhatha_20");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09360_rms4_buttherewasanin_f9");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09360_rms4_buttherewasanin_f9");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09360_rms3_thatswhatiheard_8e");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09360_rms3_thatswhatiheard_8e");
     wait randomfloatrange(0.5, 1.5);
     civ_male dialogue::queue("vox_cp_rkgb_09360_rms2_fascinatingidid_86");
     wait randomfloatrange(0.5, 1.5);
-    var_f5b94aac dialogue::queue("vox_cp_rkgb_09360_rms4_wedontasfarasik_6f");
+    civ_male_03 dialogue::queue("vox_cp_rkgb_09360_rms4_wedontasfarasik_6f");
     wait randomfloatrange(0.5, 1.5);
-    var_6c6006 dialogue::queue("vox_cp_rkgb_09360_rms3_dontmentionisai_95");
+    civ_male_02 dialogue::queue("vox_cp_rkgb_09360_rms3_dontmentionisai_95");
     arrayremovevalue(level.var_f83c3b53.locations[#"lobby"].var_a4ec1473, "scene_kgb_ambient_talking_trio_standing_armed_b");
     wait randomfloatrange(level.var_4ce95d22, level.var_bb9797b9);
 
@@ -3314,9 +3314,9 @@ function function_8fcab530(a_ents) {
 function function_a5bc671a(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"guy01"];
-  var_6c6006 = a_ents[#"guy02"];
+  civ_male_02 = a_ents[#"guy02"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
+  civ_male_02 endon(#"death", #"delete");
 
   if(isDefined(self) && isDefined(self.targetname) && self.targetname == "data_murder_investigation") {
     if(isDefined(a_ents[#"guy03"]) && !isDefined(level.var_9ba3920f)) {
@@ -3342,27 +3342,27 @@ function function_a5bc671a(a_ents) {
     if(isDefined(civ_male._scene_object._o_scene._e_root.targetname) && issubstr(civ_male._scene_object._o_scene._e_root.targetname, "camera")) {
       civ_male dialogue::queue("vox_cp_rkgb_09400_rms1_howcouldthishav_a5");
       wait randomfloatrange(0.5, 1.5);
-      var_6c6006 dialogue::queue("vox_cp_rkgb_09400_rms2_thismustberelat_96");
+      civ_male_02 dialogue::queue("vox_cp_rkgb_09400_rms2_thismustberelat_96");
     } else if(isDefined(civ_male._scene_object._o_scene._e_root.targetname) && issubstr(civ_male._scene_object._o_scene._e_root.targetname, "records")) {
       if(math::cointoss()) {
         civ_male dialogue::queue("vox_cp_rkgb_09400_rms1_whowouldhavekil_31");
       } else {
-        var_6c6006 dialogue::queue("vox_cp_rkgb_09400_rms2_wehavenofootage_e0");
+        civ_male_02 dialogue::queue("vox_cp_rkgb_09400_rms2_wehavenofootage_e0");
         wait randomfloatrange(0.5, 1.5);
         civ_male dialogue::queue("vox_cp_rkgb_09400_rms1_watchyourback_c5");
       }
     } else if(isDefined(civ_male._scene_object._o_scene._e_root.targetname) && issubstr(civ_male._scene_object._o_scene._e_root.targetname, "server")) {
       if(math::cointoss()) {
-        var_6c6006 dialogue::queue("vox_cp_rkgb_09400_rms2_whatisgoingonar_ae");
+        civ_male_02 dialogue::queue("vox_cp_rkgb_09400_rms2_whatisgoingonar_ae");
         wait randomfloatrange(0.5, 1.5);
         civ_male dialogue::queue("vox_cp_rkgb_09400_rms1_loudsigh_d0");
       } else {
         civ_male dialogue::queue("vox_cp_rkgb_09400_rms1_dudnikiwasjustt_8e");
         wait randomfloatrange(0.5, 1.5);
-        var_6c6006 dialogue::queue("vox_cp_rkgb_09400_rms2_haskravchenkohe_30");
+        civ_male_02 dialogue::queue("vox_cp_rkgb_09400_rms2_haskravchenkohe_30");
       }
     } else if(isDefined(civ_male._scene_object._o_scene._e_root.targetname) && issubstr(civ_male._scene_object._o_scene._e_root.targetname, "data")) {
-      var_6c6006 dialogue::queue("vox_cp_rkgb_09400_rms2_glebovhadnoenem_dd");
+      civ_male_02 dialogue::queue("vox_cp_rkgb_09400_rms2_glebovhadnoenem_dd");
       wait randomfloatrange(0.5, 1.5);
       civ_male dialogue::queue("vox_cp_rkgb_09400_rms1_hopefullyhedied_52");
       wait randomfloatrange(0.5, 1.5);
@@ -3379,13 +3379,13 @@ function function_a5bc671a(a_ents) {
 function function_75c06a2f(a_ents) {
   level endon(#"kgb_aslt_elev_down_completed");
   civ_male = a_ents[#"hash_564e9bf9aa88538f"];
-  var_6c6006 = a_ents[#"hash_564e9cf9aa885542"];
+  civ_male_02 = a_ents[#"hash_564e9cf9aa885542"];
   civ_male endon(#"death", #"delete");
-  var_6c6006 endon(#"death", #"delete");
-  civ_male waittill(#"hash_6f629dc582906c2e");
+  civ_male_02 endon(#"death", #"delete");
+  civ_male waittill(#"vox_cue");
   civ_male dialogue::queue("vox_cp_rkgb_09405_rmc4_fyodordoyouhave_f3");
   wait randomfloatrange(0.5, 1.5);
-  var_6c6006 dialogue::queue("vox_cp_rkgb_09405_rmc3_ofcoursenotitwa_8f");
+  civ_male_02 dialogue::queue("vox_cp_rkgb_09405_rmc3_ofcoursenotitwa_8f");
   wait randomfloatrange(0.5, 1.5);
   civ_male dialogue::queue("vox_cp_rkgb_09405_rmc4_annoyedgroan_76");
 }

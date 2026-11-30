@@ -183,7 +183,7 @@ function private function_cb5a1440(delay) {
   wait isDefined(delay) ? delay : 0;
 
   foreach(player in getPlayers()) {
-    player val::set(#"hash_681dc6934afec109", "show_hud", 0);
+    player val::set(#"nukehud", "show_hud", 0);
   }
 }
 
@@ -232,7 +232,7 @@ function function_a109b3d3() {
   gesture = bundle.var_6e56ae76;
 
   foreach(player in getPlayers()) {
-    player val::reset(#"hash_681dc6934afec109", "show_hud");
+    player val::reset(#"nukehud", "show_hud");
 
     if(isDefined(var_1c09d5b2)) {
       player stoprumble(var_1c09d5b2);

@@ -9,10 +9,10 @@
 #using scripts\core_common\values_shared;
 #using scripts\cp_common\hint_tutorial;
 
-#namespace namespace_9b5aa273;
+#namespace weaponholdbreath;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2b0f887705d6f3e", &preinit, undefined, undefined, undefined);
+  system::register(#"weaponholdbreath", &preinit, undefined, undefined, undefined);
 }
 
 function private preinit() {

@@ -317,7 +317,7 @@ function function_c8381339(plane, var_857b0901) {
 }
 
 function function_1c77193b(plane) {
-  level waittill(#"hash_1e1d8f91cb3b7e82");
+  level waittill(#"landing_lights_off");
   plane cp_takedown_fx::function_675a8b8c();
   self waittill(#"start_slowmo");
   plane cp_takedown_fx::function_ee23b003();

@@ -228,17 +228,17 @@ function function_20ecf97d(a_ents) {
   zakhaev thread entname::add(#"hash_6a1195604c394694", #"axis");
   kravchenko = a_ents[#"kravchenko"];
   kravchenko thread entname::add(#"hash_3a5989f4b42dab1e", #"axis");
-  general = a_ents[#"hash_1b438d741661c069"];
+  general = a_ents[#"general02"];
   general thread entname::add(#"hash_5adf117d46cc06f9", #"axis");
-  general = a_ents[#"hash_1b438c741661beb6"];
+  general = a_ents[#"general03"];
   general thread entname::add(#"hash_5adf127d46cc08ac", #"axis");
-  general = a_ents[#"hash_1b438f741661c3cf"];
+  general = a_ents[#"general04"];
   general thread entname::add(#"hash_5adf137d46cc0a5f", #"axis");
-  general = a_ents[#"hash_1b438e741661c21c"];
+  general = a_ents[#"general05"];
   general thread entname::add(#"hash_5adf147d46cc0c12", #"axis");
-  general = a_ents[#"hash_1b4391741661c735"];
+  general = a_ents[#"general06"];
   general thread entname::add(#"hash_5adf157d46cc0dc5", #"axis");
-  general = a_ents[#"hash_1b4390741661c582"];
+  general = a_ents[#"general07"];
   general thread entname::add(#"hash_5adf167d46cc0f78", #"axis");
 }
 

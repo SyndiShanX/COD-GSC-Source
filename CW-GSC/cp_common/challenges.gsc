@@ -297,19 +297,19 @@ function private function_65b0a754() {
     challengexp = int(tablelookup(#"gamedata/stats/cp/statsmilestones1.csv", 0, challengeindex, 6));
     challengedesc = tablelookup(#"gamedata/stats/cp/statsmilestones1.csv", 0, challengeindex, 12);
 
-    if(scripted_widgets::exists(#"hash_166066a38ca1f36d")) {
-      scripted_widgets::remove(#"hash_166066a38ca1f36d");
+    if(scripted_widgets::exists(#"challengesplash")) {
+      scripted_widgets::remove(#"challengesplash");
     }
 
-    scripted_widgets::create(#"hash_166066a38ca1f36d", #"hash_367f58e18cde1c9e");
-    scripted_widgets::function_d3c3e5c3(#"hash_166066a38ca1f36d", [#"dialog_tree", #"interactive_map", #"computer"]);
-    scripted_widgets::function_9ade1d9b(#"hash_166066a38ca1f36d", "text", hash(var_21e736f9));
-    scripted_widgets::function_9ade1d9b(#"hash_166066a38ca1f36d", "desc", hash(challengedesc));
-    scripted_widgets::function_9ade1d9b(#"hash_166066a38ca1f36d", "count", challengexp);
+    scripted_widgets::create(#"challengesplash", #"hash_367f58e18cde1c9e");
+    scripted_widgets::function_d3c3e5c3(#"challengesplash", [#"dialog_tree", #"interactive_map", #"computer"]);
+    scripted_widgets::function_9ade1d9b(#"challengesplash", "text", hash(var_21e736f9));
+    scripted_widgets::function_9ade1d9b(#"challengesplash", "desc", hash(challengedesc));
+    scripted_widgets::function_9ade1d9b(#"challengesplash", "count", challengexp);
     player = getPlayers()[0];
     player playSound(#"hash_9422601830d30a9");
     wait 6;
-    scripted_widgets::remove(#"hash_166066a38ca1f36d");
+    scripted_widgets::remove(#"challengesplash");
   }
 
   level flag::clear(#"hash_4c113937297760d8");

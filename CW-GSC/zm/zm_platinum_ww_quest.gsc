@@ -72,7 +72,7 @@ function function_c6de5d3d(b_skipped) {
   var_a406cb50 = 32;
   box(var_be8a80d6.origin, (var_a406cb50 * -1, var_a406cb50 * -1, 0), (var_a406cb50, var_a406cb50, 80), 0, (1, 0, 0), 1, 0, 20000);
 
-  level flag::wait_till(#"hash_720384d338d58cf4");
+  level flag::wait_till(#"klaus_spawned");
 
   if(isDefined(level.klaus)) {
     level.klaus zodcompanionutility::function_fc67b7ed(&function_ce3b7324);
@@ -174,7 +174,7 @@ function function_bb30710d() {
     if(isPlayer(player)) {
       player.var_c6af46f9 = 1;
       player.var_19f4406e = 2;
-      player flag::set(#"hash_2d6980738132f263");
+      player flag::set(#"manual_flashlight_toggle");
       player thread zm_equipment::show_hint_text(#"hash_77929503066a286b", 10);
       player playSound(#"zmb_quest_ww_flashlight_swap");
       player clientfield::set_to_player("" + #"hash_548794e256c5bad6", 1);
@@ -247,7 +247,7 @@ function function_1168e497(b_skipped) {
 
   foreach(player in getPlayers()) {
     player.var_19f4406e = 0;
-    player flag::set(#"hash_2d6980738132f263");
+    player flag::set(#"manual_flashlight_toggle");
     player thread zm_equipment::show_hint_text(#"hash_77929503066a286b", 10);
   }
 
@@ -282,7 +282,7 @@ function function_4320379c(b_skipped, var_19e802fa) {
   if(b_skipped || var_19e802fa) {
     foreach(player in getPlayers()) {
       player.var_19f4406e = 0;
-      player flag::set(#"hash_2d6980738132f263");
+      player flag::set(#"manual_flashlight_toggle");
     }
 
     level flag::set(#"hash_2476cb923dc327b4");

@@ -902,13 +902,13 @@ function pod_hunt_delayednotify() {
 
   foreach(guy in groupdata.members) {
     if(guy[[guy.fnisinstealthidle]]() || guy[[guy.fnisinstealthinvestigate]]()) {
-      var_d6fd5eab = 1;
+      bshouldhunt = 1;
 
       if(isDefined(guy.stealth.funcs) && isDefined(guy.stealth.funcs[#"should_hunt"])) {
-        var_d6fd5eab = guy[[guy.stealth.funcs[#"should_hunt"]]]();
+        bshouldhunt = guy[[guy.stealth.funcs[#"should_hunt"]]]();
       }
 
-      if(var_d6fd5eab) {
+      if(bshouldhunt) {
         guy stealth_enemy::bt_set_stealth_state("hunt", undefined);
       }
     }
@@ -1248,7 +1248,7 @@ function pod_haslostenemy() {
   var_e7b5c776 = 15000;
   cstillrighttheredistsq = 50625;
   curtime = gettime();
-  var_2f31a4a5 = undefined;
+  enemylowcovervolume = undefined;
 
   foreach(guy in self.members) {
     if(isDefined(guy.stealth.funcs) && isDefined(guy.stealth.funcs[#"has_lost_enemy"])) {
@@ -1356,13 +1356,13 @@ function private function_b921795f() {
       continue;
     }
 
-    var_d6fd5eab = 1;
+    bshouldhunt = 1;
 
     if(isDefined(guy.stealth.funcs) && isDefined(guy.stealth.funcs[#"should_hunt"])) {
-      var_d6fd5eab = guy[[guy.stealth.funcs[#"should_hunt"]]]();
+      bshouldhunt = guy[[guy.stealth.funcs[#"should_hunt"]]]();
     }
 
-    if(!var_d6fd5eab) {
+    if(!bshouldhunt) {
       guy stealth_enemy::bt_set_stealth_state("idle", undefined);
       continue;
     }

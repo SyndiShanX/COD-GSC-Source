@@ -223,7 +223,7 @@ function main(str_objective, b_starting) {
 
 function function_f6c194ca() {
   self.grenadeammo = 0;
-  self val::set(#"hash_1182326d170ca509", "magic_bullet_shield", 1);
+  self val::set(#"rooftop_shooter", "magic_bullet_shield", 1);
   self.goalradius = 8;
   self waittill(#"goal");
   startpos = self gettagorigin("tag_flash");
@@ -241,7 +241,7 @@ function function_f6c194ca() {
   }
 
   wait 2;
-  self val::set(#"hash_1182326d170ca509", "magic_bullet_shield", 0);
+  self val::set(#"rooftop_shooter", "magic_bullet_shield", 0);
   level flag::set("flg_redshirts_killed");
 }
 

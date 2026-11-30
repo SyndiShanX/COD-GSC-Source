@@ -659,7 +659,7 @@ class cdoor {
       self flag::clear("door_second_interact");
     }
 
-    self notify(#"hash_6162e3d94ad294c7");
+    self notify(#"stop_push_open");
 
     if(isDefined(var_a2f96f78.groupname)) {
       a_door_structs = struct::get_array(var_a2f96f78.groupname, "groupname");
@@ -805,11 +805,11 @@ class cdoor {
     if(!isDefined(m_e_door)) {
       m_e_door = util::spawn_model(e_or_str_model, s_door_instance.origin, s_door_instance.angles);
       m_e_door.targetname = s_door_instance.targetname;
-      m_e_door.var_9e238e15 = s_door_instance.var_9e238e15;
+      m_e_door.dont_round = s_door_instance.dont_round;
       self function_d1e7faca(1);
     }
 
-    if(is_true(var_a2f96f78.var_7b21ae7d)) {
+    if(is_true(var_a2f96f78.script_no_open_ai)) {
       self function_f584b243(1, 2);
     } else if(is_true(m_s_bundle.door_connect_paths)) {
       self function_f584b243(0);
@@ -881,7 +881,7 @@ class cdoor {
 
   function function_d1e7faca(closed) {
     if(closed) {
-      if(is_true(m_e_door.var_9e238e15)) {
+      if(is_true(m_e_door.dont_round)) {
         if(!isDefined(level.var_b4749b2e)) {
           level.var_b4749b2e = util::spawn_model("tag_origin", (0, 0, 0), (0, 0, 0));
         }
@@ -895,7 +895,7 @@ class cdoor {
 
     m_e_door notify(#"door_not_fully_closed");
 
-    if(isDefined(level.var_b4749b2e) && is_true(m_e_door.var_9e238e15) && m_e_door islinkedto(level.var_b4749b2e)) {
+    if(isDefined(level.var_b4749b2e) && is_true(m_e_door.dont_round) && m_e_door islinkedto(level.var_b4749b2e)) {
       m_e_door unlink();
     }
 
@@ -2867,33 +2867,33 @@ function private function_b391c0a0(gesture, target) {
 }
 
 function private function_d374e3dd(reset) {
-  if(is_true(self.var_a2f96f78.var_c85eda92)) {
+  if(is_true(self.var_a2f96f78.script_locked)) {
     if(!is_true(reset)) {
       [[self]] - > lock();
     }
   }
 
-  if(is_true(self.var_a2f96f78.var_aff33935)) {
+  if(is_true(self.var_a2f96f78.script_lockpick)) {
     if(!is_true(reset)) {
       [[self]] - > lock();
     }
   }
 
-  if(is_true(self.var_a2f96f78.var_f3475e51)) {
+  if(is_true(self.var_a2f96f78.script_no_bash)) {
     self.var_d587661f = 2;
   }
 
-  if(is_true(self.var_a2f96f78.var_b2948217)) {
+  if(is_true(self.var_a2f96f78.script_no_open)) {
     self.var_81f24576 = 2;
   }
 
-  if(isDefined(self.var_a2f96f78.var_31d51062)) {
-    if(self.var_a2f96f78.var_31d51062 == "FORCE_OFF") {
+  if(isDefined(self.var_a2f96f78.script_push_open_override)) {
+    if(self.var_a2f96f78.script_push_open_override == "FORCE_OFF") {
       self.var_f97eab64 = 0;
       return;
     }
 
-    if(self.var_a2f96f78.var_31d51062 == "FORCE_ON") {
+    if(self.var_a2f96f78.script_push_open_override == "FORCE_ON") {
       self.var_f97eab64 = 1;
     }
   }
@@ -3162,7 +3162,7 @@ function private bashed_locked_door(velocity) {
 
   self.var_85a57869 = 1;
   thread bashed_locked_door_sfx();
-  self notify(#"hash_55f12a31ee0b246e");
+  self notify(#"bashing_while_locked");
   player viewkick(10, self get_door_center());
   earthquake(1, 0.3, player.origin, 75);
   player playRumbleOnEntity("damage_heavy");
@@ -3343,7 +3343,7 @@ function private player_door_gesture(gesture) {
 
 function private function_d2a304e(a_doors) {
   foreach(s_instance in a_doors) {
-    if(is_true(s_instance.var_aff33935)) {
+    if(is_true(s_instance.script_lockpick)) {
       var_1ab5a0b8 = struct::get_script_bundle_instances("minigame_lockpick", array(isDefined(s_instance.targetname) ? s_instance.targetname : "", "target"));
       var_928d15df = 0;
 
@@ -3379,13 +3379,13 @@ function private function_1e18148c() {
   s_minigame.modelscale = 1;
   s_minigame.origin = self.origin + world_offset;
   s_minigame.require_look_at = 1;
-  s_minigame.var_4e0f62f3 = "Exclusive";
+  s_minigame.script_access_mode = "Exclusive";
   s_minigame.script_delete = 1;
   s_minigame.script_difficulty = self.script_difficulty;
   s_minigame.script_enable_on_start = 1;
-  s_minigame.var_42c5101 = self.var_42c5101;
-  s_minigame.var_5ebe1cc1 = 0;
-  s_minigame.var_3b6bc456 = self.var_3b6bc456;
+  s_minigame.script_lockpick_open = self.script_lockpick_open;
+  s_minigame.script_minigame_weapon = 0;
+  s_minigame.script_puzzle_index = self.script_puzzle_index;
   s_minigame.script_team = isDefined(self.script_team) ? self.script_team : #"any";
   s_minigame.scriptbundlename = #"minigame_lockpick";
   s_minigame.var_5350598b = self;

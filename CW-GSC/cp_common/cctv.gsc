@@ -27,8 +27,8 @@ function private function_bc948200() {
 function function_c238a64a(var_d7eb0053, var_cfa5cedf, var_de721607, var_1aebd615, var_dd3b452) {
   level.player = isDefined(level.player) ? level.player : getPlayers()[0];
 
-  if(!scripted_widgets::exists(#"hash_48087cf592ac15d8")) {
-    scripted_widgets::create(#"hash_48087cf592ac15d8", #"cctv");
+  if(!scripted_widgets::exists(#"cctv_display")) {
+    scripted_widgets::create(#"cctv_display", #"cctv");
   }
 
   namespace_82bfe441::fade(1, "FadeImmediate");
@@ -53,30 +53,30 @@ function function_c238a64a(var_d7eb0053, var_cfa5cedf, var_de721607, var_1aebd61
     var_dd3b452 = 1;
   }
 
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_name", var_d7eb0053);
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_location", var_cfa5cedf);
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_date", var_de721607);
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_timer_start", var_1aebd615);
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_zoom", var_dd3b452);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_name", var_d7eb0053);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_location", var_cfa5cedf);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_date", var_de721607);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_timer_start", var_1aebd615);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_zoom", var_dd3b452);
   level.player clientfield::set_to_player("cctv_postfx", 1);
-  namespace_c8e236da::removelist();
-  namespace_c8e236da::function_ebf737f8(#"hash_4d41512a9dd19c05");
-  namespace_c8e236da::function_ebf737f8(#"hash_69591e6984149ba7");
-  namespace_c8e236da::function_ebf737f8(#"hash_4e10d70903ef5630");
+  promptlist::removelist();
+  promptlist::addprompt(#"hash_4d41512a9dd19c05");
+  promptlist::addprompt(#"hash_69591e6984149ba7");
+  promptlist::addprompt(#"hash_4e10d70903ef5630");
 }
 
 function function_bd2b7003(cam_name = #"", var_7a6d5da7 = #"") {
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_name", cam_name);
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_location", var_7a6d5da7);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_name", cam_name);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_location", var_7a6d5da7);
 }
 
 function function_6e6cbceb(var_862f0a8a = #"", var_d3e70c7c = 0) {
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_date", var_862f0a8a);
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_timer_start", var_d3e70c7c);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_date", var_862f0a8a);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_timer_start", var_d3e70c7c);
 }
 
 function function_b0adb9ba(cam_zoom) {
-  scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_zoom", cam_zoom);
+  scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_zoom", cam_zoom);
 }
 
 function function_173bb173(var_67df10fb = 1) {
@@ -88,19 +88,19 @@ function function_173bb173(var_67df10fb = 1) {
     wait var_67df10fb;
   }
 
-  if(scripted_widgets::exists(#"hash_48087cf592ac15d8")) {
-    scripted_widgets::function_9ade1d9b(#"hash_48087cf592ac15d8", "camera_fade_out_time", var_67df10fb);
+  if(scripted_widgets::exists(#"cctv_display")) {
+    scripted_widgets::function_9ade1d9b(#"cctv_display", "camera_fade_out_time", var_67df10fb);
   }
 
   if(var_67df10fb > 0) {
     wait 2;
   }
 
-  if(scripted_widgets::exists(#"hash_48087cf592ac15d8")) {
-    scripted_widgets::remove(#"hash_48087cf592ac15d8");
+  if(scripted_widgets::exists(#"cctv_display")) {
+    scripted_widgets::remove(#"cctv_display");
   }
 
-  namespace_c8e236da::removelist();
+  promptlist::removelist();
   namespace_82bfe441::fade(0, "FadeMedium");
   level.player clientfield::set_to_player("cull_outside_nuke_room", 0);
 }
