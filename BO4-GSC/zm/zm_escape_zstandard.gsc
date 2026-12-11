@@ -368,17 +368,17 @@ enable_gondola_at_docks(b_enable) {
 function_84139b27() {
   zm_utility::function_c492c4d6(#"powerhouse", #"s_defend_area_obj_powerhouse", array(#"zone_powerhouse"), undefined, #"hash_5ca408aafa5fddf8", #"hash_6a3b160b4d946718");
   zm_utility::function_c492c4d6(#"new_industries", #"s_defend_area_obj_new_industries", array(#"zone_new_industries"), undefined, #"hash_432017d6aa7988ed", #"hash_273ce801ad0cb483");
-  zm_utility::function_c492c4d6(#"infirmary", #"hash_172bbfcfa72fefdb", array(#"zone_infirmary", #"zone_infirmary_roof"), array(#"roof", #"cafeteria", #"cd_street", #"michigan_avenue"), #"hash_354f9e364d7a69fb", #"hash_365c0402f060c7d5");
+  zm_utility::function_c492c4d6(#"infirmary", #"s_defend_area_obj_infirmary", array(#"zone_infirmary", #"zone_infirmary_roof"), array(#"roof", #"cafeteria", #"cd_street", #"michigan_avenue"), #"hash_354f9e364d7a69fb", #"hash_365c0402f060c7d5");
   zm_utility::function_c492c4d6(#"citadel", #"s_defend_area_obj_citadel", array(#"zone_citadel_shower", #"zone_citadel", #"zone_citadel_warden"), array(#"warden_house", #"showers", #"michigan_avenue", #"times_square"), #"hash_2fe5a7985e8825e6", #"hash_7ebaa16cf92b78c2");
   zm_utility::function_c492c4d6(#"cd_street", #"s_defend_area_obj_cell_block_west", array(#"zone_library", #"zone_cellblock_west", #"zone_broadway_floor_2"), array(#"citadel", #"infirmary", #"cafeteria", #"showers"), #"hash_14700e7ff43a0782", #"hash_8e08c6f6759009e");
   zm_utility::function_c492c4d6(#"michigan_avenue", #"s_defend_area_obj_michigan_avenue", array(#"zone_cellblock_west_barber", #"zone_cellblock_west_warden"), array(#"warden_house", #"showers", #"infirmary", #"cafeteria"), #"hash_705c102d1924f0dd", #"hash_6837df2367ad7713");
   zm_utility::function_c492c4d6(#"times_square", #"s_defend_area_obj_cell_block_east", array(#"zone_cellblock_east"), array(#"citadel", #"roof", #"warden_house", #"infirmary"), #"hash_3f444c87fe7834fc", #"hash_3f7e50e6a57f764c");
-  zm_utility::function_c492c4d6(#"cafeteria", #"hash_7e27b77c809a76a", array(#"zone_cafeteria", #"zone_cafeteria_end"), array(#"roof", #"michigan_avenue", #"cd_street", #"warden_house"), #"hash_492da84cdf727cb8", #"hash_694e547781b620d8");
+  zm_utility::function_c492c4d6(#"cafeteria", #"s_defend_area_obj_cafeteria", array(#"zone_cafeteria", #"zone_cafeteria_end"), array(#"roof", #"michigan_avenue", #"cd_street", #"warden_house"), #"hash_492da84cdf727cb8", #"hash_694e547781b620d8");
   zm_utility::function_c492c4d6(#"roof", #"s_defend_area_obj_roof", array(#"zone_roof", #"zone_roof_infirmary"), array(#"cafeteria", #"times_square", #"infirmary", #"michigan_avenue"), #"hash_5e20d087e1e88e10", #"hash_606e86c2e28d9fa0");
-  zm_utility::function_c492c4d6(#"showers", #"hash_56095721b91ef81f", array(#"cellblock_shower"), array(#"citadel", #"cd_street", #"roof", #"times_square"), #"hash_c1918d583361503", #"hash_3f95fb31de34752d");
+  zm_utility::function_c492c4d6(#"showers", #"s_defend_area_obj_showers", array(#"cellblock_shower"), array(#"citadel", #"cd_street", #"roof", #"times_square"), #"hash_c1918d583361503", #"hash_3f95fb31de34752d");
   zm_utility::function_c492c4d6(#"building_64", #"s_defend_area_obj_building_64", array(#"zone_studio"), undefined, #"hash_1feef237a0bc79f", #"hash_69300f7b6a0380f9");
   zm_utility::function_c492c4d6(#"docks", #"s_defend_area_obj_dock", array(#"zone_dock", #"zone_dock_gondola"), undefined, #"hash_63491ae91f2492a6", #"hash_59ffc5ba5f91082");
-  zm_utility::function_c492c4d6(#"warden_house", #"hash_6a595abeab660c6e", array(#"zone_warden_house", #"zone_warden_home"), array(#"citadel", #"cd_street", #"times_square", #"showers"), #"hash_7aedc433d6fa560c", #"hash_162e6d4e0e721dfc");
+  zm_utility::function_c492c4d6(#"warden_house", #"s_defend_area_obj_warden_house", array(#"zone_warden_house", #"zone_warden_home"), array(#"citadel", #"cd_street", #"times_square", #"showers"), #"hash_7aedc433d6fa560c", #"hash_162e6d4e0e721dfc");
 }
 
 function_c3ad6d4a(b_wait_for_player = 0) {

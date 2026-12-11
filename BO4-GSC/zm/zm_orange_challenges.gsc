@@ -368,7 +368,7 @@ all_challenges_completed() {
 
 function_561fda29() {
   var_16c37c7f = struct::get("reward_crate_thunder", "targetname");
-  var_16c37c7f.e_lid = getEnt(var_16c37c7f.var_c8166135, "targetname");
+  var_16c37c7f.e_lid = getEnt(var_16c37c7f.target_lid, "targetname");
   var_16c37c7f.e_lock = getEnt(var_16c37c7f.target_lock, "targetname");
   var_16c37c7f.e_weapon = getEnt(var_16c37c7f.target_weapon, "targetname");
   var_16c37c7f zm_unitrigger::create(&function_54e8826c, 64);

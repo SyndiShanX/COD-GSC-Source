@@ -136,7 +136,7 @@ function_aeb6539c(origin, angles) {
 }
 
 function_dedfe444(entity) {
-  if(isDefined(entity.traversestartnode) && isDefined(entity.traversestartnode.script_noteworthy) && entity.traversestartnode.script_noteworthy == "zipline_traversal" && isDefined(entity.traversestartnode.var_e45a0969) && entity shouldstarttraversal()) {
+  if(isDefined(entity.traversestartnode) && isDefined(entity.traversestartnode.script_noteworthy) && entity.traversestartnode.script_noteworthy == "zipline_traversal" && isDefined(entity.traversestartnode.info_vehicle_node_targetname) && entity shouldstarttraversal()) {
     record3dtext("<dev string:xba>", self.origin, (1, 0, 0), "<dev string:xb1>");
 
     return true;
@@ -146,7 +146,7 @@ function_dedfe444(entity) {
 }
 
 function_79554a79(entity) {
-  entity.vnd_start = getvehiclenode(entity.traversestartnode.var_e45a0969, "targetname");
+  entity.vnd_start = getvehiclenode(entity.traversestartnode.info_vehicle_node_targetname, "targetname");
 }
 
 function_4e6fe1be() {

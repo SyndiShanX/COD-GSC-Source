@@ -1537,7 +1537,7 @@ function init() {
     self.angles = (0, 0, 0);
   }
 
-  bundle_name = isDefined(self.var_e87a94f3) ? self.var_e87a94f3 : self.scriptbundlename;
+  bundle_name = isDefined(self.scriptbundlename_override) ? self.scriptbundlename_override : self.scriptbundlename;
 
   if(!isDefined(bundle_name)) {
     return;

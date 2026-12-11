@@ -609,7 +609,7 @@ function_f8c71bba() {
   var_1d7104d7 = [];
 
   foreach(s_urn in a_s_urns) {
-    if(isDefined(s_urn.var_936d26df) && s_urn.var_936d26df) {
+    if(isDefined(s_urn.b_used_hr) && s_urn.b_used_hr) {
       if(!isDefined(var_1d7104d7)) {
         var_1d7104d7 = [];
       } else if(!isarray(var_1d7104d7)) {

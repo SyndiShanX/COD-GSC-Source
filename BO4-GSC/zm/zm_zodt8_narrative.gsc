@@ -274,7 +274,7 @@ function_ea0460f4() {
     var_255658de val::set(#"phono_roll", "allowdeath", 0);
   }
 
-  a_s_phonographs = struct::get_array(#"hash_44ff0c493e2791eb");
+  a_s_phonographs = struct::get_array(#"git_wrecked");
 
   foreach(s_phonograph in a_s_phonographs) {
     s_unitrigger = s_phonograph zm_unitrigger::create();
@@ -760,9 +760,9 @@ function_678d6318() {
   }
 
   var_8940de41 = function_7199779e();
-  var_ff439c7c = struct::get_array(#"hash_12938a97ea1a6c1");
-  var_ba1a70ec = struct::get_array(#"hash_12935a97ea1a1a8");
-  var_cf41d641 = struct::get_array(#"hash_12936a97ea1a35b");
+  var_ff439c7c = struct::get_array(#"rmb_locs_br_1");
+  var_ba1a70ec = struct::get_array(#"rmb_locs_br_2");
+  var_cf41d641 = struct::get_array(#"rmb_locs_br_3");
   level thread function_f64a749c(var_ff439c7c, var_8940de41, #"r");
   level thread function_f64a749c(var_ba1a70ec, var_8940de41, #"u");
   level thread function_f64a749c(var_cf41d641, var_8940de41, #"n");

@@ -2230,7 +2230,7 @@ function_a0351130(var_e3d37a1d) {
   a_valid_spawn_points = [];
 
   foreach(s_spawn_point in level.zm_loc_types[#"zombie_location"]) {
-    if(s_spawn_point.zone_name == var_e3d37a1d && s_spawn_point.var_683460c9 === 1) {
+    if(s_spawn_point.zone_name == var_e3d37a1d && s_spawn_point.b_nova_crawler_spawn === 1) {
       if(!isDefined(a_valid_spawn_points)) {
         a_valid_spawn_points = [];
       } else if(!isarray(a_valid_spawn_points)) {

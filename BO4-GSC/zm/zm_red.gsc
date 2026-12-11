@@ -435,7 +435,7 @@ function_c000f08b() {
     return;
   }
 
-  a_s_spawns = struct::get_array(#"hash_39721602c33f4cc7");
+  a_s_spawns = struct::get_array(#"s_dormant_zombie");
 
   if(getdvarint(#"zombie_cheat", 0) == 2) {
     level thread function_12b9b9a9();
@@ -461,7 +461,7 @@ function_c000f08b() {
   level.a_starting_zombies = [];
 
   if(n_players > 1) {
-    a_s_extras = struct::get_array(#"hash_6acfe5efcae5340e");
+    a_s_extras = struct::get_array(#"s_dormant_zombie_extra");
     a_s_extras = array::randomize(a_s_extras);
 
     if(!isDefined(a_s_spawns)) {
@@ -534,7 +534,7 @@ function_c000f08b() {
     level.a_starting_zombies[level.a_starting_zombies.size] = e_zombie;
   }
 
-  a_s_extras = struct::get_array(#"hash_6acfe5efcae5340e");
+  a_s_extras = struct::get_array(#"s_dormant_zombie_extra");
   a_s_remaining = arraycombine(a_s_remaining, a_s_extras, 0, 0);
 
   foreach(s_spawn in a_s_remaining) {
@@ -608,8 +608,8 @@ function_12b9b9a9() {
     level notify(#"early_round_reset");
   }
 
-  a_s_spawns = struct::get_array(#"hash_39721602c33f4cc7");
-  a_s_extras = struct::get_array(#"hash_6acfe5efcae5340e");
+  a_s_spawns = struct::get_array(#"s_dormant_zombie");
+  a_s_extras = struct::get_array(#"s_dormant_zombie_extra");
   a_s_spawns = arraycombine(a_s_spawns, a_s_extras, 0, 0);
 
   foreach(s_spawn in a_s_spawns) {
@@ -684,7 +684,7 @@ function_eba3496(var_cd13b40e = 1, var_4e4cc9a9 = 1) {
   str_model = level.var_b0ccfa4c[randomint(level.var_b0ccfa4c.size)];
   mdl_zombie = util::spawn_model(str_model, self.origin, self.angles);
   mdl_zombie.target = self.target;
-  mdl_zombie.var_e259ad71 = self.var_e259ad71;
+  mdl_zombie.script_power_quest_section = self.script_power_quest_section;
   mdl_zombie.sp_model = getEnt(str_model, "targetname");
   mdl_zombie thread scene::play(#"aib_zm_red_ampthtr_zombie_trnsfxd", "Shot 1", mdl_zombie);
 
@@ -756,7 +756,7 @@ function_a4e2970b(var_4e4cc9a9 = 1, s_damage) {
       ai_zombie.ignore_enemy_count = 1;
       ai_zombie.var_12745932 = 1;
       ai_zombie.var_ae4569d5 = 1;
-      ai_zombie.var_e259ad71 = self.var_e259ad71;
+      ai_zombie.script_power_quest_section = self.script_power_quest_section;
       ai_zombie thread zm_red_power_quest::function_2a80a9cc();
     }
 
@@ -857,7 +857,7 @@ function_fb3ab798(var_4e4cc9a9 = 1) {
 
   if(!(isDefined(self.var_a7cbb3cb) && self.var_a7cbb3cb)) {
     if(level flag::get(#"hash_dc34ebe02d09532")) {
-      level thread zm_red_power_quest::function_b8848794(self.var_e259ad71, 0);
+      level thread zm_red_power_quest::function_b8848794(self.script_power_quest_section, 0);
     }
 
     if(var_4e4cc9a9) {

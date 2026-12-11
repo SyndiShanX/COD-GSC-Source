@@ -564,7 +564,7 @@ function function_ec9ac3b2(e_player, current_weapon) {
     return true;
   }
 
-  if(is_true(self.var_61d0df53)) {
+  if(is_true(self.b_is_golden)) {
     return true;
   }
 

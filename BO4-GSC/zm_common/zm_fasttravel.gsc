@@ -130,8 +130,8 @@ function_2d4bda34(s_loc) {
   s_loc.unitrigger_stub.require_look_at = 0;
   s_loc.unitrigger_stub.script_string = s_loc.script_string;
   s_loc.unitrigger_stub.script_noteworthy = s_loc.script_noteworthy;
-  s_loc.unitrigger_stub.var_7b3e65fe = s_loc.var_7b3e65fe;
-  s_loc.unitrigger_stub.var_a4134e51 = s_loc.var_a4134e51;
+  s_loc.unitrigger_stub.multi_line = s_loc.multi_line;
+  s_loc.unitrigger_stub.level_flag_required = s_loc.level_flag_required;
   s_loc.unitrigger_stub.zombie_cost = s_loc.zombie_cost;
   s_loc.unitrigger_stub.var_8d5d092c = s_loc.unitrigger_stub.script_string;
   s_loc.unitrigger_stub.delay = s_loc.delay;
@@ -203,7 +203,7 @@ function_c52e8ba(player, var_8d5d092c) {
 
   if(!self function_d06e636b(player)) {
     self.hint_string[n_player_index] = #"";
-  } else if(isDefined(self.stub.var_a4134e51) && !level flag::get(self.stub.var_a4134e51)) {
+  } else if(isDefined(self.stub.level_flag_required) && !level flag::get(self.stub.level_flag_required)) {
     self.hint_string[n_player_index] = #"zombie/fasttravel_locked";
     b_result = 1;
   } else if(isDefined(player.var_9c7b96ed[var_8d5d092c]) && player.var_9c7b96ed[var_8d5d092c]) {
@@ -279,7 +279,7 @@ function_6cde5436() {
       continue;
     }
 
-    if(isDefined(self.stub.var_a4134e51) && !level flag::get(self.stub.var_a4134e51)) {
+    if(isDefined(self.stub.level_flag_required) && !level flag::get(self.stub.level_flag_required)) {
       continue;
     }
 
@@ -321,7 +321,7 @@ function_6cde5436() {
     }
 
     if(isDefined(self.stub)) {
-      player thread function_b9c7ccbb(self.stub, self.stub.var_7b3e65fe);
+      player thread function_b9c7ccbb(self.stub, self.stub.multi_line);
       continue;
     }
 

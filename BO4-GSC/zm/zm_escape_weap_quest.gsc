@@ -63,7 +63,7 @@ function_bad944b5() {
   for(i = 0; i < level.var_49662f50.size; i++) {
     level.a_s_soul_catchers[i] = level.var_49662f50[i];
     level.var_b5ca4338[i] = getEnt(level.var_49662f50[i].target, "targetname");
-    level.var_6aa46602[i] = struct::get(level.var_49662f50[i].var_799fb8e9);
+    level.var_6aa46602[i] = struct::get(level.var_49662f50[i].script_scene_name);
   }
 
   for(i = 0; i < level.a_s_soul_catchers.size; i++) {

@@ -692,7 +692,7 @@ function_ffc00d17(var_10372151) {
     }
   }
 
-  if(isDefined(var_10372151.var_a556cf19)) {
+  if(isDefined(var_10372151.lookat_dot_thresh)) {
     var_9da6b1b4 = var_10372151.origin;
 
     if(var_10372151.script_noteworthy === "last_spot") {
@@ -703,7 +703,7 @@ function_ffc00d17(var_10372151) {
       var_9da6b1b4 = var_10372151.s_lookat.origin;
     }
 
-    if(!self util::is_looking_at(var_9da6b1b4, var_10372151.var_a556cf19)) {
+    if(!self util::is_looking_at(var_9da6b1b4, var_10372151.lookat_dot_thresh)) {
       b_lookat_check = 0;
 
       iprintlnbold("<dev string:x95>");
@@ -770,11 +770,11 @@ function_5579efc3(var_40388281) {
     var_cdf3b660 = vectorNormalize(v_movement) * 14;
     var_a45dbb80 = var_4ea39df9.origin;
 
-    if(isDefined(var_40388281.script_string) || isDefined(var_40388281.var_a556cf19)) {
+    if(isDefined(var_40388281.script_string) || isDefined(var_40388281.lookat_dot_thresh)) {
       level.var_55a2003d.var_b7834a7b = 1;
       level.var_55a2003d.script_string = var_40388281.script_string;
-      level.var_55a2003d.var_13dd099c = var_40388281.var_13dd099c;
-      level.var_55a2003d.var_bbf205b1 = var_40388281.var_bbf205b1;
+      level.var_55a2003d.n_ghostly_sound_activate_range = var_40388281.n_ghostly_sound_activate_range;
+      level.var_55a2003d.n_ghostly_sound_deactivate_range = var_40388281.n_ghostly_sound_deactivate_range;
     }
 
     for(i = 0; i < var_5c0e76b9; i++) {
@@ -814,12 +814,12 @@ function_220b84f3() {
       var_da117886 = 640;
     }
 
-    if(isDefined(self.var_13dd099c)) {
-      var_2d01ed64 = self.var_13dd099c;
+    if(isDefined(self.n_ghostly_sound_activate_range)) {
+      var_2d01ed64 = self.n_ghostly_sound_activate_range;
     }
 
-    if(isDefined(self.var_bbf205b1)) {
-      var_da117886 = self.var_bbf205b1;
+    if(isDefined(self.n_ghostly_sound_deactivate_range)) {
+      var_da117886 = self.n_ghostly_sound_deactivate_range;
     }
 
     n_range = self.var_c3202114 ? var_da117886 : var_2d01ed64;

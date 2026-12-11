@@ -267,10 +267,10 @@ function_a94baf7b() {
 
 function function_8916aa62(str_line) {
   switch (str_line) {
-    case #"hash_61b0d833df7fb2c3":
+    case #"mural_apollo_chariot":
       str_vo_line = #"hash_1afab8875f1342bc";
       break;
-    case #"hash_13833567991bf57f":
+    case #"mural_apollo_lyre":
       str_vo_line = #"hash_6602f6ff55aea604";
       break;
     case #"mural_acrisius":
@@ -294,25 +294,25 @@ function function_8916aa62(str_line) {
     case #"urn_erinyes":
       str_vo_line = #"hash_6ef7ae2fd8250179";
       break;
-    case #"hash_50e280aeaa829e6c":
+    case #"urn_oracle_delphi":
       str_vo_line = #"hash_62abf8f91f119ead";
       break;
     case #"urn_talos":
       str_vo_line = #"hash_3a5e26183d8b51c1";
       break;
-    case #"hash_e2cf00499808431":
+    case #"interact_apollo_arrow":
       str_vo_line = #"vox_interact_apollo_arrow_orac_0";
       break;
     case #"interact_automaton":
       str_vo_line = #"vox_interact_automaton_orac_0";
       break;
-    case #"hash_7004febf4258ee7c":
+    case #"interact_jewelry_box":
       str_vo_line = #"hash_4ca81ffc1793c4fd";
       break;
-    case #"hash_4439679b1d9196dc":
+    case #"interact_wooden_chest":
       str_vo_line = #"hash_390aa4c8a2db661d";
       break;
-    case #"hash_156a2e99360d81da":
+    case #"interact_golden_apple":
       str_vo_line = #"hash_26935699e93f1db7";
       break;
     case #"interact_sandals":
@@ -324,19 +324,19 @@ function function_8916aa62(str_line) {
     case #"interact_forge":
       str_vo_line = #"vox_interact_forge_orac_0";
       break;
-    case #"hash_5eff508aba7e72bf":
+    case #"interact_impal_poles":
       str_vo_line = #"hash_3675fc89d07c4c0c";
       break;
-    case #"hash_59cedc66fd5105d2":
+    case #"statue_seer_fountain":
       str_vo_line = #"hash_1ca7575800b7ff57";
       break;
     case #"statue_pedestal":
       str_vo_line = #"vox_statue_pedestal_orac_0";
       break;
-    case #"hash_4ea1d73b4539f362":
+    case #"statue_bronze_bull":
       str_vo_line = #"hash_42068e9344b63c57";
       break;
-    case #"hash_7d5051b5c30af3ff":
+    case #"statue_upper_gallery":
       str_vo_line = #"hash_3c592afca5126028";
       break;
     case #"statue_pygmalion":

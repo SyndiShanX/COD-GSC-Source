@@ -235,15 +235,15 @@ function_20681be5() {
     return false;
   }
 
-  destpos = self.origin - (0, 0, self.var_3de056e7);
+  destpos = self.origin - (0, 0, self.i_slide_amount);
   self moveTo(destpos, 0.5, 0.05, 0.05);
   self playSound(#"evt_bunker_door_interior_close");
   e_collision = getEnt(self.linkname, "linkto");
   e_collision disconnectPaths();
 
-  if(isDefined(self.var_61e10b48) && isDefined(self.var_d42d6fdf)) {
-    level.zones[hash(self.var_61e10b48)].adjacent_zones[hash(self.var_d42d6fdf)].is_connected = 0;
-    level.zones[hash(self.var_d42d6fdf)].adjacent_zones[hash(self.var_61e10b48)].is_connected = 0;
+  if(isDefined(self.str_zone_1) && isDefined(self.str_zone_2)) {
+    level.zones[hash(self.str_zone_1)].adjacent_zones[hash(self.str_zone_2)].is_connected = 0;
+    level.zones[hash(self.str_zone_2)].adjacent_zones[hash(self.str_zone_1)].is_connected = 0;
   }
 
   self.b_open = 0;
@@ -264,15 +264,15 @@ function_46ed91c6() {
     return false;
   }
 
-  destpos = self.origin + (0, 0, self.var_3de056e7);
+  destpos = self.origin + (0, 0, self.i_slide_amount);
   self moveTo(destpos, 0.5, 0.05, 0.05);
   self playSound(#"evt_bunker_door_interior_open");
   e_collision = getEnt(self.linkname, "linkto");
   e_collision disconnectPaths();
 
-  if(isDefined(self.var_61e10b48) && isDefined(self.var_d42d6fdf)) {
-    level.zones[hash(self.var_61e10b48)].adjacent_zones[hash(self.var_d42d6fdf)].is_connected = 1;
-    level.zones[hash(self.var_d42d6fdf)].adjacent_zones[hash(self.var_61e10b48)].is_connected = 1;
+  if(isDefined(self.str_zone_1) && isDefined(self.str_zone_2)) {
+    level.zones[hash(self.str_zone_1)].adjacent_zones[hash(self.str_zone_2)].is_connected = 1;
+    level.zones[hash(self.str_zone_2)].adjacent_zones[hash(self.str_zone_1)].is_connected = 1;
   }
 
   self.b_open = 1;
@@ -318,9 +318,9 @@ function_f2fa71ce() {
     e_col notsolid();
     e_col connectpaths();
 
-    if(isDefined(e_door.var_61e10b48) && isDefined(e_door.var_d42d6fdf)) {
-      level.zones[hash(e_door.var_61e10b48)].adjacent_zones[hash(e_door.var_d42d6fdf)].is_connected = 1;
-      level.zones[hash(e_door.var_d42d6fdf)].adjacent_zones[hash(e_door.var_61e10b48)].is_connected = 1;
+    if(isDefined(e_door.str_zone_1) && isDefined(e_door.str_zone_2)) {
+      level.zones[hash(e_door.str_zone_1)].adjacent_zones[hash(e_door.str_zone_2)].is_connected = 1;
+      level.zones[hash(e_door.str_zone_2)].adjacent_zones[hash(e_door.str_zone_1)].is_connected = 1;
     }
 
     e_door.b_open = 1;
@@ -336,9 +336,9 @@ function_985c08e7() {
     e_col solid();
     e_col disconnectPaths();
 
-    if(isDefined(e_door.var_61e10b48) && isDefined(e_door.var_d42d6fdf)) {
-      level.zones[hash(e_door.var_61e10b48)].adjacent_zones[hash(e_door.var_d42d6fdf)].is_connected = 0;
-      level.zones[hash(e_door.var_d42d6fdf)].adjacent_zones[hash(e_door.var_61e10b48)].is_connected = 0;
+    if(isDefined(e_door.str_zone_1) && isDefined(e_door.str_zone_2)) {
+      level.zones[hash(e_door.str_zone_1)].adjacent_zones[hash(e_door.str_zone_2)].is_connected = 0;
+      level.zones[hash(e_door.str_zone_2)].adjacent_zones[hash(e_door.str_zone_1)].is_connected = 0;
     }
 
     e_door.b_open = 0;

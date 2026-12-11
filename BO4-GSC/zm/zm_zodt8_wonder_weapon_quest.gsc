@@ -32,7 +32,7 @@
 #namespace namespace_4a807bff;
 
 init() {
-  level.a_s_chests = struct::get_array(#"hash_396f65af88a25e7d");
+  level.a_s_chests = struct::get_array(#"kraken_chest_use");
 
   foreach(s_chest in level.a_s_chests) {
     s_chest chest_init();
@@ -55,7 +55,7 @@ init() {
     zm_weapons::add_zombie_weapon(#"hash_41a492d8cc5893f9", "", 0, 0, undefined, undefined, 0, "", "", 0, undefined, 0);
     level.n_kill_count = 0;
     level.var_3a67ac0e = array(#"p8_zm_binoculars_brass_vintage", #"p7_compass_vintage", #"p7_world_globe_vintage_01", #"p7_ra2_tool_vintage_pincer_02", #"p7_zm_ori_scope_vintage");
-    level.var_b26f906a = array(#"hash_6750f91495cec97a", #"hash_5cfcc1e6699e46b6", #"hash_6e6d2b3030f3d6c6", #"hash_6382fc1f3035ccb0", #"hash_76274c14299e46ca");
+    level.var_b26f906a = array(#"k_z_forecastle", #"k_z_boat_deck", #"k_z_sun_deck", #"k_z_aft_decks", #"k_z_poop_deck");
     level.var_e083ecbd = randomint(level.a_s_chests.size);
     level.var_f9f50915 = level.a_s_chests[level.var_e083ecbd];
     level.var_f9f50915 show_chest();
@@ -469,7 +469,7 @@ function_8498110e(e_player) {
     e_player zm_audio::create_and_play_dialog(#"distillation_kit", #"build");
   }
 
-  s_table = struct::get(#"hash_6b46b9c1dd7e1bb");
+  s_table = struct::get(#"tricannon_upgrade_table");
   s_unitrigger = s_table zm_unitrigger::create(&registerblinkingshouldshowpain, 64, &function_ae6c3cf2, 1);
   zm_unitrigger::unitrigger_force_per_player_triggers(s_unitrigger, 1);
   zm_lockdown_util::function_d67bafb5(s_unitrigger, "lockdown_stub_type_crafting_tables");

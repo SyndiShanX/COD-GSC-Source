@@ -519,7 +519,7 @@ setup_models() {
     s_info.var_126ddafe = getEnt(s_bowl.target, "targetname");
     v_pos = s_bowl.origin;
 
-    if(!(isDefined(s_bowl.var_b4a48463) && s_bowl.var_b4a48463)) {
+    if(!(isDefined(s_bowl.dont_adjust) && s_bowl.dont_adjust)) {
       v_dir = anglesToForward(s_info.angles);
       v_pos += v_dir * -9;
     }
@@ -849,25 +849,25 @@ function_4a88eb80() {
 function_f51adffa() {
   switch (level.s_active_challenge.n_id) {
     case 1:
-      level.var_80ec74ca = #"hash_792c0919250a07e";
+      level.var_80ec74ca = #"s_challenge_kill_zone_apollo";
       break;
     case 2:
-      level.var_80ec74ca = #"hash_4691be55f6b2f7fb";
+      level.var_80ec74ca = #"s_challenge_kill_zone_amphitheater";
       break;
     case 3:
-      level.var_80ec74ca = #"hash_4ee0858a78847ce8";
+      level.var_80ec74ca = #"s_challenge_kill_zone_drakaina";
       break;
     case 4:
-      level.var_80ec74ca = #"hash_19886b94618ff9a4";
+      level.var_80ec74ca = #"s_challenge_kill_zone_spartan";
       break;
     case 5:
-      level.var_80ec74ca = #"hash_474e7ba807dd9646";
+      level.var_80ec74ca = #"s_challenge_kill_zone_stoa";
       break;
     case 6:
-      level.var_80ec74ca = #"hash_395eaaa6ebb3ceb7";
+      level.var_80ec74ca = #"s_challenge_kill_zone_offering";
       break;
     case 7:
-      level.var_80ec74ca = #"hash_756f97bb7e6ff36d";
+      level.var_80ec74ca = #"s_challenge_kill_zone_river";
       break;
   }
 
@@ -901,27 +901,27 @@ function_1d60215() {
 
   switch (level.s_active_challenge.n_id) {
     case 15:
-      level.var_c699da9d = #"hash_3ae778d55ad6e8e4";
+      level.var_c699da9d = #"s_hold_position_forge_area";
       var_9862b6f2 = #"hash_787fa78858071ba9";
       break;
     case 16:
-      level.var_c699da9d = #"hash_7fce9e20e92e7a3d";
+      level.var_c699da9d = #"s_hold_position_pool_area";
       var_9862b6f2 = #"hash_50663d02f6b02c16";
       break;
     case 17:
-      level.var_c699da9d = #"hash_12d624b76e928e2a";
+      level.var_c699da9d = #"s_hold_position_upper_road_bridge";
       var_9862b6f2 = #"hash_224b2f96e6aeef3d";
       break;
     case 18:
-      level.var_c699da9d = #"hash_503d347bb0f6c1ad";
+      level.var_c699da9d = #"s_hold_position_charons_shrine";
       var_9862b6f2 = #"hash_365d2b268bbfd068";
       break;
     case 19:
-      level.var_c699da9d = #"hash_3221d4665aec6c07";
+      level.var_c699da9d = #"s_hold_position_gaia_shrine";
       var_9862b6f2 = #"hash_5b07fa123f86d7e0";
       break;
     case 20:
-      level.var_c699da9d = #"hash_7a9a40ca466c3b4d";
+      level.var_c699da9d = #"s_hold_position_hemera_shrine";
       var_9862b6f2 = #"hash_666d2ebd0b7eb112";
       break;
     default:

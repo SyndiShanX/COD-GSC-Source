@@ -84,7 +84,7 @@ function electric_switch() {
         switch (ent.script_noteworthy) {
           case #"elec_switch":
             break;
-          case #"hash_47bde376753a03c9":
+          case #"zm_esc_pwr_switch":
             break;
           case #"artifact_mind":
             break;
@@ -105,7 +105,7 @@ function electric_switch() {
         case #"elec_switch":
           self setHintString(#"zombie/electric_switch");
           break;
-        case #"hash_47bde376753a03c9":
+        case #"zm_esc_pwr_switch":
           self setHintString(#"zombie/electric_switch");
           break;
         case #"artifact_mind":
@@ -141,7 +141,7 @@ function electric_switch() {
         case #"elec_switch":
           elec_switch_on(master_switch, fx_pos);
           break;
-        case #"hash_47bde376753a03c9":
+        case #"zm_esc_pwr_switch":
           function_9d9892d2(master_switch);
           break;
         case #"artifact_mind":

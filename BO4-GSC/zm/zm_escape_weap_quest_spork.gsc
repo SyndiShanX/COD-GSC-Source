@@ -55,7 +55,7 @@ __main__() {
   level thread function_d987ffa1();
 
   level flag::wait_till("start_zombie_round_logic");
-  level.var_ac9cb27a = array(#"hash_67a31e96e8f4d0e9", #"hash_67a31b96e8f4cbd0", #"hash_67a31c96e8f4cd83", #"hash_67a32196e8f4d602");
+  level.var_ac9cb27a = array(#"f_metal_1", #"f_metal_2", #"f_metal_3", #"f_metal_4");
   level flag::wait_till(#"spoon_quest_completed");
   zm_spawner::register_zombie_death_event_callback(&function_85cfc2a3);
 

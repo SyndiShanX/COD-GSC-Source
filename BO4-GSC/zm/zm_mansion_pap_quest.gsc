@@ -53,9 +53,9 @@ init(var_5ea5c94d) {
   level.var_239e2979 = 0;
   level.var_be779a9e = 0;
   level.var_a5be39a5 = 0;
-  level.var_bc07224f = 4;
-  level.var_d4fada4a = 6;
-  level.var_71561996 = 8;
+  level.n_souls_1p = 4;
+  level.n_souls_2p = 6;
+  level.n_souls_34p = 8;
   level._effect[#"pap_unlock"] = #"zombie/fx8_wallbuy_reveal";
   level flag::init("crystal_main_hall");
   level flag::init("crystal_library");
@@ -268,11 +268,11 @@ function_bbceb70a(var_88206a50, ent) {
 
 function_9ce2b677(var_f0e6c7a2, ent) {
   if(getPlayers().size > 2) {
-    n_souls_required = level.var_71561996;
+    n_souls_required = level.n_souls_34p;
   } else if(getPlayers().size > 1) {
-    n_souls_required = level.var_d4fada4a;
+    n_souls_required = level.n_souls_2p;
   } else {
-    n_souls_required = level.var_bc07224f;
+    n_souls_required = level.n_souls_1p;
   }
 
   level.var_239e2979++;
@@ -319,11 +319,11 @@ function_2ec958b6(var_88206a50, ent) {
 
 function_2c902b77(var_f0e6c7a2, ent) {
   if(getPlayers().size > 2) {
-    n_souls_required = level.var_71561996;
+    n_souls_required = level.n_souls_34p;
   } else if(getPlayers().size > 1) {
-    n_souls_required = level.var_d4fada4a;
+    n_souls_required = level.n_souls_2p;
   } else {
-    n_souls_required = level.var_bc07224f;
+    n_souls_required = level.n_souls_1p;
   }
 
   level.var_be779a9e++;
@@ -376,11 +376,11 @@ function_995220a5(var_88206a50, ent) {
 
 function_da937c94(var_f0e6c7a2, ent) {
   if(getPlayers().size > 2) {
-    n_souls_required = level.var_71561996;
+    n_souls_required = level.n_souls_34p;
   } else if(getPlayers().size > 1) {
-    n_souls_required = level.var_d4fada4a;
+    n_souls_required = level.n_souls_2p;
   } else {
-    n_souls_required = level.var_bc07224f;
+    n_souls_required = level.n_souls_1p;
   }
 
   level.var_a5be39a5++;
@@ -2166,11 +2166,11 @@ show_trail(nd_start, mdl_painting) {
   self.var_c176969a setspeed(7);
 
   if(isDefined(mdl_painting)) {
-    if(!isDefined(nd_start.var_7eedec61)) {
-      nd_start.var_7eedec61 = 1;
+    if(!isDefined(nd_start.script_scale)) {
+      nd_start.script_scale = 1;
     }
 
-    n_scale = nd_start.var_7eedec61;
+    n_scale = nd_start.script_scale;
     self.var_c176969a setspeedimmediate(4);
     self thread function_24bd273(n_scale);
     self.mdl_head thread function_24bd273(n_scale);

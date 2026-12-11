@@ -1205,7 +1205,7 @@ function_2330b278() {
 
   foreach(s_loc in level.zm_loc_types[#"zombie_location"]) {
     if(s_loc.zone_name == #"zone_bunker_power_1" || s_loc.zone_name == #"zone_bunker_power_2") {
-      if(s_loc.var_683460c9 === 1) {
+      if(s_loc.b_nova_crawler_spawn === 1) {
         if(!isDefined(level.var_58eee1ff)) {
           level.var_58eee1ff = [];
         } else if(!isarray(level.var_58eee1ff)) {
@@ -2096,7 +2096,7 @@ function_ff73da7f(e_target) {
     a_locs = arraycombine(level.zm_loc_types[#"crawl"], level.zm_loc_types[#"sniper_location"], 0, 0);
 
     foreach(loc in a_locs) {
-      if(loc.var_683460c9) {
+      if(loc.b_nova_crawler_spawn) {
         if(!isDefined(var_a887d6e1)) {
           var_a887d6e1 = [];
         } else if(!isarray(var_a887d6e1)) {
@@ -2149,11 +2149,11 @@ function_ff73da7f(e_target) {
     s_spawn_loc = array::random(var_905a9429);
   }
 
-  if(!isDefined(s_spawn_loc) || isDefined(s_spawn_loc.var_2901f207) && s_spawn_loc.var_2901f207 && !level flag::get(#"hash_1643995c3d7501b0")) {
+  if(!isDefined(s_spawn_loc) || isDefined(s_spawn_loc.b_ranged_nova_crawler_only) && s_spawn_loc.b_ranged_nova_crawler_only && !level flag::get(#"hash_1643995c3d7501b0")) {
     return undefined;
   }
 
-  if(isDefined(s_spawn_loc.var_2901f207) && s_spawn_loc.var_2901f207) {
+  if(isDefined(s_spawn_loc.b_ranged_nova_crawler_only) && s_spawn_loc.b_ranged_nova_crawler_only) {
     ai = zombie_utility::spawn_zombie(level.ranged_nova_crawler_spawner);
   } else {
     ai = zombie_utility::spawn_zombie(level.nova_crawler_spawner);
@@ -2163,7 +2163,7 @@ function_ff73da7f(e_target) {
     ai.check_point_in_enabled_zone = &zm_utility::check_point_in_playable_area;
     ai thread zombie_utility::round_spawn_failsafe();
 
-    if(isDefined(s_spawn_loc.var_11ef3e6e) && s_spawn_loc.var_11ef3e6e) {
+    if(isDefined(s_spawn_loc.b_sniper_nova_crawler_only) && s_spawn_loc.b_sniper_nova_crawler_only) {
       ai forceteleport(s_spawn_loc.origin, s_spawn_loc.angles);
     } else {
       ai thread function_45bb11e4(s_spawn_loc);
@@ -2171,7 +2171,7 @@ function_ff73da7f(e_target) {
 
     ai.favoriteenemy = e_target;
 
-    if(isDefined(s_spawn_loc.var_11ef3e6e) && s_spawn_loc.var_11ef3e6e) {
+    if(isDefined(s_spawn_loc.b_sniper_nova_crawler_only) && s_spawn_loc.b_sniper_nova_crawler_only) {
       ai zm_ai_white_nova_crawler::function_dc0238e4();
     }
   }

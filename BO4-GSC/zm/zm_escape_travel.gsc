@@ -77,7 +77,7 @@ init_alcatraz_zipline() {
 
   gondola_lights_red();
   level flag::wait_till("power_on1");
-  level flag::set(#"hash_107c5504e3325022");
+  level flag::set(#"ft_shower_to_warden_on");
   var_ba1d5d90 = getEntArray("gondola_powered_on", "script_string");
 
   foreach(var_751f2904 in var_ba1d5d90) {

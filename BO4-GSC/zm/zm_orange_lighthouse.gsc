@@ -537,7 +537,7 @@ electrocute_player() {
 }
 
 trap_switch_init() {
-  self.var_223285b1 = getvehiclenode(self.var_40d27c6d, "targetname");
+  self.var_223285b1 = getvehiclenode(self.node_trap_start, "targetname");
   a_pieces = zm_hms_util::function_bffcedde(self.target, "targetname", "script_noteworthy");
   self.mdl_switch = a_pieces[#"switch"];
   self.mdl_light = a_pieces[#"light"];

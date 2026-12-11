@@ -436,7 +436,7 @@ function_2b590a59() {
 ww_quest_step9_setup(var_5ea5c94d) {
   level.s_ww_quest.var_16c37c7f = struct::get("reward_crate_dg1", "targetname");
   var_16c37c7f = level.s_ww_quest.var_16c37c7f;
-  var_16c37c7f.e_lid = getEnt(var_16c37c7f.var_c8166135, "targetname");
+  var_16c37c7f.e_lid = getEnt(var_16c37c7f.target_lid, "targetname");
   var_16c37c7f.e_lock = getEnt(var_16c37c7f.target_lock, "targetname");
   var_16c37c7f.e_weapon = getEnt(var_16c37c7f.target_weapon, "targetname");
 

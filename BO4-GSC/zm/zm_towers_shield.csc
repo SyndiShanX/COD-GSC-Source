@@ -228,7 +228,7 @@ function_b975154f(localclientnum, oldval, newval, bnewent, binitialsnap, fieldna
   self function_34260ecf();
 
   if(newval) {
-    s_start = struct::get(#"hash_8f1fa9142d272b6");
+    s_start = struct::get(#"s_shield_quest_upgraded_shield_lower");
     self thread function_103be84b(localclientnum, #"lower", s_start);
   }
 }
@@ -249,7 +249,7 @@ function_200650fb(localclientnum, oldval, newval, bnewent, binitialsnap, fieldna
   self function_34260ecf();
 
   if(newval) {
-    s_start = struct::get(#"hash_6ef4fc9a0ac3e3bc");
+    s_start = struct::get(#"s_shield_quest_upgraded_shield_katar");
     self thread function_103be84b(localclientnum, #"katar", s_start);
   }
 }
@@ -270,7 +270,7 @@ function_bee087e9(localclientnum, oldval, newval, bnewent, binitialsnap, fieldna
   self function_34260ecf();
 
   if(newval) {
-    s_start = struct::get(#"hash_3c2d004790b50543");
+    s_start = struct::get(#"s_shield_quest_upgraded_shield_upper");
     self thread function_103be84b(localclientnum, #"upper", s_start);
   }
 }

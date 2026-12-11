@@ -307,8 +307,8 @@ function function_c52e8ba(player, var_8d5d092c) {
     self.hint_string[n_player_index] = #"";
   } else if(isDefined(player.var_16735873) && player.var_16735873 && str_loc != "dropout") {
     self.hint_string[n_player_index] = #"";
-  } else if(isDefined(self.stub.var_a4134e51) && !level flag::get(self.stub.var_a4134e51)) {
-    switch (self.stub.var_a4134e51) {
+  } else if(isDefined(self.stub.level_flag_required) && !level flag::get(self.stub.level_flag_required)) {
+    switch (self.stub.level_flag_required) {
       case #"connect_provisions_to_engine_room":
         self.hint_string[n_player_index] = #"hash_6134f96bfd8584b9";
         break;

@@ -48,7 +48,7 @@ init() {
   level.var_dfd49265 = 1;
   level flag::init(#"hash_76a9f44aee68fe8e");
   level flag::init(#"hash_6a5df83b0716ed39");
-  level flag::init(#"hash_107c5504e3325022");
+  level flag::init(#"ft_shower_to_warden_on");
   level.var_ce0f67cf = 31;
   level.var_a38d293a = 22;
 }
@@ -119,7 +119,7 @@ function_c52e8ba(player, var_8d5d092c) {
     self.hint_string[n_player_index] = #"hash_1889aab1f9075530";
     self sethintstringforplayer(player, self.hint_string[n_player_index]);
     b_result = 1;
-  } else if(isDefined(self.stub.var_a4134e51) && !level flag::get(self.stub.var_a4134e51)) {
+  } else if(isDefined(self.stub.level_flag_required) && !level flag::get(self.stub.level_flag_required)) {
     self.hint_string[n_player_index] = #"zombie/fasttravel_locked";
     b_result = 1;
   } else if(isDefined(player.var_9c7b96ed[var_8d5d092c]) && player.var_9c7b96ed[var_8d5d092c] || isDefined(level.var_8f8f85f5) && level.var_8f8f85f5 && isDefined(level.var_261ad4d[var_8d5d092c]) && level.var_261ad4d[var_8d5d092c]) {

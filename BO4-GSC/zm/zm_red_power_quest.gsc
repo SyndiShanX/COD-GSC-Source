@@ -126,7 +126,7 @@ function_bda82828() {
   level.var_2f2b78fb.var_9400690b = [];
   level.var_2f2b78fb.var_5bf6d1df = 0;
   level.var_9400690b = [];
-  a_s_audience = struct::get_array(#"hash_76796d914e70fc43");
+  a_s_audience = struct::get_array(#"s_power_audience");
 
   foreach(s_audience in a_s_audience) {
     var_b6b01674 = s_audience function_e9f93d33();
@@ -150,7 +150,7 @@ function_bda82828() {
   mdl_sentinel_artifact = getEnt("mdl_sentinel_artifact", "targetname");
   mdl_sentinel_artifact clientfield::set("" + #"artifact_glow", 1);
   mdl_sentinel_artifact playLoopSound(#"zmb_sentinel_artifact_lp");
-  s_loc = struct::get(#"hash_3dbe0b62fa014608");
+  s_loc = struct::get(#"s_power_quest_interact");
   s_loc zm_unitrigger::create(&function_969cb6b2);
   s_loc thread function_b3d827f();
   level thread function_3ff7750a();
@@ -269,7 +269,7 @@ function_77dd379a() {
   level.var_2f2b78fb.var_9400690b = [];
   level.var_2f2b78fb.var_5bf6d1df = 0;
   level.var_9400690b = [];
-  a_s_audience = struct::get_array(#"hash_76796d914e70fc43");
+  a_s_audience = struct::get_array(#"s_power_audience");
 
   foreach(s_audience in a_s_audience) {
     var_b6b01674 = s_audience function_e9f93d33();
@@ -383,7 +383,7 @@ function_e059d0e1() {
   }
 
   var_a6c6bf68 = getEntArray("event_collision_move", "targetname");
-  a_s_nudge = struct::get_array(#"hash_5bc8479768b4a60e");
+  a_s_nudge = struct::get_array(#"s_power_quest_aftermath_nudge");
 
   if(isDefined(var_a6c6bf68) && isDefined(a_s_nudge)) {
     foreach(vol in var_a6c6bf68) {
@@ -485,7 +485,7 @@ function_e059d0e1() {
   }
 
   playSoundAtPosition(#"zmb_sentinel_trial_activate_2d", (0, 0, 0));
-  s_reward = struct::get(#"hash_3b2d60a79515031a");
+  s_reward = struct::get(#"s_power_reward");
 
   if(isDefined(s_reward)) {
     v_origin = s_reward.origin;
@@ -507,7 +507,7 @@ function_e059d0e1() {
   }
 
   exploder::stop_exploder("Fxexp_barrier_amph");
-  s_center = struct::get(#"hash_4ede0d513d23996b");
+  s_center = struct::get(#"s_power_quest_center");
 
   if(isDefined(s_center)) {
     s_center struct::delete();
@@ -703,7 +703,7 @@ function_e9f93d33() {
   str_model = level.var_b0ccfa4c[randomint(level.var_b0ccfa4c.size)];
   mdl_zombie = util::spawn_model(str_model, self.origin, self.angles);
   mdl_zombie.target = self.target;
-  mdl_zombie.var_e259ad71 = self.var_e259ad71;
+  mdl_zombie.script_power_quest_section = self.script_power_quest_section;
   mdl_zombie.mdl_chaos = array::get_all_closest(mdl_zombie.origin, getEntArray("chaos_crust", "targetname"))[0];
   mdl_zombie.sp_model = getEnt(str_model, "targetname");
 
@@ -1627,7 +1627,7 @@ registerpromenade_chillout_props_traversal(a_ents) {
 
 function_342bd17b() {
   self endon(#"death");
-  s_center = struct::get(#"hash_4ede0d513d23996b");
+  s_center = struct::get(#"s_power_quest_center");
   v_center = s_center.origin;
 
   while(true) {

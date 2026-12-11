@@ -344,7 +344,7 @@ function_d0f18ffe() {
     var_6811b7e = struct::get_array("perk_vapor_altar");
 
     foreach(s_perk_machine in var_6811b7e) {
-      s_perk_machine.var_21c535b = -1;
+      s_perk_machine.power_source_index = -1;
     }
   }
 

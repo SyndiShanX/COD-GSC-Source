@@ -255,8 +255,8 @@ function_7b6777c5(t_spawner) {
     level thread function_1b943b6c(t_spawner.catwalk_spawner);
   }
 
-  if(isDefined(t_spawner.var_945ce5e)) {
-    a_str_sets = strtok(t_spawner.var_945ce5e, " ");
+  if(isDefined(t_spawner.catwalk_spawner_restore)) {
+    a_str_sets = strtok(t_spawner.catwalk_spawner_restore, " ");
 
     foreach(str_set in a_str_sets) {
       a_s_spots = struct::get_array(str_set, "catwalk_spawner");
@@ -272,7 +272,7 @@ function_7b6777c5(t_spawner) {
   var_d72fffcc = struct::get_array(t_spawner.target);
 
   foreach(var_adad907f in var_d72fffcc) {
-    if(level.activeplayers.size == 1 && isDefined(var_adad907f.var_e6eb2eff) && var_adad907f.var_e6eb2eff) {
+    if(level.activeplayers.size == 1 && isDefined(var_adad907f.b_catwalk_coop) && var_adad907f.b_catwalk_coop) {
       continue;
     }
 

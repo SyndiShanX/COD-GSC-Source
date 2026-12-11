@@ -4526,7 +4526,7 @@ function bunker_entrance_zoned() {
   a_e_key = [];
 
   foreach(ent in a_e_all) {
-    if(is_true(ent.var_61330f48)) {
+    if(is_true(ent.marked_kss)) {
       array::add(a_e_key, ent);
     }
   }

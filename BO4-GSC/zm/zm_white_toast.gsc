@@ -1221,7 +1221,7 @@ function_8c2bda65(n_rate, b_drain) {
 function_80a202c1(e_player) {
   str_prompt = "";
 
-  if(self.stub.related_parent.var_3fc5ae3d) {
+  if(self.stub.related_parent.b_in_cooldown) {
     str_prompt = #"hash_22dc6a35ff6146d7";
   } else if(!level flag::get(#"hash_56dcbeaf295dd09e")) {
     str_prompt = zm_utility::function_d6046228(#"hash_6228a6a31d64d0ee", #"hash_2b939967b7ce331a");
@@ -1286,14 +1286,14 @@ function_dbbdda4c(e_player) {
     zm_hms_util::function_3c173d37();
     level.var_8200dc81 thread zm_hms_util::function_6a0d675d(#"hash_5c371dc17ccdf97", 0, 0, 1);
     playSoundAtPosition(#"hash_3fc59a2ac3e3a5b9", (0, 0, 0));
-    self.var_3fc5ae3d = 1;
+    self.b_in_cooldown = 1;
     self.fx_handle clientfield::set("soul_capture_depleted", 1);
 
     for(i = 0; i < 30; i++) {
       wait 1;
     }
 
-    self.var_3fc5ae3d = 0;
+    self.b_in_cooldown = 0;
     self.fx_handle clientfield::set("soul_capture_depleted", 0);
   }
 

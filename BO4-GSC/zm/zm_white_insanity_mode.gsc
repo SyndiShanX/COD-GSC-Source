@@ -239,7 +239,7 @@ function_dba32984() {
 }
 
 function_7cfef7a8() {
-  self waittill(#"hash_28a9083d4bf6e717");
+  self waittill(#"wisp_vehicle_nodes_complete");
   level flag::set(#"wisp_path_completed");
 }
 

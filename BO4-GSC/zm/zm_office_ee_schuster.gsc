@@ -43,7 +43,7 @@ ee_schuster_step1_setup(var_5ea5c94d) {
   foreach(e_player in a_e_players) {
     if(e_player zm_characters::is_character(array(#"prt_zm_richtofen", #"prt_zm_richtofen_ofc", #"prt_zm_richtofen_whi_novials"))) {
       foreach(var_9dc0380f in var_66ef9199) {
-        if(var_9dc0380f.var_614bfc5c == 0) {
+        if(var_9dc0380f.log_id == 0) {
           thread function_84471080(var_9dc0380f, e_player);
           var_9dc0380f.var_efeb107b = e_player;
           var_9dc0380f function_488e39dc();
@@ -55,7 +55,7 @@ ee_schuster_step1_setup(var_5ea5c94d) {
 
     if(e_player zm_characters::is_character(array(#"prt_zm_dempsey", #"prt_zm_dempsey_ofc"))) {
       foreach(var_9dc0380f in var_66ef9199) {
-        if(var_9dc0380f.var_614bfc5c == 1) {
+        if(var_9dc0380f.log_id == 1) {
           thread function_84471080(var_9dc0380f, e_player);
           var_9dc0380f.var_efeb107b = e_player;
           var_9dc0380f function_488e39dc();
@@ -67,7 +67,7 @@ ee_schuster_step1_setup(var_5ea5c94d) {
 
     if(e_player zm_characters::is_character(array(#"prt_zm_takeo", #"prt_zm_takeo_ofc"))) {
       foreach(var_9dc0380f in var_66ef9199) {
-        if(var_9dc0380f.var_614bfc5c == 2) {
+        if(var_9dc0380f.log_id == 2) {
           thread function_84471080(var_9dc0380f, e_player);
           var_9dc0380f.var_efeb107b = e_player;
           var_9dc0380f function_488e39dc();
@@ -79,7 +79,7 @@ ee_schuster_step1_setup(var_5ea5c94d) {
 
     if(e_player zm_characters::is_character(array(#"prt_zm_nikolai", #"prt_zm_nikolai_ofc"))) {
       foreach(var_9dc0380f in var_66ef9199) {
-        if(var_9dc0380f.var_614bfc5c == 3) {
+        if(var_9dc0380f.log_id == 3) {
           thread function_84471080(var_9dc0380f, e_player);
           var_9dc0380f.var_efeb107b = e_player;
           var_9dc0380f function_488e39dc();
@@ -111,7 +111,7 @@ ee_schuster_step1_cleanup(var_5ea5c94d, ended_early) {
 function_84471080(var_9dc0380f, e_player) {
   a_e_triggers = getEntArray(var_9dc0380f.target, "targetname");
   array::run_all(a_e_triggers, &showtoplayer, e_player);
-  e_player clientfield::set_to_player("audio_log_ball_fx", var_9dc0380f.var_614bfc5c + 1);
+  e_player clientfield::set_to_player("audio_log_ball_fx", var_9dc0380f.log_id + 1);
 }
 
 function_488e39dc() {
@@ -147,7 +147,7 @@ function_938d4207() {
 function_8c80503() {
   array::delete_all(self.a_e_trigs);
 
-  switch (self.var_614bfc5c) {
+  switch (self.log_id) {
     case 0:
       zm_hms_util::function_e308175e(#"hash_4b69ecaac4c5093c", self.origin, self.var_efeb107b);
       break;

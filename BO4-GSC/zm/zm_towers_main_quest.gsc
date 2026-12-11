@@ -294,7 +294,7 @@ collect_ingredients_cleanup(b_skipped, var_19e802fa) {
 
 function_e1629752() {
   level endon(#"end_game");
-  var_9b1b2f2d = struct::get(#"hash_224dd0372d9a6eff");
+  var_9b1b2f2d = struct::get(#"s_fertilizer_component_1_drop");
   var_9b1b2f2d zm_unitrigger::create(&function_104e396b, (96, 180, 96), undefined, undefined, 1);
   var_4d573637 = getEntArray("mdl_fertilizer_component_1", "targetname");
 
@@ -370,7 +370,7 @@ function_12944b2e() {
     }
 
     if(var_8eba7a9f >= 1) {
-      var_9b1b2f2d = struct::get(#"hash_224dd0372d9a6eff");
+      var_9b1b2f2d = struct::get(#"s_fertilizer_component_1_drop");
       e_player = var_9b1b2f2d zm_unitrigger::function_fac87205("", (96, 180, 96), 1);
       e_player thread zm_vo::function_a2bd5a0c(#"vox_m_quest_collect_charcoal", 0, 0, 9999, 1);
       e_player playSound(#"zmb_funtime_danu_charcoal_pickup");
@@ -469,7 +469,7 @@ function_12bc0c40(var_c58a9909) {
 
 function_965e1613() {
   level endon(#"end_game");
-  var_d3dd963d = struct::get_array(#"hash_4617b99d3d90b7fc");
+  var_d3dd963d = struct::get_array(#"s_fertilizer_component_2_drop");
   s_skull = array::random(var_d3dd963d);
   var_7b9ef77a = getEnt("mdl_fertilizer_component_2", "targetname");
 
@@ -537,7 +537,7 @@ function function_9774bbc6() {
     return;
   }
 
-  var_d3dd963d = struct::get_array(#"hash_439f49cad20fb09c");
+  var_d3dd963d = struct::get_array(#"s_component_grinder");
   s_grinder = array::random(var_d3dd963d);
   mdl_grinder = getEnt("mdl_grinder", "targetname");
   mdl_grinder show();
@@ -625,7 +625,7 @@ mix_fertilizer_setup(b_skipped) {
     return;
   }
 
-  var_108c7af7 = struct::get(#"hash_44451a49b3653789");
+  var_108c7af7 = struct::get(#"s_pile_mixer");
   var_108c7af7 zm_unitrigger::function_fac87205("", 96, 1);
   mdl_fertilizer = getEnt("mdl_pile", "targetname");
   mdl_fertilizer show();
@@ -659,7 +659,7 @@ place_fertilizer_setup(b_skipped) {
     return;
   }
 
-  var_2317ee9f = struct::get(#"hash_3fda284f010e01fd");
+  var_2317ee9f = struct::get(#"s_pile_placed");
   var_2317ee9f zm_unitrigger::function_fac87205("", 96, 1);
   var_2317ee9f.mdl_fertilizer = util::spawn_model(#"p8_zm_gla_dung_pile_01", var_2317ee9f.origin, var_2317ee9f.angles);
   var_2317ee9f.mdl_fertilizer setscale(1);
@@ -738,7 +738,7 @@ function_b288e20a(b_skipped) {
     player forcestreambundle(#"p8_fxanim_zm_towers_chaos_pustule_bundle");
   }
 
-  var_26e2fa4f = struct::get(#"hash_397165fe5f092f4");
+  var_26e2fa4f = struct::get(#"s_blight_blister_loc_bottom");
   var_26e2fa4f scene::init();
   level util::delay(2, undefined, &function_1e0c088f);
   level zm_utility::function_9ad5aeb1(1);
@@ -755,7 +755,7 @@ function_b288e20a(b_skipped) {
   level flag::set(#"hash_55461b9e82131f3");
   scene::remove_scene_func(#"p8_fxanim_zm_towers_chaos_pustule_bundle", &function_af1344d5, "init");
   scene::add_scene_func(#"p8_fxanim_zm_towers_chaos_pustule_bundle", &function_af1344d5, "init", 1);
-  var_26e2fa4f = struct::get(#"hash_7affc75e99913586");
+  var_26e2fa4f = struct::get(#"s_blight_blister_loc_middle");
   var_26e2fa4f scene::init();
   a_s_spawns = struct::get_array(#"danu_ground_floor_decayed_spawns");
   level thread function_f082568e(a_s_spawns);
@@ -767,7 +767,7 @@ function_b288e20a(b_skipped) {
   level thread zm_audio::sndannouncerplayvox(#"hash_5b34919a0ea0ac80");
   scene::remove_scene_func(#"p8_fxanim_zm_towers_chaos_pustule_bundle", &function_af1344d5, "init");
   scene::add_scene_func(#"p8_fxanim_zm_towers_chaos_pustule_bundle", &function_af1344d5, "init", 0);
-  var_26e2fa4f = struct::get(#"hash_5373280f2e2970d2");
+  var_26e2fa4f = struct::get(#"s_blight_blister_loc_top");
   var_26e2fa4f scene::init();
   a_s_spawns = struct::get_array(#"danu_top_floor_decayed_spawns");
   level thread function_f082568e(a_s_spawns);
@@ -1153,7 +1153,7 @@ spawn_ra_destroyer(var_95f17a69, str_zone = "") {
     }
 
     foreach(s_option in a_s_spawns) {
-      if(s_option.var_7ab423fe === str_tower) {
+      if(s_option.script_puzzle_tower === str_tower) {
         s_spawn = s_option;
         break;
       }
@@ -1190,7 +1190,7 @@ function_59d775d2(s_spot) {
   self thread function_31e86ccd("left");
   self thread function_31e86ccd("right");
 
-  if(isDefined(s_spot.var_5b15e8cd)) {
+  if(isDefined(s_spot.script_destroyer_scene)) {
     self waittill(#"hash_7ff69a201a93f099");
   }
 
@@ -1633,7 +1633,7 @@ function_40f7dcf0(a_s_spawns) {
 }
 
 function_bf12114b(str_spawner, a_s_spawns) {
-  var_56695016 = struct::get_array(#"hash_3b52c5d77ba61fd3", "targetname");
+  var_56695016 = struct::get_array(#"blight_father_puzzle_location", "targetname");
   var_acfc7a32 = array::random(var_56695016);
   s_spawn = array::random(a_s_spawns);
 
@@ -2164,7 +2164,7 @@ function_5b6cf963(e_activator) {
 function_d6a5d146() {
   level endon(#"hash_35bd62e100e54ab3");
   var_49c750a8 = getEnt(self.target, "targetname");
-  str_scene = self.var_2cc8d490;
+  str_scene = self.script_maelstrom_sponge_elongate;
   var_49c750a8 thread function_44378822(str_scene);
   var_49c750a8 show();
   var_49c750a8 flag::init(#"hash_2fcd8f57a30258bd");
@@ -2181,7 +2181,7 @@ function_d6a5d146() {
 
     if(!var_45ad4c92) {
       var_45ad4c92 = 1;
-      self thread exploder::exploder(self.var_bdd7f930);
+      self thread exploder::exploder(self.script_maelstrom_sponge_explode);
     }
 
     n_damage = s_waitresult.amount;
@@ -2350,7 +2350,7 @@ function_49a07fa0(b_skipped) {
     mdl_spike show();
     mdl_spike.var_57f2374d = 0;
     mdl_spike flag::init(#"hash_6865328fef54bb82");
-    mdl_spike exploder::exploder(mdl_spike.var_c2eb414b);
+    mdl_spike exploder::exploder(mdl_spike.script_maelstrom_arc_zone);
   }
 
   if(b_skipped) {
@@ -2460,7 +2460,7 @@ function_af7564d9(s_params) {
   if(b_charged) {
     mdl_spike.var_e7918020 = util::spawn_model("tag_origin", mdl_spike.var_9d236056, mdl_spike.var_6de67e10);
     mdl_spike.var_e7918020 clientfield::set("" + #"hash_1814d4cc1867739c", 1);
-    mdl_spike exploder::exploder_stop(mdl_spike.var_c2eb414b);
+    mdl_spike exploder::exploder_stop(mdl_spike.script_maelstrom_arc_zone);
     mdl_spike thread function_57ad712();
     level.var_5ae3589++;
 
@@ -2484,9 +2484,9 @@ function_29a062fa(v_origin, mdl_spike) {
 
 function_57ad712() {
   self endon(#"hash_67ca6bbad6cdefae");
-  var_a2ad7ca3 = getEnt(self.var_d1262c5a, "script_maelstrom_arc_name");
+  var_a2ad7ca3 = getEnt(self.script_maelstrom_arc_target, "script_maelstrom_arc_name");
   var_a2ad7ca3 flag::wait_till(#"hash_6865328fef54bb82");
-  exploder::exploder(self.var_6212cd32);
+  exploder::exploder(self.script_maelstrom_arc_explode);
 }
 
 function_6c17207c(b_skipped) {
@@ -2508,14 +2508,14 @@ function_6c17207c(b_skipped) {
     if(isDefined(mdl_spike.var_e7918020)) {
       mdl_spike.var_e7918020 clientfield::set("" + #"hash_1814d4cc1867739c", 0);
       mdl_spike.var_e7918020 delete();
-      exploder::stop_exploder(mdl_spike.var_6212cd32);
+      exploder::stop_exploder(mdl_spike.script_maelstrom_arc_explode);
     }
 
     mdl_spike thread function_2fd193ad();
 
     if(i + 1 < 4) {
       wait 1;
-      mdl_spike = getEnt(mdl_spike.var_d1262c5a, "script_maelstrom_arc_name");
+      mdl_spike = getEnt(mdl_spike.script_maelstrom_arc_target, "script_maelstrom_arc_name");
     }
   }
 
@@ -2588,8 +2588,8 @@ enable_challenges() {
 }
 
 function_2fd193ad() {
-  exploder::exploder(self.var_6002875f);
-  s_ball = struct::get(self.var_296ea3fc, "script_maelstrom_float");
+  exploder::exploder(self.script_maelstrom_float_explode);
+  s_ball = struct::get(self.script_maelstrom_float_name, "script_maelstrom_float");
   mdl_fx = util::spawn_model("tag_origin", s_ball.origin, s_ball.angles);
   mdl_fx clientfield::set("" + #"hash_1814d4cc1867739c", 1);
   s_ball.var_683305b6 = mdl_fx;
@@ -2600,7 +2600,7 @@ function_2fd193ad() {
   }
 
   wait 0.25;
-  exploder::stop_exploder(self.var_6002875f);
+  exploder::stop_exploder(self.script_maelstrom_float_explode);
 }
 
 function_16e1f042(e_player) {
@@ -4114,7 +4114,7 @@ function_aa67baee() {
   }, {
     #time: 185, #powerup: "full_ammo", #delay: &function_c12ff921
   });
-  s_loc = struct::get(#"hash_74b68c7b7af8e368");
+  s_loc = struct::get(#"defend_powerup_drop_location");
 
   while(!level flag::get(#"flag_defend_combat_finished")) {
     level waittill(#"hash_68337916c80885b2");
@@ -4834,7 +4834,7 @@ function_9959381() {
   var_bfd0a84a = getEntArray("towers_boss_tower_trigger", "targetname");
 
   foreach(var_e220a902 in var_bfd0a84a) {
-    if(isDefined(var_e220a902.var_7475d82e) && var_e220a902.var_7475d82e) {
+    if(isDefined(var_e220a902.script_destroy_on_start) && var_e220a902.script_destroy_on_start) {
       var_e220a902 thread function_33935d5f();
       waitframe(1);
     }
@@ -4846,7 +4846,7 @@ function_33935d5f() {
   e_clip = getEnt(self.target, "targetname");
 
   while(!self.b_exploded) {
-    if(isDefined(self.var_7475d82e) && self.var_7475d82e) {
+    if(isDefined(self.script_destroy_on_start) && self.script_destroy_on_start) {
       shouldexplode = 1;
     } else {
       waitresult = self waittill(#"trigger", #"tower_boss_scripted_trigger_tower");
@@ -5063,7 +5063,7 @@ function_a2e1777c() {
       }
     }
 
-    var_db8426a8 = e_door.var_b1fb019a;
+    var_db8426a8 = e_door.script_backup_clip;
 
     if(isDefined(var_db8426a8)) {
       var_91380a90 = getEnt(var_db8426a8, "targetname");

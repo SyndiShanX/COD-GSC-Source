@@ -21,7 +21,7 @@ init() {
   level._effect[#"hash_619321730ebe1b49"] = #"hash_1a14ad689ef08a0d";
   level._effect[#"hash_e24c17449fcb2f6"] = #"hash_24fc9882ede4f23c";
   level._effect[#"hash_39f5cccf6d3254d0"] = #"hash_39d7ae4b883e7e75";
-  a_s_chests = struct::get_array(#"hash_396f65af88a25e7d");
+  a_s_chests = struct::get_array(#"kraken_chest_use");
 
   foreach(s_chest in a_s_chests) {
     zm_sq_modules::function_d8383812(s_chest.script_noteworthy, 1, s_chest.script_noteworthy, 400, level._effect[#"soul_fx"], level._effect[#"soul_fx_capture"]);

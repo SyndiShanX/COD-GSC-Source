@@ -1077,17 +1077,17 @@ function private function_80c186cb() {
   level flag::wait_till(#"hash_3e332b6888c86102");
 
   if(isDefined(level.var_ae85d54b)) {
-    foreach(var_33aa4c59 in level.var_ae85d54b) {
-      if(isDefined(var_33aa4c59.t_damage)) {
-        var_33aa4c59.t_damage delete();
+    foreach(light_ball in level.var_ae85d54b) {
+      if(isDefined(light_ball.t_damage)) {
+        light_ball.t_damage delete();
       }
 
-      if(isDefined(var_33aa4c59.var_7b423d38)) {
-        var_33aa4c59.var_7b423d38 delete();
+      if(isDefined(light_ball.var_7b423d38)) {
+        light_ball.var_7b423d38 delete();
       }
 
-      if(isDefined(var_33aa4c59)) {
-        var_33aa4c59 delete();
+      if(isDefined(light_ball)) {
+        light_ball delete();
       }
     }
   }

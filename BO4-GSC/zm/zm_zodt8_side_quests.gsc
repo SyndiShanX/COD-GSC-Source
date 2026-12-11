@@ -181,7 +181,7 @@ ships_engineer_2_cleanup(var_a276c861, var_19e802fa) {
 
 function_977835f8() {
   level endon(#"ships_engineer_step_3_completed");
-  a_s_valves = array::randomize(struct::get_array(#"hash_7d0aef696381d47a"));
+  a_s_valves = array::randomize(struct::get_array(#"captain_crenshaws_party_switch"));
   var_810703d4 = [];
 
   foreach(s_valve in a_s_valves) {
@@ -386,7 +386,7 @@ function_ec3ffba() {
 function_5beff312() {
   level waittill(#"start_zombie_round_logic");
   a_mdl_valves = getEntArray("cowboy_ghost", "targetname");
-  a_s_locs = struct::get_array(#"hash_7d0aef696381d47a");
+  a_s_locs = struct::get_array(#"captain_crenshaws_party_switch");
 
   foreach(s_loc in a_s_locs) {
     s_loc.in_zone = #"zone_engine";
@@ -468,14 +468,14 @@ function_3702ff38() {
 portal_pass_step_1_setup(var_5ea5c94d) {
   if(!var_5ea5c94d) {
     level flag::wait_till(#"pap_quest_complete");
-    level.var_92dc9c0d = array::random(struct::get_array(#"hash_6e83252a55036eb5"));
+    level.var_92dc9c0d = array::random(struct::get_array(#"portal_shot_point"));
     function_7071d9b0();
   }
 }
 
 portal_pass_step_1_cleanup(var_5ea5c94d, ended_early) {
   if(var_5ea5c94d || ended_early) {
-    level.var_92dc9c0d = array::random(struct::get_array(#"hash_6e83252a55036eb5"));
+    level.var_92dc9c0d = array::random(struct::get_array(#"portal_shot_point"));
     level thread function_9be06570();
   }
 }
@@ -710,7 +710,7 @@ fishy_offering_step_1_cleanup(var_5ea5c94d, ended_early) {
 
 fishy_offering_step_2_setup(var_5ea5c94d) {
   array::run_all(util::get_players(), &forcestreambundle, #"p8_fxanim_zm_zod_tentacle_bundle");
-  s_trigger = struct::get(#"hash_693bda099c0710af");
+  s_trigger = struct::get(#"fish_offering_loc");
   e_activator = s_trigger zm_unitrigger::function_fac87205();
   playSoundAtPosition(#"zmb_fish_drop", s_trigger.origin);
 
@@ -738,7 +738,7 @@ function_a343f892(a_ents) {
     mdl_kraken = a_ents[#"kraken_weapon_drop"];
     mdl_kraken hide();
     wait 1.5;
-    zm_powerups::specific_powerup_drop(#"free_perk", struct::get(#"hash_693bda099c0710af").origin + (0, 0, 16), undefined, undefined, undefined, 1, 1);
+    zm_powerups::specific_powerup_drop(#"free_perk", struct::get(#"fish_offering_loc").origin + (0, 0, 16), undefined, undefined, undefined, 1, 1);
 
     if(isDefined(mdl_kraken)) {
       mdl_kraken delete();
@@ -763,7 +763,7 @@ sea_walkers_setup(var_5ea5c94d) {
   }
 
   level waittill(#"power_on");
-  struct::get(#"hash_7de555271928a1f4") zm_unitrigger::create(undefined, undefined, &function_ebb2139);
+  struct::get(#"floaters_placement_trigger") zm_unitrigger::create(undefined, undefined, &function_ebb2139);
   level flag::wait_till(#"activate_sea_walkers");
 }
 
@@ -898,7 +898,7 @@ function_86a8ce54(var_a276c861, var_19e802fa) {
 function_c0174de(var_f02fb354, gadget_lgt_exp_train_canals_debug) {
   self endon(#"death");
   var_f02fb354 function_f6f230af();
-  n_move_time = gadget_lgt_exp_train_canals_debug.var_fa3ab582;
+  n_move_time = gadget_lgt_exp_train_canals_debug.script_move_time;
   self unlink();
   self animation::stop();
   self moveTo(gadget_lgt_exp_train_canals_debug.origin, n_move_time, n_move_time);
@@ -1079,10 +1079,10 @@ safe_init() {
 
   foreach(struct in a_structs) {
     switch (struct.script_noteworthy) {
-      case #"hash_3e8f0dc79ba8ae20":
+      case #"mdl_s_nmb":
         self.var_3abff2c8[self.var_3abff2c8.size] = struct;
         break;
-      case #"hash_238372761f11df6b":
+      case #"s_sf_cr_drop_loc":
         self.gadget_lgt_exp_train_canals_debug = struct;
         break;
       case #"s_bn_sp":
@@ -1146,16 +1146,16 @@ function_ae4e9016() {
 
     if(isDefined(e_player.mdl_bone)) {
       switch (e_player.mdl_bone.script_noteworthy) {
-        case #"hash_1038ceaeafe155b3":
-        case #"hash_798f4232dfe03b8c":
+        case #"mdl_ha_bn":
+        case #"mdl_sk_bn":
           v_dest = self.var_6f76e7b0.origin;
           e_player.mdl_bone.angles = self.var_6f76e7b0.angles;
           break;
-        case #"hash_516e96f51e5bb4b3":
+        case #"mdl_fo_bn":
           v_dest = self.var_6f76e7b0.origin + (0, 0, 0.5);
           e_player.mdl_bone.angles = self.var_6f76e7b0.angles;
           break;
-        case #"hash_12aa5802889224df":
+        case #"mdl_li_bn":
           v_dest = self.var_6f76e7b0.origin + (0, 0, 1);
           e_player.mdl_bone.angles = self.var_6f76e7b0.angles + (0, 75, -90);
           break;
@@ -1229,7 +1229,7 @@ function_e9104d6d(var_a276c861) {
       wait 3;
     }
 
-    s_loc = struct::get(#"hash_43dc57b8641ea004");
+    s_loc = struct::get(#"boney_jones_trigger_loc");
     s_loc zm_unitrigger::create(undefined, undefined, &zm_unitrigger::function_69168e61);
     s_loc thread function_7f18a333();
     level flag::wait_till(#"skeleton_car_crash");
@@ -1339,10 +1339,10 @@ function_75bdcb53(mdl_car) {
 function_cd85b198() {
   e_item = util::spawn_model(#"p8_fxanim_zm_towers_crowd_jar_01_mod", self.origin, self.angles);
   e_item linkTo(self);
-  level waittill(#"hash_7faa53de48fa73b0");
+  level waittill(#"launch_car_powerup");
   e_item unlink();
   e_item fx::play(#"hash_6d900123df67f4ce", e_item.origin, e_item.angles, #"hash_1c8b3202700d2fb4", 1);
-  s_target_loc = struct::get(#"hash_6cf786a7b61d7c70");
+  s_target_loc = struct::get(#"launch_pup_land");
   n_time = e_item zm_utility::fake_physicslaunch(s_target_loc.origin, 600);
   e_item rotate((200, 90, 150));
   wait n_time;
@@ -1386,7 +1386,7 @@ function_f80bde48(player) {
       wait 0.2;
     }
 
-    s_end = struct::get(#"hash_13758f136c6ab4bf");
+    s_end = struct::get(#"aft_decks_splash");
 
     if(distance2dsquared(player.origin, s_end.origin) < 1024) {
       player waittill(#"weapon_melee");
@@ -1428,7 +1428,7 @@ function_f7038e44() {
   self val::set(#"car_ride", "takedamage", 0);
   self ghost();
   self playerlinktodelta(level.var_438aa88, "tag_driver", 1);
-  level waittilltimeout(60, #"hash_4c84b8326097daf6");
+  level waittilltimeout(60, #"crash_snd_rdy");
 }
 
 function_1a1d203a(var_a276c861) {
@@ -1444,7 +1444,7 @@ function_127efb37(var_a276c861, var_19e802fa) {
 }
 
 function_98689e80() {
-  level waittill(#"hash_4c84b8326097daf6");
+  level waittill(#"crash_snd_rdy");
   wait 4;
   playSoundAtPosition(#"zmb_skeleton_car_crash", (0, 0, 0));
 }
@@ -1586,8 +1586,8 @@ fireworks_show() {
     zm_unitrigger::function_89380dda(s_unitrigger);
   }
 
-  level.var_fd1d03ff = struct::get_array(#"hash_4f342e0539cf25df");
-  level.var_252b49cc = struct::get_array(#"hash_499aa18783aee42a");
+  level.var_fd1d03ff = struct::get_array(#"s_flare_start_loc");
+  level.var_252b49cc = struct::get_array(#"s_flare_end_loc");
   level.var_ba8e1acf = array(#"red", #"green", #"blue");
 
   while(true) {
@@ -1605,19 +1605,19 @@ fireworks_show() {
 
 function_a68ce358() {
   n_index = randomint(level.var_fd1d03ff.size);
-  var_2cb1cbce = level.var_fd1d03ff[n_index];
+  s_flare_start_loc = level.var_fd1d03ff[n_index];
   arrayremoveindex(level.var_fd1d03ff, n_index);
   n_index = randomint(level.var_ba8e1acf.size);
   str_color = level.var_ba8e1acf[n_index];
   arrayremoveindex(level.var_ba8e1acf, n_index);
-  mdl_flare = init_flare(var_2cb1cbce.origin + (0, 0, -8), var_2cb1cbce.angles, str_color);
-  mdl_flare moveTo(var_2cb1cbce.origin, 0.2);
+  mdl_flare = init_flare(s_flare_start_loc.origin + (0, 0, -8), s_flare_start_loc.angles, str_color);
+  mdl_flare moveTo(s_flare_start_loc.origin, 0.2);
   mdl_flare waittill(#"movedone");
   mdl_flare thread scene::play(#"p8_fxanim_zm_zod_pneumatic_tube_flare_bundle", mdl_flare);
   n_index = randomint(level.var_252b49cc.size);
-  var_46a3f206 = level.var_252b49cc[n_index];
+  s_flare_end_loc = level.var_252b49cc[n_index];
   arrayremoveindex(level.var_252b49cc, n_index);
-  mdl_flare thread function_e01b477f(var_2cb1cbce, var_46a3f206);
+  mdl_flare thread function_e01b477f(s_flare_start_loc, s_flare_end_loc);
 }
 
 init_flare(v_origin, v_angles, str_color) {
@@ -1654,7 +1654,7 @@ give_flare(str_color) {
   }
 }
 
-function function_e01b477f(var_2cb1cbce, var_46a3f206) {
+function function_e01b477f(s_flare_start_loc, s_flare_end_loc) {
   level endon(#"end_game");
   self endon(#"death");
   waitresult = self waittill(#"damage");
@@ -1669,10 +1669,10 @@ function function_e01b477f(var_2cb1cbce, var_46a3f206) {
   self waittill(#"movedone");
   self hide();
   wait randomintrange(5, 10);
-  self.origin = var_46a3f206.origin;
-  self.angles = var_46a3f206.angles;
+  self.origin = s_flare_end_loc.origin;
+  self.angles = s_flare_end_loc.angles;
   self show();
-  s_dest = struct::get(var_46a3f206.target);
+  s_dest = struct::get(s_flare_end_loc.target);
   self moveTo(s_dest.origin, 0.35);
   self playSound(#"zmb_flare_arrive");
   self waittill(#"movedone");
@@ -1681,8 +1681,8 @@ function function_e01b477f(var_2cb1cbce, var_46a3f206) {
   waitresult = s_dest waittill(#"trigger_activated");
   waitresult.e_who zm_audio::create_and_play_dialog(#"component_pickup", #"generic");
   zm_unitrigger::unregister_unitrigger(s_unitrigger);
-  level.var_fd1d03ff[level.var_fd1d03ff.size] = var_2cb1cbce;
-  level.var_252b49cc[level.var_252b49cc.size] = var_46a3f206;
+  level.var_fd1d03ff[level.var_fd1d03ff.size] = s_flare_start_loc;
+  level.var_252b49cc[level.var_252b49cc.size] = s_flare_end_loc;
 
   switch (self.str_color) {
     case #"red":

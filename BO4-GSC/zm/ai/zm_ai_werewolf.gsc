@@ -324,8 +324,8 @@ function_ccbee20() {
         continue;
       }
 
-      if(isDefined(a_s_spawn_locs[i].var_39512f0e) && level flag::get(a_s_spawn_locs[i].var_39512f0e)) {
-        if(a_s_spawn_locs[i].var_39512f0e === "power_on3" && zm_custom::function_901b751c("zmPowerState") == 2 && zm_custom::function_901b751c(#"zmpowerdoorstate") == 0) {
+      if(isDefined(a_s_spawn_locs[i].script_flag_disable) && level flag::get(a_s_spawn_locs[i].script_flag_disable)) {
+        if(a_s_spawn_locs[i].script_flag_disable === "power_on3" && zm_custom::function_901b751c("zmPowerState") == 2 && zm_custom::function_901b751c(#"zmpowerdoorstate") == 0) {
           i++;
         } else {
           arrayremoveindex(a_s_spawn_locs, i);

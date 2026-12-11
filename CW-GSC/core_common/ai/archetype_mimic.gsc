@@ -149,8 +149,8 @@ function registerbehaviorscriptfunctions() {
   behaviortreenetworkutility::registerbehaviortreeaction(#"hash_2278f951c4d99cef", &function_15ef07a4, &function_5f11c5b7, &function_5b50f629);
   assert(isscriptfunctionptr(&function_3678cec8));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_a7de028e2afdb64", &function_3678cec8);
-  assert(isscriptfunctionptr(&function_5eb9b69e));
-  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_3099a99e0cb59557", &function_5eb9b69e);
+  assert(isscriptfunctionptr(&pfeb7510a8_auto4));
+  behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_3099a99e0cb59557", &pfeb7510a8_auto4);
   assert(isscriptfunctionptr(&function_cc64096c));
   behaviortreenetworkutility::registerbehaviortreescriptapi(#"hash_1394a7bab6b295f", &function_cc64096c);
   assert(isscriptfunctionptr(&function_ee186f54));
@@ -674,7 +674,7 @@ function function_5b50f629(entity, asmstatename) {
 
 function function_3678cec8(entity) {}
 
-function function_5eb9b69e(entity) {
+function pfeb7510a8_auto4(entity) {
   entity clientfield::set("" + #"hash_2f1c34ea62d86c57", 1);
 }
 

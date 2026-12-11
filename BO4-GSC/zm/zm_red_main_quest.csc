@@ -201,7 +201,7 @@ function_70f269cd(localclientnum, newval, str_step) {
       break;
     case 2:
       if(str_step == #"blood") {
-        s_final = struct::get(#"hash_74c74fa352fbfa70");
+        s_final = struct::get(#"s_progress_blood_final");
         a_s_points[a_s_points.size - 1] = s_final;
       }
 
@@ -555,7 +555,7 @@ function_ddf8e6d7(localclientnum, oldval, newval, bnewent, binitialsnap, fieldna
 }
 
 function_81289c69(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwasdemojump) {
-  s_fx = struct::get(#"hash_16d7f49b344088ee");
+  s_fx = struct::get(#"s_light_key_ignite_end");
   playFX(localclientnum, level._effect[#"hash_4d77ba61cd7f3eb7"], s_fx.origin, anglesToForward(s_fx.angles), anglestoup(s_fx.angles));
 }
 
@@ -601,25 +601,25 @@ light_hemera_beam(localclientnum, oldval, newval, bnewent, binitialsnap, fieldna
         mdl_end.var_85c90678 = undefined;
       }
 
-      s_end = struct::get(#"hash_120883658590601c");
+      s_end = struct::get(#"s_light_fuel_end");
       break;
     case 2:
       if(!isDefined(mdl_end.var_85c90678)) {
         mdl_end.var_85c90678 = mdl_end playLoopSound(#"hash_11855496f2ae0456");
       }
 
-      s_end = struct::get(#"hash_7e325197a32f4394");
+      s_end = struct::get(#"s_light_fuel_end_blocked_close");
       break;
     case 3:
       if(!isDefined(mdl_end.var_85c90678)) {
         mdl_end.var_85c90678 = mdl_end playLoopSound(#"hash_11855496f2ae0456");
       }
 
-      s_end = struct::get(#"hash_394e0d84e8666511");
+      s_end = struct::get(#"s_light_fuel_end_blocked_far");
       break;
   }
 
-  s_start = struct::get(#"hash_28652987572c5885");
+  s_start = struct::get(#"s_light_fuel_start");
   v_start_origin = s_start.origin;
   var_e64db026 = s_end.origin;
   v_start_angles = vectortoangles(v_start_origin - var_e64db026);
@@ -680,8 +680,8 @@ function_6fd9deaa(localclientnum, oldval, newval, bnewent, binitialsnap, fieldna
   e_player = function_5c10bd79(localclientnum);
 
   if(newval) {
-    s_start = struct::get(#"hash_6873469a7f41e2af");
-    s_end = struct::get(#"hash_258b38a5968b7b5a");
+    s_start = struct::get(#"s_light_gold_start");
+    s_end = struct::get(#"s_light_gold_end");
     v_start_origin = s_start.origin;
     var_e64db026 = s_end.origin;
     v_start_angles = vectortoangles(var_e64db026 - v_start_origin);
@@ -711,7 +711,7 @@ function_6fd9deaa(localclientnum, oldval, newval, bnewent, binitialsnap, fieldna
 function_6d38ea52(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   level endon(#"end_game");
   self endon(#"disconnect");
-  s_center = struct::get(#"hash_258b38a5968b7b5a");
+  s_center = struct::get(#"s_light_gold_end");
   v_center = s_center.origin;
   mdl_rumble = util::spawn_model(localclientnum, #"tag_origin", v_center);
   var_90b58ce = 0;
@@ -966,19 +966,19 @@ function_b750bd91(localclientnum, newval, str_ww) {
     if(newval == 1) {
       switch (str_ww) {
         case #"death":
-          s_pos = struct::get(#"hash_11302005e130b7eb");
+          s_pos = struct::get(#"s_play_damned_home");
           str_fx = level._effect[#"hash_579a1ad0a61119fc"];
           break;
         case #"earth":
-          s_pos = struct::get(#"hash_2b292979020933aa");
+          s_pos = struct::get(#"s_play_life_home");
           str_fx = level._effect[#"hash_79910e1d73c43922"];
           break;
         case #"air":
-          s_pos = struct::get(#"hash_286a392e24892dee");
+          s_pos = struct::get(#"s_play_clouds_home");
           str_fx = level._effect[#"hash_2b1f96b3ed3451d2"];
           break;
         case #"light":
-          s_pos = struct::get(#"hash_5ae30fa5823821ee");
+          s_pos = struct::get(#"s_play_sun_home");
           str_fx = level._effect[#"hash_151f6238e261520a"];
           break;
       }
@@ -989,16 +989,16 @@ function_b750bd91(localclientnum, newval, str_ww) {
     } else {
       switch (newval) {
         case 2:
-          s_pos = struct::get(#"hash_2038ad2a6cbb9188");
+          s_pos = struct::get(#"s_play_away_1");
           break;
         case 3:
-          s_pos = struct::get(#"hash_2038b02a6cbb96a1");
+          s_pos = struct::get(#"s_play_away_2");
           break;
         case 4:
-          s_pos = struct::get(#"hash_2038af2a6cbb94ee");
+          s_pos = struct::get(#"s_play_away_3");
           break;
         case 5:
-          s_pos = struct::get(#"hash_2038b22a6cbb9a07");
+          s_pos = struct::get(#"s_play_away_4");
           break;
       }
 

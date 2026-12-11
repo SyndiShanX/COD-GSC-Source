@@ -68,7 +68,7 @@ init() {
   clientfield::register("scriptmover", "" + #"viper_bite_bitten_fx", 16000, 1, "int");
   clientfield::register("scriptmover", "" + #"viper_bite_projectile_impact", 16000, 1, "counter");
   scene::add_scene_func(#"aib_vign_cust_zm_red_boss_intro", &function_e46ef00b, "skip_started");
-  level flag::init(#"hash_79d95c7c3d63882d");
+  level flag::init(#"boss_battle_jump_pads_enabled");
   level flag::init(#"stage_0_complete");
   level flag::init(#"hash_7be183aa6a4cbe7");
   level flag::init(#"hash_6dab61ca45a8eaea");
@@ -409,7 +409,7 @@ function_756474bf() {
     waitframe(1);
   }
 
-  level flag::set(#"hash_79d95c7c3d63882d");
+  level flag::set(#"boss_battle_jump_pads_enabled");
   zm_bgb_anywhere_but_here::function_886fce8f();
   level.zombie_ai_limit = var_12e5a581;
   level flag::wait_till(#"stage_0_complete");
@@ -934,8 +934,8 @@ function_517bbfad(var_2f02900b) {
   level scene::play("column_miniboss_ent", "targetname");
 
   if(var_2f02900b > 1) {
-    level thread function_9d06f858(#"hash_1bc4862b9138d947");
-    level thread function_9d06f858(#"hash_3f87a91683ebe8e3");
+    level thread function_9d06f858(#"jumppad_to_fountain");
+    level thread function_9d06f858(#"jumppad_to_park");
   }
 
   level flag::set("spawn_zombies");
@@ -968,10 +968,10 @@ function_9d06f858(var_fb8c33cc) {
 
   if(level.s_boss_battle.var_2f02900b > level.s_boss_battle.var_dc656db3) {
     switch (var_fb8c33cc) {
-      case #"hash_1bc4862b9138d947":
+      case #"jumppad_to_fountain":
         level scene::play("fountain_miniboss_ent", "targetname");
         break;
-      case #"hash_3f87a91683ebe8e3":
+      case #"jumppad_to_park":
         level scene::play("park_miniboss_ent", "targetname");
         break;
     }
@@ -2133,7 +2133,7 @@ function_6401a80e() {
 
     if(!isDefined(var_e1284bee.var_f0bbde5)) {
       foreach(s_loc in level.var_4775015b) {
-        if(s_loc.script_string === var_e1284bee.var_7fe26499) {
+        if(s_loc.script_string === var_e1284bee.script_string_dest_loc) {
           var_e1284bee.var_f0bbde5 = s_loc;
           break;
         }
@@ -2141,7 +2141,7 @@ function_6401a80e() {
     }
 
     var_f0bbde5 = var_e1284bee.var_f0bbde5;
-    var_2d54d86e = s_notify.var_9fa6220c.var_85e825a7;
+    var_2d54d86e = s_notify.var_9fa6220c.level_flag_set_on_use;
 
     switch (s_notify._notify) {
       case #"player_begin_fasttravel_rail":

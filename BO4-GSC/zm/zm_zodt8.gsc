@@ -423,7 +423,7 @@ function_86a8adbe() {
             case #"lounge_chest":
               mdl_map showpart("j_lounge");
               break;
-            case #"hash_23cfa652ecaa206e":
+            case #"grand_stair_upper_chest":
               mdl_map showpart("j_grand_stair_upper");
               break;
             case #"bridge_chest":
@@ -690,10 +690,10 @@ pap_projectile_fx(var_da44938b, var_62c4256, n_acceleration, n_speed) {
 }
 
 function_377b1d6d() {
-  level waittill(#"hash_41c098a05040b314");
+  level waittill(#"pap_projectile_destruction_lifeboat");
   level flag::set("flag_open_sun_deck_power_doors");
   level thread function_aa7ff2d9();
-  level waittill(#"hash_609a3944e7a7d4c3");
+  level waittill(#"pap_projectile_grand_staircase_bottom");
   level flag::set("flag_open_grand_staircase_lower_power_doors");
 }
 
@@ -709,13 +709,13 @@ function_aa7ff2d9() {
 }
 
 function_6058ef28() {
-  level waittill(#"hash_5ae5281126d5236f");
+  level waittill(#"pap_projectile_destruction_smokestack");
   level thread scene::play("p8_fxanim_zm_zod_smokestack_01_bundle", "Shot 2");
-  level waittill(#"hash_393ef28eb68b1cb");
+  level waittill(#"pap_projectile_destruction_skylight");
   array::run_all(util::get_active_players(), &function_66b6e720, "p8_fxanim_zm_zod_smokestack_01_bundle");
   level flag::set("flag_open_grand_staircase_upper_power_doors");
   level thread scene::play("p8_fxanim_zm_zod_sent_trail2_skylight_bundle");
-  level waittill(#"hash_35bd56ac05bd31c9");
+  level waittill(#"pap_projectile_destruction_cargo_hatch");
   level flag::set("flag_open_cargo_hold_power_door");
   level exploder::exploder("fxexp_power_trail_burst_iceberg");
   level thread scene::play("p8_fxanim_zm_zod_sent_trail2_cargo_hatch_bundle");
@@ -752,11 +752,11 @@ function_6058ef28() {
 }
 
 function_531fd4b6() {
-  level waittill(#"hash_703c6b32242cc333");
+  level waittill(#"pap_projectile_destruction_vent_grate");
   level flag::set("flag_open_midship_power_doors");
   level exploder::exploder("fxexp_power_trail_burst_midship");
   level thread scene::play("p8_fxanim_zm_zod_sent_trail3_grate_bundle");
-  level waittill(#"hash_5b1017b8dcf55c09");
+  level waittill(#"pap_projectile_destruction_fan");
   level thread scene::play("p8_fxanim_zm_zod_sent_trail3_fan_bundle");
 }
 
@@ -1994,8 +1994,8 @@ function_c52e8ba(player, var_8d5d092c) {
 
   if(!self zm_fasttravel::function_d06e636b(player)) {
     self.hint_string[n_player_index] = #"";
-  } else if(isDefined(self.stub.var_a4134e51) && !level flag::get(self.stub.var_a4134e51)) {
-    switch (self.stub.var_a4134e51) {
+  } else if(isDefined(self.stub.level_flag_required) && !level flag::get(self.stub.level_flag_required)) {
+    switch (self.stub.level_flag_required) {
       case #"connect_provisions_to_engine_room":
         self.hint_string[n_player_index] = #"hash_6134f96bfd8584b9";
         break;

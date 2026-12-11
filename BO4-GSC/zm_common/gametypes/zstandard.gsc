@@ -1476,7 +1476,7 @@ function_3d4fea64(e_player, player_has_weapon) {
 }
 
 function_7acf9d9b(e_door) {
-  if(zm_utility::function_e37823df() && zm_utility::function_5f8f4d1b(e_door) && !(isDefined(e_door.var_c947f134) && e_door.var_c947f134)) {
+  if(zm_utility::function_e37823df() && zm_utility::function_5f8f4d1b(e_door) && !(isDefined(e_door.script_disable_door) && e_door.script_disable_door)) {
     zm_utility::function_1409b164();
     level notify(#"hash_4ffec9c5f552e6fc", {
       #e_door: e_door
@@ -1485,7 +1485,7 @@ function_7acf9d9b(e_door) {
     return 1;
   }
 
-  if(self == e_door && !(isDefined(e_door.var_c947f134) && e_door.var_c947f134)) {
+  if(self == e_door && !(isDefined(e_door.script_disable_door) && e_door.script_disable_door)) {
     return 1;
   }
 
@@ -1496,7 +1496,7 @@ function_7acf9d9b(e_door) {
 set_door_hint_string(e_door) {
   e_door endon(#"death");
 
-  if(zm_utility::function_e37823df() && e_door.script_noteworthy !== "electric_door" && e_door.script_noteworthy !== "electric_buyable_door" && !(isDefined(e_door.var_c947f134) && e_door.var_c947f134)) {
+  if(zm_utility::function_e37823df() && e_door.script_noteworthy !== "electric_door" && e_door.script_noteworthy !== "electric_buyable_door" && !(isDefined(e_door.script_disable_door) && e_door.script_disable_door)) {
     while(true) {
       if(zm_utility::function_5f8f4d1b(e_door)) {
         if(function_8b1a219a()) {
@@ -1514,7 +1514,7 @@ set_door_hint_string(e_door) {
     return;
   }
 
-  if(e_door.script_noteworthy === "electric_door" || e_door.script_noteworthy === "electric_buyable_door" || isDefined(e_door.var_c947f134) && e_door.var_c947f134) {
+  if(e_door.script_noteworthy === "electric_door" || e_door.script_noteworthy === "electric_buyable_door" || isDefined(e_door.script_disable_door) && e_door.script_disable_door) {
     if(isDefined(level.var_d5bd7049)) {
       e_door setHintString(level.var_d5bd7049);
     } else if(zm_utility::get_story() == 1) {

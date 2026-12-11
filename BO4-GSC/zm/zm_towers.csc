@@ -334,7 +334,7 @@ fertilizer_smell(localclientnum, oldval, newval, bnewent, binitialsnap, fieldnam
 }
 
 fertilizer_smell_bowl(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
-  s_fx = struct::get(#"hash_44451a49b3653789");
+  s_fx = struct::get(#"s_pile_mixer");
 
   if(newval) {
     s_fx.var_c0a2fa6f = playFX(localclientnum, level._effect[#"fertilizer_smell_bowl"], s_fx.origin + (0, 0, 4), anglesToForward(s_fx.angles), anglestoup(s_fx.angles));
@@ -902,7 +902,7 @@ snd_crowd_react(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname
       waitframe(1);
     }
 
-    level notify(#"hash_18e33e7f341865b5");
+    level notify(#"sndcrowdswitch");
     return;
   }
 
@@ -997,8 +997,8 @@ function_cdc077de(localclientnum) {
     }
   }
 
-  level notify(#"hash_18e33e7f341865b5");
-  level notify(#"hash_61e23ff49a338bcf");
+  level notify(#"sndcrowdswitch");
+  level notify(#"sndcrowdswitchstart");
   wait 3;
 
   if(zm_utility::is_standard() || zm_utility::is_trials()) {

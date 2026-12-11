@@ -559,8 +559,8 @@ function_809767d(str_hand) {
       var_525d0532 = zm_utility::function_d6046228(#"hash_120d8fea3a066b71", #"hash_6df4c8cf91989af");
       var_cffb5613 = #"hash_3fcd7430982303db";
       var_7c70e392 = "maps/zm_red/fx8_wq_dormant_transform_hemera";
-      var_ed424981 = struct::get(#"hash_11785273441947e2");
-      var_5357def6 = struct::get(#"hash_5c5c740575b4e9f4");
+      var_ed424981 = struct::get(#"s_ww_quests_light_shrine_teleport");
+      var_5357def6 = struct::get(#"s_light_combat_teleport");
       var_eafa668c = "light_initiation_blocker";
       var_52584ae6 = "light_initiation_blocker_visual";
       var_5fc63180 = &function_60f650e3;
@@ -579,7 +579,7 @@ function_809767d(str_hand) {
       var_e6a4592d = "zone_ww_quest_death";
       var_9bd3a2c6 = #"hash_44fcebf63da155c5";
       var_deb1f081 = #"hash_27fa9f75dc30dadd";
-      var_39ceadb3 = #"hash_7ce546dbf9ee19dc";
+      var_39ceadb3 = #"s_death_combat_return_teleporter";
       var_a04ebe57 = "" + #"charon_portal_fx";
       var_d39cfea7 = 1;
       s_quest.var_99aa2e37 = #"p8_fxanim_zm_red_ww_hand_charon_bundle";
@@ -602,8 +602,8 @@ function_809767d(str_hand) {
       var_525d0532 = zm_utility::function_d6046228(#"hash_354a203d51c5cd8b", #"hash_327b9f441a6e0541");
       var_cffb5613 = #"hash_53c692cad67c639c";
       var_7c70e392 = "maps/zm_red/fx8_wq_dormant_transform_charon";
-      var_ed424981 = struct::get(#"hash_5df2c66c15f9e008");
-      var_5357def6 = struct::get(#"hash_31764ff3e1aa55fa");
+      var_ed424981 = struct::get(#"s_ww_quests_death_shrine_teleport");
+      var_5357def6 = struct::get(#"s_death_combat_teleport");
       var_eafa668c = "death_initiation_blocker";
       var_52584ae6 = "death_initiation_blocker_visual";
       var_5fc63180 = &function_652b2ac5;
@@ -622,7 +622,7 @@ function_809767d(str_hand) {
       var_e6a4592d = "zone_ww_quest_air";
       var_9bd3a2c6 = #"hash_3214276b0ae322cf";
       var_deb1f081 = #"hash_41d1f3e4a9bf3ae7";
-      var_39ceadb3 = #"hash_a84aad49ce8f48e";
+      var_39ceadb3 = #"s_air_combat_return_teleporter";
       var_d39cfea7 = 2;
       s_quest.var_f94ca998 = "fxexp_wq_o_portal";
       s_quest.var_83a4152c = "fxexp_wq_o_portal_return";
@@ -647,8 +647,8 @@ function_809767d(str_hand) {
       var_525d0532 = zm_utility::function_d6046228(#"hash_35b1ba2834df0699", #"hash_17451ec24ccee595");
       var_cffb5613 = #"hash_425708536132f236";
       var_7c70e392 = "maps/zm_red/fx8_wq_dormant_transform_ouranos";
-      var_ed424981 = struct::get(#"hash_35fa18500c0d5e42");
-      var_5357def6 = struct::get(#"hash_af3d6bfd3a556fc");
+      var_ed424981 = struct::get(#"s_ww_quests_air_shrine_teleport");
+      var_5357def6 = struct::get(#"s_air_combat_teleport");
       var_eafa668c = "air_initiation_blocker";
       var_52584ae6 = "air_initiation_blocker_visual";
       var_5fc63180 = &function_29022c99;
@@ -687,8 +687,8 @@ function_809767d(str_hand) {
       var_525d0532 = zm_utility::function_d6046228(#"hash_68942e9f65e72829", #"hash_325135d069c6e5f7");
       var_cffb5613 = #"hash_15b57cf1d527f801";
       var_7c70e392 = "maps/zm_red/fx8_wq_dormant_transform_gaia";
-      var_ed424981 = struct::get(#"hash_3a6f44e6a7dad462");
-      var_5357def6 = struct::get(#"hash_2a2b0c50c31c7cf4");
+      var_ed424981 = struct::get(#"s_ww_quests_earth_shrine_teleport");
+      var_5357def6 = struct::get(#"s_earth_combat_teleport");
       var_eafa668c = "earth_initiation_blocker";
       var_52584ae6 = "earth_initiation_blocker_visual";
       var_5fc63180 = &function_dd1c5ae6;

@@ -89,7 +89,7 @@ init() {
 
 function_73808ab9(a_ents) {
   mdl_brazier = a_ents[#"prop 1"];
-  s_fx = struct::get(#"hash_495fb43788e05676");
+  s_fx = struct::get(#"s_danu_ra_tunnel_near_vista_brazier_fire");
   mdl_fx = util::spawn_model("tag_origin", s_fx.origin, s_fx.angles);
   s_fx struct::delete();
   mdl_fx linkTo(mdl_brazier, "tag_fx_jnt");

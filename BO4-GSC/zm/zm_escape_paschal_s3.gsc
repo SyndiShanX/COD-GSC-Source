@@ -1912,7 +1912,7 @@ function_b80b6749() {
   exploder::exploder("fxexp_shower_ambient_ground_fog");
   a_s_firewalls = struct::get_array("sh_ba_fx", "targetname");
   self thread function_cd0d0123(a_s_firewalls, "fxexp_flame_wall_door_glow_shower");
-  level flag::clear(#"hash_107c5504e3325022");
+  level flag::clear(#"ft_shower_to_warden_on");
   s_scene thread scene::play(#"aib_vign_zm_mob_banjo_ghost", "shot_of");
   wait 2;
 
@@ -2002,7 +2002,7 @@ function_b1aeb165(s_scene) {
 }
 
 function_549f1fcd(var_c34665fc) {
-  level flag::set(#"hash_107c5504e3325022");
+  level flag::set(#"ft_shower_to_warden_on");
 
   if(isDefined(level.var_9d950ce5)) {
     if(isDefined(level.var_9d950ce5.t_interact)) {

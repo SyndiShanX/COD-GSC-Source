@@ -215,13 +215,13 @@ function_f0e98e5f() {
     var_9b5d57b6 function_488e39dc();
   }
 
-  level.var_cb8f67c9 = struct::get_array(#"hash_550885c44d3cde5e");
+  level.var_cb8f67c9 = struct::get_array(#"white_audio_log_damage");
 
   foreach(var_9b5d57b6 in level.var_cb8f67c9) {
     var_9b5d57b6 function_4306cc3f();
   }
 
-  level.var_6db2e9b7 = struct::get_array(#"hash_2a97322faea2f000");
+  level.var_6db2e9b7 = struct::get_array(#"white_audio_log_modern");
 
   foreach(var_506f913 in level.var_6db2e9b7) {
     var_506f913 function_462cd7c0();
@@ -278,9 +278,9 @@ function_8c80503() {
 
   self thread function_d4c6dc0d();
   wait 2;
-  zm_hms_util::function_e308175e(#"hash_2d0c86fd62ab3853" + self.var_614bfc5c + 1 + "_sfx", self.origin);
+  zm_hms_util::function_e308175e(#"hash_2d0c86fd62ab3853" + self.log_id + 1 + "_sfx", self.origin);
 
-  iprintlnbold("<dev string:x87>" + self.var_614bfc5c);
+  iprintlnbold("<dev string:x87>" + self.log_id);
 
   self.is_playing_audio = 0;
 }
@@ -303,9 +303,9 @@ function_d4c6dc0d() {
 }
 
 uin_kls_counteruavdefeated() {
-  zm_hms_util::function_e308175e(#"hash_d065c4529d709fe" + self.var_614bfc5c + 1 + "_sfx", self.origin);
+  zm_hms_util::function_e308175e(#"hash_d065c4529d709fe" + self.log_id + 1 + "_sfx", self.origin);
 
-  iprintlnbold("<dev string:xa1>" + self.var_614bfc5c);
+  iprintlnbold("<dev string:xa1>" + self.log_id);
 }
 
 function_ac06ab3a() {
@@ -337,7 +337,7 @@ function_ac06ab3a() {
     var_2e2b46e8 zm_item_pickup::item_pickup_init(&function_1792ae3, 1);
   }
 
-  level.var_e046b238 = struct::get(#"hash_5201d44a6f57e32a");
+  level.var_e046b238 = struct::get(#"audio_reel_player");
   level.var_94b00cff = spawn("script_model", level.var_e046b238.origin);
   s_unitrigger = level.var_e046b238 zm_unitrigger::create(&function_6fb01110, 64, &function_aa07edab);
   s_unitrigger thread function_8352562a();

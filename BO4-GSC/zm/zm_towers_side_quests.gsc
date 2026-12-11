@@ -257,7 +257,7 @@ function_4b01369a() {
   while(true) {
     s_waitresult = level waittill(#"trap_activated");
     t_trap = s_waitresult.trap;
-    str_triggers = t_trap.var_a1aa5fa1;
+    str_triggers = t_trap.script_trigger_side;
 
     if(isDefined(str_triggers)) {
       array::thread_all(level.players, &function_294c9ea7, str_triggers);

@@ -80,7 +80,7 @@ function_b540b576() {
   level.a_s_audio_logs[4] = {
     #in_inventory: 0, #vo_line: var_68e586cf
   };
-  level.var_e046b238 = struct::get(#"hash_5201d44a6f57e32a");
+  level.var_e046b238 = struct::get(#"audio_reel_player");
   level.var_94b00cff = spawn("script_model", level.var_e046b238.origin);
   level.var_ba07f1de = zm_hms_util::function_bffcedde("office_audio_reel", "targetname", "script_int");
   level.var_804a56e3 = 0;
@@ -225,7 +225,7 @@ function_71112c33() {
 }
 
 function_488e39dc() {
-  if(self.var_614bfc5c == 2) {
+  if(self.log_id == 2) {
     self.var_47323b73 = self zm_unitrigger::create("", (32, 32, 64), &function_6ef57d1f);
     zm_unitrigger::function_89380dda(self.var_47323b73, 1);
     return;
@@ -252,13 +252,13 @@ function_8c80503() {
   zm_unitrigger::unregister_unitrigger(self.var_47323b73);
   self thread function_d4c6dc0d();
   wait 2;
-  self function_43ef7a9a(level.var_a89ec78a[self.var_614bfc5c], self.origin);
+  self function_43ef7a9a(level.var_a89ec78a[self.log_id], self.origin);
   self.is_playing_audio = 0;
 }
 
 function_43ef7a9a(a_audio, v_pos) {
   for(i = 0; i < a_audio.size; i++) {
-    var_d34b6d2b = function_b116e882(self.var_614bfc5c, i, 1);
+    var_d34b6d2b = function_b116e882(self.log_id, i, 1);
 
     if(isDefined(var_d34b6d2b)) {
       playSoundAtPosition(var_d34b6d2b, v_pos);
@@ -267,13 +267,13 @@ function_43ef7a9a(a_audio, v_pos) {
     playSoundAtPosition(a_audio[i], v_pos);
     n_wait_time = float(soundgetplaybacktime(a_audio[i])) / 1000;
     wait n_wait_time;
-    var_d34b6d2b = function_b116e882(self.var_614bfc5c, i, 0);
+    var_d34b6d2b = function_b116e882(self.log_id, i, 0);
 
     if(isDefined(var_d34b6d2b)) {
       playSoundAtPosition(var_d34b6d2b, v_pos);
     }
 
-    function_cfb5afb3(self.var_614bfc5c, i);
+    function_cfb5afb3(self.log_id, i);
   }
 }
 

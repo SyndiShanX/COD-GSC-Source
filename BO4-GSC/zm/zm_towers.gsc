@@ -549,13 +549,13 @@ init_announcer() {
   zm_audio::sndannouncervoxadd(#"hash_31347fc188da1db6", #"hash_2b7cdada327d66e8");
   zm_audio::sndannouncervoxadd(#"hash_6c9a2587a2563721", #"hash_195ac056692d16d7");
   zm_audio::sndannouncervoxadd(#"special_round_start", #"vox_special_round_start");
-  zm_audio::sndannouncervoxadd(#"hash_18134dc5b9b39a96", #"hash_71004562f08075fe");
+  zm_audio::sndannouncervoxadd(#"pap_quest_danu_encounter_started", #"hash_71004562f08075fe");
   zm_audio::sndannouncervoxadd(#"hash_589679a12150767a", #"hash_37fd0c2a4b8e0a74");
-  zm_audio::sndannouncervoxadd(#"hash_582eea77824b014d", #"hash_38dd82e156d0465");
+  zm_audio::sndannouncervoxadd(#"pap_quest_ra_encounter_started", #"hash_38dd82e156d0465");
   zm_audio::sndannouncervoxadd(#"hash_4abb12b14a38d2e9", #"hash_eabdfb2bae6559b");
-  zm_audio::sndannouncervoxadd(#"hash_5cc500f9282cd290", #"hash_67a5ea42470ad330");
+  zm_audio::sndannouncervoxadd(#"pap_quest_odin_encounter_started", #"hash_67a5ea42470ad330");
   zm_audio::sndannouncervoxadd(#"hash_15f5946d4968f144", #"hash_279f089aafe9045e");
-  zm_audio::sndannouncervoxadd(#"hash_20c64c155f7a0065", #"hash_21bdbf69a0d0a799");
+  zm_audio::sndannouncervoxadd(#"pap_quest_zeus_encounter_started", #"hash_21bdbf69a0d0a799");
   zm_audio::sndannouncervoxadd(#"hash_355567a6fa6d44d1", #"hash_594f2e892ce6cc37");
   zm_audio::sndannouncervoxadd(#"pap_quest_completed", #"hash_20930393d4b597bd");
   zm_audio::sndannouncervoxadd(#"hash_28dbb5b91d8a954e", #"vox_imp_jar_pickup");
@@ -618,7 +618,7 @@ function_63a4a57a() {
 function_f1e7bc35(s_spot) {
   self endon(#"death");
 
-  if(isDefined(s_spot.var_c104f8c7) && s_spot.var_c104f8c7) {
+  if(isDefined(s_spot.b_is_pap_encounter_spawn) && s_spot.b_is_pap_encounter_spawn) {
     return;
   }
 
@@ -630,16 +630,16 @@ function_f1e7bc35(s_spot) {
     case #"tiger":
       str_scene = s_spot.scriptbundlename;
 
-      if(isDefined(s_spot.var_1b4b343d)) {
-        self.var_1b4b343d = s_spot.var_1b4b343d;
+      if(isDefined(s_spot.script_closet)) {
+        self.script_closet = s_spot.script_closet;
       }
 
       break;
     case #"gladiator":
-      str_scene = s_spot.var_5b15e8cd;
+      str_scene = s_spot.script_destroyer_scene;
 
       if(self.subarchetype == #"gladiator_marauder") {
-        str_scene = s_spot.var_f8f13141;
+        str_scene = s_spot.script_marauder_scene;
       }
 
       break;
@@ -825,7 +825,7 @@ function_535ff7c4() {
 }
 
 function_b770efae(t_door, n_cost) {
-  if(isDefined(t_door.var_c947f134) && t_door.var_c947f134) {
+  if(isDefined(t_door.script_disable_door) && t_door.script_disable_door) {
     t_door setHintString(level.var_d5bd7049);
     return;
   }
@@ -834,19 +834,19 @@ function_b770efae(t_door, n_cost) {
 }
 
 function_57e80330(t_door) {
-  var_e1223439 = !isDefined(t_door.var_c947f134);
+  var_e1223439 = !isDefined(t_door.script_disable_door);
   return var_e1223439;
 }
 
 function_58a931ce() {
-  if(!isDefined(self.var_f5325380)) {
+  if(!isDefined(self.script_missile_clip)) {
     return;
   }
 
-  var_586fa0ec = getEnt(self.var_f5325380, "prefabname");
+  var_586fa0ec = getEnt(self.script_missile_clip, "prefabname");
 
   if(!isDefined(var_586fa0ec)) {
-    var_586fa0ec = getEnt(self.var_f5325380, "targetname");
+    var_586fa0ec = getEnt(self.script_missile_clip, "targetname");
   }
 
   self waittill(#"door_opened");

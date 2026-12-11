@@ -71,31 +71,31 @@ function_e91e867d() {
   level.var_ad63608b = 0;
 
   foreach(v_flinger in level.a_v_flingers) {
-    v_flinger.var_4f952763 = struct::get_array(v_flinger.var_16c4809e + v_flinger.str_location, "targetname");
-    v_flinger.var_9b23f7b9 = struct::get(v_flinger.var_405b850e + v_flinger.str_location, "targetname");
+    v_flinger.var_4f952763 = struct::get_array(v_flinger.str_flinger_landing_point + v_flinger.str_location, "targetname");
+    v_flinger.var_9b23f7b9 = struct::get(v_flinger.str_flinger_ai_launch_angle + v_flinger.str_location, "targetname");
 
-    if(isDefined(v_flinger.var_f14e88a)) {
-      v_flinger.var_48abac67 = struct::get(v_flinger.var_f14e88a + v_flinger.str_location, "targetname");
+    if(isDefined(v_flinger.str_flinger_landing_point_reward)) {
+      v_flinger.var_48abac67 = struct::get(v_flinger.str_flinger_landing_point_reward + v_flinger.str_location, "targetname");
     }
 
-    if(isDefined(v_flinger.var_31baf28b)) {
-      v_flinger.var_bd5b9576 = struct::get(v_flinger.var_31baf28b + v_flinger.str_location, "targetname");
+    if(isDefined(v_flinger.str_flinger_rotate)) {
+      v_flinger.var_bd5b9576 = struct::get(v_flinger.str_flinger_rotate + v_flinger.str_location, "targetname");
     }
 
-    if(isDefined(v_flinger.var_5822e915)) {
-      v_flinger.var_28a430ac = struct::get(v_flinger.var_5822e915 + v_flinger.str_location, "targetname");
+    if(isDefined(v_flinger.str_flinger)) {
+      v_flinger.var_28a430ac = struct::get(v_flinger.str_flinger + v_flinger.str_location, "targetname");
 
       if(!(v_flinger.str_location === "island" && zm_utility::is_standard())) {
         v_flinger.var_28a430ac flinger_init();
       }
     }
 
-    if(isDefined(v_flinger.var_8676f581)) {
-      v_flinger.var_12d831a6 = getEntArray(v_flinger.var_8676f581 + v_flinger.str_location, "targetname");
+    if(isDefined(v_flinger.str_flinger_in_use_blocker)) {
+      v_flinger.var_12d831a6 = getEntArray(v_flinger.str_flinger_in_use_blocker + v_flinger.str_location, "targetname");
     }
 
-    if(isDefined(v_flinger.var_2acbff02)) {
-      v_flinger.var_311f378d = struct::get(v_flinger.var_2acbff02 + v_flinger.str_location, "targetname");
+    if(isDefined(v_flinger.str_visibility)) {
+      v_flinger.var_311f378d = struct::get(v_flinger.str_visibility + v_flinger.str_location, "targetname");
     }
 
     if(v_flinger.str_location === "ship") {

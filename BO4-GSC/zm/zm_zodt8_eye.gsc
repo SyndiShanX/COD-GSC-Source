@@ -745,7 +745,7 @@ function_a55a0339(str_loc) {
 
     self.a_s_path[self.a_s_path.size] = var_461e7e58;
 
-    if(isDefined(var_461e7e58.var_f0b23ec1) && var_461e7e58.var_f0b23ec1) {
+    if(isDefined(var_461e7e58.script_boss_path_hold_transfer) && var_461e7e58.script_boss_path_hold_transfer) {
       self.n_path_start = n_path_index;
     }
   }

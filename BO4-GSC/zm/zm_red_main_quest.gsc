@@ -459,7 +459,7 @@ function_881659b(n_index, b_skipped) {
   level clientfield::set("" + #"oil_trail_decal", n_index);
 
   if(!b_skipped) {
-    level scene::play(#"hash_76acbb03fdd478a0" + var_e13b91f9.var_471a77a9 + "_bundle");
+    level scene::play(#"hash_76acbb03fdd478a0" + var_e13b91f9.fxa_id + "_bundle");
   }
 
   var_782728a8 showpart("tag_emissive");
@@ -1214,7 +1214,7 @@ function_8b20a029() {
       v_angles = vectortoangles(var_b033e1a5);
       v_angles = (0, v_angles[1], 0);
 
-      if(var_8899ca5c.targetname == #"hash_1d9730159c4cbb32") {
+      if(var_8899ca5c.targetname == #"mdl_statue_split_03") {
         v_angles += (0, 10, 0);
       }
 
@@ -1241,15 +1241,15 @@ function_7a8d146e(var_99fea1a4, v_angles) {
   n_y = var_99fea1a4.origin[1];
   n_z = var_99fea1a4.origin[2];
 
-  switch (self.var_d9488319) {
+  switch (self.end_axis) {
     case 0:
-      n_x += self.var_d9a41f3c;
+      n_x += self.end_diff;
       break;
     case 1:
-      n_y += self.var_d9a41f3c;
+      n_y += self.end_diff;
       break;
     case 2:
-      n_z += self.var_d9a41f3c;
+      n_z += self.end_diff;
       break;
     default:
       break;
@@ -1257,11 +1257,11 @@ function_7a8d146e(var_99fea1a4, v_angles) {
 
   var_e18247ac = (n_x, n_y, n_z);
 
-  if(isDefined(self.var_86928b64)) {
+  if(isDefined(self.adjust_axis)) {
     v_forward = anglesToForward(v_angles);
-    var_a0fca4e1 = var_e18247ac + self.var_5b6446b4 * v_forward;
+    var_a0fca4e1 = var_e18247ac + self.adjust_diff * v_forward;
 
-    switch (self.var_86928b64) {
+    switch (self.adjust_axis) {
       case 0:
         n_diff = var_a0fca4e1[0] - var_99fea1a4.origin[0];
         var_e18247ac += (n_diff * -1, 0, 0);
@@ -1445,7 +1445,7 @@ rotate_statue(b_reset = 1) {
   v_angles = vectortoangles(var_b033e1a5);
   v_angles = (0, v_angles[1], 0);
 
-  if(self.targetname == #"hash_1d9730159c4cbb32") {
+  if(self.targetname == #"mdl_statue_split_03") {
     v_angles += (0, 10, 0);
   }
 
@@ -1507,9 +1507,9 @@ split_cleanup(b_skipped, var_19e802fa) {
 function_3ffc2c9e() {
   s_prophecy = spawnStruct();
   level.var_cc9c60d2 = s_prophecy;
-  a_s_roots[#"easy"] = struct::get_array(#"hash_2783a0c589b287e5");
-  a_s_roots[#"medium"] = struct::get_array(#"hash_7262d5ff710a3d2c");
-  a_s_roots[#"hard"] = struct::get_array(#"hash_3686ffef2f4fe836");
+  a_s_roots[#"easy"] = struct::get_array(#"s_prophecy_open_easy");
+  a_s_roots[#"medium"] = struct::get_array(#"s_prophecy_open_medium");
+  a_s_roots[#"hard"] = struct::get_array(#"s_prophecy_open_hard");
   s_prophecy.a_s_roots = a_s_roots;
   a_mdl_sundial[#"outer"] = getEnt("mdl_prophecy_code_easy", "targetname");
   a_mdl_sundial[#"middle"] = getEnt("mdl_prophecy_code_medium", "targetname");
@@ -1911,12 +1911,12 @@ place_spear_setup(b_skipped) {
     return;
   }
 
-  s_loc = struct::get(#"hash_1deabdaf47d6a78");
+  s_loc = struct::get(#"s_prophecy_inject_act");
   e_player = s_loc zm_unitrigger::function_fac87205(&function_63b805db, 96);
 }
 
 place_spear_cleanup(b_skipped, var_19e802fa) {
-  s_loc = struct::get(#"hash_1deabdaf47d6a78");
+  s_loc = struct::get(#"s_prophecy_inject_act");
 
   if(isDefined(s_loc.s_unitrigger)) {
     zm_unitrigger::unregister_unitrigger(s_loc.s_unitrigger);
@@ -1927,7 +1927,7 @@ place_spear_cleanup(b_skipped, var_19e802fa) {
   s_spear = struct::get(#"s_prophecy_inject");
   mdl_spear = util::spawn_model("c_t8_zmb_dlc2_gegenees_spear_golden", s_spear.origin, s_spear.angles);
   s_spear struct::delete();
-  var_f8d39ecf = struct::get(#"hash_69e0bef55957f3ff");
+  var_f8d39ecf = struct::get(#"s_prophecy_inject_futz");
   var_48474ec7 = util::spawn_model(#"tag_origin", var_f8d39ecf.origin, var_f8d39ecf.angles);
   var_f8d39ecf struct::delete();
   var_7bb826c5 = getEnt("mdl_prophecy_block", "targetname");
@@ -1978,7 +1978,7 @@ sundial_puzzle_cleanup(b_skipped, var_19e802fa) {
     array::delete_all(a_mdl_symbols);
   }
 
-  s_unitrigger = struct::get(#"hash_1deabdaf47d6a78");
+  s_unitrigger = struct::get(#"s_prophecy_inject_act");
 
   if(isDefined(s_unitrigger)) {
     if(isDefined(s_unitrigger.s_unitrigger)) {
@@ -1989,7 +1989,7 @@ sundial_puzzle_cleanup(b_skipped, var_19e802fa) {
     s_unitrigger struct::delete();
   }
 
-  s_end = struct::get(#"hash_a42e01481663cf0");
+  s_end = struct::get(#"s_prophecy_inject_light");
   s_end struct::delete();
   var_48474ec7 = s_prophecy.var_48474ec7;
 
@@ -2020,7 +2020,7 @@ function_4c903aa5() {
   a_mdl_sundial = s_prophecy.a_mdl_sundial;
   a_n_symbols = array(2, 3, 4, 5, 6, 7, 8);
   b_clockwise = math::cointoss();
-  s_unitrigger = struct::get(#"hash_1deabdaf47d6a78");
+  s_unitrigger = struct::get(#"s_prophecy_inject_act");
   s_unitrigger zm_unitrigger::create(&function_63b805db, 96);
   s_unitrigger thread function_8e8da19a();
 
@@ -2241,7 +2241,7 @@ function_c48b575b(s_params) {
 
 function_7e47a01a(v_start) {
   params = level.var_7fe61e7a;
-  s_end = struct::get(#"hash_a42e01481663cf0");
+  s_end = struct::get(#"s_prophecy_inject_light");
 
   if(!isDefined(s_end)) {
     return;
@@ -2431,7 +2431,7 @@ init_light() {
   level thread scene::init(#"p8_fxanim_zm_red_ankh_chaos_scene");
 
   if(zm_utility::is_ee_enabled()) {
-    s_staff = struct::get(#"hash_711f47fcf57e02d6");
+    s_staff = struct::get(#"s_light_pole_storage");
     s_light.mdl_staff = util::spawn_model(s_staff.model, s_staff.origin, s_staff.angles);
     s_staff struct::delete();
     str_shot = "init_idle";
@@ -2494,11 +2494,11 @@ free_ankh_cleanup(b_skipped, var_19e802fa) {
 }
 
 function_11d400f9() {
-  s_start = struct::get(#"hash_b2180b8714f30b");
+  s_start = struct::get(#"s_light_key_ignite_start");
   mdl_fx = util::spawn_model(#"tag_origin", s_start.origin);
   s_start struct::delete();
   mdl_fx clientfield::set("" + #"hash_6d76e4b7a31537af", 1);
-  s_end = struct::get(#"hash_16d7f49b344088ee");
+  s_end = struct::get(#"s_light_key_ignite_end");
   v_end = s_end.origin;
   mdl_fx moveTo(v_end, 0.5);
   mdl_fx waittilltimeout(0.5, #"movedone");
@@ -2552,7 +2552,7 @@ function_49b3f5aa() {
     return;
   }
 
-  s_target = struct::get(#"hash_2419db3559d2bbcb");
+  s_target = struct::get(#"s_light_key_target");
   v_target = s_target.origin;
 
   while(true) {
@@ -2587,7 +2587,7 @@ function_d62a2d14() {
     return;
   }
 
-  s_target = struct::get(#"hash_2419db3559d2bbcb");
+  s_target = struct::get(#"s_light_key_target");
   v_target = s_target.origin;
 
   while(true) {
@@ -2602,7 +2602,7 @@ function_d62a2d14() {
 
 take_ankh_setup(b_skipped) {
   level endon(#"end_game", #"hash_589a676acbec281a" + "_ended_early");
-  s_loc = struct::get(#"hash_6812ea5a7f9fdf21");
+  s_loc = struct::get(#"s_light_key_take");
 
   if(b_skipped) {
     s_loc struct::delete();
@@ -2615,7 +2615,7 @@ take_ankh_setup(b_skipped) {
 }
 
 take_ankh_cleanup(b_skipped, var_19e802fa) {
-  s_loc = struct::get(#"hash_6812ea5a7f9fdf21");
+  s_loc = struct::get(#"s_light_key_take");
 
   if(isDefined(s_loc)) {
     if(isDefined(s_loc.s_unitrigger)) {
@@ -2702,7 +2702,7 @@ defend_ra_cleanup(b_skipped, var_19e802fa) {
     s_unitrigger.s_unitrigger = undefined;
   }
 
-  s_ww = struct::get(#"hash_1cc363b6ee27ea18");
+  s_ww = struct::get(#"s_light_helper_assist");
 
   if(isDefined(s_ww)) {
     s_ww struct::delete();
@@ -2712,7 +2712,7 @@ defend_ra_cleanup(b_skipped, var_19e802fa) {
   t_far = getEnt("t_light_fuel_ignite_far", "targetname");
   t_close delete();
   t_far delete();
-  a_s_scenes = struct::get_array(#"hash_eef2e238d701a8e");
+  a_s_scenes = struct::get_array(#"s_light_sabotage_target");
 
   foreach(s_scene in a_s_scenes) {
     s_blocked = struct::get(s_scene.target);
@@ -2737,7 +2737,7 @@ function_ecbc541d() {
   s_light.var_f1e9d276 = 1;
   s_light.var_7134dc2b = var_19d2da88 gettagorigin("staff_jnt");
   s_unitrigger = struct::get(#"s_light_pole");
-  s_ww = struct::get(#"hash_1cc363b6ee27ea18");
+  s_ww = struct::get(#"s_light_helper_assist");
   var_d93f6af3 = s_ww.model;
   var_151563d0 = s_ww.origin;
   var_97e6bcd7 = s_ww.angles;
@@ -3030,10 +3030,10 @@ function_e4162ab8() {
 
   self zombie_utility::set_zombie_run_cycle_override_value("sprint");
   self val::set(#"hash_644a9e9d528c2f44", "ignoreall", 1);
-  a_s_scenes = struct::get_array(#"hash_eef2e238d701a8e");
+  a_s_scenes = struct::get_array(#"s_light_sabotage_target");
   s_scene = arraygetclosest(self.origin, a_s_scenes);
   v_scene = s_scene.origin;
-  s_source = struct::get(#"hash_28652987572c5885");
+  s_source = struct::get(#"s_light_fuel_start");
   v_source = s_source.origin;
   self.var_67faa700 = 1;
   self setgoal(v_scene, 1);
@@ -3062,7 +3062,7 @@ function_e4162ab8() {
   self thread function_fbbee9d0(s_scene, str_scene);
   level waittilltimeout(4, #"light_fuel_blocked");
   s_blocked = struct::get(s_scene.target);
-  n_cf = s_blocked.var_333e279d;
+  n_cf = s_blocked.script_light_cf;
   level notify(#"hash_d0d79bd22a685c1", {
     #var_83aeafd6: self, #n_cf: n_cf
   });
@@ -3339,7 +3339,7 @@ take_staff_setup(b_skipped) {
   level thread scene::play(#"p8_fxanim_zm_red_ra_wall_bundle");
   var_4b6d2c14 = getEnt("script_brush_hole_blend_01", "targetname");
   var_4b6d2c14 delete();
-  s_loc = struct::get(#"hash_1ab7c0d94efd8f5b");
+  s_loc = struct::get(#"s_light_pole_act");
 
   if(b_skipped) {
     s_loc struct::delete();
@@ -3354,7 +3354,7 @@ take_staff_setup(b_skipped) {
 
 take_staff_cleanup(b_skipped, var_19e802fa) {
   level notify(#"light_staff_taken");
-  s_loc = struct::get(#"hash_1ab7c0d94efd8f5b");
+  s_loc = struct::get(#"s_light_pole_act");
 
   if(isDefined(s_loc)) {
     if(isDefined(s_loc.s_unitrigger)) {
@@ -3371,7 +3371,7 @@ take_staff_cleanup(b_skipped, var_19e802fa) {
 
 function_de6854c2() {
   level endon(#"end_game");
-  s_dest = struct::get(#"hash_1ab7c0d94efd8f5b");
+  s_dest = struct::get(#"s_light_pole_act");
   v_dest = s_dest.origin;
   b_played = 0;
 
@@ -3461,8 +3461,8 @@ give_staff_cleanup(b_skipped, var_19e802fa) {
   }
 
   level thread function_5436fd42();
-  var_fbefc1ba = struct::get(#"hash_6873469a7f41e2af");
-  s_beam_end = struct::get(#"hash_258b38a5968b7b5a");
+  var_fbefc1ba = struct::get(#"s_light_gold_start");
+  s_beam_end = struct::get(#"s_light_gold_end");
   var_fbefc1ba struct::delete();
   s_beam_end struct::delete();
   level thread scene::play(#"p8_fxanim_zm_red_vapor_altar_ra_arms_bundle", "lower_staff");
@@ -3495,7 +3495,7 @@ function_f10904df() {
 
 function_5436fd42() {
   level endon(#"end_game");
-  s_rumble = struct::get(#"hash_6873469a7f41e2af");
+  s_rumble = struct::get(#"s_light_gold_start");
 
   if(!isDefined(s_rumble)) {
     return;
@@ -3592,14 +3592,14 @@ init_play() {
   var_38e73d19[#"light"] = "" + #"hash_4e3e66f200f76f34";
   var_38e73d19[#"return"] = "" + #"hash_565ca9982285f23e";
   s_play.var_38e73d19 = var_38e73d19;
-  a_s_spotlights[#"death"] = struct::get(#"hash_11302005e130b7eb");
-  a_s_spotlights[#"earth"] = struct::get(#"hash_2b292979020933aa");
-  a_s_spotlights[#"air"] = struct::get(#"hash_286a392e24892dee");
-  a_s_spotlights[#"light"] = struct::get(#"hash_5ae30fa5823821ee");
-  a_s_spotlights[1] = struct::get(#"hash_2038ad2a6cbb9188");
-  a_s_spotlights[2] = struct::get(#"hash_2038b02a6cbb96a1");
-  a_s_spotlights[3] = struct::get(#"hash_2038af2a6cbb94ee");
-  a_s_spotlights[4] = struct::get(#"hash_2038b22a6cbb9a07");
+  a_s_spotlights[#"death"] = struct::get(#"s_play_damned_home");
+  a_s_spotlights[#"earth"] = struct::get(#"s_play_life_home");
+  a_s_spotlights[#"air"] = struct::get(#"s_play_clouds_home");
+  a_s_spotlights[#"light"] = struct::get(#"s_play_sun_home");
+  a_s_spotlights[1] = struct::get(#"s_play_away_1");
+  a_s_spotlights[2] = struct::get(#"s_play_away_2");
+  a_s_spotlights[3] = struct::get(#"s_play_away_3");
+  a_s_spotlights[4] = struct::get(#"s_play_away_4");
   s_play.a_s_spotlights = a_s_spotlights;
   var_ed2fbe40[#"death"] = "" + #"play_death_spotlight";
   var_ed2fbe40[#"earth"] = "" + #"hash_7e49e921c4dd052f";
@@ -4982,11 +4982,11 @@ function_542a6ee4(e_player, str_ww, str_task, n_spotlight, var_d8d4faff) {
 
     switch (str_ww) {
       case #"death":
-        var_8959ce50 = array(#"hash_75db9afbf4e59ab7", #"hash_75db9bfbf4e59c6a");
+        var_8959ce50 = array(#"s_play_damned_1", #"s_play_damned_2");
         str_group = array::random(var_8959ce50);
 
         if(isDefined(s_play.var_ecc915b5) && s_play.var_ecc915b5) {
-          str_group = #"hash_75db9afbf4e59ab7";
+          str_group = #"s_play_damned_1";
         }
 
         a_s_spawns = struct::get_array(str_group);
@@ -4995,7 +4995,7 @@ function_542a6ee4(e_player, str_ww, str_task, n_spotlight, var_d8d4faff) {
         level function_37411f7e(a_s_spawns, str_ww, 0, 1, var_d8d4faff);
         break;
       case #"earth":
-        var_8959ce50 = array(#"hash_56c60404554c8d15", #"hash_56c60104554c87fc");
+        var_8959ce50 = array(#"s_play_grassed_1", #"s_play_grassed_2");
         str_group = array::random(var_8959ce50);
         a_s_spawns = struct::get_array(str_group);
         n_to_kill += a_s_spawns.size;
@@ -5007,7 +5007,7 @@ function_542a6ee4(e_player, str_ww, str_task, n_spotlight, var_d8d4faff) {
         level function_37411f7e(a_s_spawns, str_ww, 0, 1, var_d8d4faff);
         break;
       case #"light":
-        var_8959ce50 = array(#"hash_5a3fbb7f6ef6cdb8", #"hash_5a3fbe7f6ef6d2d1");
+        var_8959ce50 = array(#"s_play_tanned_1", #"s_play_tanned_2");
         str_group = array::random(var_8959ce50);
         a_s_spawns = struct::get_array(str_group);
         n_to_kill += 12;
@@ -5300,7 +5300,7 @@ function_79a4f7f8() {
   level endon(#"end_game", #"play" + "_ended_early", #"play_act_completed", #"hash_666e960831b9abc4", #"hash_285de4ce79135552");
   n_random_wait = randomfloatrange(10, 20);
   wait n_random_wait;
-  s_spawn = struct::get(#"hash_55ffe99e3e9981b7");
+  s_spawn = struct::get(#"s_play_sabotage_big");
 
   while(true) {
     ai_gegenees = zombie_gegenees_util::spawn_single(1, s_spawn);
@@ -5813,8 +5813,8 @@ mid_igc_setup(b_skipped) {
     return;
   }
 
-  s_stanton = struct::get(#"hash_5391982125b20498");
-  s_bruno = struct::get(#"hash_401be93bf2a88e39");
+  s_stanton = struct::get(#"s_blood_scar_start");
+  s_bruno = struct::get(#"s_blood_brute_start");
   e_stanton dontinterpolate();
   e_stanton setOrigin(s_stanton.origin);
   e_stanton setvisibletoall();
@@ -5942,8 +5942,8 @@ mid_igc_cleanup(b_skipped, var_19e802fa) {
 
   mdl_weapon_clip = getEnt("mdl_blood_bounce", "targetname");
   mdl_weapon_clip delete();
-  s_stanton = struct::get(#"hash_125d10ad0d2bf469");
-  s_bruno = struct::get(#"hash_4c80f9a7539d48a8");
+  s_stanton = struct::get(#"s_blood_scar_end");
+  s_bruno = struct::get(#"s_blood_brute_end");
   var_45de69ce = s_stanton.origin;
   var_8fa0b4c1 = s_stanton.angles;
   var_43b8df0c = s_bruno.origin;
@@ -6072,8 +6072,8 @@ init_bot() {
 
 function_5a8c0d95() {
   level endon(#"end_game");
-  s_mirror = struct::get(#"hash_5a26d9402630b7e1");
-  s_base = struct::get(#"hash_4d4ad65b737bdceb");
+  s_mirror = struct::get(#"s_blood_direct_main");
+  s_base = struct::get(#"s_blood_direct_support");
   playrumbleonposition(#"hash_78384ae5c2a95e85", s_base.origin);
   v_mirror = s_mirror.origin - (0, 0, 256);
   v_base = s_base.origin - (0, 0, 256);
@@ -6192,16 +6192,16 @@ cleanse_setup(b_skipped) {
   a_s_spawns = struct::get_array(#"river_lower_spawns");
 
   foreach(s_spawn in a_s_spawns) {
-    if(isDefined(s_spawn.var_8448183f) && s_spawn.var_8448183f && isDefined(s_spawn.script_noteworthy)) {
+    if(isDefined(s_spawn.b_cleanse_disabled) && s_spawn.b_cleanse_disabled && isDefined(s_spawn.script_noteworthy)) {
       switch (s_spawn.script_noteworthy) {
         default:
-          str_move = #"hash_18cccc85670ce70e";
+          str_move = #"s_cleanse_move_normal";
           break;
         case #"gegenees_location":
-          str_move = #"hash_6c2f8e1ec515638";
+          str_move = #"s_cleanse_move_armed";
           break;
         case #"blight_father_location":
-          str_move = #"hash_37ed662e10c50b79";
+          str_move = #"s_cleanse_move_tongue";
           break;
       }
 
@@ -6255,7 +6255,7 @@ cleanse_cleanup(b_skipped, var_19e802fa) {
     callback::on_connect(&function_7b4b880f);
     array::thread_all(getPlayers(), &function_7b4b880f);
     level thread function_1f6e4a6d();
-    s_summon = struct::get(#"hash_6e87a80cd6f532b3");
+    s_summon = struct::get(#"s_cleanse_stab_result");
     var_1f514a0c = util::spawn_model(s_summon.model, s_summon.origin, s_summon.angles);
     s_summon struct::delete();
     var_1f514a0c zm_utility::create_zombie_point_of_interest(undefined, 16, 10000);
@@ -6592,7 +6592,7 @@ ignite_ballista_cleanup(b_skipped, var_19e802fa) {
   callback::remove_on_connect(&function_2b23b087);
   array::notify_all(getPlayers(), #"hash_659f3fc9efbd4620");
   s_strike = struct::get(#"s_cleanse_arm");
-  s_stand = struct::get(#"hash_3e111145a5afc255");
+  s_stand = struct::get(#"s_cleanse_arm_reach");
   s_strike struct::delete();
   s_stand struct::delete();
   s_cleanse = level.var_29e8cce2;
@@ -6613,7 +6613,7 @@ function_2b23b087() {
   level endon(#"end_game", #"ignite_ballista" + "_ended_early", #"hash_659f3fc9efbd4620");
   self endon(#"disconnect");
   s_strike = struct::get(#"s_cleanse_arm");
-  s_stand = struct::get(#"hash_3e111145a5afc255");
+  s_stand = struct::get(#"s_cleanse_arm_reach");
   v_strike = s_strike.origin;
   v_stand = s_stand.origin;
 

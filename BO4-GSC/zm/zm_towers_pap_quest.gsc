@@ -81,10 +81,10 @@ function_90a833e2() {
   level flag::init(#"pap_disabled");
   level flag::init(#"pap_quest_started");
   level flag::init(#"hash_798d51388d6e10f4");
-  level flag::init(#"hash_18134dc5b9b39a96");
-  level flag::init(#"hash_582eea77824b014d");
-  level flag::init(#"hash_5cc500f9282cd290");
-  level flag::init(#"hash_20c64c155f7a0065");
+  level flag::init(#"pap_quest_danu_encounter_started");
+  level flag::init(#"pap_quest_ra_encounter_started");
+  level flag::init(#"pap_quest_odin_encounter_started");
+  level flag::init(#"pap_quest_zeus_encounter_started");
   level flag::init(#"hash_589679a12150767a");
   level flag::init(#"hash_4abb12b14a38d2e9");
   level flag::init(#"hash_15f5946d4968f144");
@@ -168,19 +168,19 @@ pap_quest_init(var_5ea5c94d) {
 }
 
 function_18b39e14() {
-  if(level flag::get(#"hash_18134dc5b9b39a96") && !level flag::get(#"hash_589679a12150767a")) {
+  if(level flag::get(#"pap_quest_danu_encounter_started") && !level flag::get(#"hash_589679a12150767a")) {
     function_3effad88(#"danu");
   }
 
-  if(level flag::get(#"hash_582eea77824b014d") && !level flag::get(#"hash_4abb12b14a38d2e9")) {
+  if(level flag::get(#"pap_quest_ra_encounter_started") && !level flag::get(#"hash_4abb12b14a38d2e9")) {
     function_3effad88(#"ra");
   }
 
-  if(level flag::get(#"hash_5cc500f9282cd290") && !level flag::get(#"hash_15f5946d4968f144")) {
+  if(level flag::get(#"pap_quest_odin_encounter_started") && !level flag::get(#"hash_15f5946d4968f144")) {
     function_3effad88(#"odin");
   }
 
-  if(level flag::get(#"hash_20c64c155f7a0065") && !level flag::get(#"hash_355567a6fa6d44d1")) {
+  if(level flag::get(#"pap_quest_zeus_encounter_started") && !level flag::get(#"hash_355567a6fa6d44d1")) {
     function_3effad88(#"zeus");
   }
 }
@@ -191,19 +191,19 @@ function_3effad88(str_tower) {
   switch (str_tower) {
     case #"danu":
       var_e362d075 = getEnt("t_pap_quest_danu_encounter", "targetname");
-      level flag::clear(#"hash_18134dc5b9b39a96");
+      level flag::clear(#"pap_quest_danu_encounter_started");
       break;
     case #"ra":
       var_e362d075 = getEnt("t_pap_quest_ra_encounter", "targetname");
-      level flag::clear(#"hash_582eea77824b014d");
+      level flag::clear(#"pap_quest_ra_encounter_started");
       break;
     case #"odin":
       var_e362d075 = getEnt("t_pap_quest_odin_encounter", "targetname");
-      level flag::clear(#"hash_5cc500f9282cd290");
+      level flag::clear(#"pap_quest_odin_encounter_started");
       break;
     case #"zeus":
       var_e362d075 = getEnt("t_pap_quest_zeus_encounter", "targetname");
-      level flag::clear(#"hash_20c64c155f7a0065");
+      level flag::clear(#"pap_quest_zeus_encounter_started");
       break;
   }
 
@@ -215,10 +215,10 @@ function_3effad88(str_tower) {
 
 pap_quest_restart() {
   level notify(#"pap_quest_restart");
-  level flag::clear(#"hash_18134dc5b9b39a96");
-  level flag::clear(#"hash_582eea77824b014d");
-  level flag::clear(#"hash_5cc500f9282cd290");
-  level flag::clear(#"hash_20c64c155f7a0065");
+  level flag::clear(#"pap_quest_danu_encounter_started");
+  level flag::clear(#"pap_quest_ra_encounter_started");
+  level flag::clear(#"pap_quest_odin_encounter_started");
+  level flag::clear(#"pap_quest_zeus_encounter_started");
   level flag::clear(#"hash_589679a12150767a");
   level flag::clear(#"hash_4abb12b14a38d2e9");
   level flag::clear(#"hash_15f5946d4968f144");
@@ -273,16 +273,16 @@ function_64f2d6de(a_ents) {
   a_mdl_heads = getEntArray("mdl_pap_quest_head", "targetname");
 
   foreach(mdl_head in a_mdl_heads) {
-    mdl_head linkTo(var_f99f1421, mdl_head.var_d06913fa);
+    mdl_head linkTo(var_f99f1421, mdl_head.script_pap_quest_tag);
   }
 }
 
 function_97e78811(var_5ea5c94d, ended_early) {
   if(var_5ea5c94d || ended_early) {
-    level flag::set(#"hash_18134dc5b9b39a96");
-    level flag::set(#"hash_582eea77824b014d");
-    level flag::set(#"hash_5cc500f9282cd290");
-    level flag::set(#"hash_20c64c155f7a0065");
+    level flag::set(#"pap_quest_danu_encounter_started");
+    level flag::set(#"pap_quest_ra_encounter_started");
+    level flag::set(#"pap_quest_odin_encounter_started");
+    level flag::set(#"pap_quest_zeus_encounter_started");
     level flag::set(#"hash_589679a12150767a");
     level flag::set(#"hash_4abb12b14a38d2e9");
     level flag::set(#"hash_15f5946d4968f144");
@@ -305,7 +305,7 @@ function_199b1814(str_tower, str_encounter) {
   switch (str_tower) {
     case #"danu":
       str_trigger = "t_pap_quest_danu_encounter";
-      var_31e5b512 = #"hash_18134dc5b9b39a96";
+      var_31e5b512 = #"pap_quest_danu_encounter_started";
       var_def2a519 = #"hash_589679a12150767a";
       level.var_58e06b5b = str_encounter;
       var_33a5ad52 = struct::get_array("s_pap_encounter_scenes_danu_destroyer");
@@ -315,7 +315,7 @@ function_199b1814(str_tower, str_encounter) {
       break;
     case #"ra":
       str_trigger = "t_pap_quest_ra_encounter";
-      var_31e5b512 = #"hash_582eea77824b014d";
+      var_31e5b512 = #"pap_quest_ra_encounter_started";
       var_def2a519 = #"hash_4abb12b14a38d2e9";
       level.var_b941799e = str_encounter;
       var_33a5ad52 = struct::get_array("s_pap_encounter_scenes_ra_destroyer");
@@ -325,7 +325,7 @@ function_199b1814(str_tower, str_encounter) {
       break;
     case #"odin":
       str_trigger = "t_pap_quest_odin_encounter";
-      var_31e5b512 = #"hash_5cc500f9282cd290";
+      var_31e5b512 = #"pap_quest_odin_encounter_started";
       var_def2a519 = #"hash_15f5946d4968f144";
       level.var_34bb868f = str_encounter;
       var_33a5ad52 = struct::get_array("s_pap_encounter_scenes_odin_destroyer");
@@ -335,7 +335,7 @@ function_199b1814(str_tower, str_encounter) {
       break;
     case #"zeus":
       str_trigger = "t_pap_quest_zeus_encounter";
-      var_31e5b512 = #"hash_20c64c155f7a0065";
+      var_31e5b512 = #"pap_quest_zeus_encounter_started";
       var_def2a519 = #"hash_355567a6fa6d44d1";
       level.var_c90f6df9 = str_encounter;
       var_33a5ad52 = struct::get_array("s_pap_encounter_scenes_zeus_destroyer");
@@ -370,22 +370,22 @@ function_199b1814(str_tower, str_encounter) {
     case #"danu":
       str_encounter = level.var_58e06b5b;
       str_exploder = "fxexp_gong_danu";
-      var_38e7a8be = #"hash_18134dc5b9b39a96";
+      var_38e7a8be = #"pap_quest_danu_encounter_started";
       break;
     case #"ra":
       str_encounter = level.var_b941799e;
       str_exploder = "fxexp_gong_ra";
-      var_38e7a8be = #"hash_582eea77824b014d";
+      var_38e7a8be = #"pap_quest_ra_encounter_started";
       break;
     case #"odin":
       str_encounter = level.var_34bb868f;
       str_exploder = "fxexp_gong_odin";
-      var_38e7a8be = #"hash_5cc500f9282cd290";
+      var_38e7a8be = #"pap_quest_odin_encounter_started";
       break;
     case #"zeus":
       str_encounter = level.var_c90f6df9;
       str_exploder = "fxexp_gong_zeus";
-      var_38e7a8be = #"hash_20c64c155f7a0065";
+      var_38e7a8be = #"pap_quest_zeus_encounter_started";
       break;
   }
 
@@ -656,7 +656,7 @@ function_f18e2775() {
   var_9840ab47 = getEntArray("pap_quest_encounter_triggers", "script_noteworthy");
 
   foreach(var_324ea742 in var_9840ab47) {
-    if(!level flag::get(hash(var_324ea742.var_bc2bade2))) {
+    if(!level flag::get(hash(var_324ea742.script_pap_quest_flag))) {
       var_324ea742 triggerenable(1);
     }
   }
@@ -882,7 +882,7 @@ function_156669dd(var_5ea5c94d, ended_early) {
 
 function_9b320791() {
   level endon(#"end_game");
-  str_notify = self.var_427eb1ae;
+  str_notify = self.script_pap_quest_gib_notify;
   level waittill(str_notify);
   self thread fx::play("fx_challenge_head_blood_burst", self getcentroid(), undefined, undefined, 1, undefined, 1, 0);
   self notify(#"fx_stop_blood_drips");
@@ -1052,7 +1052,7 @@ function_1191a919(str_encounter) {
 }
 
 function_61cf4d04() {
-  level scene::play(self.var_28f6edb7, "Shot 1");
+  level scene::play(self.script_pap_quest_fxanim, "Shot 1");
   level.var_9847c460++;
 
   if(level.var_9847c460 >= 4) {
@@ -1081,22 +1081,22 @@ function_d7c092b9() {
 function_438a415(str_head) {
   switch (str_head) {
     case #"danu":
-      var_31e5b512 = #"hash_18134dc5b9b39a96";
+      var_31e5b512 = #"pap_quest_danu_encounter_started";
       var_def2a519 = #"hash_589679a12150767a";
       var_ce6f7a4c = #"hash_3d833ecc64915d8d";
       break;
     case #"ra":
-      var_31e5b512 = #"hash_582eea77824b014d";
+      var_31e5b512 = #"pap_quest_ra_encounter_started";
       var_def2a519 = #"hash_4abb12b14a38d2e9";
       var_ce6f7a4c = #"hash_d38ff215be3a4fc";
       break;
     case #"odin":
-      var_31e5b512 = #"hash_5cc500f9282cd290";
+      var_31e5b512 = #"pap_quest_odin_encounter_started";
       var_def2a519 = #"hash_15f5946d4968f144";
       var_ce6f7a4c = #"hash_4142472dec557d03";
       break;
     case #"zeus":
-      var_31e5b512 = #"hash_20c64c155f7a0065";
+      var_31e5b512 = #"pap_quest_zeus_encounter_started";
       var_def2a519 = #"hash_355567a6fa6d44d1";
       var_ce6f7a4c = #"hash_45b6b1ee5d5038b4";
       break;

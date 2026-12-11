@@ -4091,8 +4091,8 @@ function_75fd65f9(str_targetname, b_enable = 1) {
 
       var_eb0f1280 = 3;
 
-      if(isDefined(var_bf20477f.var_d229e574) && var_bf20477f.var_d229e574 > 0) {
-        var_eb0f1280 = var_bf20477f.var_d229e574;
+      if(isDefined(var_bf20477f.marker_count) && var_bf20477f.marker_count > 0) {
+        var_eb0f1280 = var_bf20477f.marker_count;
       }
 
       var_bf20477f.var_8e8faeba clientfield::set("zm_zone_edge_marker_count", var_eb0f1280);

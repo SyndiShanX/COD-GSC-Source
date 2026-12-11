@@ -145,16 +145,16 @@ function_a5689564(s_loc) {
   zm_fasttravel::function_2d4bda34(s_loc);
 
   if(s_loc.script_noteworthy === "traverse") {
-    if(isDefined(s_loc.var_85e825a7)) {
-      s_loc.unitrigger_stub.var_85e825a7 = s_loc.var_85e825a7;
-      level flag::init(s_loc.var_85e825a7);
+    if(isDefined(s_loc.level_flag_set_on_use)) {
+      s_loc.unitrigger_stub.level_flag_set_on_use = s_loc.level_flag_set_on_use;
+      level flag::init(s_loc.level_flag_set_on_use);
     }
 
     s_loc.unitrigger_stub.s_loc = s_loc;
     s_loc.unitrigger_stub.var_638d9008 = 1;
     s_loc.unitrigger_stub.var_694cbc6f = 1;
     s_loc.unitrigger_stub.var_cafe149c = "" + #"hash_52693a3ba1bbc7ea";
-    s_loc.unitrigger_stub.var_a4134e51 = s_loc.var_a4134e51;
+    s_loc.unitrigger_stub.level_flag_required = s_loc.level_flag_required;
 
     if(!isDefined(level.var_4775015b)) {
       level.var_4775015b = [];
@@ -204,12 +204,12 @@ function_c52e8ba(e_player, var_8d5d092c) {
 
   if(!self zm_fasttravel::function_d06e636b(e_player)) {
     self.hint_string[n_player_index] = #"";
-  } else if(isDefined(self.stub.var_a4134e51) && !level flag::get(self.stub.var_a4134e51)) {
-    switch (self.stub.var_a4134e51) {
+  } else if(isDefined(self.stub.level_flag_required) && !level flag::get(self.stub.level_flag_required)) {
+    switch (self.stub.level_flag_required) {
       case #"pegasus_ride_started":
         self.hint_string[n_player_index] = #"hash_5455a9d3a45a75ab";
         break;
-      case #"hash_718fe784e4ddaa70":
+      case #"flag_fasttravel_serpent_pass_enabled":
         if(!level flag::get(#"pegasus_ride_started")) {
           self.hint_string[n_player_index] = #"hash_5455a9d3a45a75ab";
         } else {
@@ -217,7 +217,7 @@ function_c52e8ba(e_player, var_8d5d092c) {
         }
 
         break;
-      case #"hash_42322632a02d834d":
+      case #"flag_fasttravel_cliff_forge_enabled":
         if(!level flag::get(#"pegasus_ride_started")) {
           self.hint_string[n_player_index] = #"hash_5455a9d3a45a75ab";
         } else {
@@ -225,7 +225,7 @@ function_c52e8ba(e_player, var_8d5d092c) {
         }
 
         break;
-      case #"hash_6a9e3d8abf194ccc":
+      case #"flag_fasttravel_marketplace_enabled":
         if(!level flag::get(#"zm_red_fasttravel_open")) {
           self.hint_string[n_player_index] = #"hash_1f91f960f0f25452";
         } else {
@@ -233,7 +233,7 @@ function_c52e8ba(e_player, var_8d5d092c) {
         }
 
         break;
-      case #"hash_594bc19e3aca5c49":
+      case #"flag_fasttravel_terrace_enabled":
         if(!level flag::get(#"zm_red_fasttravel_open")) {
           self.hint_string[n_player_index] = #"hash_1f91f960f0f25452";
         } else {
@@ -329,34 +329,34 @@ function_c52e8ba(e_player, var_8d5d092c) {
 
 function_706b7928() {
   level endon(#"end_game");
-  level flag::init(#"hash_718fe784e4ddaa70");
+  level flag::init(#"flag_fasttravel_serpent_pass_enabled");
   level flag::wait_till("start_zombie_round_logic");
   level flag::wait_till_any(array("connect_river_acheron_to_serpents_pass", "connect_serpents_pass_to_drakaina_arena"));
-  level flag::set(#"hash_718fe784e4ddaa70");
+  level flag::set(#"flag_fasttravel_serpent_pass_enabled");
 }
 
 function_63cbb9f() {
   level endon(#"end_game");
-  level flag::init(#"hash_42322632a02d834d");
+  level flag::init(#"flag_fasttravel_cliff_forge_enabled");
   level flag::wait_till("start_zombie_round_logic");
   level flag::wait_till_any(array("connect_river_acheron_to_cliff_tombs", "connect_cliff_tombs_to_drakaina_arena"));
-  level flag::set(#"hash_42322632a02d834d");
+  level flag::set(#"flag_fasttravel_cliff_forge_enabled");
 }
 
 function_7ebbc601() {
   level endon(#"end_game");
-  level flag::init(#"hash_6a9e3d8abf194ccc");
+  level flag::init(#"flag_fasttravel_marketplace_enabled");
   level flag::wait_till("start_zombie_round_logic");
   level flag::wait_till_any(array("connect_apollo_temple_to_western_plaza", "connect_western_plaza_to_monument_of_craterus", "connect_western_plaza_to_bathhouse_upper"));
-  level flag::set(#"hash_6a9e3d8abf194ccc");
+  level flag::set(#"flag_fasttravel_marketplace_enabled");
 }
 
 function_b3bfd869() {
   level endon(#"end_game");
-  level flag::init(#"hash_594bc19e3aca5c49");
+  level flag::init(#"flag_fasttravel_terrace_enabled");
   level flag::wait_till("start_zombie_round_logic");
   level flag::wait_till_any(array("connect_apollo_temple_to_eastern_plaza", "connect_eastern_plaza_to_upper_road", "connect_eastern_plaza_to_temple_terrace"));
-  level flag::set(#"hash_594bc19e3aca5c49");
+  level flag::set(#"flag_fasttravel_terrace_enabled");
 }
 
 function_28deccf1(var_de3a312c, var_d53c9600 = 1) {
@@ -366,8 +366,8 @@ function_28deccf1(var_de3a312c, var_d53c9600 = 1) {
     return;
   }
 
-  if(isDefined(var_de3a312c.var_a4134e51)) {
-    var_6761ef1c = var_de3a312c.var_a4134e51;
+  if(isDefined(var_de3a312c.level_flag_required)) {
+    var_6761ef1c = var_de3a312c.level_flag_required;
   }
 
   while(!level flag::exists(var_6761ef1c)) {
@@ -418,7 +418,7 @@ function_28deccf1(var_de3a312c, var_d53c9600 = 1) {
 function_f8655c9() {
   self notify("64b5770ecbe57f8f");
   self endon("64b5770ecbe57f8f");
-  level flag::wait_till(self.var_a4134e51);
+  level flag::wait_till(self.level_flag_required);
   self.var_42b23772 showpart("tag_symbol_blue");
   array::thread_all(util::get_players(#"allies"), &function_28deccf1, self, 1);
 }

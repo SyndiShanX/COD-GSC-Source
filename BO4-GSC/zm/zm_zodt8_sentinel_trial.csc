@@ -113,14 +113,14 @@ init_fx() {
 }
 
 function_91be5845() {
-  zm_sq_modules::function_d8383812(#"hash_41a5c5168ffb2a97", 1, #"hash_3d7f94e7862a63ab", 50, level._effect[#"soul_fx_earth"], level._effect[#"soul_capture_earth"], undefined, &function_7729e81c);
-  zm_sq_modules::function_d8383812(#"hash_400a481490a4e390", 1, #"hash_3d7f94e7862a63ab", 50, level._effect[#"soul_fx_water"], level._effect[#"soul_capture_water"], undefined, &function_7729e81c);
-  zm_sq_modules::function_d8383812(#"hash_5562e324d230f057", 1, #"hash_3d7f94e7862a63ab", 50, level._effect[#"soul_fx_air"], level._effect[#"soul_capture_air"], undefined, &function_7729e81c);
-  zm_sq_modules::function_d8383812(#"hash_41fae186552f1259", 1, #"hash_3d7f94e7862a63ab", 50, level._effect[#"soul_fx_fire"], level._effect[#"soul_capture_fire"], undefined, &function_7729e81c);
-  zm_sq_modules::function_d8383812(#"hash_7182a46bb3cdf577", 1, #"hash_7182a46bb3cdf577", 111, level._effect[#"soul_fx_earth"], level._effect[#"soul_capture_earth"], undefined);
-  zm_sq_modules::function_d8383812(#"hash_466c2764cc790370", 1, #"hash_466c2764cc790370", 111, level._effect[#"soul_fx_water"], level._effect[#"soul_capture_water"], undefined);
-  zm_sq_modules::function_d8383812(#"hash_34f2b4c4f7d74137", 1, #"hash_34f2b4c4f7d74137", 111, level._effect[#"soul_fx_air"], level._effect[#"soul_capture_air"], undefined);
-  zm_sq_modules::function_d8383812(#"hash_49ad34a64ecaebb9", 1, #"hash_49ad34a64ecaebb9", 111, level._effect[#"soul_fx_fire"], level._effect[#"soul_capture_fire"], undefined);
+  zm_sq_modules::function_d8383812(#"catalyst_spark_earth", 1, #"catalyst_spark_portal", 50, level._effect[#"soul_fx_earth"], level._effect[#"soul_capture_earth"], undefined, &function_7729e81c);
+  zm_sq_modules::function_d8383812(#"catalyst_spark_water", 1, #"catalyst_spark_portal", 50, level._effect[#"soul_fx_water"], level._effect[#"soul_capture_water"], undefined, &function_7729e81c);
+  zm_sq_modules::function_d8383812(#"catalyst_spark_air", 1, #"catalyst_spark_portal", 50, level._effect[#"soul_fx_air"], level._effect[#"soul_capture_air"], undefined, &function_7729e81c);
+  zm_sq_modules::function_d8383812(#"catalyst_spark_fire", 1, #"catalyst_spark_portal", 50, level._effect[#"soul_fx_fire"], level._effect[#"soul_capture_fire"], undefined, &function_7729e81c);
+  zm_sq_modules::function_d8383812(#"catalyst_encounter_earth", 1, #"catalyst_encounter_earth", 111, level._effect[#"soul_fx_earth"], level._effect[#"soul_capture_earth"], undefined);
+  zm_sq_modules::function_d8383812(#"catalyst_encounter_water", 1, #"catalyst_encounter_water", 111, level._effect[#"soul_fx_water"], level._effect[#"soul_capture_water"], undefined);
+  zm_sq_modules::function_d8383812(#"catalyst_encounter_air", 1, #"catalyst_encounter_air", 111, level._effect[#"soul_fx_air"], level._effect[#"soul_capture_air"], undefined);
+  zm_sq_modules::function_d8383812(#"catalyst_encounter_fire", 1, #"catalyst_encounter_fire", 111, level._effect[#"soul_fx_fire"], level._effect[#"soul_capture_fire"], undefined);
 }
 
 function_7729e81c(localclientnum, def, s_capture_point) {}

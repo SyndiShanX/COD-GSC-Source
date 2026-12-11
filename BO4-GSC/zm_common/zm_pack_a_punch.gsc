@@ -568,7 +568,7 @@ function_ec9ac3b2(e_player, current_weapon) {
 }
 
 function_d0288a41() {
-  if(isDefined(self.var_61d0df53) && self.var_61d0df53) {
+  if(isDefined(self.b_is_golden) && self.b_is_golden) {
     return 1;
   }
 }

@@ -40,9 +40,9 @@ init() {
 
   mdl_frame = getEnt("narsho", "targetname");
   mdl_frame hide();
-  a_s_scrolls = struct::get_array(#"hash_4ff4d74fc1ff150d");
+  a_s_scrolls = struct::get_array(#"s_narrative_scroll");
   array::thread_all(a_s_scrolls, &function_58c9a8b3, 1);
-  a_s_skulls = struct::get_array(#"hash_70b8946b02777c1d");
+  a_s_skulls = struct::get_array(#"s_narrative_skull");
   array::thread_all(a_s_skulls, &function_58c9a8b3);
   level thread function_c2e32573("narrative_whispers", array(#"vox_ee_prima_intro_orac_0", #"hash_4af81ddd4ad3f4d1", #"vox_ee_library_orac_0", #"hash_7f6bf79b60f1e8d4"), 1, #"zmb_sq_audiolog_oracle_start", #"zmb_sq_audiolog_oracle_end", 1.5);
   level thread function_c2e32573("narrative_warning", array(#"hash_5c9150da16c41e10", #"hash_66dd1564ba1e9474", #"hash_4489363f604b439c", #"hash_4e2811c0bd19be20", #"hash_7101f8d31ad66888"), 1);
@@ -446,19 +446,19 @@ function_964ec142() {
 function_7c66ee1b() {
   level endon(#"end_game");
   var_8a88c4c8 = getEnt("mdl_narrative_flop", "targetname");
-  s_loc = struct::get(#"hash_41008b60aedc6f40");
-  s_hand = struct::get(#"hash_723303fe45c13f65");
+  s_loc = struct::get(#"s_narrative_hand_unitrigger");
+  s_hand = struct::get(#"s_narrative_hand");
 
   if(!zm_utility::is_ee_enabled()) {
     var_8a88c4c8 delete();
     s_loc struct::delete();
-    scene::add_scene_func(s_hand.var_450f5117, &function_f3c29d33, "init");
+    scene::add_scene_func(s_hand.script_narrative_scene, &function_f3c29d33, "init");
     s_hand struct::delete();
     return;
   }
 
   s_loc zm_unitrigger::function_fac87205(&function_bc24a9ea);
-  level thread scene::play(s_hand.var_450f5117);
+  level thread scene::play(s_hand.script_narrative_scene);
   s_loc struct::delete();
   s_hand struct::delete();
   var_8a88c4c8 clientfield::set("" + #"hash_2407f687f7d24a83", 1);
@@ -472,7 +472,7 @@ function_f3c29d33(a_ents) {
 }
 
 function_bc24a9ea(e_player) {
-  s_hand = struct::get(#"hash_723303fe45c13f65");
+  s_hand = struct::get(#"s_narrative_hand");
   str_stance = e_player getstance();
   var_39b20ef6 = e_player zm_utility::is_player_looking_at(s_hand.origin, 0.99, 0);
   var_4e28e4e2 = str_stance == "crouch" || str_stance == "prone";
@@ -666,7 +666,7 @@ function_89add587(a_ents) {
   if(s_closest == self) {
     level scene::remove_scene_func(self.scriptbundlename, &function_89add587, "play");
     mdl_acid_trap = a_ents[#"prop 1"];
-    var_8a88c4c8 linkTo(mdl_acid_trap, var_8a88c4c8.var_ab585079);
+    var_8a88c4c8 linkTo(mdl_acid_trap, var_8a88c4c8.script_narrative_tag);
   }
 }
 

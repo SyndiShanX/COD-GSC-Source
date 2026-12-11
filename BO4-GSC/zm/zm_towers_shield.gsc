@@ -493,9 +493,9 @@ function_646d73c3() {
   level flag::init(#"hash_17425b597c04b9c3");
   var_6bb46490 = getEntArray("t_shield_quest_hit", "targetname");
   array::thread_all(var_6bb46490, &function_a9311397);
-  var_2922542c = struct::get(#"hash_727d8b7a91c0b9ba");
-  s_katar = struct::get(#"hash_6ef4fc9a0ac3e3bc");
-  var_3902fb90 = struct::get(#"hash_6dcfc8c42587d50d");
+  var_2922542c = struct::get(#"s_shield_quest_lower_piece_take");
+  s_katar = struct::get(#"s_shield_quest_upgraded_shield_katar");
+  var_3902fb90 = struct::get(#"s_shield_quest_upper_piece_take");
   var_2922542c thread function_693527ec(#"lower");
   s_katar thread function_693527ec(#"katar");
   var_3902fb90 thread function_693527ec(#"upper");

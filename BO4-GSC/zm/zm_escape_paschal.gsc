@@ -273,7 +273,7 @@ step_1_cleanup(var_a276c861, var_19e802fa) {
     var_d388f9de = struct::get(#"s_warden_box");
     var_db15362c = var_d388f9de.scene_ents[#"prop 1"];
     var_db15362c clientfield::set("" + #"hash_376c030aee1d6ccb", 2);
-    var_d7cbafba = struct::get(#"hash_32ae80e5cfea37c3");
+    var_d7cbafba = struct::get(#"s_co_smk");
 
     if(!isDefined(var_d7cbafba.mdl_fx)) {
       var_d7cbafba.mdl_fx = util::spawn_model(#"tag_origin", var_d7cbafba.origin, var_d7cbafba.angles);
@@ -422,7 +422,7 @@ function_cf51e21a() {
   wait 0.5;
   var_db15362c = var_d388f9de.scene_ents[#"prop 1"];
   var_db15362c clientfield::set("" + #"hash_376c030aee1d6ccb", 2);
-  var_d7cbafba = struct::get(#"hash_32ae80e5cfea37c3");
+  var_d7cbafba = struct::get(#"s_co_smk");
   var_d7cbafba.mdl_fx = util::spawn_model(#"tag_origin", var_d7cbafba.origin, var_d7cbafba.angles);
   var_d7cbafba.mdl_fx clientfield::set("" + #"corpse_burn_fx", 1);
   pause_zombies(1);
@@ -707,7 +707,7 @@ function_dc04e77e() {
     s_seagull.mdl_origin rotateTo(var_21fedc12.angles, n_time);
     s_seagull.mdl_origin waittill(#"movedone");
 
-    if(isDefined(var_21fedc12.var_fe5ac7c0) && var_21fedc12.var_fe5ac7c0) {
+    if(isDefined(var_21fedc12.b_should_diss) && var_21fedc12.b_should_diss) {
       s_seagull.mdl_origin thread scene::play(#"p8_fxanim_aml_seagull_body1_ghost_bundle", "dissolve", s_seagull.mdl_seagull);
     }
   }
@@ -2296,7 +2296,7 @@ function_5b7ba6e0() {
     wait 1;
   }
 
-  self thread move_seagull(#"hash_20824ff037f0ef57", #"hash_573bca7543322902", 500);
+  self thread move_seagull(#"brutus_stun_4_door", #"hash_573bca7543322902", 500);
 }
 
 patrol_brutus_death() {
@@ -2489,8 +2489,8 @@ function_16253726(str_name, var_c34665fc) {
 }
 
 function_20b09fc1() {
-  function_16253726(#"hash_71c45db075d0f127", #"spawn_dog_patrol");
-  s_spawn = struct::get(#"hash_d808e38f50220cb");
+  function_16253726(#"s_t_spawn_dog_p", #"spawn_dog_patrol");
+  s_spawn = struct::get(#"dog_p_spawn_spot");
   level.var_c28f6f4b = zombie_utility::spawn_zombie(level.dog_spawners[0], s_spawn.origin);
   level.var_c28f6f4b endon(#"death");
   level.var_c28f6f4b.b_alerted = 0;
@@ -3963,7 +3963,7 @@ function_65cd27ea(var_b8fc6ea2) {
   wait 2.6;
 
   while(level.var_dcff743c) {
-    var_cc30b3b9 = struct::get_array(#"hash_238da2de7cf910d9", "variantname");
+    var_cc30b3b9 = struct::get_array(#"c29_acid_location", "variantname");
     var_cc30b3b9 = array::randomize(var_cc30b3b9);
 
     for(i = 0; i < var_b8fc6ea2; i++) {

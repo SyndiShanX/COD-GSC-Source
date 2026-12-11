@@ -412,7 +412,7 @@ function_dde2edd8() {
       #e_player: s_info.e_player
     });
 
-    if(isDefined(self.var_8e350723) && self.var_8e350723) {
+    if(isDefined(self.b_turn_on_and_off) && self.b_turn_on_and_off) {
       self waittilltimeout(10, #"turn_off");
     } else {
       self waittill(#"turn_off");

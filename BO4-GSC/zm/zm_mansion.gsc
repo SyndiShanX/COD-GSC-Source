@@ -1186,8 +1186,8 @@ function_c52e8ba(player, var_8d5d092c) {
 
   if(!self zm_fasttravel::function_d06e636b(player)) {
     self.hint_string[n_player_index] = #"";
-  } else if(isDefined(self.stub.var_a4134e51) && !level flag::get(self.stub.var_a4134e51)) {
-    switch (self.stub.var_a4134e51) {
+  } else if(isDefined(self.stub.level_flag_required) && !level flag::get(self.stub.level_flag_required)) {
+    switch (self.stub.level_flag_required) {
       case #"open_pap":
         self.hint_string[n_player_index] = #"hash_6dcacaabbe757952";
         break;
@@ -1758,14 +1758,14 @@ function_3f147b12(cmd) {
 
       break;
     case #"hash_2b311f89b1f9483a":
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       break;
     case #"hash_51d8ec3895703755":
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
     case #"hash_7b299dd5674009bb":
       var_99a245 = getEnt("<dev string:x3bf9>", "<dev string:x90>");
@@ -1989,81 +1989,81 @@ function_3f147b12(cmd) {
       level.var_584c4114 = getvehiclenode("<dev string:x3d4b>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c7f>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_15125cf53616f2ab":
       level.var_584c4114 = getvehiclenode("<dev string:x3d6a>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c7f>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_63a191ef9ddff6a1":
       level.var_584c4114 = getvehiclenode("<dev string:x3d71>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c7f>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_4cae1f6081a88091":
       level.var_584c4114 = getvehiclenode("<dev string:x3d7b>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c93>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_39764bcce49b936d":
       level.var_584c4114 = getvehiclenode("<dev string:x3d89>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c93>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_68da4019022ea82a":
       level.var_584c4114 = getvehiclenode("<dev string:x3d94>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c93>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_519759be1fb9f671":
       level.var_584c4114 = getvehiclenode("<dev string:x3d9b>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c8a>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_392566928f90f17":
       level.var_584c4114 = getvehiclenode("<dev string:x3da5>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c8a>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_1ed2c1cfc4d8f32":
       level.var_584c4114 = getvehiclenode("<dev string:x3d24>", "<dev string:x3d55>");
       level.var_7ccd6341.var_1ed09409 = "<dev string:x3c76>";
       level.var_7ccd6341.str_hint = "<dev string:x3c8a>";
-      level.var_bc07224f = 1;
-      level.var_d4fada4a = 1;
-      level.var_71561996 = 1;
+      level.n_souls_1p = 1;
+      level.n_souls_2p = 1;
+      level.n_souls_34p = 1;
       level thread open_sesame();
       break;
     case #"hash_575338253fb36c2":

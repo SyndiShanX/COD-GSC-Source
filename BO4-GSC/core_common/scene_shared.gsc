@@ -1107,7 +1107,7 @@ _init_instance(str_scenedef, a_ents, b_test_run = 0) {
     return;
   }
 
-  s_bundle = get_scenedef(isDefined(self.var_e87a94f3) ? self.var_e87a94f3 : str_scenedef);
+  s_bundle = get_scenedef(isDefined(self.scriptbundlename_override) ? self.scriptbundlename_override : str_scenedef);
 
   if(!function_6f382548(s_bundle, str_scenedef)) {
     return;

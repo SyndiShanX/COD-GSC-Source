@@ -239,7 +239,7 @@ on_player_spawned() {
 }
 
 function_a929cb60(s_spot) {
-  if(isDefined(s_spot.var_4e469313) && s_spot.var_4e469313) {
+  if(isDefined(s_spot.b_is_fast_riser) && s_spot.b_is_fast_riser) {
     self thread hide_pop();
     str_anim = #"ai_t8_zombie_traverse_ground_dugup";
   } else {

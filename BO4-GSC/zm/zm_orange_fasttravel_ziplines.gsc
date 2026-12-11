@@ -72,9 +72,9 @@ function_53b616a4() {
   foreach(s_zipline_crank in level.a_s_zipline_cranks) {
     s_zipline_crank.var_2e77da49 = 0;
     s_zipline_crank.var_68a09be4 = 0;
-    s_zipline_crank.e_crank = getEnt(s_zipline_crank.var_c299d92a, "targetname");
+    s_zipline_crank.e_crank = getEnt(s_zipline_crank.e_zipline_crank, "targetname");
     s_zipline_crank.e_crank hide();
-    s_zipline_crank.var_f316eff6 = getnode(s_zipline_crank.var_2da0be6c, "targetname");
+    s_zipline_crank.var_f316eff6 = getnode(s_zipline_crank.nd_zipline_zombie_traversal, "targetname");
     unlinktraversal(s_zipline_crank.var_f316eff6);
     s_zipline_crank function_6eb4fb79();
     s_zipline_crank zm_unitrigger::create(&function_29c3aabf, 64);
@@ -83,8 +83,8 @@ function_53b616a4() {
 }
 
 function_6eb4fb79() {
-  s_zipline_use = struct::get(self.var_68ae361b, "targetname");
-  s_zipline_use.var_508d5a11 = struct::get_array(s_zipline_use.var_10582773, "targetname");
+  s_zipline_use = struct::get(self.str_zipline_use, "targetname");
+  s_zipline_use.var_508d5a11 = struct::get_array(s_zipline_use.str_landing_point, "targetname");
   s_zipline_use thread function_220a8687();
   s_zipline_use zm_unitrigger::create(&function_e82679f8, 85);
   s_zipline_use thread function_d41f7e0e();
@@ -96,7 +96,7 @@ function_4dc96e66() {
   level.a_s_zipline_use = struct::get_array("s_zipline_use");
 
   foreach(s_zipline_use in level.a_s_zipline_use) {
-    s_zipline_use.var_508d5a11 = struct::get_array(s_zipline_use.var_10582773, "targetname");
+    s_zipline_use.var_508d5a11 = struct::get_array(s_zipline_use.str_landing_point, "targetname");
     s_zipline_use thread function_220a8687();
     s_zipline_use zm_unitrigger::create(&function_e82679f8, 85);
     s_zipline_use thread function_d41f7e0e();
@@ -191,9 +191,9 @@ function_665b4fa6() {
   self endon(#"zipline_in_place");
   self.var_191e6b71 = 5;
 
-  if(self.var_68ae361b == "s_zipline_use_aft_to_beach") {
+  if(self.str_zipline_use == "s_zipline_use_aft_to_beach") {
     self.var_3bc09679 = struct::get("scene_zipline_aft", "targetname");
-  } else if(self.var_68ae361b == "s_zipline_use_lighthouse_to_fore") {
+  } else if(self.str_zipline_use == "s_zipline_use_lighthouse_to_fore") {
     self.var_3bc09679 = struct::get("scene_zipline_fore", "targetname");
   }
 
@@ -707,9 +707,9 @@ function_80a9077f() {
         level flag::set(#"hash_e29d662bb90e4bc");
       }
 
-      if(s_zipline_crank.var_68ae361b == "<dev string:x77>") {
+      if(s_zipline_crank.str_zipline_use == "<dev string:x77>") {
         s_zipline_crank.var_3bc09679 = struct::get("<dev string:x94>", "<dev string:xa8>");
-      } else if(s_zipline_crank.var_68ae361b == "<dev string:xb5>") {
+      } else if(s_zipline_crank.str_zipline_use == "<dev string:xb5>") {
         s_zipline_crank.var_3bc09679 = struct::get("<dev string:xd8>", "<dev string:xa8>");
       }
 

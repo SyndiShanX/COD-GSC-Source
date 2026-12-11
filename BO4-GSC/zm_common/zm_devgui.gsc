@@ -4302,7 +4302,7 @@ bunker_entrance_zoned() {
   a_e_key = [];
 
   foreach(ent in a_e_all) {
-    if(isDefined(ent.var_61330f48) && ent.var_61330f48) {
+    if(isDefined(ent.marked_kss) && ent.marked_kss) {
       array::add(a_e_key, ent);
     }
   }

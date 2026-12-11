@@ -108,7 +108,7 @@ init_traps() {
     s_statue = struct::get("boss_statue_" + i, "targetname");
     e_statue = util::spawn_model(s_statue.model, s_statue.origin, s_statue.angles);
     e_statue.targetname = s_statue.targetname;
-    e_statue.var_87fb192a = s_statue.var_87fb192a;
+    e_statue.rest_position = s_statue.rest_position;
     e_statue.var_bbfcddc6 = i;
     e_statue.var_5f88b76a = 0;
 
@@ -1591,7 +1591,7 @@ function_1025059f(var_2175ea54, n_statue, var_2d102ea7, var_b7daddf4 = 0) {
     var_23ee4083 = vectortoangles(e_sigil.origin - e_statue.origin);
     var_23ee4083 = var_23ee4083;
   } else {
-    var_23ee4083 = e_statue.var_87fb192a;
+    var_23ee4083 = e_statue.rest_position;
     e_statue.var_ae187a59 = 0;
   }
 

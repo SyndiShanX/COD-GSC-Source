@@ -77,7 +77,7 @@ function_80c4721f(commander) {
         continue;
       }
 
-      if(isDefined(doorblocker.var_c947f134) && doorblocker.var_c947f134) {
+      if(isDefined(doorblocker.script_disable_door) && doorblocker.script_disable_door) {
         continue;
       }
 

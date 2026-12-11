@@ -291,7 +291,7 @@ function_563778cc(localclientnum, oldval, newval, bnewent, binitialsnap, fieldna
 
 fireworks_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, bwastimejump) {
   if(newval == 1) {
-    a_s_locs = struct::get_array(#"hash_5af7eeb066c5efbe", "script_noteworthy");
+    a_s_locs = struct::get_array(#"s_fireworks_loc", "script_noteworthy");
     s_loc = a_s_locs[randomint(a_s_locs.size)];
     playFX(localclientnum, level._effect[#"red_fireworks_fx"], s_loc.origin);
     playSound(0, #"hash_40d3baad4b103e04", s_loc.origin);
@@ -299,7 +299,7 @@ fireworks_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, b
   }
 
   if(newval == 2) {
-    a_s_locs = struct::get_array(#"hash_5af7eeb066c5efbe", "script_noteworthy");
+    a_s_locs = struct::get_array(#"s_fireworks_loc", "script_noteworthy");
     s_loc = a_s_locs[randomint(a_s_locs.size)];
     playFX(localclientnum, level._effect[#"green_fireworks_fx"], s_loc.origin);
     playSound(0, #"hash_40d3baad4b103e04", s_loc.origin);
@@ -307,7 +307,7 @@ fireworks_fx(localclientnum, oldval, newval, bnewent, binitialsnap, fieldname, b
   }
 
   if(newval == 3) {
-    a_s_locs = struct::get_array(#"hash_5af7eeb066c5efbe", "script_noteworthy");
+    a_s_locs = struct::get_array(#"s_fireworks_loc", "script_noteworthy");
     s_loc = a_s_locs[randomint(a_s_locs.size)];
     playFX(localclientnum, level._effect[#"blue_fireworks_fx"], s_loc.origin);
     playSound(0, #"hash_40d3baad4b103e04", s_loc.origin);

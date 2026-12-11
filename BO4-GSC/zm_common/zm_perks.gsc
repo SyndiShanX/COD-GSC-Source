@@ -2835,7 +2835,7 @@ function_7723353c() {
 
 function_8b413937(s_vapor_altar) {
   level endon(#"end_game");
-  var_4324192b = s_vapor_altar.var_21c535b;
+  var_4324192b = s_vapor_altar.power_source_index;
   var_b6b0d4b0 = struct::get(s_vapor_altar.target, "targetname");
 
   if(isDefined(var_4324192b) && var_4324192b > -1) {

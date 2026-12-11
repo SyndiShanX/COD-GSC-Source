@@ -422,12 +422,12 @@ function_36eb3c96(var_88206a50, ent) {
 }
 
 function_defd8c26(var_f0e6c7a2, ent) {
-  n_souls_required = var_f0e6c7a2.var_bc07224f;
+  n_souls_required = var_f0e6c7a2.n_souls_1p;
 
   if(getPlayers().size > 2) {
-    n_souls_required = var_f0e6c7a2.var_71561996;
+    n_souls_required = var_f0e6c7a2.n_souls_34p;
   } else if(getPlayers().size > 1) {
-    n_souls_required = var_f0e6c7a2.var_d4fada4a;
+    n_souls_required = var_f0e6c7a2.n_souls_2p;
   }
 
   var_f0e6c7a2.var_7944be4a++;
@@ -453,7 +453,7 @@ function_5e3a92e() {
     array::thread_all(a_e_players, &zm_player::spectator_respawn_player);
   }
 
-  if(self.var_32245390 === 1) {
+  if(self.drop_ammo_on_complete === 1) {
     v_drop = self.origin;
 
     if(isDefined(self.target)) {
