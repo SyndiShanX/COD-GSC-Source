@@ -35,13 +35,13 @@ _id_2C2C(var_0, var_1) {
     if(isDefined(var_9._id_1924)) {
       continue;
     }
-    if(!isDefined(var_9._id_0A4B)) {
+    if(!isDefined(var_9.agent_type)) {
       continue;
     }
     if(var_9._id_000A == level.playerteam) {
       continue;
     }
-    if(var_9._id_0A4B != "zombie_generic" && var_9._id_0A4B != "zombie_berserker") {
+    if(var_9.agent_type != "zombie_generic" && var_9.agent_type != "zombie_berserker") {
       continue;
     }
     if(var_9 _id_0547::instakillimmune()) {
@@ -110,7 +110,7 @@ _id_20C6(var_0, var_1) {
   self._id_9966 = 1;
   wait(randomint(4) + 1);
 
-  if(!isDefined(self._id_0A4B) || !isalive(self)) {
+  if(!isDefined(self.agent_type) || !isalive(self)) {
     return;
   }
   if(_id_0547::has_entered_game() && !common_scripts\utility::_id_562E(self._id_4B9F)) {
@@ -147,7 +147,7 @@ _id_2B79(var_0) {
 _id_9E20() {
   self endon("death");
   self endon("lose_focus");
-  var_0 = self._id_0A4B;
+  var_0 = self.agent_type;
 
   while(isalive(self) && isDefined(self._id_1924) && distance(self.origin, self._id_1924.origin) > 48) {
     wait 0.1;

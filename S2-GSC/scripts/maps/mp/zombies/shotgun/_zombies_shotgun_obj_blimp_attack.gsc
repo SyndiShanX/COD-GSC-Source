@@ -1207,7 +1207,7 @@ battery_set_drop_point_active() {
 
   foreach(var_3 in var_1) {
     if(_isagent(var_3)) {
-      if(var_3._id_0A4B == "zombie_boss_village") {
+      if(var_3.agent_type == "zombie_boss_village") {
         continue;
       }
     }

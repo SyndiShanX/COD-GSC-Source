@@ -370,11 +370,11 @@ timeout_door_buy(var_0) {
 
 preventzmbfxfunc() {
   var_0 = ["zombie_assassin"];
-  return common_scripts\utility::_id_0F79(var_0, self._id_0A4B);
+  return common_scripts\utility::_id_0F79(var_0, self.agent_type);
 }
 
 _id_902A(var_0) {
-  if(_id_0547::_id_5565(self._id_0A4B, "zombie_assassin")) {
+  if(_id_0547::_id_5565(self.agent_type, "zombie_assassin")) {
     return::assassin_scare_landing;
   }
 
@@ -1052,7 +1052,7 @@ enemykilled_assassinachievement(var_0, var_1, var_2, var_3, var_4, var_5, var_6,
   if(!maps\mp\mp_zombie_island_fog_behavior::is_in_a_fog_filled_zone()) {
     return;
   }
-  if(!_id_0547::_id_5565(self._id_0A4B, "zombie_assassin")) {
+  if(!_id_0547::_id_5565(self.agent_type, "zombie_assassin")) {
     return;
   }
   if(!isDefined(var_1.assassin_fog_kills)) {

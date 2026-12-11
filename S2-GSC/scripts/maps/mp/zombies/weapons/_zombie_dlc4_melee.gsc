@@ -950,8 +950,8 @@ delayed_shield_hit(var_0, var_1) {
   var_0 dodamage(level.shielddamage, self getEye(), self, self, "MOD_MELEE", "shield_cleave_zm", "none");
   _playFXOnTag(level._effect["zmb_giestkraft_impact"], var_0, "J_Spine4");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_3 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_3 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_3) && common_scripts\utility::_id_562E(var_3.knockbybladebarbarossa)) {
       _id_0547::_id_7D1B(self, var_0, "far");
@@ -989,8 +989,8 @@ delayed_shield_slam(var_0, var_1) {
   var_0 dodamage(level.shieldslamdamage, self getEye(), self, self, "MOD_MELEE", "shield_slam_zm", "none");
   _playFXOnTag(level._effect["zmb_giestkraft_impact"], var_0, "J_Spine4");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_3 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_3 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_3) && common_scripts\utility::_id_562E(var_3.knockbybladebarbarossa)) {
       _id_0547::_id_7D1B(self, var_0, "close");
@@ -1438,8 +1438,8 @@ delayed_shield_emp_hit(var_0, var_1) {
   var_0 dodamage(level.shieldempdamage, self getEye(), self, self, "MOD_MELEE", "shield_cleave_emp_zm", "none");
   _playFXOnTag(level._effect["zmb_giestkraft_impact"], var_0, "J_Spine4");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_3 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_3 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_3) && common_scripts\utility::_id_562E(var_3.knockbybladebarbarossa)) {
       _id_0547::_id_7D1B(self, var_0, "medium");
@@ -1507,7 +1507,7 @@ delayed_shield_push_hit(var_0, var_1) {
     var_0.throwingzombie = 1;
     var_0 _id_0547::_id_7D1A("shield_push", [var_3], 0.25);
   } else {
-    var_4 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_4 = _id_0547::_id_0A51(var_0.agent_type);
     var_5 = common_scripts\utility::_id_562E(var_0.scaleshealthbyplayers) || common_scripts\utility::_id_562E(var_4.scaleshealthbyplayers);
     var_6 = 1;
     _id_0378::snd_message("zmb_shield_bash", var_0.origin);
@@ -1516,7 +1516,7 @@ delayed_shield_push_hit(var_0, var_1) {
 
     if(common_scripts\utility::_id_562E(0)) {
       if(!common_scripts\utility::_id_562E(1) || level.players.size <= 0) {
-        if(isDefined(var_0._id_0A4B)) {
+        if(isDefined(var_0.agent_type)) {
           if(isDefined(var_4) && common_scripts\utility::_id_562E(var_4.knockbybladebarbarossa)) {
             _id_0547::_id_7D1B(var_2, var_0, "far");
           }
@@ -1530,7 +1530,7 @@ shield_push_interrupt(var_0) {}
 
 shield_can_stun(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.noenergyhold)) {
@@ -1542,7 +1542,7 @@ shield_can_stun(var_0, var_1) {
 
 shield_can_secondary_stun(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.noenergyholdsecondary)) {
@@ -1554,7 +1554,7 @@ shield_can_secondary_stun(var_0, var_1) {
 
 shield_can_secondary_slow(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.noenergyslowsecondary)) {
@@ -1570,7 +1570,7 @@ shield_can_throw(var_0, var_1) {
   }
 
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.notthrowable)) {
@@ -1582,7 +1582,7 @@ shield_can_throw(var_0, var_1) {
 
 shield_can_stun_kill(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.noenergyholdkill)) {
@@ -1598,7 +1598,7 @@ shield_push_end(var_0) {
   var_1 set_shield_push_state(2);
   var_1 notify("sword_throw_end");
 
-  if(var_1._id_0A4B == "zombie_exploder") {
+  if(var_1.agent_type == "zombie_exploder") {
     var_1 _id_0563::zombie_exploder_attempt_detonate(var_0._id_0117, "shield_slam_zm");
   }
 
@@ -1740,12 +1740,12 @@ shield_push_zombie_impact_damage(var_0, var_1, var_2) {
   var_2 dodamage(level.shieldpushimpactdamage, var_1.origin, var_0._id_0117, var_0._id_0117, "MOD_MELEE", "shield_slam_zm");
 
   if(common_scripts\utility::_id_562E(1) && isalive(var_2)) {
-    if(var_2._id_0A4B == "zombie_heavy") {
+    if(var_2.agent_type == "zombie_heavy") {
       var_2 thread _id_0567::zombie_heavy_set_grudge(var_0._id_0117);
     }
   }
 
-  if(var_1._id_0A4B == "zombie_exploder") {
+  if(var_1.agent_type == "zombie_exploder") {
     var_1 _id_0563::zombie_exploder_attempt_detonate(var_0._id_0117, "shield_slam_zm");
   }
 
@@ -1762,7 +1762,7 @@ shield_push_handle_zombie_killed(var_0, var_1, var_2, var_3, var_4, var_5, var_6
   var_9 = self;
 
   if(isDefined(self.shieldpushstate)) {
-    if(var_9._id_0A4B == "zombie_exploder") {
+    if(var_9.agent_type == "zombie_exploder") {
       var_9 _id_0563::zombie_exploder_attempt_detonate(var_9.shieldpushowner, "shield_slam_zm");
     }
   }
@@ -1908,8 +1908,8 @@ delayed_hammer_hit(var_0, var_1) {
   var_0 dodamage(level.hammercleavedamage, self getEye(), self, self, "MOD_MELEE", "hammer_cleave_zm", "none");
   _playFXOnTag(level._effect["zmb_hammer_smack"], var_0, "TAG_EYE");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_4 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_4 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_4) && common_scripts\utility::_id_562E(var_4.knockbyravensword)) {
       _id_0547::_id_7D1B(self, var_0, "far");
@@ -2319,8 +2319,8 @@ hammer_do_flight_damage(var_0, var_1) {
   if(_id_0547::_id_5565(var_0.temporary_hammer_flight_imunity, 1)) {
     return;
   }
-  if(isDefined(var_0._id_0A4B)) {
-    var_2 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_2 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(_id_0547::_id_5565(var_0.isforceshieldactive, 1)) {
       var_0 maps\mp\zombies\zombie_king::break_force_shield();
@@ -2397,7 +2397,7 @@ hammer_detonate_attack(var_0, var_1) {
     if(distance(var_0, var_5.origin) < 92) {
       if(_id_0547::_id_5565(var_5.isforceshieldactive, 1)) {
         var_5 maps\mp\zombies\zombie_king::break_force_shield();
-        var_6 = _id_0547::_id_0A51(var_5._id_0A4B);
+        var_6 = _id_0547::_id_0A51(var_5.agent_type);
 
         if(isDefined(var_6) && common_scripts\utility::_id_562E(var_6.knockbyravensword)) {
           _id_0547::_id_7D1B(var_1, var_5, "close");
@@ -2417,8 +2417,8 @@ hammer_detonate_attack(var_0, var_1) {
         var_5 dodamage(level.hammerthrowburstdamage, var_0, undefined, undefined, "MOD_MELEE", "hammer_cleave_zm", "none");
       }
 
-      if(isDefined(var_5._id_0A4B)) {
-        var_6 = _id_0547::_id_0A51(var_5._id_0A4B);
+      if(isDefined(var_5.agent_type)) {
+        var_6 = _id_0547::_id_0A51(var_5.agent_type);
 
         if(isDefined(var_6) && common_scripts\utility::_id_562E(var_6.knockbyravensword)) {
           _id_0547::_id_7D1B(var_1, var_5, "close");
@@ -2579,14 +2579,14 @@ delayed_hammer_emp_hit(var_0, var_1) {
 
   var_0 dodamage(level.hammercleavedamage, self getEye(), self, self, "MOD_MELEE", "hammer_cleave_zm", "none");
 
-  if(var_0._id_0A4B == "zombie_king") {
+  if(var_0.agent_type == "zombie_king") {
     _playFXOnTag(level._effect["zmb_storm_hmr_godking_stun"], var_0, "TAG_ORIGIN");
   } else {
     _playFXOnTag(level._effect["zmb_storm_hmr_zmb_stun"], var_0, "TAG_ORIGIN");
   }
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_4 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_4 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_4) && common_scripts\utility::_id_562E(var_4.knockbyravensword)) {
       _id_0547::_id_7D1B(self, var_0, "medium");
@@ -2617,8 +2617,8 @@ delayed_hammer_emp_sweet_hit(var_0, var_1) {
   var_0 dodamage(level.hammersweetcleavedamage, self getEye(), self, self, "MOD_MELEE", "hammer_cleave_zm", "none");
   _playFXOnTag(level._effect["zmb_hammer_smack"], var_0, "TAG_EYE");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_4 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_4 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_4) && common_scripts\utility::_id_562E(var_4.knockbyravensword)) {
       _id_0547::_id_7D1B(self, var_0, "close");
@@ -2952,7 +2952,7 @@ moonorb_orbit() {
 isvalidmoonorbtarget() {
   var_0 = self;
 
-  if(!isalive(var_0) || common_scripts\utility::_id_562E(var_0.dismember_crawl) || isDefined(var_0._id_0A4B) && var_0._id_0A4B == "zombie_heavy" || isDefined(var_0._id_0A4B) && var_0._id_0A4B == "zombie_dlc4" || isDefined(var_0._id_0A4B) && var_0._id_0A4B == "zombie_fireman" || isDefined(var_0._id_0A4B) && var_0._id_0A4B == "zombie_heavy" || isDefined(var_0._id_0A4B) && var_0._id_0A4B == "zombie_treasurer" || isDefined(var_0._id_0A4B) && var_0._id_0A4B == "zombie_king") {
+  if(!isalive(var_0) || common_scripts\utility::_id_562E(var_0.dismember_crawl) || isDefined(var_0.agent_type) && var_0.agent_type == "zombie_heavy" || isDefined(var_0.agent_type) && var_0.agent_type == "zombie_dlc4" || isDefined(var_0.agent_type) && var_0.agent_type == "zombie_fireman" || isDefined(var_0.agent_type) && var_0.agent_type == "zombie_heavy" || isDefined(var_0.agent_type) && var_0.agent_type == "zombie_treasurer" || isDefined(var_0.agent_type) && var_0.agent_type == "zombie_king") {
     return 0;
   }
 
@@ -3203,16 +3203,16 @@ notify_moonorb_current_manager() {
 
 moonorb_modify_minion_agent_damage(var_0, var_1) {
   if(isDefined(var_1) && common_scripts\utility::_id_562E(var_1.ismooncontrolled)) {
-    if(_id_0547::_id_5565(self._id_0A4B, "zombie_generic") || _id_0547::_id_5565(self._id_0A4B, "zombie_berserker")) {
+    if(_id_0547::_id_5565(self.agent_type, "zombie_generic") || _id_0547::_id_5565(self.agent_type, "zombie_berserker")) {
       self.ismooncontrolled = 1;
       return self.health + 666;
-    } else if(_id_0547::_id_5565(self._id_0A4B, "zombie_exploder")) {
+    } else if(_id_0547::_id_5565(self.agent_type, "zombie_exploder")) {
       if(self.health <= self.maxhealth / 3) {
         self.ismooncontrolled = 1;
       }
 
       return self.maxhealth / 3;
-    } else if(_id_0547::_id_5565(self._id_0A4B, "zombie_heavy") || _id_0547::_id_5565(self._id_0A4B, "zombie_assassin")) {
+    } else if(_id_0547::_id_5565(self.agent_type, "zombie_heavy") || _id_0547::_id_5565(self.agent_type, "zombie_assassin")) {
       if(self.health <= self.maxhealth / 5) {
         self.ismooncontrolled = 1;
       }
@@ -3908,8 +3908,8 @@ delayed_scythe_hit2(var_0, var_1) {
   var_0 dodamage(level.scythecleavedamage, self getEye(), self, self, "MOD_MELEE", "scythe_cleave_zm", "none");
   _playFXOnTag(level._effect["zmb_giestkraft_impact"], var_0, "J_Spine4");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_3 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_3 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_3) && common_scripts\utility::_id_562E(var_3.knockbybladebarbarossa)) {
       _id_0547::_id_7D1B(self, var_0, "far");
@@ -4106,8 +4106,8 @@ delayed_emp_scythe_hit2(var_0, var_1) {
   _id_0378::snd_message("aud_zmb_scythe_impact");
   var_0 dodamage(level.scytheempcleavedamage, self getEye(), self, self, "MOD_MELEE", "scythe_cleave_emp_zm", "none");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_3 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_3 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_3) && common_scripts\utility::_id_562E(var_3.knockbybladebarbarossa)) {
       _id_0547::_id_7D1B(self, var_0, "far");
@@ -4119,10 +4119,10 @@ scythe_emp_onenemykilled(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7,
   if(_id_0547::_id_5565(var_4, "scythe_cleave_emp_zm") || _id_0547::_id_5565(var_4, "zom_dlc4_scythe_emp_zm")) {
     playzombiekilledbeamexplodefx();
 
-    if(isDefined(self._id_0A4B)) {
+    if(isDefined(self.agent_type)) {
       var_9 = undefined;
 
-      if(_id_0547::_id_5565(self._id_0A4B, "zombie_dlc4") && self.killcounter >= maps\mp\zombies\zombie_corpse_eater::get_max_zombies_to_eat()) {
+      if(_id_0547::_id_5565(self.agent_type, "zombie_dlc4") && self.killcounter >= maps\mp\zombies\zombie_corpse_eater::get_max_zombies_to_eat()) {
         var_9 = 1;
       }
 
@@ -4135,7 +4135,7 @@ scythe_emp_onenemykilled(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7,
         _id_0555::issprinting("dlc4_trial_hint_death", self);
       }
 
-      var_1 scythe_death_shield_add(self._id_0A4B, var_9);
+      var_1 scythe_death_shield_add(self.agent_type, var_9);
     }
   }
 }
@@ -4323,8 +4323,8 @@ scythe_death_shield_damage(var_0) {
   playFX(level._effect["zmb_deathscythe_proj_exp"], var_0.origin + (0, 0, 50));
   var_0 dodamage(level.scythedeathburstdamage, var_1.origin, var_1, var_1, "MOD_MELEE", "scythe_burst_aoe_zm", "none");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_2 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_2 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_2) && common_scripts\utility::_id_562E(var_2.knockbyravensword)) {
       _id_0547::_id_7D1B(self, var_0, "close");

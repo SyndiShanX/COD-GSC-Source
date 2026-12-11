@@ -1842,8 +1842,8 @@ hc_quest_axe_enemykilled_sizzlerneararmor(var_0, var_1, var_2, var_3, var_4, var
   var_11 = var_9[0];
 
   if(var_10 <= 100 && (_id_0547::_id_5864(var_4) || _id_0547::_id_5752(var_4))) {
-    if(isDefined(self._id_0A4B)) {
-      switch (self._id_0A4B) {
+    if(isDefined(self.agent_type)) {
+      switch (self.agent_type) {
         case "zombie_sizzler":
           hc_quest_axe_sever_head("sizzler", var_11);
           break;

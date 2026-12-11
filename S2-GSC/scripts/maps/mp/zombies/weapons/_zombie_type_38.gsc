@@ -69,7 +69,7 @@ get_type_38_goal() {
 attempt_to_stun(var_0, var_1) {
   var_2 = self;
 
-  if(!isDefined(var_2) || !isDefined(var_2._id_0A4B) || !common_scripts\utility::_id_0F79(level.giest_bubble_voulnerable_zombies, var_2._id_0A4B)) {
+  if(!isDefined(var_2) || !isDefined(var_2.agent_type) || !common_scripts\utility::_id_0F79(level.giest_bubble_voulnerable_zombies, var_2.agent_type)) {
     return;
   }
   if(distance(var_1, var_2.origin) > 165) {

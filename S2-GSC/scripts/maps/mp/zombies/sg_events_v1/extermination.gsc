@@ -114,15 +114,15 @@ exterminationkillcounter(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7,
   }
   var_9 = 0;
 
-  if(_id_0547::_id_5565(self._id_0A4B, "zombie_exploder")) {
+  if(_id_0547::_id_5565(self.agent_type, "zombie_exploder")) {
     var_9 = 1;
   }
 
-  if(_id_0547::_id_5565(self._id_0A4B, "zombie_sizzler") && (_id_0547::_id_5565(var_4, "trap_zm_mp") || isDefined(var_1) && isPlayer(var_1))) {
+  if(_id_0547::_id_5565(self.agent_type, "zombie_sizzler") && (_id_0547::_id_5565(var_4, "trap_zm_mp") || isDefined(var_1) && isPlayer(var_1))) {
     var_9 = 1;
   }
 
-  if(_id_0547::_id_5565(self._id_0A4B, "zombie_generic") && common_scripts\utility::_id_562E(self.transformingtosizzler) && (_id_0547::_id_5565(var_4, "trap_zm_mp") || isDefined(var_1) && isPlayer(var_1))) {
+  if(_id_0547::_id_5565(self.agent_type, "zombie_generic") && common_scripts\utility::_id_562E(self.transformingtosizzler) && (_id_0547::_id_5565(var_4, "trap_zm_mp") || isDefined(var_1) && isPlayer(var_1))) {
     var_9 = 1;
   }
 
@@ -212,7 +212,7 @@ objective_extermination_sizzler_handler() {
 try_to_become_a_sizzler(var_0) {
   var_1 = self;
 
-  if(!_id_0547::_id_5565(var_1._id_0A4B, "zombie_generic") || !_isagent(var_1) || !isalive(var_1) || var_1 _meth_85A5() != "zombie_animclass" || common_scripts\utility::_id_562E(var_1.transformingtosizzler)) {
+  if(!_id_0547::_id_5565(var_1.agent_type, "zombie_generic") || !_isagent(var_1) || !isalive(var_1) || var_1 _meth_85A5() != "zombie_animclass" || common_scripts\utility::_id_562E(var_1.transformingtosizzler)) {
     return 0;
   }
 

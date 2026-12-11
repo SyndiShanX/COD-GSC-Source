@@ -15,7 +15,7 @@ init() {
   var_1 = [];
   var_1["whole_body"] = "zom_bomber_base";
   var_2 = spawnStruct();
-  var_2._id_0A4B = "zombie_treasurer";
+  var_2.agent_type = "zombie_treasurer";
   var_2._id_0EAE = "zombie_animclass";
   var_2._id_0E88 = "zombie_generic";
   var_2._id_0879 = "zombie_generic";
@@ -374,7 +374,7 @@ _id_A0C4() {
   for(;;) {
     level waittill("zombie_spawned", var_1);
 
-    if(!_id_0547::_id_5565(var_1._id_0A4B, "zombie_treasurer")) {
+    if(!_id_0547::_id_5565(var_1.agent_type, "zombie_treasurer")) {
       continue;
     }
     var_2 = _id_431A(var_0);

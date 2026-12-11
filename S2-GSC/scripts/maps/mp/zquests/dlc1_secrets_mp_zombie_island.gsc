@@ -322,7 +322,7 @@ secret_challenges_get_zombie_killed_feedback(var_0, var_1, var_2, var_3, var_4, 
     level.mountain_bat_1_type_2++;
   }
 
-  if(_id_0547::_id_5565(var_4, "trap_zm_mp") && _id_0547::_id_5565(self._id_0A4B, "zombie_assassin")) {
+  if(_id_0547::_id_5565(var_4, "trap_zm_mp") && _id_0547::_id_5565(self.agent_type, "zombie_assassin")) {
     level.survivalist_origin_1_type_2++;
   }
 

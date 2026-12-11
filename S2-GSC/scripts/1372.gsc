@@ -15,7 +15,7 @@ init() {
   var_1["whole_body"] = "zom_sprinter_base";
   var_1["heads"] = ["zom_sprinter_head"];
   var_2 = spawnStruct();
-  var_2._id_0A4B = "zombie_berserker";
+  var_2.agent_type = "zombie_berserker";
   var_2._id_0EAE = "zombie_animclass";
   var_2._id_0879 = "zombie_generic";
   var_2._id_5ED2["sprinter"] = var_1;

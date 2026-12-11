@@ -3267,7 +3267,7 @@ _id_0F35() {
           self.costume = _id_1F95();
 
         checkforcostumeset();
-      } else if(_isagent(self) && self._id_0A4B == "player")
+      } else if(_isagent(self) && self.agent_type == "player")
         self.costume = _id_0510::getdefaultcostume();
     } else if(isPlayer(self) && !_isai(self)) {
       if(isDefined(self._id_0079) && self._id_0079 != 5) {

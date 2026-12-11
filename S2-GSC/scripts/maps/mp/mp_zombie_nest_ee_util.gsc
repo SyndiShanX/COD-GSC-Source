@@ -214,7 +214,7 @@ _id_4030(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
       thread _id_2024(var_9, var_9._id_2E37, var_9._id_2DA5, var_9._id_2DA6);
     }
 
-    if(!common_scripts\utility::_id_562E(self.dismember_crawl) && !_id_0547::_id_5565(self._id_0A4B, "zombie_fireman")) {
+    if(!common_scripts\utility::_id_562E(self.dismember_crawl) && !_id_0547::_id_5565(self.agent_type, "zombie_fireman")) {
       _id_865C("scripted_soul_eat", 0);
     }
 

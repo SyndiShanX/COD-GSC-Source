@@ -14,7 +14,7 @@ init() {
   level._id_0A41["zombie_heavy"]["tesla_delayed_dmg"] = ::zombie_heavy_tesla_delayed_dmg;
   var_0 = "default look";
   var_1 = spawnStruct();
-  var_1._id_0A4B = "zombie_heavy";
+  var_1.agent_type = "zombie_heavy";
   var_1._id_0EAE = "zombie_animclass";
   var_1._id_0879 = "zombie_generic";
   var_1._id_5ED2[var_0]["whole_body"] = "zom_follower_base";
@@ -84,7 +84,7 @@ _id_ABDB() {
     var_1._id_1B70 = 160;
 
     foreach(var_3 in _id_0547::_id_408F()) {
-      var_4 = _id_0547::_id_0A51(var_3._id_0A4B);
+      var_4 = _id_0547::_id_0A51(var_3.agent_type);
       var_5 = isDefined(var_4) && common_scripts\utility::_id_562E(var_4.tacklebymelee);
 
       if(var_3 == self || !var_5 || !maps\mp\agents\humanoid\_humanoid_melee::attackshouldhit(var_3) || var_3 maps\mp\agents\humanoid\_humanoid_util::iscrawling()) {

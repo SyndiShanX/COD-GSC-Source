@@ -279,7 +279,7 @@ is_after_wave_10(var_0, var_1, var_2, var_3) {
 }
 
 assassin_charge_kill(var_0, var_1, var_2, var_3) {
-  return var_1._id_0A4B == "zombie_assassin" && common_scripts\utility::_id_562E(var_0.israzerguncharging) && razer_gun_melee_kill(var_0, var_1, var_2, var_3, 1);
+  return var_1.agent_type == "zombie_assassin" && common_scripts\utility::_id_562E(var_0.israzerguncharging) && razer_gun_melee_kill(var_0, var_1, var_2, var_3, 1);
 }
 
 is_zombie_exploder_bomb(var_0, var_1, var_2, var_3) {
@@ -307,7 +307,7 @@ is_player_airborne(var_0, var_1, var_2, var_3) {
 }
 
 get_number_unique_kills(var_0, var_1, var_2, var_3) {
-  var_0 get_num_unique_zombie_kills(var_1._id_0A4B);
+  var_0 get_num_unique_zombie_kills(var_1.agent_type);
   var_4 = undefined;
 
   switch (var_0.zombie_types_killed_list.size) {
@@ -343,7 +343,7 @@ zmb_contracts_map_is_foggy() {
 }
 
 is_unexploded_bomber(var_0, var_1, var_2, var_3) {
-  return var_1._id_0A4B == "zombie_exploder" && isDefined(var_1._id_349C);
+  return var_1.agent_type == "zombie_exploder" && isDefined(var_1._id_349C);
 }
 
 weapon_is_trap(var_0, var_1, var_2, var_3) {
@@ -351,7 +351,7 @@ weapon_is_trap(var_0, var_1, var_2, var_3) {
 }
 
 is_charging_wustling(var_0, var_1, var_2, var_3) {
-  return var_1._id_0A4B == "zombie_heavy" && common_scripts\utility::_id_562E(var_1._id_5542);
+  return var_1.agent_type == "zombie_heavy" && common_scripts\utility::_id_562E(var_1._id_5542);
 }
 
 is_zombies_s_mine(var_0, var_1, var_2, var_3) {
@@ -455,7 +455,7 @@ contracts_zombies_death_tracking(var_0, var_1, var_2, var_3, var_4, var_5, var_6
   if(!isPlayer(var_1)) {
     return;
   }
-  var_1 maps\mp\_achievement_engine_z_utils::ae_zm_sendkillevent(var_9, var_9._id_0A4B, maps\mp\_utility::_id_4431(var_4), var_3, var_6, var_10);
+  var_1 maps\mp\_achievement_engine_z_utils::ae_zm_sendkillevent(var_9, var_9.agent_type, maps\mp\_utility::_id_4431(var_4), var_3, var_6, var_10);
 
   if(var_1 zombies_multikill(var_9, var_4, var_3)) {
     var_1 maps\mp\_achievement_engine_z_utils::ae_zm_sendmultikillevent(var_1.playerzombiemultikilldata);
@@ -1149,7 +1149,7 @@ wait_for_player_dmg() {
 }
 
 agent_is_zombie(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
-  return isDefined(var_1) && !isPlayer(var_1) && isDefined(var_1._id_0A4B);
+  return isDefined(var_1) && !isPlayer(var_1) && isDefined(var_1.agent_type);
 }
 
 wait_for_player_purchase_perk() {
@@ -1180,7 +1180,7 @@ zombies_multikill(var_0, var_1, var_2) {
   }
 
   var_4 = [];
-  var_4["zombie_type"] = var_0._id_0A4B;
+  var_4["zombie_type"] = var_0.agent_type;
   var_4["weapon"] = maps\mp\_utility::_id_4431(var_1);
   var_4["means_of_death"] = var_2;
   var_4["origin"] = var_0.origin;

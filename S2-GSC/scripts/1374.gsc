@@ -10,7 +10,7 @@ init() {
   level._id_0A41["zombie_boss"]["get_action_params"] = ::_id_AB5D;
   level._id_0A41["zombie_boss"]["tesla_delayed_dmg"] = ::zombie_boss_tesla_delayed_dmg;
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_boss";
+  var_0.agent_type = "zombie_boss";
   var_0._id_0EAE = "zombie_boss_animclass";
   var_0._id_0879 = "zombie_boss";
   var_0._id_5ED2["default"]["whole_body"] = "zom_brute_b_base";

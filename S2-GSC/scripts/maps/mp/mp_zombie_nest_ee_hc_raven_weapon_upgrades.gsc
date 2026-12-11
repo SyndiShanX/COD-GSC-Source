@@ -413,7 +413,7 @@ _id_9870(var_0, var_1, var_2) {
     var_10 = 0;
 
     for(var_11 = 0; var_11 < var_9.size; var_11++) {
-      if(distance(self.origin, var_9[var_11].origin) < 256 && isDefined(var_9[var_11]._id_0A4B) && var_9[var_11]._id_0A4B == var_1) {
+      if(distance(self.origin, var_9[var_11].origin) < 256 && isDefined(var_9[var_11].agent_type) && var_9[var_11].agent_type == var_1) {
         var_10 = common_scripts\utility::ter_op(var_10 < var_4, var_10 + 1, var_4);
       }
     }
@@ -728,7 +728,7 @@ _id_45CA(var_0) {
 _id_6FEE(var_0) {
   if(!common_scripts\utility::_id_562E(var_0._id_2EE3)) {
     var_0._id_2EE3 = 1;
-    self notify("zombie trap killed", var_0._id_0A4B, var_0.origin);
+    self notify("zombie trap killed", var_0.agent_type, var_0.origin);
     waitframe();
   }
 }

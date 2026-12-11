@@ -324,7 +324,7 @@ _id_6669() {
 }
 
 _id_6668(var_0) {
-  if(self._id_0A4B != "zombie_generic") {
+  if(self.agent_type != "zombie_generic") {
     return undefined;
   }
 
@@ -856,7 +856,7 @@ _id_3C0C() {
 }
 
 _id_3C0B(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
-  if(self._id_0A4B == "zombie_fireman") {
+  if(self.agent_type == "zombie_fireman") {
     if(isDefined(var_1)) {
       if(isPlayer(var_1) && !common_scripts\utility::flag("flag_vo_fireman_head_spotted")) {
         var_1 thread _id_0367::_id_8E3C("firemankilled");

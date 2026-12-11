@@ -36,8 +36,8 @@ _id_3B9D(var_0) {
 _id_7788(var_0, var_1) {
   var_2 = self;
 
-  if(isDefined(var_2._id_0A4B)) {
-    var_3 = _id_0547::_id_0A51(var_2._id_0A4B);
+  if(isDefined(var_2.agent_type)) {
+    var_3 = _id_0547::_id_0A51(var_2.agent_type);
 
     if(isDefined(var_3) && common_scripts\utility::_id_562E(var_3.shockbyteslablood)) {
       var_4 = _id_0580::getcurrentprimaryweapon(var_0, var_1.player, ::_id_3B9D);

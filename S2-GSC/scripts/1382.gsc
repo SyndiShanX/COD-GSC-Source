@@ -49,7 +49,7 @@ init() {
   var_6._id_5ED2["soldier"]["request only"] = 1;
   var_6._id_5ED2["soldier_rus"]["whole_body"] = "zom_rus_infantry_org1";
   var_6._id_5ED2["soldier_rus"]["request only"] = 1;
-  var_6._id_0A4B = "zombie_generic";
+  var_6.agent_type = "zombie_generic";
   var_6._id_0EAE = "zombie_animclass";
   var_6._id_0879 = "zombie_generic";
   var_6._id_4C12 = 1;
@@ -86,7 +86,7 @@ _id_ABB5() {
   thread _id_053C::_id_4F95();
   thread _id_053C::_id_635C();
 
-  if(self._id_0A4B == "zombie_generic") {
+  if(self.agent_type == "zombie_generic") {
     if(!isDefined(level.var_scaling_reach_max_wave)) {
       var_0 = 47;
     } else {
@@ -149,25 +149,25 @@ _id_AB4F() {
         var_1 = var_0[1];
 
         if(isDefined(var_1) && isPlayer(var_1)) {
-          if(self._id_0A4B == "zombie_generic" || self._id_0A4B == "zombie_assassin" || self._id_0A4B == "zombie_sizzler") {
+          if(self.agent_type == "zombie_generic" || self.agent_type == "zombie_assassin" || self.agent_type == "zombie_sizzler") {
             if(isalive(var_1)) {
               var_1 _id_0380::_id_2888("zmb_hit", var_1);
             } else {
               var_1 _id_0380::_id_288B("zmb_hit", var_1, var_1);
             }
-          } else if(self._id_0A4B == "zombie_heavy" && isDefined(self._id_1F52)) {
+          } else if(self.agent_type == "zombie_heavy" && isDefined(self._id_1F52)) {
             if(isalive(var_1)) {
               var_1 _id_0380::_id_2888("zmb_follower_mace_imp", var_1);
             } else {
               var_1 _id_0380::_id_288B("zmb_follower_mace_imp", var_1, var_1);
             }
-          } else if(self._id_0A4B == "zombie_bob" && isDefined(self._id_1F52)) {
+          } else if(self.agent_type == "zombie_bob" && isDefined(self._id_1F52)) {
             if(isalive(var_1)) {
               var_1 _id_0380::_id_2888("zmb_bob_melee_hit", var_1);
             } else {
               var_1 _id_0380::_id_288B("zmb_bob_melee_hit", var_1, var_1);
             }
-          } else if(self._id_0A4B == "zombie_guardian" && isDefined(self._id_1F52)) {
+          } else if(self.agent_type == "zombie_guardian" && isDefined(self._id_1F52)) {
             if(isalive(var_1)) {
               var_1 _id_0380::_id_2888("zmb_hit", var_1);
             } else {
@@ -178,7 +178,7 @@ _id_AB4F() {
 
         break;
       case "attack_miss":
-        thread _id_054E::_id_3102("attack_miss", self._id_0A4B);
+        thread _id_054E::_id_3102("attack_miss", self.agent_type);
         break;
     }
   }

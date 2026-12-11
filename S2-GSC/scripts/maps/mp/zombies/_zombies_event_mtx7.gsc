@@ -83,7 +83,7 @@ spawn_fish_on_zombies() {
   if(!_id_0547::is_wet_zombie(undefined, self)) {
     return;
   }
-  if(!_id_0547::_id_5565(self._id_0A4B, "zombie_generic")) {
+  if(!_id_0547::_id_5565(self.agent_type, "zombie_generic")) {
     return;
   }
   if(randomint(100) < 75) {
@@ -242,7 +242,7 @@ add_ocean_look(var_0) {
 
 has_body_model() {
   var_0 = ["zombie_assassin"];
-  return common_scripts\utility::_id_0F79(var_0, self._id_0A4B) || isDefined(self.body) && self.body.model == "";
+  return common_scripts\utility::_id_0F79(var_0, self.agent_type) || isDefined(self.body) && self.body.model == "";
 }
 
 run_fish_quest() {

@@ -33,7 +33,7 @@ agent_player_raid_think() {
 }
 
 _id_9079(var_0, var_1, var_2, var_3, var_4, var_5, var_6) {
-  if(isDefined(level._id_0A41[self._id_0A4B]["onAIConnect"])) {
+  if(isDefined(level._id_0A41[self.agent_type]["onAIConnect"])) {
     [[maps\mp\agents\_agent_utility::_id_0A59("onAIConnect")]]();
   }
 
@@ -52,7 +52,7 @@ _id_9079(var_0, var_1, var_2, var_3, var_4, var_5, var_6) {
 _id_621A() {}
 
 _id_90A6(var_0, var_1, var_2, var_3, var_4, var_5, var_6) {
-  if(isDefined(level._id_0A41[self._id_0A4B]["onAIConnect"])) {
+  if(isDefined(level._id_0A41[self.agent_type]["onAIConnect"])) {
     [[maps\mp\agents\_agent_utility::_id_0A59("onAIConnect")]]();
   }
 

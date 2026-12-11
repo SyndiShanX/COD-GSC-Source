@@ -299,7 +299,7 @@ _id_ABFA() {
   self._id_071D._id_9977 = 0;
   self._id_071D._id_900C = gettime();
   self._id_071D._id_99E0 = [];
-  self._id_071D._id_0A47 = self._id_0A4B;
+  self._id_071D._id_0A47 = self.agent_type;
 
   switch (self._id_071D._id_0A47) {
     case "zombie_generic":
@@ -1132,7 +1132,7 @@ _id_8E18() {
   for(var_5 = 0; var_5 < var_3; var_5++) {
     var_6 = var_2[var_5];
 
-    if(isDefined(var_6.origin) && isDefined(var_6._id_0A4B)) {
+    if(isDefined(var_6.origin) && isDefined(var_6.agent_type)) {
       var_7 = _id_8E17(var_6);
       var_8 = spawnStruct();
       var_8._id_AB4D = var_6;
@@ -1502,7 +1502,7 @@ _id_8E40() {
           var_22 = "charge";
           var_0.prev_charge_times[var_13] = var_9;
         } else {
-          if(_id_0547::_id_5565(var_12._id_0A4B, "zombie_fireman")) {
+          if(_id_0547::_id_5565(var_12.agent_type, "zombie_fireman")) {
             if(_id_0378::_id_8D1B(0.75)) {
               continue;
             }
@@ -1653,7 +1653,7 @@ _id_8E4A(var_0) {
 _id_8E49(var_0, var_1, var_2, var_3, var_4) {
   var_5 = self;
   var_6 = _id_0378::_id_8D49(0, var_2);
-  var_7 = _id_0378::_id_8D49(self._id_0A4B, var_4);
+  var_7 = _id_0378::_id_8D49(self.agent_type, var_4);
 
   if(isDefined(var_0._id_071D) && isDefined(var_0._id_071D._id_0A47)) {
     var_7 = var_0._id_071D._id_0A47;
@@ -1698,7 +1698,7 @@ _id_8E4B(var_0, var_1, var_2, var_3) {
   }
 
   var_9 = self;
-  var_10 = _id_0378::_id_8D49(self._id_0A4B, var_3);
+  var_10 = _id_0378::_id_8D49(self.agent_type, var_3);
 
   if(isDefined(var_9._id_071D) && isDefined(var_9._id_071D._id_0A47)) {
     var_10 = var_9._id_071D._id_0A47;

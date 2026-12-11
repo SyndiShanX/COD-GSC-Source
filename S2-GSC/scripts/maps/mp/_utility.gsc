@@ -4643,8 +4643,8 @@ isheadshot(var_0, var_1, var_2, var_3) {
       }
     }
 
-    if(isDefined(var_3._id_0A4B)) {
-      if(var_3._id_0A4B == "dog") {
+    if(isDefined(var_3.agent_type)) {
+      if(var_3.agent_type == "dog") {
         return 0;
       }
     }
@@ -4662,11 +4662,11 @@ _id_5670(var_0) {
 }
 
 attackerishittingteam(var_0, var_1) {
-  if(isDefined(var_0) && isDefined(var_1) && _isagent(var_0) && isDefined(var_0._id_0A4B) && var_0._id_0A4B == "leprechauns") {
+  if(isDefined(var_0) && isDefined(var_1) && _isagent(var_0) && isDefined(var_0.agent_type) && var_0.agent_type == "leprechauns") {
     return 0;
-  } else if(isDefined(var_0) && isDefined(var_1) && _isagent(var_0) && isDefined(var_0._id_0A4B) && var_0._id_0A4B == "mp_zombie_generic") {
+  } else if(isDefined(var_0) && isDefined(var_1) && _isagent(var_0) && isDefined(var_0.agent_type) && var_0.agent_type == "mp_zombie_generic") {
     return 0;
-  } else if(isDefined(var_0) && isDefined(var_1) && _isagent(var_1) && isDefined(var_1._id_0A4B) && var_1._id_0A4B == "paratroopers" && isDefined(var_1._id_0117) && var_1._id_0117 == var_0) {
+  } else if(isDefined(var_0) && isDefined(var_1) && _isagent(var_1) && isDefined(var_1.agent_type) && var_1.agent_type == "paratroopers" && isDefined(var_1._id_0117) && var_1._id_0117 == var_0) {
     return 1;
   } else if(!level.teambased) {
     return 0;
@@ -5516,8 +5516,8 @@ _id_08F7() {
   }
 
   if(isDefined(var_0) && _isagent(var_0)) {
-    if(isDefined(level._id_0A41[var_0._id_0A4B]["set_initial_behavior"])) {
-      self[[level._id_0A41[var_0._id_0A4B]["set_initial_behavior"]]](var_0);
+    if(isDefined(level._id_0A41[var_0.agent_type]["set_initial_behavior"])) {
+      self[[level._id_0A41[var_0.agent_type]["set_initial_behavior"]]](var_0);
     }
 
     if(isDefined(self._id_005C)) {

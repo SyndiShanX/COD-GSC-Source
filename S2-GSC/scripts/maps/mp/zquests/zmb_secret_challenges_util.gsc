@@ -28,7 +28,7 @@ report_player_damaged(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, va
 }
 
 agent_is_zombie(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
-  return isDefined(var_1) && !isPlayer(var_1) && isDefined(var_1._id_0A4B);
+  return isDefined(var_1) && !isPlayer(var_1) && isDefined(var_1.agent_type);
 }
 
 register_on_player_down_func(var_0, var_1) {
@@ -457,7 +457,7 @@ player_using_valid_weapons(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_
 }
 
 player_using_sniper_weapons(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7) {
-  return isDefined(var_0) && common_scripts\utility::_id_0F79(var_5, var_0._id_0A4B) && _id_0547::zm_get_weapon_class(var_3) == "weapon_sniper" && is_challenge_headshot(var_4, var_3, var_7);
+  return isDefined(var_0) && common_scripts\utility::_id_0F79(var_5, var_0.agent_type) && _id_0547::zm_get_weapon_class(var_3) == "weapon_sniper" && is_challenge_headshot(var_4, var_3, var_7);
 }
 
 players_using_berlin_melee_weapons(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7) {
@@ -475,7 +475,7 @@ player_killed_correct_zombie_type(var_0, var_1, var_2, var_3, var_4, var_5, var_
     return 0;
   }
 
-  if(valid_attacker(var_4) && !failed_to_use_correct_weapons(var_4, var_2, var_3) && correct_zombie_type(var_5, var_0._id_0A4B)) {
+  if(valid_attacker(var_4) && !failed_to_use_correct_weapons(var_4, var_2, var_3) && correct_zombie_type(var_5, var_0.agent_type)) {
     return 1;
   } else {
     return 0;
@@ -501,7 +501,7 @@ valid_zombie_and_no_duplicate_melee_weapons(var_0, var_1, var_2, var_3, var_4, v
     return 0;
   }
 
-  if(valid_attacker(var_4) && correct_zombie_type(var_5, var_0._id_0A4B) && is_new_melee_weapon(maps/aachen_b_precache(maps/aachen_b_precache(var_3, "_zm"), "hc"), var_2)) {
+  if(valid_attacker(var_4) && correct_zombie_type(var_5, var_0.agent_type) && is_new_melee_weapon(maps/aachen_b_precache(maps/aachen_b_precache(var_3, "_zm"), "hc"), var_2)) {
     level.wustling_melee_kill_types = common_scripts\utility::_id_0F6F(level.wustling_melee_kill_types, var_3);
     var_4.special_zombie_kills_tracking_array[var_1]._id_005C = level.wustling_melee_kill_types.size;
   }
@@ -702,7 +702,7 @@ monitor_players_survival_in_zone(var_0) {
 }
 
 clear_player_zombie_progress_on_sizzler_no_headshot(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
-  if(_id_0547::_id_5565(var_6._id_0A4B, "zombie_sizzler")) {
+  if(_id_0547::_id_5565(var_6.agent_type, "zombie_sizzler")) {
     clear_player_zombie_progress(var_0, var_1);
   }
 }

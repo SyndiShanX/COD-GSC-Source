@@ -274,7 +274,7 @@ _id_9E0E(var_0, var_1, var_2, var_3, var_4) {
 
 _id_5552(var_0) {
   for(var_1 = 0; var_1 < var_0.size; var_1++) {
-    if(isDefined(self._id_0A4B) && self._id_0A4B == var_0[var_1]) {
+    if(isDefined(self.agent_type) && self.agent_type == var_0[var_1]) {
       return 1;
     }
   }

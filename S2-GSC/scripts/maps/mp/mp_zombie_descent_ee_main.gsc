@@ -3299,7 +3299,7 @@ stormraven_special_lighting_rune_discharge() {
       continue;
     }
     foreach(var_5 in var_1) {
-      if(var_5._id_0A4B == "zombie_heavy" || var_5._id_0A4B == "zombie_dlc4") {
+      if(var_5.agent_type == "zombie_heavy" || var_5.agent_type == "zombie_dlc4") {
         var_3 = var_5;
         var_5.bigboy = 1;
       }

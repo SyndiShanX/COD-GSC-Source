@@ -39,7 +39,7 @@ isfriendlyfire(var_0, var_1) {
     return 0;
   }
 
-  if(isDefined(var_0) && isDefined(var_1) && _isagent(var_0) && isDefined(var_0._id_0A4B) && var_0._id_0A4B == "leprechauns") {
+  if(isDefined(var_0) && isDefined(var_1) && _isagent(var_0) && isDefined(var_0.agent_type) && var_0.agent_type == "leprechauns") {
     return 0;
   }
 
@@ -690,8 +690,8 @@ playerkilled_internal(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, va
     var_2._id_1187 = undefined;
 
     if(_isagent(var_1) && isDefined(var_1._id_0117)) {
-      if(isDefined(var_1._id_0A4B)) {
-        var_2._id_1187 = var_1._id_0A4B;
+      if(isDefined(var_1.agent_type)) {
+        var_2._id_1187 = var_1.agent_type;
       }
 
       var_2._id_1186 = var_1 getentitynumber();
@@ -2016,7 +2016,7 @@ callback_playerdamage_internal(var_0, var_1, var_2, var_3, var_4, var_5, var_6, 
     }
 
     if(isDefined(var_27) && (var_27 != var_2 || maps\mp\_utility::iskillstreakweapon(var_6)) && var_3 > 0 && (!isDefined(var_9) || var_9 != "shield")) {
-      if(!maps\mp\_utility::isreallyalive(var_2) || _isagent(var_2) && isDefined(var_2._id_0A4B) && var_2._id_0A4B == "paratroopers" && var_2.health - var_3 <= 0) {
+      if(!maps\mp\_utility::isreallyalive(var_2) || _isagent(var_2) && isDefined(var_2.agent_type) && var_2.agent_type == "paratroopers" && var_2.health - var_3 <= 0) {
         if(maps\mp\_utility::ismeleemod(var_5)) {
           var_25 = "killshot_nosound";
         } else if(isDefined(var_6) && issubstr(var_6, "throwingknife_mp")) {
@@ -2269,7 +2269,7 @@ shouldignorefriendlyfireforhardcore(var_0, var_1) {
     return 0;
   }
 
-  if(_isagent(var_1) && isDefined(var_1._id_0A4B) && var_1._id_0A4B == "paratroopers") {
+  if(_isagent(var_1) && isDefined(var_1.agent_type) && var_1.agent_type == "paratroopers") {
     return 1;
   }
 
@@ -3829,7 +3829,7 @@ _id_4CAB(var_0) {
   if(!isDefined(self.costume)) {
     return;
   }
-  if(_isagent(self) && isDefined(self._id_0A4B) && self._id_0A4B == "paratroopers") {
+  if(_isagent(self) && isDefined(self.agent_type) && self.agent_type == "paratroopers") {
     return;
   }
   if(self hasfemalecustomizationmodel()) {

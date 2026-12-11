@@ -378,7 +378,7 @@ aa_gun_terminate_nuke() {
   var_1 = 0;
 
   foreach(var_3 in common_scripts\utility::get_array_of_closest(self.origin, var_0, undefined, undefined, 200)) {
-    if(_id_0547::_id_5565(var_3._id_0A4B, "zombie_generic") || _id_0547::_id_5565(var_3._id_0A4B, "zombie_berserker")) {
+    if(_id_0547::_id_5565(var_3.agent_type, "zombie_generic") || _id_0547::_id_5565(var_3.agent_type, "zombie_berserker")) {
       var_3 _id_056D::_id_5A86();
     }
   }

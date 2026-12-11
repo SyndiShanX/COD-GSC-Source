@@ -104,8 +104,8 @@ mutator_apply(var_0) {
   if(isDefined(self._id_08D9[var_0])) {
     return;
   }
-  if(isDefined(level.mutators_disabled[self._id_0A4B])) {
-    if(isDefined(level.mutators_disabled[self._id_0A4B][var_0]) && level.mutators_disabled[self._id_0A4B][var_0]) {
+  if(isDefined(level.mutators_disabled[self.agent_type])) {
+    if(isDefined(level.mutators_disabled[self.agent_type][var_0]) && level.mutators_disabled[self.agent_type][var_0]) {
       return;
     }
   }

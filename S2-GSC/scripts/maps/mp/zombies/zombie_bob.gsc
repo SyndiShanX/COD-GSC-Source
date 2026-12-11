@@ -27,7 +27,7 @@ init() {
   level._id_0A41["zombie_bob"]["on_damaged"] = ::zombie_bob_on_damaged;
   level._id_0A41["zombie_bob"]["tesla_delayed_dmg"] = ::zombie_bob_tesla_delayed_dmg;
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_bob";
+  var_0.agent_type = "zombie_bob";
   var_0._id_0EAE = "zombie_bob_animclass";
   var_0._id_0E88 = "zombie_bob";
   var_0._id_0879 = "zombie_bob";
@@ -78,7 +78,7 @@ init_bob_health() {
   self.health = int(bob_health_scale_per_num_players() * 32000);
   self.phase2health = int(self.health * 0.6);
   self.phase3health = int(self.health * 0.3);
-  var_0 = _id_0547::_id_0A51(self._id_0A4B);
+  var_0 = _id_0547::_id_0A51(self.agent_type);
   var_0.overridehealth = self.health;
 }
 

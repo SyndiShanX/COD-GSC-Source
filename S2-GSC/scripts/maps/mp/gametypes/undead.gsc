@@ -162,7 +162,7 @@ onstartgametype() {
 }
 
 valid_spawn_viewer(var_0) {
-  return !(isDefined(var_0._id_0A4B) && var_0._id_0A4B == "mp_zombie_generic");
+  return !(isDefined(var_0.agent_type) && var_0.agent_type == "mp_zombie_generic");
 }
 
 onspawnplayer() {

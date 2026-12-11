@@ -43,7 +43,7 @@ create_inanimate_zombie_enemy(var_0, var_1, var_2, var_3, var_4, var_5, var_6, v
         }
       }
 
-      if(_id_0547::_id_5565(var_18._id_0A4B, "zombie_exploder") && !common_scripts\utility::_id_562E(var_18._id_392C)) {
+      if(_id_0547::_id_5565(var_18.agent_type, "zombie_exploder") && !common_scripts\utility::_id_562E(var_18._id_392C)) {
         if(var_18 has_a_distraction()) {
           var_18 thread preform_zombie_object_melee_interrupt(self);
         }
@@ -227,7 +227,7 @@ travel_and_attack_position(var_0, var_1) {
     waitframe();
   }
 
-  if(_id_0547::_id_5565(self._id_0A4B, "zombie_exploder")) {
+  if(_id_0547::_id_5565(self.agent_type, "zombie_exploder")) {
     var_1.health = var_1.health - int(var_1.maxhealth / 5);
     _id_0563::_id_AB99(undefined, undefined, self.health + 1, undefined, "MOD_BULLET", "m1911_zm", self.origin, (0, 0, 0), "tag_origin", 0, "tag_weapon");
   } else
@@ -287,5 +287,5 @@ zombie_is_valid_type(var_0) {
     return 1;
   }
 
-  return common_scripts\utility::_id_0F79(var_0, self._id_0A4B);
+  return common_scripts\utility::_id_0F79(var_0, self.agent_type);
 }

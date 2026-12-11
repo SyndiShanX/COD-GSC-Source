@@ -289,7 +289,7 @@ _id_90A8() {
   var_0._id_1CF0 = ::_id_7CFD;
   var_0._id_5CC8 = 1.0;
   var_1 = 1.0;
-  var_2 = _id_0547::_id_0A51(self._id_0A4B);
+  var_2 = _id_0547::_id_0A51(self.agent_type);
 
   if(isDefined(var_2.suppressive_fire_speed_multiplier)) {
     var_1 = var_2.suppressive_fire_speed_multiplier;

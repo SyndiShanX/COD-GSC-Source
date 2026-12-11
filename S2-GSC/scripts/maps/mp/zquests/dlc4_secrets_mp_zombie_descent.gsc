@@ -212,7 +212,7 @@ run_secret_challenges_kill_tracking(var_0, var_1, var_2, var_3, var_4, var_5, va
     var_1.cekillstealsscythe++;
   }
 
-  if(issubstr(var_4, "scythe") && !_id_0547::_id_5565(self._id_0A4B, "zombie_dlc4")) {
+  if(issubstr(var_4, "scythe") && !_id_0547::_id_5565(self.agent_type, "zombie_dlc4")) {
     var_1.only_charged_scythe_with_corpse_eaters = 0;
   }
 

@@ -37,8 +37,8 @@ _id_1E6E(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
       setmatchdata("downs", self._id_32CE, "means_of_death", var_3);
     }
 
-    if(isDefined(var_1._id_0A4B) && _func_12A("ZombieType", var_1._id_0A4B)) {
-      setmatchdata("downs", self._id_32CE, "attacker", var_1._id_0A4B);
+    if(isDefined(var_1.agent_type) && _func_12A("ZombieType", var_1.agent_type)) {
+      setmatchdata("downs", self._id_32CE, "attacker", var_1.agent_type);
     }
   } else
     self._id_32CE = level._id_6082;

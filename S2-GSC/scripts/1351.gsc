@@ -164,7 +164,7 @@ get_character_count(var_0) {
     if(!isalive(var_3)) {
       continue;
     }
-    if(isDefined(var_3._id_0A4B) && var_3._id_0A4B == var_0) {
+    if(isDefined(var_3.agent_type) && var_3.agent_type == var_0) {
       var_1++;
     }
   }
@@ -458,7 +458,7 @@ spawnbotagent(var_0, var_1, var_2) {
     var_0.angles = (0, 0, 0);
   }
 
-  var_3 = requestzombieagent(var_1._id_0A4B, var_2);
+  var_3 = requestzombieagent(var_1.agent_type, var_2);
   var_3 maps\mp\agents\_agents::spawn_agent_player(var_0.origin, var_0.angles);
   return var_3;
 }
@@ -472,7 +472,7 @@ _id_90A0(var_0, var_1, var_2, var_3, var_4, var_5, var_6) {
     var_0.angles = (0, 0, 0);
   }
 
-  var_7 = requestzombieagent(var_1._id_0A4B, var_2);
+  var_7 = requestzombieagent(var_1.agent_type, var_2);
   var_7._id_0EAE = undefined;
 
   if(isDefined(var_1._id_0EAE)) {
@@ -631,7 +631,7 @@ _id_443A(var_0) {
 }
 
 _id_4744(var_0) {
-  var_1 = _id_0A51(self._id_0A4B);
+  var_1 = _id_0A51(self.agent_type);
   var_2 = var_1._id_5ED2[self._id_18B0];
 
   if(var_0 == 16) {
@@ -643,7 +643,7 @@ _id_4744(var_0) {
 }
 
 _id_A19E() {
-  var_0 = _id_0A51(self._id_0A4B);
+  var_0 = _id_0A51(self.agent_type);
   var_1 = var_0._id_5ED2[self._id_18B0];
   self detachall();
 
@@ -931,7 +931,7 @@ _id_6B9E(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
     var_25 = is_important_zombie();
     var_26 = var_25 || var_10;
     self.body = self cloneagent(var_24 - int(var_21 * 1000), var_26);
-    self.body._id_0A4B = self._id_0A4B;
+    self.body.agent_type = self.agent_type;
     self.body._id_90AB = self._id_90AB;
     self.body.headmodel = self.headmodel;
     self.body.hashelmet = self.hashelmet;
@@ -1899,11 +1899,11 @@ _id_0FBF(var_0) {
 }
 
 isgenericzombie(var_0) {
-  if(!isDefined(var_0._id_0A4B)) {
+  if(!isDefined(var_0.agent_type)) {
     return 0;
   }
 
-  if(var_0._id_0A4B != "zombie_generic") {
+  if(var_0.agent_type != "zombie_generic") {
     return 0;
   }
 
@@ -3922,7 +3922,7 @@ getarrayofoffscreenagentstorecycle(var_0) {
   var_6 = [];
 
   foreach(var_8 in var_0) {
-    if(var_8._id_0A4B == "zombie_melee_goliath" || issubstr(var_8._id_0A4B, "ranged_elite_soldier")) {
+    if(var_8.agent_type == "zombie_melee_goliath" || issubstr(var_8.agent_type, "ranged_elite_soldier")) {
       continue;
     }
     var_9 = 1;
@@ -4884,7 +4884,7 @@ _id_4090(var_0) {
   var_2 = [];
 
   foreach(var_4 in var_1) {
-    if(!_id_5565(var_4._id_0A4B, var_0)) {
+    if(!_id_5565(var_4.agent_type, var_0)) {
       continue;
     }
     var_2 = common_scripts\utility::_id_0F6F(var_2, var_4);
@@ -5619,7 +5619,7 @@ _id_AC47(var_0) {
 _id_1F54(var_0, var_1) {
   var_2 = 0;
 
-  switch (var_0._id_0A4B) {
+  switch (var_0.agent_type) {
     case "zombie_sizzler":
     case "zombie_berserker":
     case "zombie_generic":
@@ -5716,7 +5716,7 @@ _id_9597() {
 _id_43EF(var_0, var_1) {
   var_2 = self;
 
-  if(isDefined(var_2._id_0A4B) && common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker"], var_2._id_0A4B) && var_1 < var_0._id_2434) {
+  if(isDefined(var_2.agent_type) && common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker"], var_2.agent_type) && var_1 < var_0._id_2434) {
     return "close";
   }
 
@@ -5765,7 +5765,7 @@ tackle_thread(var_0, var_1, var_2) {
       if(var_14 == self) {
         continue;
       }
-      var_15 = _id_0A51(var_14._id_0A4B);
+      var_15 = _id_0A51(var_14.agent_type);
       var_16 = isDefined(var_15) && common_scripts\utility::_id_562E(var_15.tacklebycharge);
 
       if(!var_16) {
@@ -6371,7 +6371,7 @@ zombie_charge_run(var_0) {
   childthread zombie_monitor_ignored_stalkee(var_1);
   childthread zombie_charge_run_to_player(var_0);
 
-  if(isalive(var_1) && self._id_0A4B == "zombie_heavy") {
+  if(isalive(var_1) && self.agent_type == "zombie_heavy") {
     var_1 thread _id_054E::_id_73B3();
   }
 

@@ -17,7 +17,7 @@ init() {
   level._id_ABA1 = spawn("script_origin", (0, 0, 0));
   level._id_ABA1.team = "allies";
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_exploder";
+  var_0.agent_type = "zombie_exploder";
   var_0._id_0EAE = "zombie_animclass";
   var_0._id_0E88 = "zombie_generic";
   var_0._id_0879 = "zombie_generic";

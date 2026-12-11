@@ -13,7 +13,7 @@ init() {
   level._id_0A41["zombie_fireman"]["is_hit_weak_point"] = ::_id_ABA6;
   level._id_0A41["zombie_fireman"]["tesla_delayed_dmg"] = ::zombie_fireman_tesla_delayed_dmg;
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_fireman";
+  var_0.agent_type = "zombie_fireman";
   var_0._id_0EAE = "zombie_animclass";
   var_0._id_0879 = "zombie_generic";
   var_0._id_5ED2["default look"]["whole_body"] = "zom_fireman_body";
@@ -506,7 +506,7 @@ _id_3D2A() {
       }
       if(_id_5625(var_9)) {
         if(var_9.team == self.team) {
-          if(var_9._id_0A4B != "zombie_fireman") {
+          if(var_9.agent_type != "zombie_fireman") {
             var_9 setfirstinfected(0, 10, 1, "none", 1);
             var_9 dodamage(5, var_9 getEye(), undefined, undefined, "MOD_ENERGY");
             var_10 = 10;
@@ -1044,7 +1044,7 @@ _id_3C0D(var_0) {
     var_8 = distancesquared(var_7.origin, var_0);
 
     if(var_8 <= var_2) {
-      if(var_7._id_0A4B == "zombie_generic" || var_7._id_0A4B == "zombie_berserker") {
+      if(var_7.agent_type == "zombie_generic" || var_7.agent_type == "zombie_berserker") {
         var_7 suicide();
       }
     }

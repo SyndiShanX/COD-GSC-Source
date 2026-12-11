@@ -965,7 +965,7 @@ dark_passenger_player_attach_to_host(var_0) {
   var_3 = var_0 gettagorigin("tag_origin");
   var_1.darkhost = var_0;
   var_1.passenger_org.angles = var_2;
-  var_4 = get_passenger_offset(var_0._id_0A4B);
+  var_4 = get_passenger_offset(var_0.agent_type);
   var_5 = var_0.origin + anglesToForward(var_0.angles) * var_4[1];
   var_1.passenger_org.origin = var_5;
   var_1 setOrigin(var_1.passenger_org.origin + var_4[0], 1);
@@ -1126,7 +1126,7 @@ dark_fury(var_0) {
     }
     var_6 dodamage(var_6.maxhealth / 2, var_1.origin, var_1, var_1, "MOD_ENERGY");
 
-    if(isDefined(var_6._id_0A4B)) {}
+    if(isDefined(var_6.agent_type)) {}
   }
 }
 

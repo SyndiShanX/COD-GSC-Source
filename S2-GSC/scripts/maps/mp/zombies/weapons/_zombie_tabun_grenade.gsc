@@ -54,7 +54,7 @@ tabunzm_managedamage(var_0, var_1, var_2) {
     var_4 = _id_0547::_id_408F();
 
     foreach(var_6 in var_4) {
-      var_7 = var_6._id_0A4B;
+      var_7 = var_6.agent_type;
 
       if(!_id_0547::_id_5565(var_7, "zombie_generic")) {
         continue;

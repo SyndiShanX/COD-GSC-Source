@@ -15,7 +15,7 @@ init() {
   level._id_0A41["zombie_boss_village"]["on_killed"] = ::_id_AB6E;
   level._id_0A41["zombie_boss_village"]["tesla_delayed_dmg"] = ::zombie_boss_village_tesla_delayed_dmg;
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_boss_village";
+  var_0.agent_type = "zombie_boss_village";
   var_0._id_0EAE = "zombie_boss_animclass";
   var_0._id_0879 = "zombie_boss";
   var_0._id_5ED2["default look"]["whole_body"] = "zom_brute_b_base";
@@ -328,7 +328,7 @@ _id_7678(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7) {
   self endon("brute_change_actions");
   self endon("death");
 
-  if(self._id_0A4B != "zombie_boss_village") {
+  if(self.agent_type != "zombie_boss_village") {
     return;
   }
   var_8 = var_0;

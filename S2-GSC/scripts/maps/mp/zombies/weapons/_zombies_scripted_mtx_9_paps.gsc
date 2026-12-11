@@ -74,7 +74,7 @@ scripted_mtx9_on_death(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, v
     if(!common_scripts\utility::_id_562E(var_1.bubblecharged)) {
       var_1.bubbleshieldbuildup++;
 
-      if(!common_scripts\utility::_id_562E(self.dismember_crawl) && !_id_0547::_id_5565(self._id_0A4B, "zombie_fireman")) {
+      if(!common_scripts\utility::_id_562E(self.dismember_crawl) && !_id_0547::_id_5565(self.agent_type, "zombie_fireman")) {
         _id_865C("scripted_soul_eat", 0);
         _id_0378::snd_message("aud_zombie_soul_absorb");
       }
@@ -319,7 +319,7 @@ spawn_blackhole() {
 
   while(isDefined(self)) {
     foreach(var_2 in _id_0547::_id_408F()) {
-      if(!isDefined(var_2._id_0A4B) || !common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_heavy", "zombie_exploder", "zombie_sizzler"], var_2._id_0A4B)) {
+      if(!isDefined(var_2.agent_type) || !common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_heavy", "zombie_exploder", "zombie_sizzler"], var_2.agent_type)) {
         continue;
       }
       if(distance(var_2.origin, var_0.origin) > 256) {
@@ -444,8 +444,8 @@ missile_do_flight_damage(var_0, var_1) {
   if(_id_0547::_id_5565(var_0.temporary_missile_flight_imunity, 1)) {
     return;
   }
-  if(isDefined(var_0._id_0A4B)) {
-    var_2 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_2 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_2) && common_scripts\utility::_id_562E(var_2.knockbyravensword)) {
       _id_0547::_id_7D1B(self, var_0, "close", self._id_0117);
@@ -474,10 +474,10 @@ dp28_noisy_cricket(var_0) {
   foreach(var_6 in var_4) {
     var_7 = 0;
 
-    if(!isDefined(var_6._id_0A4B) || _id_0547::_id_5565(var_6, var_0)) {
+    if(!isDefined(var_6.agent_type) || _id_0547::_id_5565(var_6, var_0)) {
       continue;
     }
-    if(!isDefined(var_6._id_0A4B) || !common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_heavy", "zombie_exploder", "zombie_sizzler"], var_6._id_0A4B)) {
+    if(!isDefined(var_6.agent_type) || !common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_heavy", "zombie_exploder", "zombie_sizzler"], var_6.agent_type)) {
       var_3 = 1;
     }
 
@@ -496,8 +496,8 @@ dp28_noisy_cricket(var_0) {
         var_6 dodamage(level.dp38cricetdamage * 0.66, var_0.origin, var_0, var_0, "MOD_EXPLOSIVE", "dp28_pap_zm");
       }
 
-      if(isDefined(var_6._id_0A4B)) {
-        var_8 = _id_0547::_id_0A51(var_6._id_0A4B);
+      if(isDefined(var_6.agent_type)) {
+        var_8 = _id_0547::_id_0A51(var_6.agent_type);
 
         if(isDefined(var_8) && common_scripts\utility::_id_562E(var_8.knockbybladebarbarossa)) {
           _id_0547::_id_7D1B(var_0, var_6, "medium");
@@ -512,8 +512,8 @@ dp28_noisy_cricket(var_0) {
         var_6 dodamage(level.dp38cricetdamage * 0.33, var_0.origin, var_0, var_0, "MOD_EXPLOSIVE", "dp28_pap_zm");
       }
 
-      if(isDefined(var_6._id_0A4B)) {
-        var_8 = _id_0547::_id_0A51(var_6._id_0A4B);
+      if(isDefined(var_6.agent_type)) {
+        var_8 = _id_0547::_id_0A51(var_6.agent_type);
 
         if(isDefined(var_8) && common_scripts\utility::_id_562E(var_8.knockbybladebarbarossa)) {
           _id_0547::_id_7D1B(var_0, var_6, "far");

@@ -40,7 +40,7 @@ _id_8C92() {
   var_0 = maps\mp\agents\_agent_utility::getactiveagentsoftype("all");
 
   foreach(var_2 in var_0) {
-    if(_id_0547::_id_5565(var_2._id_0A4B, "zombie_boss_village")) {
+    if(_id_0547::_id_5565(var_2.agent_type, "zombie_boss_village")) {
       continue;
     }
     var_2 suicide();

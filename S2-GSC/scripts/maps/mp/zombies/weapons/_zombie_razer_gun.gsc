@@ -374,12 +374,12 @@ do_zombie_trace_damage(var_0, var_1, var_2, var_3, var_4) {
         continue;
       }
 
-      if(!isDefined(var_10.zombie_shielding_func) && !common_scripts\utility::_id_562E(self.damage_players) && common_scripts\utility::_id_562E(var_10._id_0A4B == "zombie_generic" || var_10._id_0A4B == "zombie_berserker" || var_10._id_0A4B == "zombie_exploder")) {
+      if(!isDefined(var_10.zombie_shielding_func) && !common_scripts\utility::_id_562E(self.damage_players) && common_scripts\utility::_id_562E(var_10.agent_type == "zombie_generic" || var_10.agent_type == "zombie_berserker" || var_10.agent_type == "zombie_exploder")) {
         var_10 dodamage(var_10.health + 1, self.origin, var_2, var_3, undefined, var_4);
         continue;
       }
 
-      if(_id_0547::_id_5565(var_10._id_0A4B, "zombie_assassin") && isDefined(var_10.assassinabilityactivateaction)) {
+      if(_id_0547::_id_5565(var_10.agent_type, "zombie_assassin") && isDefined(var_10.assassinabilityactivateaction)) {
         var_10 dodamage(1800.0, self.origin, var_2, var_3, undefined, var_4);
         continue;
       }
@@ -418,7 +418,7 @@ do_zombie_damage_inefficient(var_0, var_1, var_2) {
 
     foreach(var_5 in var_3) {
       if(distance(var_5.origin + (0, 0, 48), self.origin) < 32) {
-        if(common_scripts\utility::_id_562E(var_5._id_0A4B == "zombie_generic" || var_5._id_0A4B == "zombie_berserker" || var_5._id_0A4B == "zombie_exploder")) {
+        if(common_scripts\utility::_id_562E(var_5.agent_type == "zombie_generic" || var_5.agent_type == "zombie_berserker" || var_5.agent_type == "zombie_exploder")) {
           var_5 dodamage(var_5.health + 1, self.origin, var_0, var_1, undefined, var_2);
           continue;
         }

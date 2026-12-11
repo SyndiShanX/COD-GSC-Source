@@ -243,7 +243,7 @@ try_catch_on_fire() {
   var_0 = 0;
 
   foreach(var_2 in _id_0547::_id_408F()) {
-    if(_id_0547::_id_5565(var_2._id_0A4B, "zombie_sizzler")) {
+    if(_id_0547::_id_5565(var_2.agent_type, "zombie_sizzler")) {
       continue;
     }
     if(common_scripts\utility::_id_562E(var_2.isonfire)) {

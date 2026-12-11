@@ -49,15 +49,15 @@ scripted_mtx20_on_death(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, 
     level thread _id_0380::_id_2889("zmb_wpn_crossbow_cricket_explo", undefined, var_9 getEye());
   }
 
-  if(issubstr(var_4, "m2hyde") && issubstr(var_4, "_pap_zm") && common_scripts\utility::_id_0F79(level.zmb_minibosstypes, var_9._id_0A4B)) {
+  if(issubstr(var_4, "m2hyde") && issubstr(var_4, "_pap_zm") && common_scripts\utility::_id_0F79(level.zmb_minibosstypes, var_9.agent_type)) {
     playFX(common_scripts\utility::getfx("zmb_dp28_green_impact_lrg"), var_9.origin);
     level thread _id_0380::_id_2889("zmb_wpn_crossbow_cricket_explo", undefined, var_9 getEye());
 
     foreach(var_9 in _id_0547::_id_408F()) {
-      if(common_scripts\utility::_id_0F79(level.zmb_minibosstypes, var_9._id_0A4B)) {
+      if(common_scripts\utility::_id_0F79(level.zmb_minibosstypes, var_9.agent_type)) {
         continue;
       }
-      if(!common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_sizzler"], var_9._id_0A4B)) {
+      if(!common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_sizzler"], var_9.agent_type)) {
         continue;
       }
       if(common_scripts\utility::_id_562E(var_9.bouttoblow)) {

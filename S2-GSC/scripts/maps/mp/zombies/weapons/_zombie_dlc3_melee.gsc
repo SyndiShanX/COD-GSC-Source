@@ -384,7 +384,7 @@ delayed_sword_hit(var_0, var_1, var_2) {
     var_0.throwingzombie = 1;
     var_0 _id_0547::_id_7D1A("barb_sword_throw", [var_5], 0.25);
   } else {
-    var_6 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_6 = _id_0547::_id_0A51(var_0.agent_type);
     var_7 = common_scripts\utility::_id_562E(var_0.scaleshealthbyplayers) || common_scripts\utility::_id_562E(var_6.scaleshealthbyplayers);
     var_8 = sword_cleave_get_damage(var_7);
     var_9 = 1;
@@ -409,7 +409,7 @@ delayed_sword_hit(var_0, var_1, var_2) {
 
     if(common_scripts\utility::_id_562E(0)) {
       if(!common_scripts\utility::_id_562E(1) || level.players.size <= 0) {
-        if(isDefined(var_0._id_0A4B)) {
+        if(isDefined(var_0.agent_type)) {
           if(isDefined(var_6) && common_scripts\utility::_id_562E(var_6.knockbybladebarbarossa)) {
             _id_0547::_id_7D1B(var_3, var_0, "far");
           }
@@ -495,7 +495,7 @@ sword_stun_on_zombie_damaged(var_0, var_1, var_2, var_3, var_4, var_5, var_6, va
 attempt_sword_stun(var_0) {
   var_1 = self;
 
-  if(!isDefined(var_0._id_0A4B)) {
+  if(!isDefined(var_0.agent_type)) {
     return;
   }
   if(!sword_can_stun(var_0)) {
@@ -504,7 +504,7 @@ attempt_sword_stun(var_0) {
   var_2 = sword_get_player_num(var_1);
 
   if(common_scripts\utility::_id_562E(1)) {
-    if(var_0._id_0A4B == "zombie_heavy") {
+    if(var_0.agent_type == "zombie_heavy") {
       var_0 thread _id_0567::zombie_heavy_set_grudge(var_1);
     }
   }
@@ -910,12 +910,12 @@ sword_throw_zombie_impact_damage(var_0, var_1, var_2) {
   var_2 dodamage(level.swordthrowimpactdamage, var_1.origin, var_0._id_0117, var_0._id_0117, "MOD_MELEE", "zom_dlc3_5_throw_zm");
 
   if(common_scripts\utility::_id_562E(1) && isalive(var_2)) {
-    if(var_2._id_0A4B == "zombie_heavy") {
+    if(var_2.agent_type == "zombie_heavy") {
       var_2 thread _id_0567::zombie_heavy_set_grudge(var_0._id_0117);
     }
   }
 
-  if(var_1._id_0A4B == "zombie_exploder") {
+  if(var_1.agent_type == "zombie_exploder") {
     var_1 _id_0563::zombie_exploder_attempt_detonate(var_0._id_0117, "zom_dlc3_5_throw_zm");
   }
 
@@ -932,7 +932,7 @@ sword_throw_handle_zombie_killed(var_0, var_1, var_2, var_3, var_4, var_5, var_6
   var_9 = self;
 
   if(isDefined(self.swordthrowstate)) {
-    if(var_9._id_0A4B == "zombie_exploder") {
+    if(var_9.agent_type == "zombie_exploder") {
       var_9 _id_0563::zombie_exploder_attempt_detonate(var_9.swordthrowowner, "zom_dlc3_5_throw_zm");
     }
   }
@@ -983,7 +983,7 @@ sword_throw_interrupt(var_0) {}
 
 sword_can_stun(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.noenergyhold)) {
@@ -995,7 +995,7 @@ sword_can_stun(var_0, var_1) {
 
 sword_can_secondary_stun(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.noenergyholdsecondary)) {
@@ -1007,7 +1007,7 @@ sword_can_secondary_stun(var_0, var_1) {
 
 sword_can_secondary_slow(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.noenergyslowsecondary)) {
@@ -1019,7 +1019,7 @@ sword_can_secondary_slow(var_0, var_1) {
 
 sword_can_throw(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.notthrowable)) {
@@ -1031,7 +1031,7 @@ sword_can_throw(var_0, var_1) {
 
 sword_can_stun_kill(var_0, var_1) {
   if(!isDefined(var_1)) {
-    var_1 = _id_0547::_id_0A51(var_0._id_0A4B);
+    var_1 = _id_0547::_id_0A51(var_0.agent_type);
   }
 
   if(common_scripts\utility::_id_562E(var_0.noenergyholdkill)) {
@@ -1047,7 +1047,7 @@ sword_throw_end(var_0) {
   var_1 set_sword_throw_state(2);
   var_1 notify("sword_throw_end");
 
-  if(var_1._id_0A4B == "zombie_exploder") {
+  if(var_1.agent_type == "zombie_exploder") {
     var_1 _id_0563::zombie_exploder_attempt_detonate(var_0._id_0117, "zom_dlc3_5_throw_zm");
   }
 
@@ -1062,7 +1062,7 @@ sword_throw_end(var_0) {
 sword_add_secondary_stun(var_0) {
   var_1 = self;
 
-  if(!isDefined(var_1._id_0A4B)) {
+  if(!isDefined(var_1.agent_type)) {
     return;
   }
   if(common_scripts\utility::_id_562E(1)) {
@@ -1072,12 +1072,12 @@ sword_add_secondary_stun(var_0) {
       var_2 = common_scripts\utility::_id_0F82(var_0.activeswordstunplayers);
     }
 
-    if(var_1._id_0A4B == "zombie_heavy" && isDefined(var_2) && isPlayer(var_2)) {
+    if(var_1.agent_type == "zombie_heavy" && isDefined(var_2) && isPlayer(var_2)) {
       var_1 thread _id_0567::zombie_heavy_set_grudge(var_2);
     }
   }
 
-  var_3 = _id_0547::_id_0A51(var_1._id_0A4B);
+  var_3 = _id_0547::_id_0A51(var_1.agent_type);
 
   if(!isDefined(var_3) || !sword_can_secondary_stun(var_1, var_3) && !sword_can_secondary_slow(var_1, var_3)) {
     return;
@@ -1126,7 +1126,7 @@ sword_secondary_stun_handle_expire(var_0) {
 sword_secondary_stun_expire(var_0) {
   var_1 = self;
   var_2 = var_0 getentitynumber();
-  var_3 = _id_0547::_id_0A51(var_1._id_0A4B);
+  var_3 = _id_0547::_id_0A51(var_1.agent_type);
   var_1.activesecondarystuns[var_2] = undefined;
   var_0.outgoingstuns[var_1 getentitynumber()] = undefined;
   var_1 _id_0378::snd_message("dlc3_barbarosa_sword_stun", "stun_off");
@@ -1181,7 +1181,7 @@ sword_secondary_stun_loop(var_0) {
     var_3 = maps\mp\agents\_scripted_agent_anim_util::_id_434D("energy_hold_secondary");
     var_4 = self getanimentrycount(var_3);
 
-    if(self._id_0A4B == "zombie_exploder") {
+    if(self.agent_type == "zombie_exploder") {
       if(common_scripts\utility::_id_562E(self._id_392C)) {
         var_2 = 0;
       } else {
@@ -2210,10 +2210,10 @@ geist_bomb_detonate_kill_radius() {
     if(isDefined(var_4._id_000A) && var_4._id_000A == level.playerteam) {
       continue;
     }
-    if(!isDefined(var_4._id_0A4B)) {
+    if(!isDefined(var_4.agent_type)) {
       continue;
     }
-    var_5 = _id_0547::_id_0A51(var_4._id_0A4B);
+    var_5 = _id_0547::_id_0A51(var_4.agent_type);
 
     if(!isDefined(var_5)) {
       continue;

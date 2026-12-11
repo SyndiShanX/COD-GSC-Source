@@ -7,7 +7,7 @@ init() {
   level.zmb_corpse_eater_channel_counter = 0;
   common_scripts\utility::_id_092C("zmb_corpse_eater_zombie_smoldering", "vfx/zombie/prototype_fx/zmf_corpse_eater_smoldering");
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_dlc4";
+  var_0.agent_type = "zombie_dlc4";
   var_0._id_0EAE = "zombie_animclass";
   var_0._id_0E88 = "zombie_generic";
   var_0._id_0879 = "zombie_generic";
@@ -345,7 +345,7 @@ zombie_corpse_eater_think() {
 }
 
 should_detonate_on_players() {
-  if(!_id_0547::_id_5565(self._id_0A4B, "zombie_dlc4")) {
+  if(!_id_0547::_id_5565(self.agent_type, "zombie_dlc4")) {
     return 0;
   }
 
@@ -388,7 +388,7 @@ target_new_zombie() {
     if(isDefined(var_2.corpseeatertargetid)) {
       continue;
     }
-    if(!_id_0547::_id_5565(var_2._id_0A4B, "zombie_generic") && !common_scripts\utility::_id_562E(var_2.isdarkhost)) {
+    if(!_id_0547::_id_5565(var_2.agent_type, "zombie_generic") && !common_scripts\utility::_id_562E(var_2.isdarkhost)) {
       continue;
     }
     level.zmb_corpse_eater_channel_counter++;
@@ -416,7 +416,7 @@ unlink_corpseeater(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8
     }
   }
 
-  if(!_id_0547::_id_5565(self._id_0A4B, "zombie_dlc4") && isDefined(var_1) && isPlayer(var_1)) {
+  if(!_id_0547::_id_5565(self.agent_type, "zombie_dlc4") && isDefined(var_1) && isPlayer(var_1)) {
     var_12 = get_my_corpse_eater();
 
     if(isDefined(var_12) && isDefined(self._id_08E1) && _id_0547::_id_5565(self._id_08E1.name, "tesla_shock")) {
@@ -495,7 +495,7 @@ kill_zombie_target(var_0) {
 
   if(common_scripts\utility::_id_562E(var_1.isdarkhost)) {
     var_1 suicide();
-  } else if(!common_scripts\utility::_id_562E(var_1.dismember_crawl) && !_id_0547::_id_5565(var_1._id_0A4B, "zombie_fireman")) {
+  } else if(!common_scripts\utility::_id_562E(var_1.dismember_crawl) && !_id_0547::_id_5565(var_1.agent_type, "zombie_fireman")) {
     var_1 maps\mp\mp_zombies_soul_collection::_id_865C("scripted_soul_eat", 0);
   }
 

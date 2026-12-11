@@ -102,7 +102,7 @@ flare_handle_effects(var_0, var_1) {
     var_3 = _id_0547::_id_408F();
 
     foreach(var_5 in var_3) {
-      var_6 = var_5._id_0A4B;
+      var_6 = var_5.agent_type;
 
       if(!_id_0547::_id_5565(var_6, "zombie_generic") && !_id_0547::_id_5565(var_6, "zombie_berserker") && !_id_0547::_id_5565(var_6, "zombie_exploder")) {
         continue;

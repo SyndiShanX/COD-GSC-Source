@@ -101,7 +101,7 @@ _id_44B0(var_0) {
     var_1 = _id_9048();
   }
 
-  if(isDefined(self._id_0A4B) && self._id_0A4B == "zombie_heavy") {
+  if(isDefined(self.agent_type) && self.agent_type == "zombie_heavy") {
     var_1._id_29D5 = 600 * _id_054D::_id_4441();
   }
 

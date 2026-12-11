@@ -27,8 +27,8 @@ init() {
 }
 
 wunderbuss_kill_info_fallback(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, var_10) {
-  if(isDefined(var_0) && isDefined(self) && isDefined(self._id_0A4B)) {
-    var_0.secondaryzombiecheck = self._id_0A4B;
+  if(isDefined(var_0) && isDefined(self) && isDefined(self.agent_type)) {
+    var_0.secondaryzombiecheck = self.agent_type;
   }
 }
 
@@ -82,7 +82,7 @@ onenemykilled(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
   var_9 = self;
 
   if(0) {
-    if(var_9._id_0A4B == "zombie_sizzler") {
+    if(var_9.agent_type == "zombie_sizzler") {
       spawnnewsizzlerbolt(var_9, 1);
     }
   }
@@ -167,7 +167,7 @@ manageboltstick(var_0) {
 
   if(isDefined(var_2) && (_isagent(var_2) || isPlayer(var_2))) {
     if(_isagent(var_2)) {
-      if(isalive(var_2) && !_id_0547::_id_5565(var_2._id_0A4B, "zombie_bob")) {
+      if(isalive(var_2) && !_id_0547::_id_5565(var_2.agent_type, "zombie_bob")) {
         boltstucktoenemy(var_0, var_2);
       } else {
         var_3 = var_0.boltstruct;
@@ -200,7 +200,7 @@ boltstucktoenemy(var_0, var_1) {
   } else {
     var_1.stuckwunderbussbolts[var_3.playerindex] = var_0;
     var_3.stuckto = var_1;
-    var_3.stucktoagenttype = var_1._id_0A4B;
+    var_3.stucktoagenttype = var_1.agent_type;
     level thread boltfx_chargebeam(var_0, var_1, var_2, var_3);
     var_0 thread boltfx_stuck(self);
   }
@@ -521,7 +521,7 @@ boltdot(var_0) {
     wait 1.5;
     var_3 = var_1;
 
-    if(var_0.stuckto._id_0A4B == "zombie_heavy") {
+    if(var_0.stuckto.agent_type == "zombie_heavy") {
       var_3 = var_3 * 5;
     }
 
@@ -538,15 +538,15 @@ boltammoinstantreward(var_0, var_1, var_2) {
   var_0.bolt_juice_collected = 0;
   var_3 = 5;
 
-  if(_id_0547::_id_5565(var_1._id_0A4B, "zombie_heavy")) {
+  if(_id_0547::_id_5565(var_1.agent_type, "zombie_heavy")) {
     var_3 = 1;
   }
 
-  if(_id_0547::_id_5565(var_1._id_0A4B, "zombie_bob")) {
+  if(_id_0547::_id_5565(var_1.agent_type, "zombie_bob")) {
     var_3 = 1;
   }
 
-  wunderbuss_challenges_report_zombie_hit_by_bolt(var_0._id_0117, var_1._id_0A4B, var_2);
+  wunderbuss_challenges_report_zombie_hit_by_bolt(var_0._id_0117, var_1.agent_type, var_2);
   var_0._id_0117 wunderbussaddenergyammo(var_3);
   var_0.bolt_juice_collected = var_0.bolt_juice_collected + var_3;
 }

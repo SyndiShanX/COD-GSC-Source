@@ -22,7 +22,7 @@ raven_gun_delayed_init() {
 }
 
 raven_gun_modify_damage(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7) {
-  if(!isDefined(var_0._id_0A4B)) {
+  if(!isDefined(var_0.agent_type)) {
     return var_2;
   }
 

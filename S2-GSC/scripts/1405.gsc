@@ -165,10 +165,10 @@ _id_11C8() {
       if(common_scripts\utility::_id_562E(var_2.ignoredistractiondrones)) {
         continue;
       }
-      if(var_2._id_0A4B == "zombie_boss_village") {
+      if(var_2.agent_type == "zombie_boss_village") {
         continue;
       }
-      if(var_2._id_0A4B == "zombie_bob") {
+      if(var_2.agent_type == "zombie_bob") {
         continue;
       }
       if(isDefined(var_2._id_3045) && var_2._id_3045 == self) {

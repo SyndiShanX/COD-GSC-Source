@@ -38,8 +38,8 @@ _id_55EF(var_0, var_1) {
     return 0;
   }
 
-  if(isDefined(var_2._id_0A4B)) {
-    switch (var_2._id_0A4B) {
+  if(isDefined(var_2.agent_type)) {
+    switch (var_2.agent_type) {
       case "zombie_berserker":
       case "zombie_generic":
         break;
@@ -149,7 +149,7 @@ _id_5995(var_0) {
     var_1._id_00CA = 1;
     var_1 thread _id_94DC(var_7);
 
-    if(isDefined(var_1._id_0A4B) && common_scripts\utility::_id_0F79(["zombie_exploder", "zombie_generic", "zombie_heavy", "zombie_berserker"], var_1._id_0A4B)) {
+    if(isDefined(var_1.agent_type) && common_scripts\utility::_id_0F79(["zombie_exploder", "zombie_generic", "zombie_heavy", "zombie_berserker"], var_1.agent_type)) {
       var_1._id_297D = ::_id_5993;
     }
 

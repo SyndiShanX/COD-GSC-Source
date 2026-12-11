@@ -326,7 +326,7 @@ _id_73AA() {
     var_2 = 0;
 
     for(var_3 = 0; var_3 < var_1.size; var_3++) {
-      if(!isDefined(var_1[var_3]) || !isDefined(var_1[var_3]._id_0A4B) || !isDefined(var_1[var_3]._id_0088) || var_1[var_3]._id_0088 != self || common_scripts\utility::_id_562E(var_1[var_3].setotherent)) {
+      if(!isDefined(var_1[var_3]) || !isDefined(var_1[var_3].agent_type) || !isDefined(var_1[var_3]._id_0088) || var_1[var_3]._id_0088 != self || common_scripts\utility::_id_562E(var_1[var_3].setotherent)) {
         continue;
       }
       var_4 = 200;
@@ -354,7 +354,7 @@ _id_73AA() {
           var_1[var_3].setotherent = 1;
           var_8 = undefined;
 
-          switch (var_1[var_3]._id_0A4B) {
+          switch (var_1[var_3].agent_type) {
             case "zombie_fireman":
               var_8 = "firemansee";
               break;
@@ -707,7 +707,7 @@ playertryzombiekillvo(var_0, var_1, var_2, var_3) {
   if(_id_0547::istrapweapon(var_2)) {
     return;
   }
-  if(isDefined(var_3._id_0A4B) && var_3._id_0A4B == "zombie_treasurer") {
+  if(isDefined(var_3.agent_type) && var_3.agent_type == "zombie_treasurer") {
     _id_277F("enemy", "treasurezombiewin");
   }
 }

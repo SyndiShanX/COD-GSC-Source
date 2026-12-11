@@ -250,8 +250,8 @@ getmeleetargetpoint(var_0, var_1) {
       var_9 = var_2[var_19];
 
       if(!isDefined(var_12) && gettime() - var_9.timestamp >= self.meleesectorupdatetime) {
-        if(isDefined(level.trycalculatesectororigin) && isDefined(level.trycalculatesectororigin[self._id_0A4B])) {
-          [[level.trycalculatesectororigin[self._id_0A4B]]](var_9, var_4, self.attackoffset, self.radius);
+        if(isDefined(level.trycalculatesectororigin) && isDefined(level.trycalculatesectororigin[self.agent_type])) {
+          [[level.trycalculatesectororigin[self.agent_type]]](var_9, var_4, self.attackoffset, self.radius);
         } else {
           trycalculatesectororigin(var_9, var_4, self.attackoffset, self.radius);
         }

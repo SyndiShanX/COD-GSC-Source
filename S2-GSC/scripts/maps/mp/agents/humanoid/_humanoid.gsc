@@ -479,7 +479,7 @@ ondamage(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
 }
 
 shouldplaystophitreaction(var_0, var_1, var_2, var_3) {
-  if(self._id_0A4B == "zombie_heavy" || self._id_0A4B == "zombie_fireman") {
+  if(self.agent_type == "zombie_heavy" || self.agent_type == "zombie_fireman") {
     return 0;
   }
 

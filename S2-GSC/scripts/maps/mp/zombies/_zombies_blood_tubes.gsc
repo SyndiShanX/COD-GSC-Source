@@ -260,11 +260,11 @@ tube_transport_logic(var_0) {
     var_7 = get_zombies_departing(var_1);
 
     foreach(var_9 in var_7) {
-      if(var_6.size == 0 && var_7.size == 1 && _id_0547::_id_5565(var_9._id_0A4B, "zombie_heavy")) {
+      if(var_6.size == 0 && var_7.size == 1 && _id_0547::_id_5565(var_9.agent_type, "zombie_heavy")) {
         level notify("wustlinground_trip");
       }
 
-      common_scripts\utility::flag_set(var_9._id_0A4B + "_trophy_event_3");
+      common_scripts\utility::flag_set(var_9.agent_type + "_trophy_event_3");
 
       if(isDefined(var_9.ismooncontrolled)) {
         var_9.stall_mc_death = 1;

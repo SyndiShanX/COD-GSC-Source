@@ -60,7 +60,7 @@ spawn_a_giest_bubble_shield(var_0, var_1) {
 
   while(int(gettime() - var_5) / 1000 < var_6) {
     foreach(var_8 in _id_0547::_id_408F()) {
-      if(!isDefined(var_8._id_0A4B) || !common_scripts\utility::_id_0F79(level.giest_bubble_voulnerable_zombies, var_8._id_0A4B)) {
+      if(!isDefined(var_8.agent_type) || !common_scripts\utility::_id_0F79(level.giest_bubble_voulnerable_zombies, var_8.agent_type)) {
         continue;
       }
       if(distance(var_3.origin, var_8.origin) > 120) {
@@ -94,7 +94,7 @@ spawn_a_giest_bubble_shield(var_0, var_1) {
   }
 
   foreach(var_15 in _id_0547::_id_408F()) {
-    if(!isDefined(var_15._id_0A4B) || !common_scripts\utility::_id_0F79(level.giest_bubble_voulnerable_zombies, var_15._id_0A4B)) {
+    if(!isDefined(var_15.agent_type) || !common_scripts\utility::_id_0F79(level.giest_bubble_voulnerable_zombies, var_15.agent_type)) {
       continue;
     }
     if(_id_0547::_id_5565(var_15.geistshieldattacker, var_3)) {

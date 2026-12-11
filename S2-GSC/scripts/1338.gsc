@@ -248,12 +248,12 @@ zombiestunknockbackanim(var_0, var_1) {
     self scragentsetanimscale(2, 1);
   }
 
-  if(self._id_0A4B == "zombie_fireman") {
+  if(self.agent_type == "zombie_fireman") {
     var_5 = maps\mp\agents\_scripted_agent_anim_util::_id_434D("scripted_fire_stun_burst");
     maps\mp\agents\_scripted_agent_anim_util::playanimnatrateuntilnotetrack_safe(var_5, randomint(2), 1, "stun_anim");
     maps\mp\agents\_scripted_agent_anim_util::playanimnatrateuntilnotetrack_safe(var_5, 2, 1, "stun_anim");
     self scragentsetanimscale(1, 1);
-  } else if(self._id_0A4B == "zombie_assassin") {
+  } else if(self.agent_type == "zombie_assassin") {
     var_5 = maps\mp\agents\_scripted_agent_anim_util::_id_434D("scripted_asn_stun_burst");
     maps\mp\agents\_scripted_agent_anim_util::playanimnatrateuntilnotetrack_safe(var_5, 0, 1, "stun_anim");
     self.assassinmuststopattackingandleave = 1;
@@ -264,7 +264,7 @@ zombiestunknockbackanim(var_0, var_1) {
 }
 
 zombiecanbestunheld() {
-  if(common_scripts\utility::_id_0F79(["zombie_fireman", "zombie_assassin"], self._id_0A4B)) {
+  if(common_scripts\utility::_id_0F79(["zombie_fireman", "zombie_assassin"], self.agent_type)) {
     return 0;
   }
 
@@ -299,7 +299,7 @@ _id_AC62(var_0) {
   var_3 = self getanimentrycount(var_2);
 
   for(;;) {
-    if(self._id_0A4B == "zombie_exploder") {
+    if(self.agent_type == "zombie_exploder") {
       if(common_scripts\utility::_id_562E(self._id_392C)) {
         var_1 = 0;
       } else {
@@ -423,7 +423,7 @@ mini_stunning_burst_execute(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var
     if(isDefined(var_5) && var_12 == var_5) {
       continue;
     }
-    if(_id_0547::_id_5565(var_12._id_0A4B, var_6)) {
+    if(_id_0547::_id_5565(var_12.agent_type, var_6)) {
       continue;
     }
     var_13 = spawnStruct();
@@ -492,7 +492,7 @@ mini_stunning_burst_state_run_hold(var_0) {
 
     var_6 = randomint(var_3);
 
-    if(var_1._id_0A4B == "zombie_exploder") {
+    if(var_1.agent_type == "zombie_exploder") {
       var_6 = common_scripts\utility::ter_op(common_scripts\utility::_id_562E(var_1._id_392C), 0, 1);
     }
 

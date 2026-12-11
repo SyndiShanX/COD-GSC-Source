@@ -97,7 +97,7 @@ set_boss_buff() {
     self notify("assassin_awoken");
     self.is_boss_buffed = 1;
 
-    if(!_id_0547::_id_5565(self._id_0A4B, "zombie_generic")) {
+    if(!_id_0547::_id_5565(self.agent_type, "zombie_generic")) {
       return;
     }
     self scragentsetscripted(1);

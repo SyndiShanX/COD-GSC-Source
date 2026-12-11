@@ -1178,7 +1178,7 @@ move_zombies_to_destination() {
     if(!isDefined(var_0[var_2])) {
       continue;
     }
-    if(!_id_0547::_id_5565(var_0[var_2]._id_0A4B, "zombie_generic")) {
+    if(!_id_0547::_id_5565(var_0[var_2].agent_type, "zombie_generic")) {
       continue;
     }
     if(common_scripts\utility::_id_562E(var_0[var_2].dismember_crawl)) {

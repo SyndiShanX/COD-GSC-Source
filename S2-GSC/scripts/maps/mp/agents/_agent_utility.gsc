@@ -4,11 +4,11 @@
 *****************************************************/
 
 _id_0A5A(var_0) {
-  return isDefined(level._id_0A41[self._id_0A4B][var_0]);
+  return isDefined(level._id_0A41[self.agent_type][var_0]);
 }
 
 _id_0A59(var_0) {
-  return level._id_0A41[self._id_0A4B][var_0];
+  return level._id_0A41[self.agent_type][var_0];
 }
 
 hudoutlineenable(var_0, var_1) {
@@ -21,7 +21,7 @@ hudoutlineenable(var_0, var_1) {
 }
 
 initagentscriptvariables() {
-  self._id_0A4B = "player";
+  self.agent_type = "player";
   self.pers = [];
   self.hasdied = 0;
   self.isactive = 0;
@@ -122,7 +122,7 @@ _id_5344(var_0, var_1) {
   var_0 initagentscriptvariables();
 
   if(isDefined(var_1)) {
-    var_0._id_0A4B = var_1;
+    var_0.agent_type = var_1;
   }
 }
 
@@ -151,7 +151,7 @@ getfreeagent(var_0) {
     var_1 initagentscriptvariables();
 
     if(isDefined(var_0)) {
-      var_1._id_0A4B = var_0;
+      var_1.agent_type = var_0;
     }
 
     return var_1;
@@ -227,7 +227,7 @@ getactiveagentsoftype(var_0) {
 
   foreach(var_3 in level._id_0A4E) {
     if(isDefined(var_3.isactive) && var_3.isactive) {
-      if(var_0 == "all" || var_3._id_0A4B == var_0) {
+      if(var_0 == "all" || var_3.agent_type == var_0) {
         var_1[var_1.size] = var_3;
       }
     }
@@ -250,7 +250,7 @@ getnumownedactiveagentsbytype(var_0, var_1) {
   foreach(var_4 in level._id_0A4E) {
     if(isDefined(var_4.isactive) && var_4.isactive) {
       if(isDefined(var_4._id_0117) && var_4._id_0117 == var_0) {
-        if(var_1 == "all" || var_4._id_0A4B == var_1) {
+        if(var_1 == "all" || var_4.agent_type == var_1) {
           var_2++;
         }
       }

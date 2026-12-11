@@ -145,7 +145,7 @@ zombies_init_generic() {
   var_7._id_5ED2["soldier"]["request only"] = 1;
   var_7._id_5ED2["soldier_rus"]["whole_body"] = "jfull_zom_rus_infantry_org1";
   var_7._id_5ED2["soldier_rus"]["request only"] = 1;
-  var_7._id_0A4B = "mp_zombie_generic";
+  var_7.agent_type = "mp_zombie_generic";
   var_7._id_0EAE = "mp_zombie_animclass";
   var_7._id_0879 = "mp_zombie_generic";
   var_7._id_4C12 = 1;
@@ -375,11 +375,11 @@ _id_6BD7(var_0, var_1, var_2) {
   _id_0378::snd_message("onZombieSpawn");
   thread _id_0547::_id_4A58();
   var_3 = _id_0547::_id_AC4B(self.origin, "spawn");
-  var_3 _id_0547::_id_AC48("agent_type", self._id_0A4B);
+  var_3 _id_0547::_id_AC48("agent_type", self.agent_type);
   var_3 _id_0547::_id_AC4D();
 
-  if(isDefined(level._id_AC60[self._id_0A4B])) {
-    level._id_AC60[self._id_0A4B]++;
+  if(isDefined(level._id_AC60[self.agent_type])) {
+    level._id_AC60[self.agent_type]++;
   }
 
   thread _id_054D::_id_ABE0();

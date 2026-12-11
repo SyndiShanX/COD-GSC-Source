@@ -13,7 +13,7 @@ init() {
   level._id_0A41["zombie_king"]["on_damaged"] = ::king_on_damaged;
   level._id_0A41["zombie_king"]["is_hit_weak_point"] = ::king_ishitweakpoint;
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_king";
+  var_0.agent_type = "zombie_king";
   var_0._id_0EAE = "zombie_king_animclass";
   var_0._id_0E88 = "zombie_king";
   var_0._id_0879 = "zombie_king";
@@ -1267,7 +1267,7 @@ geist_blast_zombie_damage() {
   var_3 = _sortbydistance(var_3, var_1, 256);
 
   foreach(var_5 in var_3) {
-    if(!isDefined(var_5._id_0A4B) || _id_0547::_id_5565(var_5, var_2)) {
+    if(!isDefined(var_5.agent_type) || _id_0547::_id_5565(var_5, var_2)) {
       continue;
     }
     if(isDefined(var_5.isempowered)) {
@@ -1290,8 +1290,8 @@ geist_blast_zombie_damage() {
         var_5 dodamage(var_5.maxhealth * 0.66, var_2.origin, var_2, var_2, "MOD_EXPLOSIVE", "geist_blast_red");
       }
 
-      if(isDefined(var_5._id_0A4B)) {
-        var_6 = _id_0547::_id_0A51(var_5._id_0A4B);
+      if(isDefined(var_5.agent_type)) {
+        var_6 = _id_0547::_id_0A51(var_5.agent_type);
 
         if(isDefined(var_6) && common_scripts\utility::_id_562E(var_6.knockbybladebarbarossa)) {
           _id_0547::_id_7D1B(var_2, var_5, "medium");
@@ -1308,8 +1308,8 @@ geist_blast_zombie_damage() {
         var_5 dodamage(var_5.maxhealth * 0.33, var_2.origin, var_2, var_2, "MOD_EXPLOSIVE", "geist_blast_red");
       }
 
-      if(isDefined(var_5._id_0A4B)) {
-        var_6 = _id_0547::_id_0A51(var_5._id_0A4B);
+      if(isDefined(var_5.agent_type)) {
+        var_6 = _id_0547::_id_0A51(var_5.agent_type);
 
         if(isDefined(var_6) && common_scripts\utility::_id_562E(var_6.knockbybladebarbarossa)) {
           _id_0547::_id_7D1B(var_2, var_5, "far");
@@ -1541,8 +1541,8 @@ try_lightning(var_0, var_1) {
   foreach(var_7 in var_5) {
     var_7 dodamage(var_7.maxhealth * var_10, self.origin, var_0, var_0, "MOD_ENERGY");
 
-    if(isDefined(var_7._id_0A4B)) {
-      var_22 = _id_0547::_id_0A51(var_7._id_0A4B);
+    if(isDefined(var_7.agent_type)) {
+      var_22 = _id_0547::_id_0A51(var_7.agent_type);
 
       if(isDefined(var_22) && common_scripts\utility::_id_562E(var_22.knockbybladebarbarossa)) {
         _id_0547::_id_7D1B(var_0, var_7, "medium");
@@ -4446,7 +4446,7 @@ king_get_all_targets() {
 
   foreach(var_3 in var_1) {
     if(king_enemy_target_is_valid(var_3)) {
-      if(isDefined(var_3._id_0A4B) && !var_3 _id_0547::has_entered_game()) {
+      if(isDefined(var_3.agent_type) && !var_3 _id_0547::has_entered_game()) {
         continue;
       }
       var_0[var_0.size] = var_3;
@@ -5630,7 +5630,7 @@ zombie_king_play_dead() {
   level.zombie_king_corpse setshadowrendering(1);
   level.zombie_king_corpse thread vo_play_gdk_ability_line("end_succeed");
 
-  while(isDefined(var_0) && _id_0547::_id_5565(var_0._id_0A4B, "zombie_king")) {
+  while(isDefined(var_0) && _id_0547::_id_5565(var_0.agent_type, "zombie_king")) {
     if(common_scripts\utility::_id_562E(var_0.godmode)) {
       var_0.godmode = 0;
     }

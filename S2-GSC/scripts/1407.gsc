@@ -323,11 +323,11 @@ _id_2416() {
   foreach(var_9 in var_7) {
     var_9 dodamage(var_6, self getEye(), self, self, "MOD_MELEE", "raven_sword_cleave_zm", "none");
 
-    if(isDefined(var_9._id_0A4B)) {
-      var_10 = _id_0547::_id_0A51(var_9._id_0A4B);
+    if(isDefined(var_9.agent_type)) {
+      var_10 = _id_0547::_id_0A51(var_9.agent_type);
 
       if(isDefined(var_10) && common_scripts\utility::_id_562E(var_10.knockbyravensword)) {
-        if(var_10._id_0A4B != "zombie_heavy" && self._id_7A8D._id_08BE) {
+        if(var_10.agent_type != "zombie_heavy" && self._id_7A8D._id_08BE) {
           _id_0547::_id_7D1B(self, var_9, "close");
         } else {
           _id_0547::_id_7D1B(self, var_9, "far");

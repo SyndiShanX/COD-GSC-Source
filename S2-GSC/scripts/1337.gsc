@@ -22,7 +22,7 @@ modifydamage(var_0, var_1, var_2) {
   var_3 = var_0;
 
   if(isDefined(var_2) && maps\mp\_utility::ismeleemod(var_2) && isDefined(var_1._id_60E8)) {
-    switch (self._id_0A4B) {
+    switch (self.agent_type) {
       case "zombie_berserker":
       case "zombie_generic":
       case "zombie_exploder":

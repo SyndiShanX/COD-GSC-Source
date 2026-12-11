@@ -156,10 +156,10 @@ run_bren_reload_shield(var_0) {
       if(distance(var_7.origin, var_1.origin) > 85) {
         continue;
       }
-      if(!isDefined(var_7._id_0A4B)) {
+      if(!isDefined(var_7.agent_type)) {
         continue;
       }
-      if(!common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_heavy", "zombie_exploder"], var_7._id_0A4B)) {
+      if(!common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_heavy", "zombie_exploder"], var_7.agent_type)) {
         continue;
       }
       if(common_scripts\utility::_id_562E(var_7.plrorbaffected)) {
@@ -309,7 +309,7 @@ do_pommel_explosion_radius(var_0, var_1, var_2, var_3) {
   _id_0378::snd_message("zmb_pomel_grenade_final_explosion", var_2);
 
   foreach(var_5 in _id_0547::_id_408F()) {
-    if(!isDefined(var_5._id_0A4B) || !common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_heavy", "zombie_exploder"], var_5._id_0A4B)) {
+    if(!isDefined(var_5.agent_type) || !common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_heavy", "zombie_exploder"], var_5.agent_type)) {
       continue;
     }
     if(distance(var_5.origin, var_2) > var_3) {
@@ -345,13 +345,13 @@ try_catch_on_fire(var_0) {
   if(common_scripts\utility::_id_562E(var_1.isonfire)) {
     return;
   }
-  if(!common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_exploder", "zombie_heavy"], var_1._id_0A4B)) {
+  if(!common_scripts\utility::_id_0F79(["zombie_generic", "zombie_berserker", "zombie_exploder", "zombie_heavy"], var_1.agent_type)) {
     return;
   }
   var_1.fireshotcount++;
 
   foreach(var_4 in _id_0547::_id_408F()) {
-    if(_id_0547::_id_5565("zombie_sizzler", var_4._id_0A4B)) {
+    if(_id_0547::_id_5565("zombie_sizzler", var_4.agent_type)) {
       continue;
     }
     if(common_scripts\utility::_id_562E(var_4.isonfire)) {
@@ -359,7 +359,7 @@ try_catch_on_fire(var_0) {
     }
   }
 
-  if(_id_0547::_id_5565("zombie_heavy", var_1._id_0A4B)) {
+  if(_id_0547::_id_5565("zombie_heavy", var_1.agent_type)) {
     var_6 = 15;
   } else {
     var_6 = 5;

@@ -147,7 +147,7 @@ init_dropped_weapon_pickup_for_player(var_0) {
 }
 
 spawn_weapon_pickup_on_zombies(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
-  if(!_id_0547::_id_5565(self._id_0A4B, "zombie_heavy") && !isDefined(self.bossloot)) {
+  if(!_id_0547::_id_5565(self.agent_type, "zombie_heavy") && !isDefined(self.bossloot)) {
     return;
   }
   if(common_scripts\utility::_id_562E(level.zmb_wustling_weapon_spawned)) {
@@ -1553,7 +1553,7 @@ try_catch_on_fire() {
   var_0 = 0;
 
   foreach(var_2 in _id_0547::_id_408F()) {
-    if(_id_0547::_id_5565(var_2._id_0A4B, "zombie_sizzler")) {
+    if(_id_0547::_id_5565(var_2.agent_type, "zombie_sizzler")) {
       continue;
     }
     if(common_scripts\utility::_id_562E(var_2.isonfire)) {

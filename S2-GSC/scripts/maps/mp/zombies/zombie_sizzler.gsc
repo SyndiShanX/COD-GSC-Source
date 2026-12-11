@@ -11,7 +11,7 @@ init() {
   level._id_0A41["zombie_sizzler"]["on_killed"] = ::zombie_sizzler_on_killed;
   level._id_0A41["zombie_sizzler"]["get_action_params"] = ::zombiesizzlergetactionparams;
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_sizzler";
+  var_0.agent_type = "zombie_sizzler";
   var_0._id_0EAE = "zombie_animclass";
   var_0._id_0E88 = "zombie_generic";
   var_0._id_0879 = "zombie_generic";

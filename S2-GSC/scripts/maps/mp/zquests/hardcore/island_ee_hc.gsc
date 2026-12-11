@@ -602,7 +602,7 @@ anointed_zombie_death_listener(var_0, var_1, var_2, var_3, var_4, var_5, var_6, 
     }
 
     level notify("pommel boss defeated");
-    var_11 = self._id_0A4B;
+    var_11 = self.agent_type;
     var_12 = self.origin;
     var_13 = self.angles;
     head_spawn_type(var_11, var_12, var_13);
@@ -1367,8 +1367,8 @@ pest_hc_zombie_on_damage(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7,
   }
 
   if(isDefined(var_1) && _isagent(var_1)) {
-    if(isDefined(var_1._id_0A4B)) {
-      switch (var_1._id_0A4B) {
+    if(isDefined(var_1.agent_type)) {
+      switch (var_1.agent_type) {
         case "zombie_generic":
           var_2 = var_2 * 0.25;
           break;
@@ -1582,7 +1582,7 @@ wustling_zombie_custom_movemode() {
 }
 
 wustling_hc_track_player_hit(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, var_10) {
-  if(common_scripts\utility::_id_562E(self._id_AC10) || !isDefined(self._id_0A4B) || !isDefined(var_1) || !common_scripts\utility::_id_562E(self.isfreezerzombie) || !isDefined(level.hc_wustling) || isDefined(level.hc_wustling) && self != level.hc_wustling) {
+  if(common_scripts\utility::_id_562E(self._id_AC10) || !isDefined(self.agent_type) || !isDefined(var_1) || !common_scripts\utility::_id_562E(self.isfreezerzombie) || !isDefined(level.hc_wustling) || isDefined(level.hc_wustling) && self != level.hc_wustling) {
     return;
   }
   if(!isPlayer(var_1)) {
@@ -2548,8 +2548,8 @@ assassin_hc_zombie_on_damage(var_0, var_1, var_2, var_3, var_4, var_5, var_6, va
   } else {}
 
   if(isDefined(var_1) && _isagent(var_1)) {
-    if(isDefined(var_1._id_0A4B)) {
-      switch (var_1._id_0A4B) {
+    if(isDefined(var_1.agent_type)) {
+      switch (var_1.agent_type) {
         case "zombie_generic":
           var_2 = var_2 * 0.35;
           break;
@@ -3001,7 +3001,7 @@ stone_collect_2_think() {
   while(!common_scripts\utility::flag("players_spawned_statue_piece_2")) {
     level waittill("freezer_zombie_placed", var_4);
 
-    if(!_id_0547::_id_5565(var_4._id_0A4B, "zombie_generic")) {
+    if(!_id_0547::_id_5565(var_4.agent_type, "zombie_generic")) {
       continue;
     }
     var_4 zombie_hc_zombie_post_drop_setup();
@@ -3270,7 +3270,7 @@ _id_ABB1(var_0) {
   self._id_57C0 = 1;
   self._id_00CA = 1;
 
-  if(!_id_0547::_id_5565(self._id_0A4B, "zombie_assassin")) {
+  if(!_id_0547::_id_5565(self.agent_type, "zombie_assassin")) {
     maps\mp\agents\_scripted_agent_anim_util::isenemyaware("passive_idle", var_0);
   } else {
     self.skipsquatsearch = 1;
@@ -3318,7 +3318,7 @@ _id_ABAD(var_0) {
 }
 
 assassinwasdamaged(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
-  if(self._id_0A4B == "zombie_assassin") {
+  if(self.agent_type == "zombie_assassin") {
     if(isDefined(var_1)) {
       if(isPlayer(var_1)) {
         if(var_2 >= 1) {

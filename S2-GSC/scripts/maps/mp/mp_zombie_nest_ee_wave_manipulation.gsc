@@ -55,7 +55,7 @@ _id_3DF2(var_0) {
     foreach(var_3 in var_1) {
       var_3._id_6816 = 1;
 
-      if(common_scripts\utility::_id_562E(level.maxed_zombies_sprint) && _id_0547::_id_5565(var_3._id_0A4B, "zombie_generic")) {
+      if(common_scripts\utility::_id_562E(level.maxed_zombies_sprint) && _id_0547::_id_5565(var_3.agent_type, "zombie_generic")) {
         var_3._id_6941 = 1;
       }
     }

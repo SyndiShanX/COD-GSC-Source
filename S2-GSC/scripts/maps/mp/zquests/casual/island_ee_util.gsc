@@ -490,13 +490,13 @@ init_spine_collection_manager() {
 }
 
 spine_zombie_collect_listener(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
-  if(common_scripts\utility::_id_562E(self._id_AC10) || !isDefined(self._id_0A4B) || !isDefined(var_1) || !isDefined(var_4) || !issubstr(var_4, "razergun") || common_scripts\utility::_id_562E(self.isfreezerzombie) || !(self._id_0103 || self _meth_864D(var_1) && common_scripts\utility::_id_562E(var_1._id_165B))) {
+  if(common_scripts\utility::_id_562E(self._id_AC10) || !isDefined(self.agent_type) || !isDefined(var_1) || !isDefined(var_4) || !issubstr(var_4, "razergun") || common_scripts\utility::_id_562E(self.isfreezerzombie) || !(self._id_0103 || self _meth_864D(var_1) && common_scripts\utility::_id_562E(var_1._id_165B))) {
     return;
   }
   var_1 endon("spine_collected");
   var_9 = undefined;
 
-  switch (self._id_0A4B) {
+  switch (self.agent_type) {
     case "zombie_berserker":
       var_9 = "pest_spine";
       break;
@@ -1518,7 +1518,7 @@ escort_waypoints_linear(var_0, var_1, var_2) {
   if(isDefined(var_1) && var_1 == 1) {
     self setOrigin(self.escort_wps[var_3].origin, 1);
 
-    if(isDefined(self._id_0A4B) && self._id_0A4B == "zombie_exploder") {
+    if(isDefined(self.agent_type) && self.agent_type == "zombie_exploder") {
       exploder_teleport_bomb();
     }
   }
@@ -1533,7 +1533,7 @@ escort_waypoints_linear(var_0, var_1, var_2) {
     if(isDefined(self.escort_wps[var_3].setlookatent) && self.escort_wps[var_3].setlookatent == "teleport_to_next" && isDefined(self.escort_wps[var_3 + 1])) {
       self setOrigin(self.escort_wps[var_3 + 1].origin, 1);
 
-      if(isDefined(self._id_0A4B) && self._id_0A4B == "zombie_exploder") {
+      if(isDefined(self.agent_type) && self.agent_type == "zombie_exploder") {
         exploder_teleport_bomb();
       }
 
@@ -1554,7 +1554,7 @@ escort_waypoints_dynamic(var_0, var_1) {
   if(isDefined(var_1) && var_1 == 1) {
     self setOrigin(self.escort_wps[self.escort_wps.size - 1].origin, 1);
 
-    if(isDefined(self._id_0A4B) && self._id_0A4B == "zombie_exploder") {
+    if(isDefined(self.agent_type) && self.agent_type == "zombie_exploder") {
       exploder_teleport_bomb();
     }
   }

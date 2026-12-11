@@ -61,7 +61,7 @@ setmoveanim(var_0) {
 }
 
 is_passive_exempt() {
-  return isDefined(level.zmb_exempt_from_passive_list) && common_scripts\utility::_id_0F79(level.zmb_exempt_from_passive_list, self._id_0A4B) || common_scripts\utility::_id_562E(self.ispassiveexempt);
+  return isDefined(level.zmb_exempt_from_passive_list) && common_scripts\utility::_id_0F79(level.zmb_exempt_from_passive_list, self.agent_type) || common_scripts\utility::_id_562E(self.ispassiveexempt);
 }
 
 setmoveanimpain(var_0, var_1, var_2) {

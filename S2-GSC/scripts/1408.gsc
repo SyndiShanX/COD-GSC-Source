@@ -111,7 +111,7 @@ _id_9900(var_0, var_1, var_2, var_3, var_4, var_5, var_6) {
     return;
   }
 
-  if(self._id_0A4B != "zombie_heavy" && self._id_0A4B != "zombie_fireman") {
+  if(self.agent_type != "zombie_heavy" && self.agent_type != "zombie_fireman") {
     var_9 = "shock";
 
     if(isDefined(var_2._id_94B3)) {
@@ -204,7 +204,7 @@ _id_9901(var_0) {
 _id_98FF(var_0, var_1) {
   var_2 = self;
 
-  if(_id_0547::_id_5565(var_2._id_0A4B, "zombie_fireman") || var_2 maps\mp\agents\humanoid\_humanoid_util::iscrawling() || common_scripts\utility::_id_562E(var_2.isteslastunimmune)) {
+  if(_id_0547::_id_5565(var_2.agent_type, "zombie_fireman") || var_2 maps\mp\agents\humanoid\_humanoid_util::iscrawling() || common_scripts\utility::_id_562E(var_2.isteslastunimmune)) {
     var_2 thread _id_98EE(var_0, var_1.player, var_1.smeansofdeath, var_1.sweapon, 0);
   } else {
     var_3 = getcurrentprimaryweapon(var_0, var_1.player);
@@ -246,7 +246,7 @@ _id_98EE(var_0, var_1, var_2, var_3, var_4, var_5, var_6) {
     var_12 = 6000;
   }
 
-  if(isDefined(var_7._id_0A4B)) {
+  if(isDefined(var_7.agent_type)) {
     var_12 = [[var_7 maps\mp\agents\_agent_utility::_id_0A59("tesla_delayed_dmg")]](var_12, var_4, var_6);
   }
 

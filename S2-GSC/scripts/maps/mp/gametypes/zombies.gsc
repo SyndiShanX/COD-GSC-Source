@@ -1501,7 +1501,7 @@ _id_1E38(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
     if(var_2 < self.health) {
       if(isDefined(self.zombie_shielding_func)) {
         var_11 = "minor";
-      } else if(self._id_0A4B == "zombie_heavy") {
+      } else if(self.agent_type == "zombie_heavy") {
         if(_id_0567::_id_ABBF(var_0, var_1, var_2, var_4, var_5, var_6, var_7, var_8, var_10)) {
           var_11 = "weakpoint";
         } else if(var_8 == "head" || var_8 == "helmet" || var_8 == "neck" || var_5 == "panzerschreck_zm" || issubstr(var_5, "fliegerfaust") || issubstr(var_5, "razergun")) {
@@ -1509,7 +1509,7 @@ _id_1E38(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
         } else {
           var_11 = "minor";
         }
-      } else if(self._id_0A4B == "zombie_exploder") {
+      } else if(self.agent_type == "zombie_exploder") {
         if(_id_0563::_id_AB95(self, var_0, var_1, var_2, var_4, var_5, var_6, var_7, var_8, var_10)) {
           var_11 = "weakpoint";
         }
@@ -1517,7 +1517,7 @@ _id_1E38(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
         if(common_scripts\utility::_id_562E(self.sgvip) && common_scripts\utility::_id_562E(self._id_392C) && _id_0547::_id_5565(var_10, _tolower("TAG_WEAPON"))) {
           var_11 = "minor";
         }
-      } else if(self._id_0A4B == "zombie_bob" && common_scripts\utility::_id_562E(self.allow_non_engine_hits)) {
+      } else if(self.agent_type == "zombie_bob" && common_scripts\utility::_id_562E(self.allow_non_engine_hits)) {
         if(var_5 != "wunderbuss_zm") {
           var_12 = self gettagorigin("engine");
 
@@ -1527,7 +1527,7 @@ _id_1E38(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
             var_11 = "weakpoint";
           }
         }
-      } else if(self._id_0A4B == "zombie_fireman") {
+      } else if(self.agent_type == "zombie_fireman") {
         if(var_10 == "j_backpack") {
           if(self._id_3FEE == 0) {
             var_11 = "weakpoint";
@@ -1546,13 +1546,13 @@ _id_1E38(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
           }
         } else
           var_11 = "standard";
-      } else if(_id_0547::_id_5565(self._id_0A4B, "zombie_guardian")) {
+      } else if(_id_0547::_id_5565(self.agent_type, "zombie_guardian")) {
         if(common_scripts\utility::_id_562E(self.zombie_guardian_can_take_damage)) {
           var_11 = "weakpoint";
         } else {
           var_11 = "minor";
         }
-      } else if(_id_0547::_id_5565(self._id_0A4B, "zombie_king")) {
+      } else if(_id_0547::_id_5565(self.agent_type, "zombie_king")) {
         switch (var_8) {
           case "soft":
             var_11 = "headshot";
@@ -1567,7 +1567,7 @@ _id_1E38(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
             break;
         }
       }
-    } else if(self._id_0A4B == "zombie_heavy") {
+    } else if(self.agent_type == "zombie_heavy") {
       if(_id_0567::_id_ABBF(var_0, var_1, var_2, var_4, var_5, var_6, var_7, var_8, var_10)) {
         var_11 = "killshot_headshot";
       } else {
@@ -1601,7 +1601,7 @@ callback_playerdamage(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, va
     }
   }
 
-  if((var_4 == "MOD_MELEE" || var_4 == "MOD_IMPACT") && (isDefined(var_0) && isDefined(var_0._id_0A4B) && !common_scripts\utility::_id_562E(_id_5736(self, var_1)) && var_0._id_0A4B == "zombie_heavy")) {
+  if((var_4 == "MOD_MELEE" || var_4 == "MOD_IMPACT") && (isDefined(var_0) && isDefined(var_0.agent_type) && !common_scripts\utility::_id_562E(_id_5736(self, var_1)) && var_0.agent_type == "zombie_heavy")) {
     self shellshock("zm_heavy_hit", 1, 0, 0);
   }
 
@@ -1617,7 +1617,7 @@ _id_6B77(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
     _id_053B::_id_6B73(var_1);
   }
 
-  if(isDefined(var_1) && isDefined(var_1._id_0A4B) && (var_1._id_0A4B == "zombie_fireman" || common_scripts\utility::_id_562E(var_1.isfireassassin)) && var_4 == "MOD_ENERGY" && isPlayer(self)) {
+  if(isDefined(var_1) && isDefined(var_1.agent_type) && (var_1.agent_type == "zombie_fireman" || common_scripts\utility::_id_562E(var_1.isfireassassin)) && var_4 == "MOD_ENERGY" && isPlayer(self)) {
     _playfxontagforclients(level._effect["player_screen_burn"], self, "TAG_ORIGIN", self);
   }
 
@@ -1628,7 +1628,7 @@ _id_6B77(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
 
 _id_21E5(var_0) {
   if(isDefined(level.roundtype) && level.roundtype == "zombie_dog") {
-    if(isDefined(var_0) && isDefined(var_0._id_0A4B) && var_0._id_0A4B == "zombie_berserker") {
+    if(isDefined(var_0) && isDefined(var_0.agent_type) && var_0.agent_type == "zombie_berserker") {
       self._id_4DCB = 1;
       self._id_31AB = 0;
     }
@@ -1812,14 +1812,14 @@ _id_62AF(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
         return 0;
       }
 
-      if(_isscriptedagent(var_2) && var_2._id_0A4B == "zombie_heavy") {
+      if(_isscriptedagent(var_2) && var_2.agent_type == "zombie_heavy") {
         if(common_scripts\utility::_id_562E(_id_5736(var_0, var_2))) {
           return 0;
         }
       }
 
-      var_14 = level._id_0A50[var_2._id_0A4B].melee_damage_scale;
-      var_15 = level._id_0A50[var_2._id_0A4B].damage_scale;
+      var_14 = level._id_0A50[var_2.agent_type].melee_damage_scale;
+      var_15 = level._id_0A50[var_2.agent_type].damage_scale;
 
       if(isDefined(var_14) && var_4 == "MOD_MELEE") {
         var_10 = int(max(var_10 * var_14, 1));
@@ -1829,8 +1829,8 @@ _id_62AF(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
     }
 
     if(isDefined(var_2) && _isai(var_2)) {
-      if(isDefined(level.ondamageplayerfunc) && isDefined(level.ondamageplayerfunc[var_2._id_0A4B])) {
-        var_2[[level.ondamageplayerfunc[var_2._id_0A4B]]](var_0);
+      if(isDefined(level.ondamageplayerfunc) && isDefined(level.ondamageplayerfunc[var_2.agent_type])) {
+        var_2[[level.ondamageplayerfunc[var_2.agent_type]]](var_0);
       }
     }
 
@@ -1875,7 +1875,7 @@ _id_62AF(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
       var_0.health = 1;
 
       if(isDefined(var_2)) {
-        if(_id_0547::_id_5565(var_2._id_0A4B, "zombie_heavy")) {
+        if(_id_0547::_id_5565(var_2.agent_type, "zombie_heavy")) {
           var_0._id_5C13 = var_2;
         }
       }
@@ -1923,8 +1923,8 @@ _id_62AF(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
       return 0;
     }
 
-    if(isDefined(var_0._id_0A4B) && var_0._id_0A4B == "zm_squadmate") {
-      var_15 = level._id_0A50[var_2._id_0A4B].damagescalevssquadmates;
+    if(isDefined(var_0.agent_type) && var_0.agent_type == "zm_squadmate") {
+      var_15 = level._id_0A50[var_2.agent_type].damagescalevssquadmates;
 
       if(isDefined(var_15)) {
         var_10 = int(var_10 * var_15);
@@ -1960,9 +1960,9 @@ _id_62AF(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
       var_10 = [[level.modifyweapondamage[var_12]]](var_0, var_2, var_10, var_4, var_5, var_6, var_7, var_8);
     }
 
-    if(isDefined(level.modifyweapondamagebyagenttype) && isDefined(var_0._id_0A4B)) {
-      if(isDefined(level.modifyweapondamagebyagenttype[var_0._id_0A4B]) && isDefined(level.modifyweapondamagebyagenttype[var_0._id_0A4B][var_12])) {
-        var_10 = [[level.modifyweapondamagebyagenttype[var_0._id_0A4B][var_12]]](var_0, var_2, var_10, var_4, var_5, var_6, var_7, var_8);
+    if(isDefined(level.modifyweapondamagebyagenttype) && isDefined(var_0.agent_type)) {
+      if(isDefined(level.modifyweapondamagebyagenttype[var_0.agent_type]) && isDefined(level.modifyweapondamagebyagenttype[var_0.agent_type][var_12])) {
+        var_10 = [[level.modifyweapondamagebyagenttype[var_0.agent_type][var_12]]](var_0, var_2, var_10, var_4, var_5, var_6, var_7, var_8);
       }
     }
 
@@ -2133,7 +2133,7 @@ _id_62AF(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
     if(isDefined(var_2) && _isai(var_2) && _isscriptedagent(var_2)) {
       var_0.lastzombiedamagetime = gettime();
 
-      if(var_2._id_0A4B == "zombie_heavy") {
+      if(var_2.agent_type == "zombie_heavy") {
         var_0._id_5C13 = var_2;
       }
     }
@@ -2179,7 +2179,7 @@ modifyplayerequipmentdamage(var_0, var_1, var_2, var_3, var_4) {
       return 0;
     }
 
-    if(isDefined(self._id_0A4B) && issubstr(self._id_0A4B, "ranged_elite_soldier_goliath")) {
+    if(isDefined(self.agent_type) && issubstr(self.agent_type, "ranged_elite_soldier_goliath")) {
       return 0;
     }
 
@@ -2209,8 +2209,8 @@ modifyplayerequipmentdamage(var_0, var_1, var_2, var_3, var_4) {
       var_2 = [[level.modifyplayerequipmentdamagefunc]](var_0, var_1, var_2, var_4);
     }
 
-    if(isDefined(self._id_0A4B) && isDefined(level.modifyequipmentdamagebyagenttype) && isDefined(level.modifyequipmentdamagebyagenttype[self._id_0A4B])) {
-      var_2 = [[level.modifyequipmentdamagebyagenttype[self._id_0A4B]]](var_1, var_2, var_4);
+    if(isDefined(self.agent_type) && isDefined(level.modifyequipmentdamagebyagenttype) && isDefined(level.modifyequipmentdamagebyagenttype[self.agent_type])) {
+      var_2 = [[level.modifyequipmentdamagebyagenttype[self.agent_type]]](var_1, var_2, var_4);
     }
 
     if(var_0 _id_0547::_id_4BA7("specialty_class_fast_hands_zm")) {
@@ -2289,7 +2289,7 @@ _id_47AD(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7) {
   if(var_10 && var_6 == "shield") {
     return;
   }
-  if(var_0._id_0A4B == "zombie_fireman" && !var_11) {
+  if(var_0.agent_type == "zombie_fireman" && !var_11) {
     return;
   }
   if(var_3 == "turretweapon_ger_btry_flak38_mp_zombie") {
@@ -2397,9 +2397,9 @@ _id_47AD(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7) {
       }
     }
 
-    if(var_0._id_0A4B == "zombie_fireman") {
+    if(var_0.agent_type == "zombie_fireman") {
       var_18 = "kill_fireman";
-    } else if(var_0._id_0A4B == "zombie_heavy") {
+    } else if(var_0.agent_type == "zombie_heavy") {
       var_18 = "kill_follower";
     }
   } else {
@@ -2509,8 +2509,8 @@ isbodyshot(var_0, var_1, var_2, var_3) {
       }
     }
 
-    if(isDefined(var_3._id_0A4B)) {
-      if(var_3._id_0A4B == "dog") {
+    if(isDefined(var_3.agent_type)) {
+      if(var_3.agent_type == "dog") {
         return 0;
       }
     }
@@ -4005,7 +4005,7 @@ _id_6865(var_0) {
     self scragentsetanimscale(1, 1);
   }
 
-  if(self._id_0A4B == "zombie_fireman") {
+  if(self.agent_type == "zombie_fireman") {
     var_4 = maps\mp\agents\_scripted_agent_anim_util::_id_434D("scripted_fire_scream");
     self scragentsetanimmode("anim deltas");
     self scragentsetorientmode("face angle abs", self.angles);
@@ -4042,7 +4042,7 @@ _id_AC33() {
     self scragentsetorientmode("face angle abs", self.angles);
     maps\mp\agents\_scripted_agent_anim_util::playanimnatrateuntilnotetrack_safe(var_0, var_2, 1, "stun_anim");
 
-    if(self._id_0A4B == "zombie_fireman") {
+    if(self.agent_type == "zombie_fireman") {
       break;
     }
   }
@@ -4639,7 +4639,7 @@ _id_73CD(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9, v
     var_14 = undefined;
 
     if(isDefined(var_1)) {
-      var_11 = var_1._id_0A4B;
+      var_11 = var_1.agent_type;
       var_12 = var_1.origin;
       var_13 = _acos(clamp(vectordot(anglesToForward(var_2.angles), vectorNormalize(common_scripts\utility::flat_origin(var_1.origin - var_2.origin))), -1, 1));
     }

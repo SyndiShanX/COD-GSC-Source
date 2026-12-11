@@ -169,7 +169,7 @@ intro_special_zombies_init() {
   for(;;) {
     level waittill("zombie_spawned", var_1);
 
-    if(var_1._id_0A4B == "zombie_generic") {
+    if(var_1.agent_type == "zombie_generic") {
       var_2 = _randomintrange(0, 100);
 
       if(var_2 < 1 && !common_scripts\utility::_id_562E(self.hasprop) && var_0 < level.max_prop_zombie_appearances) {

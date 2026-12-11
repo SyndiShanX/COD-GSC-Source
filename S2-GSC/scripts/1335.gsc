@@ -126,7 +126,7 @@ _id_6ADC(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9) {
 
       if(isPlayer(var_1)) {
         if(!0 || maps\mp\_utility::getmapname() == "mp_zombie_island") {
-          if(!0 || isDefined(self._id_0A4B) && self._id_0A4B == "zombie_assassin") {
+          if(!0 || isDefined(self.agent_type) && self.agent_type == "zombie_assassin") {
             var_11 = 0 - var_2 * 0 - 0;
             var_1 _id_0533::_id_0F37(var_11, 0, 1);
           }

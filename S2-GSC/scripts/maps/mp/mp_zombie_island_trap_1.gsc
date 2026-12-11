@@ -88,7 +88,7 @@ modify_damage_to_island_zombie_types(var_0) {
     return 0;
   }
 
-  if(_id_0547::_id_5565(self._id_0A4B, "zombie_fireman") || _id_0547::_id_5565(self._id_0A4B, "zombie_assassin") || _id_0547::_id_5565(self._id_0A4B, "zombie_heavy")) {
+  if(_id_0547::_id_5565(self.agent_type, "zombie_fireman") || _id_0547::_id_5565(self.agent_type, "zombie_assassin") || _id_0547::_id_5565(self.agent_type, "zombie_heavy")) {
     return int(self.maxhealth * 0.15 / var_0);
   } else {
     return self.health + 666;

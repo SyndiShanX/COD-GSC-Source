@@ -1491,7 +1491,7 @@ trap_zomboni_zombies_attack(var_0) {
       if(!var_5 _id_0547::has_entered_game()) {
         continue;
       }
-      if(!_isscriptedagent(var_5) || var_5._id_0A4B == "zombie_dog") {
+      if(!_isscriptedagent(var_5) || var_5.agent_type == "zombie_dog") {
         continue;
       }
       if(var_5 _id_0547::istrapresistant()) {
@@ -1770,7 +1770,7 @@ trap_zomboni_kill_zone(var_0) {
 
     thread trap_zomboni_play_churn_fx(var_0);
 
-    if(!_isscriptedagent(var_1) || var_1._id_0A4B == "zombie_dog") {
+    if(!_isscriptedagent(var_1) || var_1.agent_type == "zombie_dog") {
       var_1 dodamage(var_1.health, var_1.origin, self._id_0117, var_0, "MOD_TRIGGER_HURT", "trap_zm_mp");
       continue;
     }

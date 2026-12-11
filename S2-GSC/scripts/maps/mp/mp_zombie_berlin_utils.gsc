@@ -2306,7 +2306,7 @@ hack_station_attempt_soul_collection_on_node(var_0) {
   var_10 setModel("tag_origin");
   var_6 thread maps\mp\mp_zombies_soul_collection::_id_2024(var_10, "tag_origin", undefined, "tag_origin");
 
-  if(!common_scripts\utility::_id_562E(var_6.dismember_crawl) && !_id_0547::_id_5565(var_6._id_0A4B, "zombie_fireman")) {
+  if(!common_scripts\utility::_id_562E(var_6.dismember_crawl) && !_id_0547::_id_5565(var_6.agent_type, "zombie_fireman")) {
     var_6 maps\mp\mp_zombies_soul_collection::_id_865C("scripted_soul_eat", 0);
   }
 
@@ -2877,13 +2877,13 @@ spine_player_manager() {
 }
 
 spine_zombie_collect_listener(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
-  if(common_scripts\utility::_id_562E(self._id_AC10) || !isDefined(self._id_0A4B) || !isDefined(var_1) || !isDefined(var_4) || !isDefined(var_3) || !maps\mp\_utility::ismeleemod(var_3)) {
+  if(common_scripts\utility::_id_562E(self._id_AC10) || !isDefined(self.agent_type) || !isDefined(var_1) || !isDefined(var_4) || !isDefined(var_3) || !maps\mp\_utility::ismeleemod(var_3)) {
     return;
   }
   level endon("spine_collected");
   var_9 = undefined;
 
-  switch (self._id_0A4B) {
+  switch (self.agent_type) {
     case "zombie_sizzler":
       var_9 = "sizzler_spine";
       break;

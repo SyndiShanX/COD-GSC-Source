@@ -766,7 +766,7 @@ _id_3C21() {
       if(_id_0547::_id_5565(var_1.team, level.playerteam)) {
         continue;
       }
-      if(_id_0547::_id_5565(var_1._id_0A4B, "zombie_fireman")) {
+      if(_id_0547::_id_5565(var_1.agent_type, "zombie_fireman")) {
         continue;
       }
       if(!isDefined(var_1._id_6B38) || var_1._id_6B38 == 0) {

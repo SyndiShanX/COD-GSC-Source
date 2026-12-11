@@ -151,7 +151,7 @@ _id_4030(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
   }
 
   if(isDefined(var_9.desired_zombie_type)) {
-    if(self._id_0A4B != var_9.desired_zombie_type) {
+    if(self.agent_type != var_9.desired_zombie_type) {
       return;
     }
   }
@@ -198,8 +198,8 @@ _id_4030(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
 
     var_9._id_AC2C++;
 
-    if(isDefined(self) && isDefined(self._id_0A4B)) {
-      level notify(var_9._id_695B, var_9, self._id_0A4B);
+    if(isDefined(self) && isDefined(self.agent_type)) {
+      level notify(var_9._id_695B, var_9, self.agent_type);
     } else {
       level notify(var_9._id_695B, var_9);
     }
@@ -207,7 +207,7 @@ _id_4030(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
 }
 
 try_play_scripted_soul_suck_anim(var_0) {
-  if(!common_scripts\utility::_id_562E(self.dismember_crawl) && !_id_0547::_id_5565(self._id_0A4B, "zombie_fireman")) {
+  if(!common_scripts\utility::_id_562E(self.dismember_crawl) && !_id_0547::_id_5565(self.agent_type, "zombie_fireman")) {
     _id_865C(var_0, 0);
   }
 }

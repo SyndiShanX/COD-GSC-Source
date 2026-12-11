@@ -166,8 +166,8 @@ _id_6B73(var_0) {
     var_1 = var_0.health + 1;
     var_2 = 0;
 
-    if(isDefined(var_0._id_0A4B)) {
-      switch (var_0._id_0A4B) {
+    if(isDefined(var_0.agent_type)) {
+      switch (var_0.agent_type) {
         case "zombie_heavy":
         case "zombie_boss_village":
         case "zombie_fireman":

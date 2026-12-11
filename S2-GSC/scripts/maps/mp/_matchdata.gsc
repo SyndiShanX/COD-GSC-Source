@@ -448,8 +448,8 @@ logplayerdeath(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
     var_11 = "";
 
     if(isDefined(var_2)) {
-      if(isDefined(var_2._id_0A4B)) {
-        var_10 = var_2._id_0A4B;
+      if(isDefined(var_2.agent_type)) {
+        var_10 = var_2.agent_type;
       }
 
       if(isDefined(var_2.name)) {

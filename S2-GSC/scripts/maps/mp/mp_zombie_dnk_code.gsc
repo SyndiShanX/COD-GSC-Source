@@ -606,7 +606,7 @@ visions_fake_zombie_spawn(var_0, var_1, var_2) {
     level waittill("spawned_agent", var_3);
 
     if(isDefined(var_3) && _isagent(var_3)) {
-      if(var_3._id_0A4B == "zombie_generic" || var_3._id_0A4B == "zombie_berserker") {
+      if(var_3.agent_type == "zombie_generic" || var_3.agent_type == "zombie_berserker") {
         var_4 = randomint(100);
 
         if(var_4 < var_0) {

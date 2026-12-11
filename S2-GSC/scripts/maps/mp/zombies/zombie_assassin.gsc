@@ -20,7 +20,7 @@ init() {
   var_0["tesla_delayed_dmg"] = ::zombie_assassin_tesla_delayed_dmg;
   level._id_0A41["zombie_assassin"] = var_0;
   var_1 = spawnStruct();
-  var_1._id_0A4B = "zombie_assassin";
+  var_1.agent_type = "zombie_assassin";
   var_1._id_0EAE = "zombie_assassin_animclass";
   var_1._id_0E88 = "zombie_assassin";
   var_1._id_0879 = "zombie_assassin";
@@ -828,7 +828,7 @@ ghost_through_passives() {
       if(distance(self.origin, var_2.origin) > 64) {
         continue;
       }
-      if(_id_0547::_id_5565(var_2._id_0A4B, "zombie_assassin")) {
+      if(_id_0547::_id_5565(var_2.agent_type, "zombie_assassin")) {
         continue;
       }
       var_3 = 8 * vectorNormalize(anglestoright(self.angles));

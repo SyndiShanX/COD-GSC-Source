@@ -175,12 +175,12 @@ _id_5A86() {
   }
 
   var_0 = spawnStruct();
-  var_0._id_AC0B = self._id_0A4B;
+  var_0._id_AC0B = self.agent_type;
   var_0._id_A97C = self._id_901F;
   var_0._id_3EEC = 1;
   var_0._id_6A37 = self.health;
 
-  if(self._id_0A4B == "zombie_generic") {
+  if(self.agent_type == "zombie_generic") {
     if(isDefined(self._id_3C70)) {
       var_0._id_3C70 = self._id_3C70;
     } else {

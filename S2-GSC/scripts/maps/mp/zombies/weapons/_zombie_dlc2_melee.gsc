@@ -246,8 +246,8 @@ delayed_bat_hit(var_0, var_1) {
   var_0 dodamage(level.batcolumndamage, self getEye(), self, self, "MOD_MELEE", "baseballbat_aoe_zm", "none");
   _playFXOnTag(level._effect["zmb_bat_long_hit_crit_blood"], var_0, "TAG_EYE");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_4 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_4 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_4) && common_scripts\utility::_id_562E(var_4.knockbyravensword)) {
       _id_0547::_id_7D1B(self, var_0, "far");
@@ -387,8 +387,8 @@ bat_hc_blast_hit(var_0, var_1) {
     var_0 dodamage(level.bathcaoedamage, var_2 getEye(), var_2, var_2, "MOD_MELEE", "baseballbat_hc_aoe_zm", "none");
     _playFXOnTag(level._effect["zmb_giestkraft_impact"], var_0, "J_Spine4");
 
-    if(isDefined(var_0._id_0A4B)) {
-      var_4 = _id_0547::_id_0A51(var_0._id_0A4B);
+    if(isDefined(var_0.agent_type)) {
+      var_4 = _id_0547::_id_0A51(var_0.agent_type);
 
       if(isDefined(var_4) && common_scripts\utility::_id_562E(var_0.knockbyravensword)) {
         _id_0547::_id_7D1B(self, var_0, "medium");
@@ -607,8 +607,8 @@ axe_hc_explosion_delayed_hit(var_0, var_1, var_2) {
   var_0 dodamage(level.axehcaoedamage, var_2, self, self, "MOD_MELEE", "axe_aoe_zm", "none");
   _playFXOnTag(level._effect["zmb_giestkraft_impact"], var_0, "J_Spine4");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_3 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_3 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_3) && common_scripts\utility::_id_562E(var_3.knockbyravensword)) {
       _id_0547::_id_7D1B(self, var_0, "medium");
@@ -857,8 +857,8 @@ delayed_blade_hit(var_0, var_1) {
   var_0 dodamage(level.bladecleavedamage, self getEye(), self, self, "MOD_MELEE", "blade_aoe_zm", "none");
   _playFXOnTag(level._effect["zmb_giestkraft_impact"], var_0, "J_Spine4");
 
-  if(isDefined(var_0._id_0A4B)) {
-    var_3 = _id_0547::_id_0A51(var_0._id_0A4B);
+  if(isDefined(var_0.agent_type)) {
+    var_3 = _id_0547::_id_0A51(var_0.agent_type);
 
     if(isDefined(var_3) && common_scripts\utility::_id_562E(var_3.knockbybladebarbarossa)) {
       _id_0547::_id_7D1B(self, var_0, "close");

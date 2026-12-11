@@ -1446,7 +1446,7 @@ getminioncount() {
   var_0 = 0;
 
   foreach(var_2 in level._id_0A4E) {
-    if(isDefined(var_2.isactive) && var_2.isactive && var_2._id_0A4B == "player" && var_2 is_minion()) {
+    if(isDefined(var_2.isactive) && var_2.isactive && var_2.agent_type == "player" && var_2 is_minion()) {
       var_0++;
     }
   }

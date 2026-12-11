@@ -11,7 +11,7 @@ init() {
   level._id_0A41["zombie_klaus"]["on_damaged_finished"] = ::_id_5A91;
   level._id_0A41["zombie_klaus"]["is_hit_weak_point"] = ::_id_5A8E;
   var_0 = spawnStruct();
-  var_0._id_0A4B = "zombie_klaus";
+  var_0.agent_type = "zombie_klaus";
   var_0._id_0EAE = "zombie_animclass";
   var_0._id_0879 = "zombie_generic";
   var_0._id_4C12 = 1;

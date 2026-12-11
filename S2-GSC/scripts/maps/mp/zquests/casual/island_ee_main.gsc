@@ -591,7 +591,7 @@ wait_for_player() {
 }
 
 zombieskilledinintro(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
-  if(!_id_0547::_id_5565(self._id_0A4B, "zombie_generic")) {
+  if(!_id_0547::_id_5565(self.agent_type, "zombie_generic")) {
     return;
   }
   if(!isDefined(var_1)) {
@@ -1121,7 +1121,7 @@ spawn_corpse_gate_fireman() {
 }
 
 zombie_firemen_max_ammo(var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8) {
-  if(_id_0547::_id_5565(self._id_0A4B, "zombie_fireman")) {
+  if(_id_0547::_id_5565(self.agent_type, "zombie_fireman")) {
     if(!common_scripts\utility::_id_562E(self.nomaxammo)) {
       maps\mp\gametypes\zombies::_id_281C("ammo", self.origin, "random", 0, 0);
     }
@@ -1884,7 +1884,7 @@ fire_panel_player_apply_damage(var_0) {
   if(!isDefined(level.panelattacker)) {
     level.panelattacker = spawn("script_model", (0, 0, 0));
     level.panelattacker setModel("tag_origin");
-    level.panelattacker._id_0A4B = "zombie_fireman";
+    level.panelattacker.agent_type = "zombie_fireman";
   }
 
   foreach(var_2 in level.players) {
@@ -2210,7 +2210,7 @@ stunning_burst_zombies() {
   var_1 = 0;
 
   foreach(var_3 in common_scripts\utility::get_array_of_closest(self.origin, var_0, undefined, undefined, 200)) {
-    if(_id_0547::_id_5565(var_3._id_0A4B, "zombie_generic") || _id_0547::_id_5565(var_3._id_0A4B, "zombie_berserker")) {
+    if(_id_0547::_id_5565(var_3.agent_type, "zombie_generic") || _id_0547::_id_5565(var_3.agent_type, "zombie_berserker")) {
       var_3 _id_056D::_id_5A86();
     }
   }

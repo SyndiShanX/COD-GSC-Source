@@ -147,7 +147,7 @@ do_shellshock_jack_buff(var_0) {
       if(common_scripts\utility::_id_562E(var_3.isjackbloodbuffed)) {
         continue;
       }
-      if(_id_0547::_id_5565(var_3._id_0A4B, "zombie_assassin")) {
+      if(_id_0547::_id_5565(var_3.agent_type, "zombie_assassin")) {
         continue;
       }
       if(!var_3 _id_0547::has_entered_game()) {

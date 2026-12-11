@@ -402,7 +402,7 @@ ambient_assassin_vox_watcher() {
       var_4 = _id_0366::_id_8E1A();
 
       foreach(var_6 in var_4) {
-        var_7 = var_6._id_0A4B;
+        var_7 = var_6.agent_type;
         var_8 = distance(var_6.origin, var_0.origin);
 
         if(isDefined(var_7) && var_7 == "zombie_assassin" && var_8 < var_2 || isDefined(level.aud.amb_assassin_clicks)) {

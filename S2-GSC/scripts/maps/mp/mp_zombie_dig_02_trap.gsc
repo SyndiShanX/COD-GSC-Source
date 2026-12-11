@@ -91,7 +91,7 @@ trap_altar_spikes_damage_zombies(var_0) {
     var_1 = _id_0547::_id_408F();
 
     foreach(var_3 in var_1) {
-      if(_id_0547::_id_5565(var_3._id_0A4B, "zombie_guardian")) {
+      if(_id_0547::_id_5565(var_3.agent_type, "zombie_guardian")) {
         continue;
       }
       var_4 = _distance2d(var_3.origin, var_0.origin);
