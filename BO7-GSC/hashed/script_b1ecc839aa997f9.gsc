@@ -1,0 +1,35 @@
+/*********************************************
+ * Decompiled and Edited by SyndiShanX
+ * Script: hashed\script_b1ecc839aa997f9.gsc
+*********************************************/
+
+#using script_190c70bf4c9441b6;
+#using script_29cafa62c104082a;
+#using script_6ab2268803ba358c;
+#using script_724dd82ff02fe0c0;
+#using scripts\mp\compass;
+#using scripts\mp\load;
+
+#namespace namespace_abb269001fd811d6;
+
+function main() {
+  namespace_f861a4ea135d8f10::main();
+  namespace_1f20d0c87cadd07d::main();
+  namespace_be0e6bcb4c0f47cb::main();
+  load::main();
+  level.outofboundstriggers = getEntArray("OutOfBounds", "targetname");
+  compass::setupminimap("compass_map_mp_sat_sur_castle");
+  level thread namespace_97cff5504410cab3::main();
+  game["attackers"] = "allies";
+  game["defenders"] = "axis";
+  game["allies_outfit"] = "urban";
+  game["axis_outfit"] = "woodland";
+  function_6ba07e283619af6e();
+}
+
+function function_6ba07e283619af6e() {
+  var_cd07c866cb770ba9 = (1415, -22436, 231);
+  var_cd07c566cb770510 = (1447, -22676, 231);
+  createnavbadplacebybounds(var_cd07c866cb770ba9, (25, 25, 25), (0, 0, 0));
+  createnavbadplacebybounds(var_cd07c566cb770510, (80, 16, 25), (0, 15, 0));
+}

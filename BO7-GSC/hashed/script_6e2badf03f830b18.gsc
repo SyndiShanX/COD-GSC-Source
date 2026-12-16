@@ -1,0 +1,55 @@
+/**********************************************
+ * Decompiled and Edited by SyndiShanX
+ * Script: hashed\script_6e2badf03f830b18.gsc
+**********************************************/
+
+#using script_5042b079d760caf3;
+#using script_76a5a0fecaa92dae;
+#using scripts\common\system;
+
+#namespace namespace_f6e2bdc9ef1ffc75;
+
+function private autoexec __init__system__() {
+  system::register("tactical_diffusion", #"bgb", &__init__, undefined);
+}
+
+function __init__() {
+  bgb::register("tactical_diffusion", "event", &event, undefined, &disable);
+  nuke::function_5fc13fc2a1497523(&function_fd7d724793ce9e01);
+  level.var_49f88fccd9b10cde = &function_bfb364ac125e367e;
+}
+
+function event() {
+  self endon(#"disconnect");
+  self endon(#"hash_5618202e548d8c6b");
+  self waittill(#"hash_c280a0e70dc71d4c");
+  bgb::function_b62ba460d1b3dac9("tactical_diffusion");
+}
+
+function disable() {
+  self notify(#"hash_5618202e548d8c6b");
+}
+
+function function_fd7d724793ce9e01(a_players, root) {
+  if(bgb::is_enabled("tactical_diffusion")) {
+    self notify(#"hash_c280a0e70dc71d4c");
+
+    if(isDefined(root.var_f7fa4db43a2eba8e)) {
+      foreach(player in a_players) {
+        player playlocalsound(#"hash_83d35f3ab78437ad");
+        player[[root.var_f7fa4db43a2eba8e]](#"powerup_nuke", 2000);
+      }
+    }
+
+    self.var_e1e23a6d9f1887af = undefined;
+    return true;
+  }
+
+  return false;
+}
+
+function function_bfb364ac125e367e(pickupplayer) {
+  if(pickupplayer bgb::is_enabled("tactical_diffusion") && self.str_powerup == "nuke") {
+    return 1;
+  }
+}

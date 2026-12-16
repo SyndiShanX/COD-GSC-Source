@@ -1,0 +1,52 @@
+/**************************************************
+ * Decompiled and Edited by SyndiShanX
+ * Script: scripts\mp\utility\game_utility_mp.gsc
+**************************************************/
+
+#using scripts\common\utility;
+#using scripts\mp\matchdata;
+#using scripts\mp\utility\game_utility;
+
+#namespace game_utility_mp;
+
+function game_utility_mp_init() {
+  utility::registersharedfunc(#"game_utility", #"gettimesincegamestart", &game_utility_mp_gettimesincegamestart);
+}
+
+function game_utility_mp_gettimesincegamestart() {
+  return matchdata::gettimefrommatchstart(gettime());
+}
+
+function function_486a77b9c5d2bd09() {
+  switch (game_utility::getgametype()) {
+    case #"hash_1e4846dca3ccf38":
+    case #"hash_ca6516c10db2c95":
+    case #"hash_7f9c384a34cc392f":
+    case #"hash_9a6f07d0214a87db":
+    case #"hash_c065cef60f38490a":
+    case #"hash_c7f4420f385eeb3d":
+      return true;
+    default:
+      return false;
+  }
+
+  return false;
+}
+
+function modeusesgroundwarteamoobtriggers(trigger) {
+  if(isDefined(trigger.script_team)) {
+    switch (game_utility::getgametype()) {
+      case #"hash_1e4846dca3ccf38":
+      case #"hash_ca6516c10db2c95":
+      case #"hash_7f9c384a34cc392f":
+      case #"hash_9a6f07d0214a87db":
+      case #"hash_c065cef60f38490a":
+      case #"hash_c7f4420f385eeb3d":
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  return true;
+}

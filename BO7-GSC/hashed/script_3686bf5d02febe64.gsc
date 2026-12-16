@@ -1,0 +1,1675 @@
+/**********************************************
+ * Decompiled and Edited by SyndiShanX
+ * Script: hashed\script_3686bf5d02febe64.gsc
+**********************************************/
+
+#using script_2d110487966779fc;
+#using script_30a611dc97bb45c;
+#using script_319c90e90d9e6ecb;
+#using script_3528d80049ffbcc0;
+#using script_4f9ce8d249a99f4a;
+#using script_56e2519a4d33f9a2;
+#using script_629fd7d4479d556d;
+#using script_6995a3eb7d571a9f;
+#using script_734dce84c468439b;
+#using script_7af4b8f37e520205;
+#using script_d661692006989e6;
+#using scripts\common\trace;
+#using scripts\common\utility;
+#using scripts\common\values;
+#using scripts\mp\battlechatter_mp;
+#using scripts\mp\damage;
+#using scripts\mp\damagefeedback;
+#using scripts\mp\hostmigration;
+#using scripts\mp\hud_message;
+
+#namespace jackal;
+
+function beginjackal(lifeid, startpoint, pos, streakinfo, tacopslz) {
+  if(!isDefined(level.jackals)) {
+    level.jackals = [];
+  }
+
+  marker = undefined;
+
+  if(isDefined(tacopslz)) {
+    marker = tacopslz.marker;
+    var_e13e23a696a45ebf = 2;
+
+    if(!isDefined(marker)) {
+      marker = spawnStruct();
+
+      if(isDefined(tacopslz.location)) {
+        marker.location = tacopslz.location;
+      } else {
+        marker.location = tacopslz.trigger.origin;
+      }
+
+      marker.angles = (0, 0, 0);
+      marker.string = "equip_deploy_succeeded";
+      marker.visual = spawn("script_model", marker.location);
+      marker.visual setModel("ks_marker_mp");
+      marker.visual setotherent(self);
+    }
+
+    if(!isDefined(marker.location)) {
+      self notify(#"hash_fe37a9322f2ac9f2");
+      return 0;
+    } else if(isDefined(level.jackal_incoming) || level.jackals.size >= var_e13e23a696a45ebf) {
+      if(isDefined(marker.visual)) {
+        marker.visual delete();
+      }
+
+      hud_message::showerrormessage(%"killstreaks/air_space_too_crowded");
+
+      if(isDefined(streakinfo.objweapon) && streakinfo.objweapon.basename != "none") {
+        self notify("killstreak_finished_with_weapon_" + streakinfo.weaponname);
+      }
+
+      self notify(#"hash_fe37a9322f2ac9f2");
+      return 0;
+    }
+  }
+
+  self notify(#"called_in_jackal");
+  level.jackal_incoming = 1;
+  heightent = killstreak_utility::getkillstreakairstrikeheightent();
+
+  if(isDefined(heightent)) {
+    trueheight = heightent.origin[2] + 500;
+  } else {
+    trueheight = 1300;
+  }
+
+  if(isDefined(marker) && isDefined(marker.location)) {
+    pos = marker.location;
+  }
+
+  pos *= (1, 1, 0);
+  pathgoal = pos + (0, 0, trueheight);
+  jackal = spawnksjackal(lifeid, self, startpoint, pathgoal, streakinfo, tacopslz);
+  jackal.tacopslz = tacopslz;
+  var_d419ccc0dfaa9e2e = pathgoal;
+  var_d419cbc0dfaa9bfb = pathgoal + anglestoright(self.angles) * 2000;
+  var_d419cac0dfaa99c8 = pathgoal - anglestoright(self.angles) * 2000;
+  approachgoals = [var_d419ccc0dfaa9e2e, var_d419cbc0dfaa9bfb, var_d419cac0dfaa99c8];
+
+  foreach(goal in approachgoals) {
+    if(!jackalcanseelocation(jackal, goal)) {
+      continue;
+    }
+
+    pathgoal = goal;
+    break;
+  }
+
+  jackal.pathgoal = pathgoal;
+  thread defendlocation(jackal, marker);
+  return jackal;
+}
+
+function spawnksjackal(lifeid, owner, pathstart, pathgoal, streakinfo, tacopslz) {
+  forward = vectortoangles(pathgoal - pathstart);
+  numflares = 4;
+  var_eccc0e64c9f10f8f = 50;
+  var_e1640d6c50f161d4 = 175;
+  maxhealth = 10000;
+  var_76885bac7a38f0b1 = "veh8_mil_air_lbravo";
+  jackalturret = "jackal_turret_mp";
+  var_feb99a4eece7141b = "veh_mil_air_ca_dropship_mp_turret";
+  var_bd13f1bb80fa92a7 = 1;
+  jackalcannon = "jackal_cannon_mp";
+  var_174ba4f6f54ab476 = "veh_mil_air_ca_dropship_turret_missile";
+  var_bb27c71a3054390c = 1;
+  currentstring = &"killstreaks_hints_jackal_guard";
+  var_4d5a731ea2acfc4f = "follow_player";
+
+  if(isDefined(tacopslz)) {
+    var_4d5a731ea2acfc4f = "guard_location";
+  }
+
+  jackal = spawnhelicopter(owner, pathstart, forward, "veh_airdrop_mp", var_76885bac7a38f0b1);
+
+  if(!isDefined(jackal)) {
+    return;
+  }
+
+  if(isDefined(tacopslz)) {
+    jackal.lz = tacopslz;
+  }
+
+  jackal thread handledestroydamage();
+  jackal.damagecallback = &callback_vehicledamage;
+  jackal.speed = var_eccc0e64c9f10f8f;
+  jackal.accel = var_e1640d6c50f161d4;
+  jackal.health = maxhealth;
+  jackal.maxhealth = jackal.health;
+  jackal.team = owner.team;
+  jackal.owner = owner;
+  jackal setCanDamage(1);
+  jackal.defendloc = pathgoal;
+  jackal.lifeid = lifeid;
+  jackal.jackal = 1;
+  jackal.streakinfo = streakinfo;
+  jackal.streakname = streakinfo.streakname;
+  jackal.evasivemaneuvers = 0;
+  jackal.combatmode = var_4d5a731ea2acfc4f;
+  jackal.currentstring = currentstring;
+  jackal.streakinfo = streakinfo;
+  jackal.flaresreservecount = numflares;
+  jackal.turreton = var_bd13f1bb80fa92a7;
+  jackal.turretweapon = jackalturret;
+  jackal.cannonweapon = jackalcannon;
+  jackal.cannonon = var_bb27c71a3054390c;
+  jackal killstreak::addtoactivekillstreaklist(streakinfo.streakname, "Killstreak_Air", owner, 0, 1, 100);
+  jackal setmaxpitchroll(0, 90);
+  jackal vehicle_setspeed(jackal.speed, jackal.accel);
+  jackal sethoverparams(50, 100, 50);
+  jackal setturningability(0.05);
+  jackal setyawspeed(45, 25, 25, 0.5);
+  jackal setotherent(owner);
+
+  if(!isDefined(tacopslz)) {
+    jackal.turret = spawnturret("misc_turret", jackal gettagorigin("tag_origin"), jackalturret);
+    jackal.turret setModel(var_feb99a4eece7141b);
+    jackal.turret.owner = owner;
+    jackal.turret.team = owner.team;
+    jackal.turret.angles = jackal.angles;
+    jackal.turret.type = "Machine_Gun";
+    jackal.turret.streakinfo = streakinfo;
+    jackal.turret linkTo(jackal, "tag_origin", (200, 0, 55), (0, 0, 0));
+    jackal.turret setturretmodechangewait(0);
+    jackal.turret setmode("manual_target");
+    jackal.turret setsentryowner(owner);
+    jackal.cannon = spawnturret("misc_turret", jackal gettagorigin("tag_origin"), jackalcannon);
+    jackal.cannon setModel(var_174ba4f6f54ab476);
+    jackal.cannon.owner = owner;
+    jackal.cannon.team = owner.team;
+    jackal.cannon.angles = jackal.angles;
+    jackal.cannon.type = "Cannon";
+    jackal.cannon.streakinfo = streakinfo;
+    jackal.cannon linkTo(jackal, "tag_origin", (-100, 0, 55), (0, 0, 0));
+    jackal.cannon setturretmodechangewait(0);
+    jackal.cannon setmode("manual_target");
+    jackal.cannon setsentryowner(owner);
+  }
+
+  jackal.useobj = spawn("script_model", jackal gettagorigin("tag_origin"));
+  jackal.useobj linkTo(jackal, "tag_origin");
+  level.jackals[level.jackals.size] = jackal;
+  level.jackals = function_5713d46873b29625(level.jackals);
+  level.jackal_incoming = undefined;
+
+  if(isDefined(tacopslz)) {
+    jackal thread flares::flares_handleincomingstinger(undefined, undefined);
+  }
+
+  jackal thread jackaldestroyed();
+  jackal thread delayjackalloopsfx(0.05, "dropship_enemy_hover_world_grnd");
+  jackal thread delay_jackal_arrive_sfx();
+
+  if(!isDefined(tacopslz)) {
+    jackal.turret.vehicle_fired_from = jackal;
+    jackal.cannon.vehicle_fired_from = jackal;
+    jackal.turret.vehicle_fired_from.killcament = spawn("script_model", jackal gettagorigin("tag_origin"));
+    jackal.turret.vehicle_fired_from.killcament linkTo(jackal, "tag_origin");
+    jackal.cannon.vehicle_fired_from.killcament = jackal.turret.vehicle_fired_from.killcament;
+  }
+
+  return jackal;
+}
+
+function getnumownedjackals(owner) {
+  counter = 0;
+
+  if(level.teambased) {
+    foreach(jackal in level.jackals) {
+      if(jackal.team != owner.team) {
+        continue;
+      }
+
+      counter++;
+    }
+  } else {
+    foreach(jackal in level.jackals) {
+      if(jackal.owner != owner) {
+        continue;
+      }
+
+      counter++;
+    }
+  }
+
+  return counter;
+}
+
+function delay_jackal_arrive_sfx() {
+  self endon(#"death");
+  hostmigration::waitlongdurationwithhostmigrationpause(6);
+}
+
+function delayjackalloopsfx(delaytime, alias) {
+  self endon(#"death");
+  hostmigration::waitlongdurationwithhostmigrationpause(delaytime);
+  self playLoopSound(alias);
+}
+
+function defendlocation(jackal, marker) {
+  jackal endon(#"death");
+  assert(isDefined(jackal));
+  jackal setvehgoalpos(jackal.pathgoal, 1);
+  jackal thread closetogoalcheck(jackal.pathgoal);
+  jackal thread monitorowner();
+
+  if(isDefined(jackal.dropcrates)) {
+    jackal thread watchdropcratesearly(marker);
+  }
+
+  jackal waittill(#"goal");
+
+  if(isDefined(marker) && isDefined(jackal.lz)) {
+    jackal thread jackaltimer();
+    jackal thread watchgameendleave();
+    jackal thread engageprimarytarget();
+    jackal.speed = 250;
+    jackal vehicle_setspeed(50, 15);
+    jackal jackalmovetolocation(marker.location);
+    jackal waittill(#"extract_hostages");
+    jackal thread jackalleave(50, 15);
+  } else if(isDefined(marker) && isDefined(jackal.dropcrates)) {
+    jackal thread jackaltimer();
+    jackal thread watchgameendleave();
+    jackal thread engageprimarytarget();
+    jackal thread engagesecondarytarget();
+    jackal vehicle_setspeed(50, 15);
+    jackal jackalmovetolocation(marker.location);
+    jackal thread dropcrates(jackal.dropcrates, marker);
+    jackal thread watchjackalcratepickup();
+    jackal utility::waittill_any_timeout(10, "all_crates_gone");
+    jackal.combatmode = "follow_player";
+  } else {
+    jackal thread jackaltimer();
+    jackal thread watchgameendleave();
+    jackal thread engageprimarytarget();
+    jackal thread engagesecondarytarget();
+    jackal vehicle_setspeed(int(jackal.speed / 14), int(jackal.accel / 16));
+  }
+
+  if(!isDefined(jackal.lz)) {
+    jackal.useobj killstreak::setkillstreakcontrolpriority(jackal.owner, jackal.currentstring, 360, 360, 30000, 30000, 2);
+    jackal thread patrolfield();
+    jackal thread watchmodechange(getothermode(jackal.combatmode), jackal.currentstring);
+  }
+}
+
+function engageprimarytarget() {
+  self notify(#"hash_a8c28b6620617780");
+  self endon(#"hash_a8c28b6620617780");
+  self endon(#"leaving");
+  self endon(#"death");
+  self.lastaction = undefined;
+
+  if(self.turreton) {
+    while(true) {
+      targets = jackalgettargets();
+
+      if(isDefined(targets) && targets.size > 0) {
+        acquireturrettarget(targets);
+        self.turret waittill(#"stop_firing");
+
+        if(self.combatmode == "follow_player") {
+          thread patrolfield();
+        }
+      } else {
+        self.lastaction = "noTargetsFound";
+      }
+
+      wait 0.05;
+    }
+  }
+}
+
+function engagesecondarytarget() {
+  self notify(#"hash_d134a5cdc9c79250");
+  self endon(#"hash_d134a5cdc9c79250");
+  self endon(#"leaving");
+  self endon(#"death");
+  firedelay = weaponfiretime(self.cannonweapon);
+
+  if(self.cannonon) {
+    while(true) {
+      targets = jackalgettargets();
+
+      if(!isDefined(targets) || targets.size < 2) {
+        waitframe();
+        continue;
+      }
+
+      acquirecannontarget(targets);
+      hostmigration::waitlongdurationwithhostmigrationpause(firedelay);
+    }
+  }
+}
+
+function followplayer() {
+  self endon(#"death");
+  self endon(#"leaving");
+  self endon(#"guard_location");
+  self endon(#"priority_target");
+  self endon(#"jackal_crashing");
+  self.owner endon(#"disconnect");
+  self notify(#"following_player");
+  self vehicle_setspeed(50, 15);
+
+  while(true) {
+    newpos = undefined;
+
+    if(self.evasivemaneuvers) {
+      playerx = self.owner.origin[0];
+      playery = self.owner.origin[1];
+      newx = playerx + randomintrange(-500, 500);
+      newy = playery + randomintrange(-500, 500);
+      properz = getcorrectheight(newx, newy, 350);
+      newpos = (newx, newy, properz);
+    } else {
+      playerx = self.owner.origin[0];
+      playery = self.owner.origin[1];
+      properz = getcorrectheight(playerx, playery, 20);
+      newpos = (playerx, playery, properz);
+    }
+
+    self setlookatent(self.owner);
+    self setvehgoalpos(newpos, 1);
+    self.lastaction = "following_player";
+    utility::waittill_any("goal", "begin_evasive_maneuvers");
+    self clearlookatent();
+    hostmigration::waitlongdurationwithhostmigrationpause(0.1);
+  }
+}
+
+function guardposition(position) {
+  self endon(#"death");
+  self endon(#"leaving");
+  self endon(#"follow_player");
+  self endon(#"jackal_crashing");
+  self.owner endon(#"disconnect");
+  self vehicle_setspeed(int(self.speed / 14), int(self.accel / 16));
+  newpos = undefined;
+
+  if(isDefined(position)) {
+    playerx = position[0];
+    playery = position[1];
+    properz = getcorrectheight(playerx, playery, 20);
+    newpos = (playerx, playery, properz);
+  } else if(self.evasivemaneuvers) {
+    playerx = self.owner.origin[0];
+    playery = self.owner.origin[1];
+    newx = playerx + randomintrange(-500, 500);
+    newy = playery + randomintrange(-500, 500);
+    properz = getcorrectheight(newx, newy, 350);
+    newpos = (newx, newy, properz);
+  } else {
+    playerx = self.owner.origin[0];
+    playery = self.owner.origin[1];
+    properz = getcorrectheight(playerx, playery, 20);
+    newpos = (playerx, playery, properz);
+  }
+
+  self setlookatent(self.owner);
+  self setvehgoalpos(newpos, 1);
+  self.lastaction = "following_player";
+  utility::waittill_any("goal", "begin_evasive_maneuvers");
+  self clearlookatent();
+}
+
+function patrolfield() {
+  self endon(#"death");
+  self endon(#"leaving");
+  self endon(#"guard_location");
+  self endon(#"priority_target");
+  self endon(#"jackal_crashing");
+  self.owner endon(#"disconnect");
+  self vehicle_setspeed(int(self.speed / 14), int(self.accel / 16));
+
+  while(true) {
+    if(isalive(self.patroltarget) && isPlayer(self.patroltarget) && !isDefined(self.patroltarget.perks["specialty_blindeye"])) {
+      if(!jackalcanseeenemy(self.patroltarget) || distance2dsquared(self.origin, self.patroltarget.origin) > 4194304) {
+        jackalmovetoenemy(self.patroltarget);
+      }
+    } else {
+      target = jackalfindclosestenemy();
+
+      if(isDefined(target)) {
+        self.patroltarget = target;
+        thread watchpatroltarget();
+        jackalmovetoenemy(target);
+      } else {
+        self.patroltarget = undefined;
+        location = jackalfindfirstopenpoint();
+
+        if(isDefined(location)) {
+          jackalmovetolocation(location.origin);
+        }
+      }
+    }
+
+    hostmigration::waitlongdurationwithhostmigrationpause(0.1);
+  }
+}
+
+function jackalfindfirstopenpoint() {
+  point = undefined;
+
+  if(isDefined(level.carepackagedropnodes) && level.carepackagedropnodes.size > 0) {
+    foreach(loc in level.carepackagedropnodes) {
+      if(isDefined(loc.free) && !loc.free) {
+        continue;
+      }
+
+      if(!jackalcanseelocation(self, loc.origin)) {
+        continue;
+      }
+
+      loc.free = 0;
+      point = loc;
+
+      if(!isDefined(self.initialpatrolpoint)) {
+        self.initialpatrolpoint = point;
+      }
+
+      break;
+    }
+
+    if(!isDefined(point)) {
+      if(isDefined(self.initialpatrolpoint)) {
+        foreach(loc in level.carepackagedropnodes) {
+          if(loc != self.initialpatrolpoint) {
+            loc.free = undefined;
+          }
+        }
+
+        point = self.initialpatrolpoint;
+      }
+    }
+  }
+
+  return point;
+}
+
+function jackalcanseelocation(jackal, loc) {
+  icansee = 0;
+  contents = trace::create_contents(0, 1, 1, 1, 1, 1, 0);
+
+  if(trace::ray_trace_passed(jackal.origin, loc, jackal, contents)) {
+    icansee = 1;
+  }
+
+  return icansee;
+}
+
+function jackalcanseeenemy(target) {
+  icansee = 0;
+  contents = trace::create_contents(0, 1, 0, 1, 1, 0);
+  tracepoints = [target gettagorigin("j_head"), target gettagorigin("j_mainroot"), target gettagorigin("tag_origin")];
+
+  for(i = 0; i < tracepoints.size; i++) {
+    if(!trace::ray_trace_passed(self.origin, tracepoints[i], self, contents)) {
+      continue;
+    }
+
+    icansee = 1;
+    break;
+  }
+
+  return icansee;
+}
+
+function jackalmovetoenemy(target) {
+  if(isDefined(self.patroltarget)) {
+    target = self.patroltarget;
+  }
+
+  if(jackalcanseeenemy(target)) {
+    self setlookatent(target);
+  }
+
+  newpos = undefined;
+
+  if(self.evasivemaneuvers) {
+    playerx = target.origin[0];
+    playery = target.origin[1];
+    newx = playerx + randomintrange(-500, 500);
+    newy = playery + randomintrange(-500, 500);
+    properz = getcorrectheight(newx, newy, 350);
+    newpos = (newx, newy, properz);
+  } else {
+    playerx = target.origin[0];
+    playery = target.origin[1];
+    properz = getcorrectheight(playerx, playery, 20);
+    newpos = (playerx, playery, properz);
+  }
+
+  contentoverride = trace::create_contents(0, 1, 1, 1, 1, 1, 0);
+  trace = trace::ray_trace(self.origin, newpos, level.characters, contentoverride);
+
+  if(trace["hittype"] != "hittype_none") {
+    newz = getcorrectheight(trace["position"][0], trace["position"][1], 20);
+    newpos = (trace["position"][0], trace["position"][1], newz);
+  }
+
+  self setvehgoalpos(newpos + (0, 0, 500), 2);
+  self.lastaction = "patrol";
+  utility::waittill_any("goal", "begin_evasive_maneuvers");
+  self clearlookatent();
+}
+
+function jackalfindclosestenemy() {
+  aliveenemies = [];
+
+  foreach(character in level.players) {
+    if(character.ignoreme || isDefined(character.owner) && character.owner.ignoreme) {
+      continue;
+    }
+
+    if(!isalive(character)) {
+      continue;
+    }
+
+    if(isDefined(level.teambased) && self.team == character.team) {
+      continue;
+    }
+
+    if(isDefined(character.perks["specialty_blindeye"])) {
+      continue;
+    }
+
+    if(character isjackalenemyindoors()) {
+      continue;
+    }
+
+    aliveenemies[aliveenemies.size] = character;
+    waitframe();
+  }
+
+  nearestenemies = undefined;
+
+  if(aliveenemies.size > 0) {
+    nearestenemies = sortbydistance(aliveenemies, self.origin);
+  }
+
+  if(isDefined(nearestenemies) && nearestenemies.size > 0) {
+    return nearestenemies[0];
+  }
+}
+
+function isjackalenemyindoors() {
+  indoors = 0;
+  contents = trace::create_contents(0, 1, 0, 1, 1, 0);
+
+  if(!trace::ray_trace_passed(self.origin, self.origin + (0, 0, 10000), self, contents)) {
+    indoors = 1;
+  }
+
+  return indoors;
+}
+
+function watchpatroltarget() {
+  self endon(#"death");
+  self endon(#"leaving");
+  self endon(#"jackal_crashing");
+  self.owner endon(#"disconnect");
+  result = self.patroltarget utility::waittill_any_timeout(5, "death_or_disconnect");
+  self.patroltarget = undefined;
+}
+
+function jackalmovetolocation(location) {
+  newpos = undefined;
+
+  if(self.evasivemaneuvers) {
+    locationx = location[0];
+    locationy = location[1];
+    newx = locationx + randomintrange(-500, 500);
+    newy = locationy + randomintrange(-500, 500);
+    properz = getcorrectheight(newx, newy, 350);
+    newpos = (newx, newy, properz);
+  } else {
+    locationx = location[0];
+    locationy = location[1];
+
+    if(!isDefined(self.tacopslz)) {
+      properz = getcorrectheight(locationx, locationy, 20);
+    } else {
+      properz = 160;
+    }
+
+    newpos = (locationx, locationy, properz);
+  }
+
+  self clearlookatent();
+  self setvehgoalpos(newpos + (0, 0, 500), 10);
+  utility::waittill_any("goal", "begin_evasive_maneuvers");
+}
+
+function jackalleave(speedoverride, acceloverride) {
+  self endon(#"death");
+  self setmaxpitchroll(0, 0);
+  self notify(#"leaving");
+  self clearlookatent();
+  self.turret setsentryowner(undefined);
+
+  if(isDefined(self.turrettarget) && isDefined(self.targetoutline)) {
+    outline::outlinedisable(self.targetoutline, self.turrettarget);
+  }
+
+  var_eccc0e64c9f10f8f = int(self.speed / 14);
+  var_e1640d6c50f161d4 = int(self.accel / 16);
+
+  if(isDefined(speedoverride)) {
+    var_eccc0e64c9f10f8f = speedoverride;
+  }
+
+  if(isDefined(acceloverride)) {
+    var_e1640d6c50f161d4 = acceloverride;
+  }
+
+  self vehicle_setspeed(var_eccc0e64c9f10f8f, var_e1640d6c50f161d4);
+  pathgoal = self.origin + anglesToForward((0, randomint(360), 0)) * 500;
+  pathgoal += (0, 0, 1000);
+  self setvehgoalpos(pathgoal, 1);
+
+  if(isDefined(self.useobj)) {
+    self.useobj delete();
+  }
+
+  self waittill(#"goal");
+  pathend = getpathend();
+  self vehicle_setspeed(250, 75);
+  self setvehgoalpos(pathend, 1);
+  self waittill(#"goal");
+  self stoploopsound();
+  level.jackals[level.jackals.size - 1] = undefined;
+  self notify(#"hash_9d468c9a90826407");
+  thread jackaldelete();
+}
+
+function jackaldelete() {
+  print::printgameaction("<dev string:x24>", self.owner);
+
+  if(isDefined(self.turret)) {
+    self.turret delete();
+  }
+
+  if(isDefined(self.cannon)) {
+    self.cannon delete();
+  }
+
+  if(isDefined(self.useobj)) {
+    self.useobj delete();
+  }
+
+  foreach(loc in level.carepackagedropnodes) {
+    loc.free = undefined;
+  }
+
+  self delete();
+}
+
+function jackaltimer() {
+  self endon(#"death");
+  level endon(#"game_ended");
+  lifetime = 9999;
+  hostmigration::waitlongdurationwithhostmigrationpause(lifetime);
+  thread jackalleave();
+}
+
+function watchgameendleave() {
+  self endon(#"death");
+  self endon(#"leaving");
+  level waittill(#"game_ended");
+  thread jackalleave();
+}
+
+function randomjackalmovement() {
+  self notify(#"randomjackalmovement");
+  self endon(#"randomjackalmovement");
+  self endon(#"death");
+  self endon(#"hash_d6128769f16bac7d");
+  self endon(#"leaving");
+  self.lastaction = "randomMovement";
+  pos = self.defendloc;
+  newpos = getrandompoint(self.origin);
+  self setvehgoalpos(newpos, 1);
+  thread debug::drawline(self.origin, newpos, 5, (1, 0, 1));
+  self waittill(#"goal");
+}
+
+function getrandompoint(pos) {
+  self clearlookatent();
+
+  if(distance2dsquared(self.origin, self.owner.origin) > 4194304) {
+    x = self.owner.origin[0];
+    y = self.owner.origin[1];
+    z = getcorrectheight(x, y, 20);
+    centerpoint = (x, y, z);
+    self setlookatent(self.owner);
+    return centerpoint;
+  }
+
+  yaw = self.angles[1];
+  yawmin = int(yaw - 60);
+  yawmax = int(yaw + 60);
+  randyaw = randomintrange(yawmin, yawmax);
+  direction = (0, randyaw, 0);
+  movetopoint = self.origin + anglesToForward(direction) * randomintrange(400, 800);
+  pointx = movetopoint[0];
+  pointy = movetopoint[1];
+  newheight = getcorrectheight(pointx, pointy, 20);
+  point = tracenewpoint(pointx, pointy, newheight);
+
+  if(point != 0) {
+    return point;
+  }
+
+  pointx = randomfloatrange(pos[0] - 1200, pos[0] + 1200);
+  pointy = randomfloatrange(pos[1] - 1200, pos[1] + 1200);
+  bspoint = (pointx, pointy, newheight);
+  return bspoint;
+}
+
+function getnewpoint(pos, targ) {
+  self endon(#"death");
+  self endon(#"hash_d6128769f16bac7d");
+  self endon(#"leaving");
+
+  if(!isDefined(targ)) {
+    return;
+  }
+
+  enemypoints = [];
+
+  foreach(player in level.players) {
+    if(player == self) {
+      continue;
+    }
+
+    if(!level.teambased || player.team != self.team) {
+      enemypoints[enemypoints.size] = player.origin;
+    }
+  }
+
+  if(enemypoints.size > 0) {
+    gotopoint = averagepoint(enemypoints);
+    pointx = gotopoint[0];
+    pointy = gotopoint[1];
+  } else {
+    center = level.mapcenter;
+    movementdist = level.mapsize / 4;
+    pointx = randomfloatrange(center[0] - movementdist, center[0] + movementdist);
+    pointy = randomfloatrange(center[1] - movementdist, center[1] + movementdist);
+  }
+
+  newheight = getcorrectheight(pointx, pointy, 20);
+  point = tracenewpoint(pointx, pointy, newheight);
+
+  if(point != 0) {
+    return point;
+  }
+
+  pointx = randomfloatrange(pos[0] - 1200, pos[0] + 1200);
+  pointy = randomfloatrange(pos[1] - 1200, pos[1] + 1200);
+  newheight = getcorrectheight(pointx, pointy, 20);
+  bspoint = (pointx, pointy, newheight);
+  return bspoint;
+}
+
+function getpathstart(coord) {
+  pathrandomness = 100;
+  halfdistance = 15000;
+  yaw = randomfloat(360);
+  direction = (0, yaw, 0);
+  startpoint = coord + anglesToForward(direction) * -1 * halfdistance;
+  startpoint += ((randomfloat(2) - 1) * pathrandomness, (randomfloat(2) - 1) * pathrandomness, 0);
+  return startpoint;
+}
+
+function getpathend() {
+  halfdistance = 15000;
+  yaw = self.angles[1];
+  direction = (0, yaw, 0);
+  endpoint = self.origin + anglesToForward(direction) * halfdistance;
+  return endpoint;
+}
+
+function fireonturrettarget(playdialog) {
+  self endon(#"leaving");
+  self endon(#"explode");
+  self endon(#"death");
+  self endon(#"target_timeout");
+
+  if(playdialog && player::isreallyalive(self.owner) && (!isDefined(self.lastfiretime) || self.lastfiretime + 10000 <= gettime())) {
+    self.lastfiretime = gettime();
+  }
+
+  outline = outline::outlineenableforplayer(self.turrettarget, self.owner, "outline_depth_orange", "killstreak_personal");
+  self.targetoutline = outline;
+  timeouttime = 3;
+  thread watchforlosttarget(self.turret, self.turrettarget, "target_timeout", timeouttime);
+  self.turret waittill(#"turret_on_target");
+  level thread battlechatter_mp::saytoself(self.turrettarget, "plr_killstreak_target");
+  self.turret notify(#"start_firing");
+  firetime = weaponfiretime(self.turretweapon);
+
+  while(isDefined(self.turret getturrettarget(1)) && player::isreallyalive(self.turrettarget) && self.turret getturrettarget(1) == self.turrettarget) {
+    self.turret shootturret();
+    hostmigration::waitlongdurationwithhostmigrationpause(firetime);
+  }
+}
+
+function fireoncannontarget(playdialog) {
+  self endon(#"leaving");
+  self endon(#"explode");
+  self endon(#"death");
+  self endon(#"target_cannon_timeout");
+  timeouttime = 3;
+  thread watchforlosttarget(self.cannon, self.cannontarget, "target_cannon_timeout", timeouttime);
+  self.cannon waittill(#"turret_on_target");
+  level thread battlechatter_mp::saytoself(self.cannontarget, "plr_killstreak_target");
+  self.cannon notify(#"start_firing");
+
+  if(isDefined(self.cannon getturrettarget(1)) && player::isreallyalive(self.cannontarget) && self.cannon getturrettarget(1) == self.cannontarget) {
+    self.cannon thread watchmissilelaunch();
+    self.cannon shootturret();
+  }
+}
+
+function watchmissilelaunch() {
+  self endon(#"death");
+  self waittill(#"missile_fire", missile);
+  missile.streakinfo = self.streakinfo;
+}
+
+function setmissilekillcament() {
+  self endon(#"leaving");
+  self endon(#"explode");
+  self endon(#"death");
+  self endon(#"target_cannon_timeout");
+  self.cannon waittill(#"missile_fire", missile);
+  missile.vehicle_fired_from = self;
+  missile.vehicle_fired_from.killcament = self.cannon.vehicle_fired_from.killcament;
+}
+
+function watchforlosttarget(turret, besttarget, timeoutnotify, cooldowntime) {
+  self endon(#"death");
+  self endon(#"leaving");
+  turret endon(#"stop_firing");
+  var_482c93339fb54686 = self.targetoutline;
+  result = besttarget utility::waittill_any_timeout(cooldowntime, "death_or_disconnect");
+
+  if(result == "timeout") {
+    self notify(timeoutnotify);
+  }
+
+  if(turret.type == "Machine_Gun") {
+    if(isDefined(var_482c93339fb54686) && isDefined(besttarget)) {
+      outline::outlinedisable(var_482c93339fb54686, besttarget);
+    }
+
+    self clearlookatent();
+  }
+
+  turret cleartargetentity();
+  turret notify(#"stop_firing");
+}
+
+function isreadytofire(tolerance) {
+  self endon(#"death");
+  self endon(#"leaving");
+
+  if(!isDefined(tolerance)) {
+    tolerance = 10;
+  }
+
+  var_de98724bd975cf76 = anglesToForward(self.angles);
+  var_206afb96f23cc630 = self.turrettarget.origin - self.origin;
+  var_de98724bd975cf76 *= (1, 1, 0);
+  var_206afb96f23cc630 *= (1, 1, 0);
+  var_206afb96f23cc630 = vectorNormalize(var_206afb96f23cc630);
+  var_de98724bd975cf76 = vectorNormalize(var_de98724bd975cf76);
+  targetcosine = vectordot(var_206afb96f23cc630, var_de98724bd975cf76);
+  facingcosine = cos(tolerance);
+
+  if(targetcosine >= facingcosine) {
+    return 1;
+  }
+
+  return 0;
+}
+
+function acquireturrettarget(targets) {
+  self endon(#"death");
+  self endon(#"leaving");
+  self notify(#"priority_target");
+
+  if(isDefined(self.outlinedent) && isDefined(self.turrettarget)) {
+    outline::outlinedisable(self.outlinedent, self.turrettarget);
+  }
+
+  if(targets.size == 1) {
+    self.turrettarget = targets[0];
+  } else {
+    self.turrettarget = getbesttarget(targets);
+  }
+
+  if(isDefined(self.turrettarget)) {
+    self clearlookatent();
+    self setlookatent(self.turrettarget);
+    self.turret settargetentity(self.turrettarget);
+    self.lastaction = "attackTarget";
+    thread fireonturrettarget(1);
+  }
+}
+
+function acquirecannontarget(targets) {
+  self endon(#"death");
+  self endon(#"leaving");
+  self.cannontarget = getbesttarget(targets);
+
+  if(isDefined(self.cannontarget)) {
+    self.cannon settargetentity(self.cannontarget);
+    thread fireoncannontarget(0);
+  }
+}
+
+function jackalgettargets() {
+  self endon(#"death");
+  self endon(#"leaving");
+  targets = [];
+  players = level.players;
+
+  for(i = 0; i < players.size; i++) {
+    potentialtarget = players[i];
+
+    if(istarget(potentialtarget)) {
+      if(isDefined(players[i])) {
+        targets[targets.size] = players[i];
+      }
+    } else {
+      continue;
+    }
+
+    wait 0.05;
+  }
+
+  return targets;
+}
+
+function istarget(potentialtarget) {
+  self endon(#"death");
+
+  if(!isalive(potentialtarget) || potentialtarget.sessionstate != "playing") {
+    return false;
+  }
+
+  if(potentialtarget == self.owner) {
+    return false;
+  }
+
+  if(!isDefined(potentialtarget.pers["team"])) {
+    return false;
+  }
+
+  if(level.teambased && potentialtarget.pers["team"] == self.team) {
+    return false;
+  }
+
+  if(potentialtarget.pers["team"] == "spectator") {
+    return false;
+  }
+
+  if(isDefined(potentialtarget.spawntime) && (gettime() - potentialtarget.spawntime) / 1000 <= 5) {
+    return false;
+  }
+
+  if(isDefined(potentialtarget.perks["specialty_blindeye"])) {
+    return false;
+  }
+
+  if(distance2dsquared(self.origin, potentialtarget.origin) > 4194304) {
+    return false;
+  }
+
+  offset = (0, 0, 35);
+  endpoint = potentialtarget.origin + rotatevector(offset, potentialtarget getworldupreferenceangles());
+  ignorelist = [self];
+  var_57aca09ad1336555 = trace::ray_trace(self.origin, endpoint, ignorelist, undefined, 1);
+
+  if(!isDefined(var_57aca09ad1336555["entity"])) {
+    return false;
+  }
+
+  return true;
+}
+
+function getbesttarget(targets) {
+  self endon(#"death");
+  bestyaw = undefined;
+  besttarget = undefined;
+
+  foreach(targ in targets) {
+    if(self.turrettarget == targ) {
+      continue;
+    }
+
+    angle = abs(vectortoangles(targ.origin - self.origin)[1]);
+    noseangle = abs(self gettagangles("tag_origin")[1]);
+    angle = abs(angle - noseangle);
+    weaponsarray = targ getweaponslistitems();
+
+    foreach(weapon in weaponsarray) {
+      weaponname = weapon.basename;
+
+      if(issubstr(weaponname, "chargeshot") || issubstr(weaponname, "lockon")) {
+        angle -= 40;
+      }
+    }
+
+    if(distance(self.origin, targ.origin) > 4000) {
+      angle += 40;
+    }
+
+    if(!isDefined(bestyaw)) {
+      bestyaw = angle;
+      besttarget = targ;
+      continue;
+    }
+
+    if(bestyaw > angle) {
+      bestyaw = angle;
+      besttarget = targ;
+    }
+  }
+
+  return besttarget;
+}
+
+function handledestroydamage() {
+  self endon(#"death");
+
+  while(true) {
+    self waittill(#"damage", damage, attacker, direction_vec, point, meansofdeath, modelname, tagname, partname, idflags, objweapon, origin, angles, normal, inflictor);
+    objweapon = weapon::mapweapon(objweapon, inflictor);
+
+    if((objweapon.basename == "aamissile_projectile_mp" || objweapon.basename == "nuke_mp") && meansofdeath == "MOD_EXPLOSIVE" && damage >= self.health) {
+      callback_vehicledamage(attacker, attacker, 9001, 0, meansofdeath, objweapon, point, direction_vec, point, 0, 0, partname);
+    }
+  }
+}
+
+function callback_vehicledamage(inflictor, attacker, damage, dflags, meansofdeath, objweapon, point, dir, hitloc, timeoffset, modelindex, partname) {
+  if(isDefined(attacker)) {
+    if(isDefined(attacker.owner)) {
+      attacker = attacker.owner;
+    }
+  }
+
+  if((attacker == self || isDefined(attacker.pers) && attacker.pers["team"] == self.team && !level.friendlyfire && level.teambased) && attacker != self.owner) {
+    return;
+  }
+
+  if(self.health <= 0) {
+    return;
+  }
+
+  damage = killstreak::getmodifiedantikillstreakdamage(attacker, objweapon, meansofdeath, damage, self.maxhealth, 3, 4, 5);
+  killstreaks::killstreakhit(attacker, objweapon, self, meansofdeath, damage);
+  attacker damagefeedback::updatedamagefeedback("");
+  damage::logattackerkillstreak(self, damage, attacker, dir, point, meansofdeath, modelindex, undefined, partname, dflags, objweapon);
+
+  if(self.health <= damage) {
+    if(isPlayer(attacker) && (!isDefined(self.owner) || attacker != self.owner)) {
+      damage::onkillstreakkilled("jackal", attacker, objweapon, meansofdeath, damage, "destroyed_jackal", "jackal_destroyed", "callout_destroyed_harrier");
+    }
+  }
+
+  if(self.health - damage <= 900 && !self.smoking) {
+    self.smoking = 1;
+  }
+
+  self vehicle_finishdamage(inflictor, attacker, damage, dflags, meansofdeath, objweapon, point, dir, hitloc, timeoffset, modelindex, #"tag_origin", partname);
+}
+
+function getcorrectheight(x, y, rand) {
+  offgroundheight = 600;
+  groundheight = tracegroundpoint(x, y);
+  trueheight = groundheight + offgroundheight;
+  trueheight += randomint(rand);
+  return trueheight;
+}
+
+function playdamageefx() {
+  self endon(#"death");
+  stopFXOnTag(level.harrier_afterburnerfx, self, "tag_engine_left");
+  playFXOnTag(level.harrier_smoke, self, "tag_engine_left");
+  stopFXOnTag(level.harrier_afterburnerfx, self, "tag_engine_right");
+  playFXOnTag(level.harrier_smoke, self, "tag_engine_right");
+  hostmigration::waitlongdurationwithhostmigrationpause(0.15);
+  stopFXOnTag(level.harrier_afterburnerfx, self, "tag_engine_left2");
+  playFXOnTag(level.harrier_smoke, self, "tag_engine_left2");
+  stopFXOnTag(level.harrier_afterburnerfx, self, "tag_engine_right2");
+  playFXOnTag(level.harrier_smoke, self, "tag_engine_right2");
+  playFXOnTag(level.chopper_fx["damage"]["heavy_smoke"], self, "tag_engine_left");
+}
+
+function jackaldestroyed() {
+  self endon(#"hash_9d468c9a90826407");
+  owner = self.owner;
+  self waittill(#"death");
+
+  if(isDefined(self.turrettarget) && isDefined(self.targetoutline)) {
+    outline::outlinedisable(self.targetoutline, self.turrettarget);
+  }
+
+  if(!isDefined(self)) {
+    return;
+  }
+
+  self.owner lower_message::clearlowermessage(getothermode(self.combatmode));
+
+  if(!isDefined(self.largeprojectiledamage)) {
+    self vehicle_setspeed(25, 5);
+    thread jackalcrash(75);
+    hostmigration::waitlongdurationwithhostmigrationpause(2.7);
+  }
+
+  if(isDefined(self.lz)) {
+    self.lz notify(#"hash_f6f167375fafa7c4");
+  }
+
+  jackalexplode();
+}
+
+function jackalexplode() {
+  self playSound("dropship_explode_mp");
+  level.jackals[level.jackals.size - 1] = undefined;
+  self notify(#"explode");
+
+  if(isDefined(self.lz)) {
+    playFXOnTag(utility::getfx("jackal_explosion"), self, "tag_origin");
+  }
+
+  wait 0.35;
+  thread jackaldelete();
+}
+
+function jackalcrash(speed) {
+  self endon(#"explode");
+  self clearlookatent();
+  self notify(#"jackal_crashing");
+  self setvehgoalpos(self.origin + (0, 0, 100), 1);
+  hostmigration::waitlongdurationwithhostmigrationpause(1.5);
+  self setyawspeed(speed, speed, speed);
+  self settargetyaw(self.angles[1] + speed * 2.5);
+}
+
+function tracenewpoint(x, y, z) {
+  self endon(#"death");
+  self endon(#"hash_d6128769f16bac7d");
+  self endon(#"leaving");
+  self endon(#"hash_ee2a4579daf2ad83");
+  trc = trace::sphere_trace(self.origin, (x, y, z), 256, self, undefined, 1);
+
+  if(trc["surfacetype"] != "surftype_none") {
+    return 0;
+  }
+
+  pathgoal = (x, y, z);
+  return pathgoal;
+}
+
+function tracegroundpoint(x, y) {
+  self endon(#"death");
+  self endon(#"hash_d6128769f16bac7d");
+  self endon(#"leaving");
+  z = -99999;
+  currz = self.origin[2] + 2000;
+  minz = level.averagealliesz;
+  ignorelist = [self];
+
+  if(isDefined(self.dropcrates)) {
+    foreach(crate in self.dropcrates) {
+      ignorelist[ignorelist.size] = crate;
+    }
+  }
+
+  trc = trace::sphere_trace((x, y, currz), (x, y, z), 256, ignorelist, undefined, 1);
+
+  if(trc["position"][2] < minz) {
+    hightrace = minz;
+  } else {
+    hightrace = trc["position"][2];
+  }
+
+  return hightrace;
+}
+
+function closetogoalcheck(pathgoal) {
+  self endon(#"goal");
+  self endon(#"death");
+
+  for(;;) {
+    if(distance2d(self.origin, pathgoal) < 768) {
+      self setmaxpitchroll(10, 25);
+      break;
+    }
+
+    wait 0.05;
+  }
+}
+
+function monitorowner() {
+  self endon(#"death");
+  self endon(#"leaving");
+
+  if(!isDefined(self.owner) || self.owner.team != self.team) {
+    thread jackalexplode();
+    return;
+  }
+
+  self.owner utility::waittill_any("joined_team", "disconnect");
+  jackalexplode();
+}
+
+function watchmodechange(msgname, msgstring) {
+  self.owner endon(#"disconnect");
+  self endon(#"death");
+  self endon(#"leaving");
+  level endon(#"game_ended");
+  updaterate = level.framedurationseconds;
+
+  while(true) {
+    self.useobj waittill(#"trigger", player);
+
+    if(player != self.owner) {
+      continue;
+    }
+
+    if(self.owner utility::isusingremote()) {
+      continue;
+    }
+
+    if(!self.owner val::get("usability")) {
+      continue;
+    }
+
+    if(entity::istouchingboundstrigger(self.owner)) {
+      continue;
+    }
+
+    timeused = 0;
+
+    while(self.owner useButtonPressed()) {
+      timeused += updaterate;
+
+      if(timeused > 0.1) {
+        othercombatmode = getothermode(self.combatmode);
+
+        if(othercombatmode == "guard_location") {
+          playerx = self.owner.origin[0];
+          playery = self.owner.origin[1];
+          shipz = self.origin[2];
+          newpos = (playerx, playery, shipz);
+          contents = trace::create_contents(0, 1, 1, 1, 1, 1, 0);
+
+          if(!trace::ray_trace_passed(self.origin, newpos, self, contents)) {
+            self.owner hud_message::showerrormessage("KILLSTREAKS/CANNOT_BE_CALLED");
+            break;
+          }
+        }
+
+        self.combatmode = othercombatmode;
+        self notify(self.combatmode);
+
+        if(self.combatmode == "guard_location") {
+          msgname = "follow_player";
+          msgstring = &"killstreaks_hints_jackal_follow";
+          thread dropship_change_thrust_sfx();
+          thread guardposition();
+        } else {
+          msgname = "guard_location";
+          msgstring = &"killstreaks_hints_jackal_guard";
+          thread patrolfield();
+          thread dropship_change_thrust_sfx();
+        }
+
+        self.useobj makeunusable();
+        hostmigration::waitlongdurationwithhostmigrationpause(1);
+        self.currentstring = msgstring;
+        self.useobj killstreak::setkillstreakcontrolpriority(self.owner, self.currentstring, 360, 360, 30000, 30000, 2);
+        break;
+      }
+
+      wait updaterate;
+    }
+
+    wait updaterate;
+  }
+}
+
+function dropship_change_thrust_sfx() {
+  hostmigration::waitlongdurationwithhostmigrationpause(0.3);
+  self playsoundonmovingent("dropship_killstreak_thrust_change");
+}
+
+function getothermode(mode) {
+  if(mode == "follow_player") {
+    mode = "guard_location";
+  } else {
+    mode = "follow_player";
+  }
+
+  return mode;
+}
+
+function looptriggeredeffect(effect, missile) {
+  level endon(#"game_ended");
+
+  for(;;) {
+    triggerfx(effect);
+    wait 0.05;
+
+    if(!(isDefined(missile) && isDefined(effect))) {
+      break;
+    }
+  }
+
+  if(isDefined(effect)) {
+    effect delete();
+  }
+}
+
+function attacklasedtarget(targpoint, lastmissile) {
+  upquantity = 6000;
+  upvector = (0, 0, upquantity);
+  backdist = 3000;
+  forward = anglesToForward(self.angles);
+  ownerorigin = self.origin;
+  startpos = ownerorigin + upvector + forward * backdist * -1;
+  ignorelist = [self];
+  foundangle = 0;
+  skytrace = trace::ray_trace(targpoint + (0, 0, upquantity), targpoint);
+
+  if(skytrace["fraction"] > 0.99) {
+    foundangle = 1;
+    startpos = targpoint + (0, 0, upquantity);
+  }
+
+  if(!foundangle) {
+    skytrace = trace::ray_trace(targpoint + (300, 0, upquantity), targpoint);
+
+    if(skytrace["fraction"] > 0.99) {
+      foundangle = 1;
+      startpos = targpoint + (300, 0, upquantity);
+    }
+  }
+
+  if(!foundangle) {
+    skytrace = trace::ray_trace(targpoint + (0, 300, upquantity), targpoint);
+
+    if(skytrace["fraction"] > 0.99) {
+      foundangle = 1;
+      startpos = targpoint + (0, 300, upquantity);
+    }
+  }
+
+  if(!foundangle) {
+    skytrace = trace::ray_trace(targpoint + (0, -300, upquantity), targpoint);
+
+    if(skytrace["fraction"] > 0.99) {
+      foundangle = 1;
+      startpos = targpoint + (0, -300, upquantity);
+    }
+  }
+
+  if(!foundangle) {
+    skytrace = trace::ray_trace(targpoint + (300, 300, upquantity), targpoint);
+
+    if(skytrace["fraction"] > 0.99) {
+      foundangle = 1;
+      startpos = targpoint + (300, 300, upquantity);
+    }
+  }
+
+  if(!foundangle) {
+    skytrace = trace::ray_trace(targpoint + (-300, 0, upquantity), targpoint);
+
+    if(skytrace["fraction"] > 0.99) {
+      foundangle = 1;
+      startpos = targpoint + (-300, 0, upquantity);
+    }
+  }
+
+  if(!foundangle) {
+    skytrace = trace::ray_trace(targpoint + (-300, -300, upquantity), targpoint);
+
+    if(skytrace["fraction"] > 0.99) {
+      foundangle = 1;
+      startpos = targpoint + (-300, -300, upquantity);
+    }
+  }
+
+  if(!foundangle) {
+    skytrace = trace::ray_trace(targpoint + (300, -300, upquantity), targpoint);
+
+    if(skytrace["fraction"] > 0.99) {
+      foundangle = 1;
+      startpos = targpoint + (300, -300, upquantity);
+    }
+  }
+
+  if(!foundangle) {
+    for(i = 0; i < 5; i++) {
+      upquantity /= 2;
+      upvector = (0, 0, upquantity);
+      startpos = ownerorigin + upvector + forward * backdist * -1;
+      var_a722e5642217b384 = trace::ray_trace(targpoint, startpos, ignorelist);
+
+      if(var_a722e5642217b384["fraction"] > 0.99) {
+        foundangle = 1;
+        break;
+      }
+
+      wait 0.05;
+    }
+  }
+
+  if(!foundangle) {
+    for(i = 0; i < 5; i++) {
+      upquantity *= 2.5;
+      upvector = (0, 0, upquantity);
+      startpos = ownerorigin + upvector + forward * backdist * -1;
+      var_a722e5642217b384 = trace::ray_trace(targpoint, startpos, ignorelist);
+
+      if(var_a722e5642217b384["fraction"] > 0.99) {
+        foundangle = 1;
+        break;
+      }
+
+      wait 0.05;
+    }
+  }
+}
+
+function playlocksound() {
+  if(isDefined(self.playinglocksound) && self.playinglocksound) {
+    return;
+  }
+
+  utility::play_loopsound_in_space("javelin_clu_lock", self.origin);
+  self.playinglocksound = 1;
+  hostmigration::waitlongdurationwithhostmigrationpause(0.75);
+  self stoploopsound("javelin_clu_lock");
+  self.playinglocksound = 0;
+}
+
+function playlockerrorsound() {
+  if(isDefined(self.playinglocksound) && self.playinglocksound) {
+    return;
+  }
+
+  self playlocalsound("javelin_clu_aquiring_lock");
+  self.playinglocksound = 1;
+  hostmigration::waitlongdurationwithhostmigrationpause(0.75);
+  self stoplocalsound("javelin_clu_aquiring_lock");
+  self.playinglocksound = 0;
+}
+
+function beginevasivemaneuvers() {
+  self endon(#"death");
+  self notify(#"begin_evasive_maneuvers");
+  self endon(#"begin_evasive_maneuvers");
+  self.evasivemaneuvers = 1;
+  result = utility::waittill_any_timeout(3, "death");
+
+  if(result == "timeout") {
+    self.evasivemaneuvers = 0;
+  }
+}
+
+function watchguardevadedamage() {
+  self endon(#"death");
+  self endon(#"leaving");
+  self endon(#"following_player");
+
+  while(true) {
+    newpos = undefined;
+
+    if(self.evasivemaneuvers) {
+      playerx = self.owner.origin[0];
+      playery = self.owner.origin[1];
+      newx = playerx + randomintrange(-500, 500);
+      newy = playery + randomintrange(-500, 500);
+      properz = getcorrectheight(newx, newy, 350);
+      newpos = (newx, newy, properz);
+    }
+
+    if(isDefined(newpos)) {
+      self setvehgoalpos(newpos, 1);
+    }
+
+    hostmigration::waitlongdurationwithhostmigrationpause(0.1);
+  }
+}
+
+function watchdropcratesearly(marker) {
+  self endon(#"hash_d12f16b1b83c560a");
+  var_2fd5afa46e56e8f6 = self.dropcrates;
+  self waittill(#"death");
+  thread dropcrates(var_2fd5afa46e56e8f6, marker);
+}
+
+function dropcrates(var_2fd5afa46e56e8f6, marker) {
+  assertmsg("<dev string:x3e>");
+  self notify(#"hash_d12f16b1b83c560a");
+}
+
+function watchforcapture(jackal, index) {
+  utility::waittill_any("captured", "death");
+  jackal notify("crate_captured_" + index);
+}
+
+function watchjackalcratepickup() {
+  self endon(#"death");
+  self endon(#"leaving");
+  cratecounter = 0;
+
+  while(true) {
+    utility::waittill_any("crate_captured_0", "crate_captured_1", "crate_captured_2");
+    cratecounter++;
+
+    if(cratecounter == self.dropcrates.size) {
+      self notify(#"all_crates_gone");
+      break;
+    }
+  }
+}
+
+function beginjackalescort(lifeid, startpoint, pos, streakinfo, tacopslz, approachvector) {
+  if(!isDefined(level.jackals)) {
+    level.jackals = [];
+  }
+
+  marker = undefined;
+  self notify(#"called_in_jackal");
+  pos *= (1, 1, 0);
+  trueheight = 1000;
+  pathgoal = pos + (0, 0, trueheight);
+  jackal = spawnksjackal(lifeid, self, startpoint, pathgoal, streakinfo, tacopslz);
+  jackal.pathgoal = pathgoal;
+  thread defendlocationescort(jackal, marker);
+  return jackal;
+}
+
+function defendlocationescort(jackal, marker) {
+  jackal endon(#"death");
+  assert(isDefined(jackal));
+  jackal setvehgoalpos(jackal.pathgoal, 1);
+  jackal playsoundonmovingent("dropship_killstreak_thrust_change");
+  jackal thread closetogoalcheck(jackal.pathgoal);
+  jackal thread monitorowner();
+  jackal waittill(#"goal");
+  jackal thread watchgameendleave();
+  jackal thread engageprimarytarget();
+  jackal thread engagesecondarytarget();
+  jackal vehicle_setspeed(int(jackal.speed / 14), int(jackal.accel / 16));
+}
+
+function guardpositionescort(position, lookat, offgroundheight) {
+  self endon(#"death");
+  self endon(#"leaving");
+  self endon(#"follow_player");
+  self endon(#"jackal_crashing");
+
+  if(isDefined(self.owner)) {
+    self.owner endon(#"disconnect");
+  }
+
+  self vehicle_setspeed(int(self.speed / 14), int(self.accel / 16));
+
+  if(isDefined(lookat)) {
+    self setlookatent(lookat);
+  }
+
+  if(isDefined(position)) {
+    newpos = undefined;
+    playerx = position[0];
+    playery = position[1];
+
+    if(self.evasivemaneuvers) {
+      newx = playerx + randomintrange(-500, 500);
+      newy = playery + randomintrange(-500, 500);
+      properz = getcorrectheightescort(newx, newy, 350, offgroundheight);
+      newpos = (newx, newy, properz);
+    } else {
+      properz = getcorrectheightescort(playerx, playery, 20, offgroundheight);
+      newpos = (playerx, playery, properz);
+    }
+
+    self setvehgoalpos(newpos, 1);
+    self.lastaction = "following_player";
+    utility::waittill_any("goal", "begin_evasive_maneuvers");
+    self clearlookatent();
+  }
+}
+
+function getcorrectheightescort(x, y, rand, minheight) {
+  offgroundheight = 200;
+
+  if(isDefined(minheight)) {
+    offgroundheight = minheight;
+  }
+
+  groundheight = tracegroundpoint(x, y);
+  trueheight = groundheight + offgroundheight;
+  trueheight += randomint(rand);
+  return trueheight;
+}

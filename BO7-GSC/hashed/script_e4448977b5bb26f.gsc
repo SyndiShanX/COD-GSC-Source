@@ -1,0 +1,1517 @@
+/*********************************************
+ * Decompiled and Edited by SyndiShanX
+ * Script: hashed\script_e4448977b5bb26f.gsc
+*********************************************/
+
+#using script_194f8050b4a6d3a1;
+#using script_319c90e90d9e6ecb;
+#using script_5560f3066718e34c;
+#using script_629fd7d4479d556d;
+#using script_7b1e082b2533e255;
+#using scripts\common\script;
+#using scripts\common\trace;
+#using scripts\common\utility;
+#using scripts\mp\damage;
+#using scripts\mp\hostmigration;
+#using scripts\mp\sentientpoolmanager;
+#using scripts\mp\spawnlogic;
+
+#namespace helicopter;
+
+function autoexec loadfx() {
+  level._effect["vehicle_flares"] = loadfxasset("vfx_iw8_mp_strk_apache_angel_flares");
+  level._effect["jet_flares"] = loadfxasset("vfx_iw8_mp_strk_harrier_angel_flares");
+}
+
+function init() {
+  if(!isbrgamemode()) {
+    level thread getaveragelowspawnpoint();
+  }
+}
+
+function getaveragelowspawnpoint() {
+  params = spawnStruct();
+  params.spawnpointlist = getspawnarray("mp_tdm_spawn_allies_start");
+  spawnpoints = spawnlogic::function_490144d954026e9f(params);
+  count = 0;
+  totalz = 0;
+
+  foreach(point in spawnpoints) {
+    count++;
+    totalz += point.origin[2];
+  }
+
+  if(count > 0) {
+    level.averagealliesz = totalz / count;
+    return;
+  }
+
+  level.averagealliesz = 0;
+}
+
+function makehelitype(helitype, deathfx, lightfxfunc) {
+  level.chopper_fx["explode"]["death"][helitype] = utility::load_fx(deathfx);
+  level.lightfxfunc[helitype] = lightfxfunc;
+}
+
+function addairexplosion(helitype, explodefx) {
+  level.chopper_fx["explode"]["air_death"][helitype] = utility::load_fx(explodefx);
+}
+
+function defaultlightfx() {
+  playFXOnTag(level.chopper_fx["light"]["left"], self, "tag_light_L_wing");
+  wait 0.05;
+  playFXOnTag(level.chopper_fx["light"]["right"], self, "tag_light_R_wing");
+  wait 0.05;
+  playFXOnTag(level.chopper_fx["light"]["belly"], self, "tag_light_belly");
+  wait 0.05;
+  playFXOnTag(level.chopper_fx["light"]["tail"], self, "tag_light_tail");
+}
+
+function usehelicopter(lifeid, streakname) {
+  return tryusehelicopter(lifeid, "helicopter");
+}
+
+function tryusehelicopter(lifeid, helitype) {
+  var_766d9694d6cd52f7 = 1;
+
+  if(isDefined(level.chopper)) {
+    shouldqueue = 1;
+  } else {
+    shouldqueue = 0;
+  }
+
+  if(isDefined(level.chopper) && shouldqueue) {
+    self iprintlnbold(&"killstreaks_heli_in_queue");
+
+    if(isDefined(helitype) && helitype != "helicopter") {
+      streakname = "helicopter_" + helitype;
+    } else {
+      streakname = "helicopter";
+    }
+
+    queueent = spawn("script_origin", (0, 0, 0));
+    queueent.targetname = "tryUseHelicopter";
+    queueent hide();
+    queueent thread deleteonentnotify(self, "disconnect");
+    queueent.player = self;
+    queueent.lifeid = lifeid;
+    queueent.helitype = helitype;
+    queueent.streakname = streakname;
+    script::queueadd("helicopter", queueent);
+    return false;
+  } else if(killstreak::currentactivevehiclecount() >= killstreak::maxvehiclesallowed() || level.fauxvehiclecount + var_766d9694d6cd52f7 >= killstreak::maxvehiclesallowed()) {
+    self iprintlnbold(&"killstreaks/too_many_vehicles");
+    return false;
+  }
+
+  var_766d9694d6cd52f7 = 1;
+  starthelicopter(lifeid, helitype);
+  return true;
+}
+
+function deleteonentnotify(ent, notifystring) {
+  self endon(#"death");
+  ent waittill(notifystring);
+  self delete();
+}
+
+function starthelicopter(lifeid, helitype) {
+  killstreak::incrementfauxvehiclecount();
+  startnode = undefined;
+
+  if(!isDefined(helitype)) {
+    helitype = "";
+  }
+
+  eventtype = "helicopter";
+  startnode = level.heli_start_nodes[randomint(level.heli_start_nodes.size)];
+  utility::trycall(level.matchdata_logkillstreakevent, eventtype, self.origin);
+  thread heli_think(lifeid, self, startnode, self.pers["team"], helitype);
+}
+
+function precachehelicoptersounds() {
+  level.heli_sound["allies"]["hit"] = "veh_chopper_support_hit";
+  level.heli_sound["allies"]["hitsecondary"] = "cobra_helicopter_secondary_exp";
+  level.heli_sound["allies"]["spinloop"] = "cobra_helicopter_dying_loop";
+  level.heli_sound["allies"]["spinstart"] = "cobra_helicopter_dying_layer";
+  level.heli_sound["allies"]["crash"] = "exp_helicopter_fuel";
+  level.heli_sound["allies"]["missilefire"] = "weap_cobra_missile_fire";
+  level.heli_sound["axis"]["hit"] = "veh_chopper_support_hit";
+  level.heli_sound["axis"]["hitsecondary"] = "cobra_helicopter_secondary_exp";
+  level.heli_sound["axis"]["spinloop"] = "cobra_helicopter_dying_loop";
+  level.heli_sound["axis"]["spinstart"] = "cobra_helicopter_dying_layer";
+  level.heli_sound["axis"]["crash"] = "exp_helicopter_fuel";
+  level.heli_sound["axis"]["missilefire"] = "weap_cobra_missile_fire";
+}
+
+function heli_getteamforsoundclip() {
+  teamname = self.team;
+
+  if(level.multiteambased) {
+    teamname = "axis";
+  }
+
+  return teamname;
+}
+
+function spawn_helicopter(owner, origin, angles, vehicletype, modelname) {
+  chopper = spawnhelicopter(owner, origin, angles, vehicletype, modelname);
+
+  if(!isDefined(chopper)) {
+    return;
+  }
+
+  if(modelname == "vehicle_battle_hind") {
+    chopper.heli_type = "cobra";
+  } else {
+    chopper.heli_type = level.heli_types[modelname];
+  }
+
+  chopper thread[[level.lightfxfunc[chopper.heli_type]]]();
+  chopper killstreak::addtohelilist(chopper getentitynumber());
+  chopper.zoffset = (0, 0, chopper gettagorigin("tag_origin")[2] - chopper gettagorigin("tag_ground")[2]);
+  chopper.attractor = missile_createattractorent(chopper, level.heli_attract_strength, level.heli_attract_range);
+  return chopper;
+}
+
+function helidialog(dialoggroup) {
+  if(gettime() - level.lasthelidialogtime < 6000) {
+    return;
+  }
+
+  level.lasthelidialogtime = gettime();
+  randomindex = randomint(level.helidialog[dialoggroup].size);
+  soundalias = level.helidialog[dialoggroup][randomindex];
+  fullsoundalias = teams::getteamvoiceinfix(self.team) + "tl" + soundalias;
+  self playlocalsound(fullsoundalias);
+}
+
+function updateareanodes(areanodes) {
+  foreach(node in areanodes) {
+    node.validplayers = [];
+    node.nodescore = 0;
+  }
+
+  foreach(player in level.players) {
+    if(!isalive(player)) {
+      continue;
+    }
+
+    if(player.team == self.team) {
+      continue;
+    }
+
+    foreach(node in areanodes) {
+      if(distancesquared(player.origin, node.origin) > 1048576) {
+        continue;
+      }
+
+      node.validplayers[node.validplayers.size] = player;
+    }
+  }
+
+  bestnode = areanodes[0];
+
+  foreach(node in areanodes) {
+    helinode = getEnt(node.target, #targetname);
+
+    foreach(player in node.validplayers) {
+      node.nodescore += 1;
+
+      if(trace::_bullet_trace_passed(player.origin + (0, 0, 32), helinode.origin, 0, player)) {
+        node.nodescore += 3;
+      }
+    }
+
+    if(node.nodescore > bestnode.nodescore) {
+      bestnode = node;
+    }
+  }
+
+  return getEnt(bestnode.target, #targetname);
+}
+
+function heli_think(lifeid, owner, startnode, heli_team, helitype) {
+  heliorigin = startnode.origin;
+  heliangles = startnode.angles;
+  vehicletype = "cobra_mp";
+  vehiclemodel = "vehicle_battle_hind";
+  chopper = spawn_helicopter(owner, heliorigin, heliangles, vehicletype, vehiclemodel);
+
+  if(!isDefined(chopper)) {
+    return;
+  }
+
+  level.chopper = chopper;
+
+  if(heli_team == "allies") {
+    level.allieschopper = chopper;
+  } else {
+    level.axischopper = chopper;
+  }
+
+  chopper.helitype = helitype;
+  chopper.lifeid = lifeid;
+  chopper.team = heli_team;
+  chopper.pers["team"] = heli_team;
+  chopper.owner = owner;
+  chopper setotherent(owner);
+  chopper.startnode = startnode;
+  chopper.maxhealth = level.heli_maxhealth;
+  chopper.targeting_delay = level.heli_targeting_delay;
+  chopper.primarytarget = undefined;
+  chopper.secondarytarget = undefined;
+  chopper.attacker = undefined;
+  chopper.currentstate = "ok";
+  chopper sentientpoolmanager::registersentient("Killstreak_Air", owner);
+  chopper.empgrenaded = 0;
+
+  if(helitype == "flares" || helitype == "minigun") {
+    chopper thread flares::flares_monitor(1);
+  }
+
+  chopper thread heli_leave_on_disconnect(owner);
+  chopper thread heli_leave_on_changeteams(owner);
+  chopper thread heli_leave_on_gameended(owner);
+  chopper thread heli_damage_monitor(helitype);
+  chopper thread heli_watchempdamage();
+  chopper thread heli_watchdeath();
+  chopper thread heli_existance();
+  chopper endon(#"hash_ea03bb97ff12ccc9");
+  chopper endon(#"crashing");
+  chopper endon(#"leaving");
+  chopper endon(#"death");
+  loopnode = undefined;
+  loopnode = level.heli_loop_nodes[randomint(level.heli_loop_nodes.size)];
+  chopper heli_fly_simple_path(startnode);
+  chopper thread heli_targeting();
+  chopper thread heli_leave_on_timeout(60);
+  chopper thread heli_fly_loop_path(loopnode);
+}
+
+function heli_existance() {
+  entitynumber = self getentitynumber();
+  utility::waittill_any("death", "crashing", "leaving");
+  killstreak::removefromhelilist(entitynumber);
+  self notify(#"hash_ea03bb97ff12ccc9");
+  self notify(#"hash_9c33bb526975a043");
+  player = undefined;
+  queueent = script::queueremovefirst("helicopter");
+
+  if(!isDefined(queueent)) {
+    level.chopper = undefined;
+    return;
+  }
+
+  player = queueent.player;
+  lifeid = queueent.lifeid;
+  helitype = queueent.helitype;
+  queueent delete();
+
+  if(isDefined(player) && (player.sessionstate == "playing" || player.sessionstate == "dead")) {
+    player starthelicopter(lifeid, helitype);
+    return;
+  }
+
+  level.chopper = undefined;
+}
+
+function heli_targeting() {
+  self notify(#"heli_targeting");
+  self endon(#"heli_targeting");
+  self endon(#"death");
+  self endon(#"hash_ea03bb97ff12ccc9");
+
+  for(;;) {
+    targets = [];
+    self.primarytarget = undefined;
+    self.secondarytarget = undefined;
+
+    foreach(player in level.characters) {
+      wait 0.05;
+
+      if(!cantarget_turret(player)) {
+        continue;
+      }
+
+      targets[targets.size] = player;
+    }
+
+    if(targets.size) {
+      for(targetplayer = getbestprimarytarget(targets); !isDefined(targetplayer); targetplayer = getbestprimarytarget(targets)) {
+        waitframe();
+      }
+
+      self.primarytarget = targetplayer;
+      self notify(#"primary acquired");
+    }
+
+    if(isDefined(self.primarytarget)) {
+      fireontarget(self.primarytarget);
+      continue;
+    }
+
+    wait 0.25;
+  }
+}
+
+function cantarget_turret(player) {
+  cantarget = 1;
+
+  if(!isalive(player) || isDefined(player.sessionstate) && player.sessionstate != "playing") {
+    return 0;
+  }
+
+  if(distance(player.origin, self.origin) > level.heli_visual_range) {
+    return 0;
+  }
+
+  if(!self.owner player_utility::isenemy(player)) {
+    return 0;
+  }
+
+  if(isDefined(player.spawntime) && (gettime() - player.spawntime) / 1000 <= 5) {
+    return 0;
+  }
+
+  if(isDefined(player.perks["specialty_blindeye"])) {
+    return 0;
+  }
+
+  heli_centroid = self.origin + (0, 0, -160);
+  heli_forward_norm = anglesToForward(self.angles);
+  heli_turret_point = heli_centroid + 144 * heli_forward_norm;
+
+  if(player sightconetrace(heli_turret_point, self) < level.heli_target_recognition) {
+    return 0;
+  }
+
+  return cantarget;
+}
+
+function getbestprimarytarget(targets) {
+  foreach(player in targets) {
+    if(!isDefined(player)) {
+      continue;
+    }
+
+    update_player_threat(player);
+  }
+
+  highest = 0;
+  primarytarget = undefined;
+  corners = getEntArray("minimap_corner", #targetname);
+
+  foreach(player in targets) {
+    if(!isDefined(player)) {
+      continue;
+    }
+
+    assert(isDefined(player.threatlevel), "<dev string:x24>");
+
+    if(corners.size == 2) {
+      min = corners[0].origin;
+      max = corners[0].origin;
+
+      if(corners[1].origin[0] > max[0]) {
+        max = (corners[1].origin[0], max[1], max[2]);
+      } else {
+        min = (corners[1].origin[0], min[1], min[2]);
+      }
+
+      if(corners[1].origin[1] > max[1]) {
+        max = (max[0], corners[1].origin[1], max[2]);
+      } else {
+        min = (min[0], corners[1].origin[1], min[2]);
+      }
+
+      if(player.origin[0] < min[0] || player.origin[0] > max[0] || player.origin[1] < min[1] || player.origin[1] > max[1]) {
+        continue;
+      }
+    }
+
+    if(player.threatlevel < highest) {
+      continue;
+    }
+
+    if(!trace::_bullet_trace_passed(player.origin + (0, 0, 32), self.origin, 0, self)) {
+      wait 0.05;
+      continue;
+    }
+
+    highest = player.threatlevel;
+    primarytarget = player;
+  }
+
+  return primarytarget;
+}
+
+function update_player_threat(player) {
+  player.threatlevel = 0;
+  dist = distance(player.origin, self.origin);
+  player.threatlevel += (level.heli_visual_range - dist) / level.heli_visual_range * 100;
+
+  if(player == self.attacker) {
+    player.threatlevel += 100;
+  }
+
+  if(isPlayer(player)) {
+    player.threatlevel += player.score * 4;
+  }
+
+  if(isDefined(player.antithreat)) {
+    player.threatlevel -= player.antithreat;
+  }
+
+  if(player.threatlevel <= 0) {
+    player.threatlevel = 1;
+  }
+}
+
+function heli_reset() {
+  self cleartargetyaw();
+  self cleargoalyaw();
+  self vehicle_setspeed(80, 35);
+  self setyawspeed(75, 45, 45);
+  self setmaxpitchroll(30, 30);
+  self setneargoalnotifydist(256);
+  self setturningability(0.9);
+}
+
+function addrecentdamage(damage) {
+  self endon(#"death");
+  self.recentdamageamount += damage;
+  wait 4;
+  self.recentdamageamount -= damage;
+}
+
+function modifydamage(data) {
+  attacker = data.attacker;
+  objweapon = data.objweapon;
+  type = data.meansofdeath;
+  damage = data.damage;
+  modifieddamage = damage;
+  divisorlrg = 2;
+  divisormed = 3;
+  divisorlow = 4;
+
+  if(self.helitype == "dronedrop") {
+    divisorlrg = 1;
+    divisormed = 1;
+    divisorlow = 2;
+  }
+
+  modifieddamage = killstreak::getmodifiedantikillstreakdamage(attacker, objweapon, type, modifieddamage, self.maxhealth, divisorlrg, divisormed, divisorlow);
+  thread addrecentdamage(modifieddamage);
+  self notify(#"heli_damage_fx");
+  return modifieddamage;
+}
+
+function handledeathdamage(data) {
+  attacker = data.attacker;
+  objweapon = data.objweapon;
+  type = data.meansofdeath;
+  damage = data.damage;
+
+  if(isDefined(attacker)) {
+    config = level.heliconfigs[self.streakname];
+    notifyattacker = damage::onkillstreakkilled(self.streakname, attacker, objweapon, type, damage, config.scorepopup, config.destroyedvo, config.callout);
+
+    if(notifyattacker) {
+      attacker notify(#"destroyed_helicopter");
+      self.killingattacker = attacker;
+    }
+  }
+}
+
+function heli_damage_monitor(type, shouldrumble, var_96c3c1cb361d60f3) {
+  self endon(#"crashing");
+  self endon(#"leaving");
+  self.streakname = type;
+  self.recentdamageamount = 0;
+
+  if(!var_96c3c1cb361d60f3) {
+    thread heli_health();
+  }
+
+  damage::monitordamage(self.maxhealth, "helicopter", &handledeathdamage, &modifydamage, 1, shouldrumble);
+}
+
+function heli_watchempdamage() {
+  self endon(#"death");
+  self endon(#"leaving");
+  self endon(#"crashing");
+  self.owner endon(#"disconnect");
+  level endon(#"game_ended");
+
+  while(true) {
+    self waittill(#"emp_damage", attacker, duration);
+    self.empgrenaded = 1;
+
+    if(isDefined(self.mgturretleft)) {
+      self.mgturretleft notify(#"stop_shooting");
+    }
+
+    if(isDefined(self.mgturretright)) {
+      self.mgturretright notify(#"stop_shooting");
+    }
+
+    wait duration;
+    self.empgrenaded = 0;
+
+    if(isDefined(self.mgturretleft)) {
+      self.mgturretleft notify(#"turretstatechange");
+    }
+
+    if(isDefined(self.mgturretright)) {
+      self.mgturretright notify(#"turretstatechange");
+    }
+  }
+}
+
+function heli_health() {
+  self endon(#"leaving");
+  self endon(#"crashing");
+  self.currentstate = "ok";
+  self.laststate = "ok";
+  self setdamagestage(3);
+  damagestate = 3;
+  self setdamagestage(damagestate);
+  config = level.heliconfigs[self.streakname];
+
+  while(true) {
+    self waittill(#"heli_damage_fx");
+
+    if(damagestate > 0 && self.damagetaken >= self.maxhealth) {
+      damagestate = 0;
+      self setdamagestage(damagestate);
+      stopFXOnTag(level.chopper_fx["damage"]["heavy_smoke"], self, config.enginevfxtag);
+      self notify(#"death");
+      break;
+    }
+
+    if(damagestate > 1 && self.damagetaken >= self.maxhealth * 0.66) {
+      damagestate = 1;
+      self setdamagestage(damagestate);
+      self.currentstate = "heavy smoke";
+      stopFXOnTag(level.chopper_fx["damage"]["light_smoke"], self, config.enginevfxtag);
+      playFXOnTag(level.chopper_fx["damage"]["heavy_smoke"], self, config.enginevfxtag);
+      continue;
+    }
+
+    if(damagestate > 2 && self.damagetaken >= self.maxhealth * 0.33) {
+      damagestate = 2;
+      self setdamagestage(damagestate);
+      self.currentstate = "light smoke";
+      playFXOnTag(level.chopper_fx["damage"]["light_smoke"], self, config.enginevfxtag);
+    }
+  }
+}
+
+function heli_watchdeath() {
+  level endon(#"game_ended");
+  self endon(#"gone");
+  self waittill(#"death");
+
+  if(isDefined(self.largeprojectiledamage) && self.largeprojectiledamage) {
+    thread heli_explode(1);
+    return;
+  }
+
+  config = level.heliconfigs[self.streakname];
+  playFXOnTag(level.chopper_fx["damage"]["on_fire"], self, config.enginevfxtag);
+  thread heli_crash();
+}
+
+function heli_crash() {
+  self notify(#"crashing");
+  self clearlookatent();
+  crashnode = level.heli_crash_nodes[randomint(level.heli_crash_nodes.size)];
+
+  if(isDefined(self.mgturretleft)) {
+    self.mgturretleft notify(#"stop_shooting");
+  }
+
+  if(isDefined(self.mgturretright)) {
+    self.mgturretright notify(#"stop_shooting");
+  }
+
+  thread heli_spin(180);
+  thread heli_secondary_explosions();
+  heli_fly_simple_path(crashnode);
+  thread heli_explode();
+}
+
+function heli_secondary_explosions() {
+  teamname = heli_getteamforsoundclip();
+  config = level.heliconfigs[self.streakname];
+  playFXOnTag(level.chopper_fx["explode"]["large"], self, config.enginevfxtag);
+  self playSound(level.heli_sound[teamname]["hitsecondary"]);
+  wait 3;
+
+  if(!isDefined(self)) {
+    return;
+  }
+
+  playFXOnTag(level.chopper_fx["explode"]["large"], self, config.enginevfxtag);
+  self playSound(level.heli_sound[teamname]["hitsecondary"]);
+}
+
+function heli_spin(speed) {
+  self endon(#"death");
+  teamname = heli_getteamforsoundclip();
+  self playSound(level.heli_sound[teamname]["hit"]);
+  thread spinsoundshortly();
+  self setyawspeed(speed, speed, speed);
+
+  while(isDefined(self)) {
+    self settargetyaw(self.angles[1] + speed * 0.9);
+    wait 1;
+  }
+}
+
+function spinsoundshortly() {
+  self endon(#"death");
+  wait 0.25;
+  teamname = heli_getteamforsoundclip();
+  self stoploopsound();
+  wait 0.05;
+  self playLoopSound(level.heli_sound[teamname]["spinloop"]);
+  wait 0.05;
+  self playLoopSound(level.heli_sound[teamname]["spinstart"]);
+}
+
+function heli_explode(altstyle) {
+  self notify(#"death");
+
+  if(isDefined(altstyle) && isDefined(level.chopper_fx["explode"]["air_death"][self.heli_type])) {
+    deathangles = self gettagangles("tag_deathfx");
+    playFX(level.chopper_fx["explode"]["air_death"][self.heli_type], self gettagorigin("tag_deathfx"), anglesToForward(deathangles), anglestoup(deathangles));
+  } else {
+    org = self.origin;
+    forward = self.origin + (0, 0, 1) - self.origin;
+    playFX(level.chopper_fx["explode"]["death"][self.heli_type], org, forward);
+  }
+
+  teamname = heli_getteamforsoundclip();
+  self playSound(level.heli_sound[teamname]["crash"]);
+  waitframe();
+
+  if(isDefined(self.killcament)) {
+    self.killcament delete();
+  }
+
+  killstreak::decrementfauxvehiclecount();
+  self delete();
+}
+
+function check_owner() {
+  if(!(isDefined(self.owner) && isDefined(self.owner.pers["team"])) || self.owner.pers["team"] != self.team) {
+    thread heli_leave();
+    return false;
+  }
+
+  return true;
+}
+
+function heli_leave_on_disconnect(owner) {
+  self endon(#"death");
+  self endon(#"hash_ea03bb97ff12ccc9");
+  owner waittill(#"disconnect");
+  thread heli_leave();
+}
+
+function heli_leave_on_changeteams(owner) {
+  self endon(#"death");
+  self endon(#"hash_ea03bb97ff12ccc9");
+  owner utility::waittill_any("joined_team", "joined_spectators");
+  thread heli_leave();
+}
+
+function heli_leave_on_spawned(owner) {
+  self endon(#"death");
+  self endon(#"hash_ea03bb97ff12ccc9");
+  owner waittill(#"spawned");
+  thread heli_leave();
+}
+
+function heli_leave_on_gameended(owner) {
+  self endon(#"death");
+  self endon(#"hash_ea03bb97ff12ccc9");
+  level waittill(#"game_ended");
+  thread heli_leave();
+}
+
+function heli_leave_on_timeout(timeout) {
+  self endon(#"death");
+  self endon(#"hash_ea03bb97ff12ccc9");
+  hostmigration::waitlongdurationwithhostmigrationpause(timeout);
+  thread heli_leave();
+}
+
+function fireontarget(targetplayer) {
+  self endon(#"death");
+  self endon(#"crashing");
+  self endon(#"leaving");
+  var_7e69278304691a2c = 15;
+  loopscount = 0;
+  totalheight = 0;
+
+  foreach(node in level.heli_loop_nodes) {
+    loopscount++;
+    totalheight += node.origin[2];
+  }
+
+  var_eeb310be88fd73be = totalheight / loopscount;
+  self notify(#"newtarget");
+
+  if(isDefined(self.secondarytarget) && self.secondarytarget.damagetaken < self.secondarytarget.maxhealth) {
+    return;
+  }
+
+  if(isDefined(self.isperformingmaneuver) && self.isperformingmaneuver) {
+    return;
+  }
+
+  currenttarget = self.primarytarget;
+  currenttarget.antithreat = 0;
+  var_2af126bcb4899add = self.primarytarget.origin * (1, 1, 0);
+  var_ff724afabc9bd7a7 = self.origin * (0, 0, 1);
+  var_402d0b37e1860295 = var_2af126bcb4899add + var_ff724afabc9bd7a7;
+  targetdistance2d = distance2d(self.origin, currenttarget.origin);
+
+  if(targetdistance2d < 1000) {
+    var_7e69278304691a2c = 600;
+  }
+
+  var_eb24c8d3a020af94 = anglesToForward(currenttarget.angles);
+  var_eb24c8d3a020af94 *= (1, 1, 0);
+  moveintoposition = var_402d0b37e1860295 + var_7e69278304691a2c * var_eb24c8d3a020af94;
+  attackvector = moveintoposition - var_402d0b37e1860295;
+  attackangle = vectortoangles(attackvector);
+  attackangle *= (1, 1, 0);
+  thread attackgroundtarget(currenttarget);
+  self vehicle_setspeed(80);
+
+  if(distance2d(self.origin, moveintoposition) < 1000) {
+    moveintoposition *= 1.5;
+  }
+
+  moveintoposition *= (1, 1, 0);
+  moveintoposition += (0, 0, var_eeb310be88fd73be);
+  _setvehgoalpos(moveintoposition, 1, 1);
+  self waittill(#"near_goal");
+
+  if(!isalive(currenttarget)) {
+    return;
+  }
+
+  self setlookatent(currenttarget);
+  thread isfacing(10, currenttarget);
+  utility::waittill_any_timeout(4, "facing");
+
+  if(!isalive(currenttarget)) {
+    return;
+  }
+
+  self clearlookatent();
+  var_d6e15ba76c2a4c9 = var_402d0b37e1860295 + var_7e69278304691a2c * anglesToForward(attackangle);
+  self setmaxpitchroll(40, 30);
+  _setvehgoalpos(var_d6e15ba76c2a4c9, 1, 1);
+  self setmaxpitchroll(30, 30);
+
+  if(isalive(currenttarget)) {
+    if(isDefined(currenttarget.antithreat)) {
+      currenttarget.antithreat += 100;
+    } else {
+      currenttarget.antithreat = 100;
+    }
+  }
+
+  utility::waittill_any_timeout(3, "near_goal");
+}
+
+function attackgroundtarget(currenttarget) {
+  self notify(#"attackgroundtarget");
+  self endon(#"attackgroundtarget");
+  self stoploopsound();
+  self.isattacking = 1;
+  self setturrettargetEnt(currenttarget);
+  waitontargetordeath(currenttarget, 3);
+
+  if(!isalive(currenttarget)) {
+    self.isattacking = 0;
+    return;
+  }
+
+  dist2dsq = distance2dsquared(self.origin, currenttarget.origin);
+
+  if(dist2dsq < 640000) {
+    thread dropbombs(currenttarget);
+    self.isattacking = 0;
+    return;
+  }
+
+  if(checkisfacing(50, currenttarget) && utility::cointoss()) {
+    thread firemissile(currenttarget);
+    self.isattacking = 0;
+    return;
+  }
+
+  weaponshoottime = weaponfiretime("cobra_20mm_mp");
+  loopsoundplaying = 0;
+
+  for(i = 0; i < level.heli_turretclipsize; i++) {
+    if(!isDefined(self)) {
+      break;
+    }
+
+    if(self.empgrenaded) {
+      break;
+    }
+
+    if(!isDefined(currenttarget)) {
+      break;
+    }
+
+    if(!isalive(currenttarget)) {
+      break;
+    }
+
+    if(self.damagetaken >= self.maxhealth) {
+      continue;
+    }
+
+    if(!checkisfacing(55, currenttarget)) {
+      self stoploopsound();
+      loopsoundplaying = 0;
+      wait weaponshoottime;
+      i--;
+      continue;
+    }
+
+    if(i < level.heli_turretclipsize - 1) {
+      wait weaponshoottime;
+    }
+
+    if(!isalive(currenttarget)) {
+      break;
+    }
+
+    if(!loopsoundplaying) {
+      self playLoopSound("weap_hind_20mm_fire_npc");
+      loopsoundplaying = 1;
+    }
+
+    self setvehweapon("cobra_20mm_mp");
+    self fireweapon("tag_flash", currenttarget);
+  }
+
+  if(!isDefined(self)) {
+    return;
+  }
+
+  self stoploopsound();
+  loopsoundplaying = 0;
+  self.isattacking = 0;
+}
+
+function checkisfacing(tolerance, currenttarget) {
+  self endon(#"death");
+  self endon(#"leaving");
+
+  if(!isDefined(tolerance)) {
+    tolerance = 10;
+  }
+
+  heliforwardvector = anglesToForward(self.angles);
+  var_14e9c3921619025e = currenttarget.origin - self.origin;
+  heliforwardvector *= (1, 1, 0);
+  var_14e9c3921619025e *= (1, 1, 0);
+  var_14e9c3921619025e = vectorNormalize(var_14e9c3921619025e);
+  heliforwardvector = vectorNormalize(heliforwardvector);
+  targetcosine = vectordot(var_14e9c3921619025e, heliforwardvector);
+  facingcosine = cos(tolerance);
+
+  if(targetcosine >= facingcosine) {
+    return 1;
+  }
+
+  return 0;
+}
+
+function isfacing(tolerance, currenttarget) {
+  self endon(#"death");
+  self endon(#"leaving");
+
+  if(!isDefined(tolerance)) {
+    tolerance = 10;
+  }
+
+  while(isalive(currenttarget)) {
+    heliforwardvector = anglesToForward(self.angles);
+    var_14e9c3921619025e = currenttarget.origin - self.origin;
+    heliforwardvector *= (1, 1, 0);
+    var_14e9c3921619025e *= (1, 1, 0);
+    var_14e9c3921619025e = vectorNormalize(var_14e9c3921619025e);
+    heliforwardvector = vectorNormalize(heliforwardvector);
+    targetcosine = vectordot(var_14e9c3921619025e, heliforwardvector);
+    facingcosine = cos(tolerance);
+
+    if(targetcosine >= facingcosine) {
+      self notify(#"facing");
+      break;
+    }
+
+    wait 0.1;
+  }
+}
+
+function waitontargetordeath(target, timeout) {
+  self endon(#"death");
+  self endon(#"hash_ea03bb97ff12ccc9");
+  target endon(#"death_or_disconnect");
+  utility::waittill_notify_or_timeout("turret_on_target", timeout);
+}
+
+function firemissile(missiletarget) {
+  self endon(#"death");
+  self endon(#"crashing");
+  self endon(#"leaving");
+  assert(self.health > 0);
+  var_6d4fd4796429fea = 2;
+
+  for(i = 0; i < var_6d4fd4796429fea; i++) {
+    if(!isDefined(missiletarget)) {
+      return;
+    }
+
+    if(utility::cointoss()) {
+      missile = weapon_utility::_magicbullet(makeweapon("hind_missile_mp"), self gettagorigin("tag_missile_right") - (0, 0, 64), missiletarget.origin, self.owner);
+      missile.vehicle_fired_from = self;
+    } else {
+      missile = weapon_utility::_magicbullet(makeweapon("hind_missile_mp"), self gettagorigin("tag_missile_left") - (0, 0, 64), missiletarget.origin, self.owner);
+      missile.vehicle_fired_from = self;
+    }
+
+    missile missile_settargetEnt(missiletarget);
+    missile.owner = self;
+    missile missile_setflightmodedirect();
+    wait 0.5 / var_6d4fd4796429fea;
+  }
+}
+
+function dropbombs(missiletarget) {
+  self endon(#"death");
+  self endon(#"crashing");
+  self endon(#"leaving");
+
+  if(!isDefined(missiletarget)) {
+    return;
+  }
+
+  for(i = 0; i < randomintrange(2, 5); i++) {
+    if(utility::cointoss()) {
+      missile = weapon_utility::_magicbullet(makeweapon("hind_bomb_mp"), self gettagorigin("tag_missile_left") - (0, 0, 45), missiletarget.origin, self.owner);
+      missile.vehicle_fired_from = self;
+    } else {
+      missile = weapon_utility::_magicbullet(makeweapon("hind_bomb_mp"), self gettagorigin("tag_missile_right") - (0, 0, 45), missiletarget.origin, self.owner);
+      missile.vehicle_fired_from = self;
+    }
+
+    wait randomfloatrange(0.35, 0.65);
+  }
+}
+
+function getoriginoffsets(goalnode) {
+  startorigin = self.origin;
+  endorigin = goalnode.origin;
+  numtraces = 0;
+  maxtraces = 40;
+  traceoffset = (0, 0, -196);
+
+  for(traceorigin = trace::_bullet_trace(startorigin + traceoffset, endorigin + traceoffset, 0, self); distancesquared(traceorigin["position"], endorigin + traceoffset) > 10 && numtraces < maxtraces; traceorigin = trace::_bullet_trace(startorigin + traceoffset, endorigin + traceoffset, 0, self)) {
+    println("<dev string:x4d>" + distancesquared(traceorigin["<dev string:x5c>"], endorigin + traceoffset));
+
+    if(startorigin[2] < endorigin[2]) {
+      startorigin += (0, 0, 128);
+    } else if(startorigin[2] > endorigin[2]) {
+      endorigin += (0, 0, 128);
+    } else {
+      startorigin += (0, 0, 128);
+      endorigin += (0, 0, 128);
+    }
+
+    numtraces++;
+  }
+
+  offsets = [];
+  offsets["start"] = startorigin;
+  offsets["end"] = endorigin;
+  return offsets;
+}
+
+function traveltonode(goalnode) {
+  originoffets = getoriginoffsets(goalnode);
+
+  if(originoffets["start"] != self.origin) {
+    self vehicle_setspeed(75, 35);
+    _setvehgoalpos(originoffets["start"] + (0, 0, 30), 0);
+    self setgoalyaw(goalnode.angles[1] + level.heli_angle_offset);
+    self waittill(#"goal");
+  }
+
+  if(originoffets["end"] != goalnode.origin) {
+    self vehicle_setspeed(75, 35);
+    _setvehgoalpos(originoffets["end"] + (0, 0, 30), 0);
+    self setgoalyaw(goalnode.angles[1] + level.heli_angle_offset);
+    self waittill(#"goal");
+  }
+}
+
+function _setvehgoalpos(goalposition, shouldstop = 0, adheretomesh) {
+  adheretomesh = 0;
+
+  if(adheretomesh) {
+    thread _setvehgoalposadheretomesh(goalposition, shouldstop);
+    return;
+  }
+
+  self setvehgoalpos(goalposition, shouldstop);
+}
+
+function _setvehgoalposadheretomesh(goalposition, shouldstop) {
+  self endon(#"death");
+  self endon(#"leaving");
+  self endon(#"crashing");
+  finalgoalposition = goalposition;
+
+  for(;;) {
+    if(!isDefined(self)) {
+      return;
+    }
+
+    if(distance2dsquared(self.origin, finalgoalposition) < 65536) {
+      self setvehgoalpos(finalgoalposition, shouldstop);
+      println("<dev string:x65>");
+      break;
+    }
+
+    vecangles = vectortoangles(finalgoalposition - self.origin);
+    vecforward = anglesToForward(vecangles);
+    var_3f39d49c2cd23620 = self.origin + vecforward * (1, 1, 0) * 250;
+    traceoffset = (0, 0, 2500);
+    tracestart = var_3f39d49c2cd23620 + killstreak::gethelipilotmeshoffset() + traceoffset;
+    traceend = var_3f39d49c2cd23620 + killstreak::gethelipilotmeshoffset() - traceoffset;
+    tracepos = trace::_bullet_trace(tracestart, traceend, 0, self, 0, 0, 1);
+    microgoalposition = tracepos;
+
+    if(tracepos["entity"] == self && tracepos["normal"][2] > 0.1) {
+      traceposz = tracepos["position"][2] - 4400;
+      zchange = traceposz - self.origin[2];
+
+      if(zchange > 256) {
+        tracepos["position"] = tracepos["position"] * (1, 1, 0);
+        tracepos["position"] = tracepos["position"] + (0, 0, self.origin[2] + 256);
+      } else if(zchange < -256) {
+        tracepos["position"] = tracepos["position"] * (1, 1, 0);
+        tracepos["position"] = tracepos["position"] + (0, 0, self.origin[2] - 256);
+      }
+
+      microgoalposition = tracepos["position"] - killstreak::gethelipilotmeshoffset() + (0, 0, 600);
+    } else {
+      microgoalposition = finalgoalposition;
+    }
+
+    self setvehgoalpos(microgoalposition, 0);
+    wait 0.15;
+  }
+}
+
+function heli_fly_simple_path(startnode) {
+  self endon(#"death");
+  self endon(#"leaving");
+  self notify(#"flying");
+  self endon(#"flying");
+  heli_reset();
+
+  for(currentnode = startnode; isDefined(currentnode.target); currentnode = nextnode) {
+    nextnode = getEnt(currentnode.target, #targetname);
+    assert(isDefined(nextnode), "<dev string:x7f>" + currentnode.origin);
+
+    if(isDefined(self.isattacking) && self.isattacking) {
+      waitframe();
+      continue;
+    }
+
+    if(isDefined(self.isperformingmaneuver) && self.isperformingmaneuver) {
+      waitframe();
+      continue;
+    }
+
+    self vehicle_setspeed(75, 35);
+
+    if(!isDefined(nextnode.target)) {
+      _setvehgoalpos(nextnode.origin + self.zoffset, 1);
+      self waittill(#"near_goal");
+      continue;
+    }
+
+    _setvehgoalpos(nextnode.origin + self.zoffset, 0);
+    self waittill(#"near_goal");
+    self setgoalyaw(nextnode.angles[1]);
+    self waittill(#"goal");
+  }
+
+  println(currentnode.origin);
+  println(self.origin);
+}
+
+function heli_fly_loop_path(startnode) {
+  self endon(#"death");
+  self endon(#"crashing");
+  self endon(#"leaving");
+  self notify(#"flying");
+  self endon(#"flying");
+  heli_reset();
+  thread heli_loop_speed_control(startnode);
+
+  for(currentnode = startnode; isDefined(currentnode.target); currentnode = nextnode) {
+    nextnode = getEnt(currentnode.target, #targetname);
+    assert(isDefined(nextnode), "<dev string:x7f>" + currentnode.origin);
+
+    if(isDefined(self.isperformingmaneuver) && self.isperformingmaneuver) {
+      wait 0.25;
+      continue;
+    }
+
+    if(isDefined(self.isattacking) && self.isattacking) {
+      wait 0.1;
+      continue;
+    }
+
+    if(isDefined(currentnode.script_airspeed) && isDefined(currentnode.script_accel)) {
+      self.desired_speed = currentnode.script_airspeed;
+      self.desired_accel = currentnode.script_accel;
+    } else {
+      self.desired_speed = 30 + randomint(20);
+      self.desired_accel = 15 + randomint(15);
+    }
+
+    if(self.helitype == "flares") {
+      self.desired_speed *= 0.5;
+      self.desired_accel *= 0.5;
+    }
+
+    if(isDefined(nextnode.script_delay) && isDefined(self.primarytarget) && !heli_is_threatened()) {
+      _setvehgoalpos(nextnode.origin + self.zoffset, 1, 1);
+      self waittill(#"near_goal");
+      wait nextnode.script_delay;
+      continue;
+    }
+
+    _setvehgoalpos(nextnode.origin + self.zoffset, 0, 1);
+    self waittill(#"near_goal");
+    self setgoalyaw(nextnode.angles[1]);
+    self waittill(#"goal");
+  }
+}
+
+function heli_loop_speed_control(currentnode) {
+  self endon(#"death");
+  self endon(#"crashing");
+  self endon(#"leaving");
+
+  if(isDefined(currentnode.script_airspeed) && isDefined(currentnode.script_accel)) {
+    self.desired_speed = currentnode.script_airspeed;
+    self.desired_accel = currentnode.script_accel;
+  } else {
+    self.desired_speed = 30 + randomint(20);
+    self.desired_accel = 15 + randomint(15);
+  }
+
+  lastspeed = 0;
+  lastaccel = 0;
+
+  while(true) {
+    goalspeed = self.desired_speed;
+    goalaccel = self.desired_accel;
+
+    if(isDefined(self.isattacking) && self.isattacking) {
+      waitframe();
+      continue;
+    }
+
+    if(self.helitype != "flares" && isDefined(self.primarytarget) && !heli_is_threatened()) {
+      goalspeed *= 0.25;
+    }
+
+    if(lastspeed != goalspeed || lastaccel != goalaccel) {
+      self vehicle_setspeed(75, 35);
+      lastspeed = goalspeed;
+      lastaccel = goalaccel;
+    }
+
+    wait 0.05;
+  }
+}
+
+function heli_is_threatened() {
+  if(self.recentdamageamount > 50) {
+    return true;
+  }
+
+  if(self.currentstate == "heavy smoke") {
+    return true;
+  }
+
+  return false;
+}
+
+function heli_fly_well(destnodes) {
+  self notify(#"flying");
+  self endon(#"flying");
+  self endon(#"death");
+  self endon(#"crashing");
+  self endon(#"leaving");
+
+  for(;;) {
+    if(isDefined(self.isattacking) && self.isattacking) {
+      waitframe();
+      continue;
+    }
+
+    currentnode = get_best_area_attack_node(destnodes);
+    traveltonode(currentnode);
+    self vehicle_setspeed(75, 35);
+    _setvehgoalpos(currentnode.origin + self.zoffset, 1);
+    self setgoalyaw(currentnode.angles[1] + level.heli_angle_offset);
+
+    if(level.heli_forced_wait != 0) {
+      self waittill(#"near_goal");
+      wait level.heli_forced_wait;
+      continue;
+    }
+
+    if(!isDefined(currentnode.script_delay)) {
+      self waittill(#"near_goal");
+      wait 5 + randomint(5);
+      continue;
+    }
+
+    self waittill(#"goal");
+    wait currentnode.script_delay;
+  }
+}
+
+function get_best_area_attack_node(destnodes) {
+  return updateareanodes(destnodes);
+}
+
+function heli_leave(leavepos) {
+  self notify(#"leaving");
+  self clearlookatent();
+
+  if(isDefined(self.pathgoal) && self.helitype == "osprey") {
+    _setvehgoalpos(self.pathgoal, 1);
+    utility::waittill_any_timeout(5, "goal");
+  }
+
+  if(!isDefined(leavepos)) {
+    leavenode = level.heli_leave_nodes[randomint(level.heli_leave_nodes.size)];
+    leavepos = leavenode.origin;
+  }
+
+  endent = spawn("script_origin", leavepos);
+  endent.targetname = "heli_leave";
+
+  if(isDefined(endent)) {
+    self setlookatent(endent);
+    endent thread wait_and_delete(3);
+  }
+
+  var_349fac5ff471efb = (leavepos - self.origin) * 2000;
+  heli_reset();
+  self vehicle_setspeed(180, 45);
+  _setvehgoalpos(var_349fac5ff471efb, 1);
+  utility::waittill_any_timeout(12, "goal");
+  self notify(#"gone");
+  self notify(#"death");
+  waitframe();
+
+  if(isDefined(self.killcament)) {
+    self.killcament delete();
+  }
+
+  killstreak::decrementfauxvehiclecount();
+  self delete();
+}
+
+function wait_and_delete(waittime) {
+  self endon(#"death");
+  level endon(#"game_ended");
+  wait waittime;
+  self delete();
+}
+
+function debug_print3d(message, color, ent, origin_offset, frames) {
+  if(level.heli_debug == 1) {
+    thread draw_text(message, color, ent, origin_offset, frames);
+  }
+}
+
+function debug_print3d_simple(message, ent, offset, frames) {
+  if(level.heli_debug == 1) {
+    if(isDefined(frames)) {
+      thread draw_text(message, (0.8, 0.8, 0.8), ent, offset, frames);
+      return;
+    }
+
+    thread draw_text(message, (0.8, 0.8, 0.8), ent, offset, 0);
+  }
+}
+
+function debug_line(from, to, color, frames) {
+  if(level.heli_debug == 1 && !isDefined(frames)) {
+    thread draw_line(from, to, color);
+    return;
+  }
+
+  if(level.heli_debug == 1) {
+    thread draw_line(from, to, color, frames);
+  }
+}
+
+function draw_text(msg, color, ent, offset, frames) {
+  if(frames == 0) {
+    while(isDefined(ent)) {
+      print3d(ent.origin + offset, msg, color, 0.5, 4);
+
+      wait 0.05;
+    }
+
+    return;
+  }
+
+  for(i = 0; i < frames; i++) {
+    if(!isDefined(ent)) {
+      break;
+    }
+
+    print3d(ent.origin + offset, msg, color, 0.5, 4);
+
+    wait 0.05;
+  }
+}
+
+function draw_line(from, to, color, frames) {
+  if(isDefined(frames)) {
+    for(i = 0; i < frames; i++) {
+      line(from, to, color);
+      wait 0.05;
+    }
+
+    return;
+  }
+
+  for(;;) {
+    line(from, to, color);
+    wait 0.05;
+  }
+}
+
+function exceededmaxlittlebirds(streakname) {
+  if(level.littlebirds.size >= 4 || level.littlebirds.size >= 2 && streakname == "littlebird_flock") {
+    return 1;
+  }
+
+  return 0;
+}
+
+function pavelowmadeselectionvo() {
+  self endon(#"death_or_disconnect");
+  self playlocalsound(game["voice"][self.team] + "KS_hqr_pavelow");
+  wait 3.5;
+  self playlocalsound(game["voice"][self.team] + "KS_pvl_inbound");
+}
+
+function lbonkilled() {
+  self endon(#"gone");
+
+  if(!isDefined(self)) {
+    return;
+  }
+
+  self notify(#"crashing");
+
+  if(isDefined(self.largeprojectiledamage) && self.largeprojectiledamage) {
+    waitframe();
+  } else {
+    self vehicle_setspeed(25, 5);
+    thread lbspin(randomintrange(180, 220));
+    wait randomfloatrange(1, 2);
+  }
+
+  lbexplode();
+}
+
+function lbspin(speed) {
+  self endon(#"explode");
+  playFXOnTag(level.chopper_fx["explode"]["medium"], self, "tail_rotor_jnt");
+  thread trail_fx(level.chopper_fx["smoke"]["trail"], "tail_rotor_jnt", "stop tail smoke");
+  self setyawspeed(speed, speed, speed);
+
+  while(isDefined(self)) {
+    self settargetyaw(self.angles[1] + speed * 0.9);
+    wait 1;
+  }
+}
+
+function lbexplode() {
+  deathangles = self gettagangles("tag_deathfx");
+  playFX(level.chopper_fx["explode"]["air_death"]["littlebird"], self gettagorigin("tag_deathfx"), anglesToForward(deathangles), anglestoup(deathangles));
+  self playSound("exp_helicopter_fuel");
+  self notify(#"explode");
+  removelittlebird();
+}
+
+function trail_fx(trail_fx, trail_tag, stop_notify) {
+  self notify(stop_notify);
+  self endon(stop_notify);
+  self endon(#"death");
+
+  while(true) {
+    playFXOnTag(trail_fx, self, trail_tag);
+    wait 0.05;
+  }
+}
+
+function removelittlebird() {
+  if(isDefined(self.mgturretleft)) {
+    if(isDefined(self.mgturretleft.killcament)) {
+      self.mgturretleft.killcament delete();
+    }
+
+    self.mgturretleft delete();
+  }
+
+  if(isDefined(self.mgturretright)) {
+    if(isDefined(self.mgturretright.killcament)) {
+      self.mgturretright.killcament delete();
+    }
+
+    self.mgturretright delete();
+  }
+
+  if(isDefined(self.marker)) {
+    self.marker delete();
+  }
+
+  if(level.heli_pilot[self.team] == self) {
+    level.heli_pilot[self.team] = undefined;
+  }
+
+  killstreak::decrementfauxvehiclecount();
+  self delete();
+}

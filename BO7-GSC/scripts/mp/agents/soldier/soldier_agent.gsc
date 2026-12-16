@@ -1,0 +1,8 @@
+/*******************************************************
+ * Decompiled and Edited by SyndiShanX
+ * Script: scripts\mp\agents\soldier\soldier_agent.gsc
+*******************************************************/
+
+#namespace soldier_agent;
+
+function registerscriptedagent() {}

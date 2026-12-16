@@ -1,0 +1,38 @@
+/*********************************************
+ * Decompiled and Edited by SyndiShanX
+ * Script: hashed\script_18d0366403718f5.gsc
+*********************************************/
+
+#using script_1c521c9e075c0194;
+#using script_23487de2136ef24e;
+#using script_607867f00595d494;
+#using script_7034ddd51a6e82c6;
+#using scripts\common\callbacks;
+#using scripts\mp\compass;
+#using scripts\mp\load;
+
+#namespace namespace_ac3ddf48517d4fb3;
+
+function main() {
+  namespace_ddd7c9b2d009c3d9::main();
+  namespace_a9fe77c8d7d8679a::main();
+  namespace_67eba0e5ebba2100::main();
+  load::main();
+  level.kill_border_triggers = getEntArray("kill_border_trigger", #targetname);
+  level.outofboundstriggers = getEntArray("OutOfBounds", #targetname);
+  level.var_750dbf45607817fd = getEntArray("Drone_OutOfBounds", #targetname);
+  level.var_f11fa8013d4e241c = getEntArray("VTOL_OutOfBounds", #targetname);
+  compass::setupminimap("compass_map_mp_sat_rm_express");
+  setDvar(@ "r_umbraminobjectcontribution", 8);
+  game["attackers"] = "allies";
+  game["defenders"] = "axis";
+  game["allies_outfit"] = "urban";
+  game["axis_outfit"] = "woodland";
+  callback::add(#"hash_cd794c5c744a7eeb", &function_a4695d1ba575480a);
+
+  if(getdvarint(@ "hash_e36b3949e73e35a0", 1)) {
+    level thread namespace_faf5c640e194ecde::main();
+  }
+}
+
+function function_a4695d1ba575480a(params) {}
