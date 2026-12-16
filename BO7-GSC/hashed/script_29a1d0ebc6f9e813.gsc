@@ -5,10 +5,10 @@
 
 #using script_3c8ea7f78632414c;
 #using script_3ceee332bf1eaf4b;
-#using script_4440095dbe990b46;
-#using script_5690feaa6b54a81f;
-#using script_5925e714a9b193a8;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\structspawnconfig.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\throttle;
 #using scripts\common\utility;

@@ -5,8 +5,8 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_30a611dc97bb45c;
-#using script_4440095dbe990b46;
-#using script_50bca8faff139478;
+#using scripts\mp\structspawnconfig.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\utility;
 #using scripts\mp\flags;
 #using scripts\mp\loot\common_item;
@@ -20,8 +20,8 @@ function init() {
 
   function_44e3ccf970763fcd();
 
-  utility::callsharedfunc(#"hash_591d5e7ae6622870", #"init_debug");
-  utility::callsharedfunc(#"hash_591d5e7ae6622870", #"hash_3cb77d76691c1485");
+  utility::callsharedfunc(#"staged_items_debug", #"init_debug");
+  utility::callsharedfunc(#"staged_items_debug", #"hash_3cb77d76691c1485");
 }
 
 function private function_44e3ccf970763fcd() {

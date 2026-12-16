@@ -3,9 +3,9 @@
  * Script: hashed\script_281f743dd62ba3d7.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_2d7afcaab397c334;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_56e2519a4d33f9a2;
 #using script_6995a3eb7d571a9f;
 #using scripts\common\system;
@@ -24,7 +24,7 @@ function function_5d69deec312136fd() {
 
   common_item::function_4b30c091d3b04a25("killstreak");
   common_item::function_84174b793b5fe9a7("killstreak", #"use", &use_killstreak);
-  common_item::function_84174b793b5fe9a7("killstreak", #"hash_7e229a719d57bfe1", &function_304e314f76418110);
+  common_item::function_84174b793b5fe9a7("killstreak", #"canautouse", &function_304e314f76418110);
   common_item::function_84174b793b5fe9a7("killstreak", #"hash_9e49dfaa7c147654", &can_use_killstreak);
   common_item::function_84174b793b5fe9a7("killstreak", #"hash_3b20384273982dc8", &function_10455a493907eeff);
   common_item::function_84174b793b5fe9a7("killstreak", #"hash_3a8f206ff8490fd2", &remove_current_killstreak);

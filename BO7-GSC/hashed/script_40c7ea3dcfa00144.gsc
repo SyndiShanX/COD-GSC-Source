@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3d65c29bb3088049;
+#using scripts\mp\common\field_upgrades\field_upgrades.gsc;
 #using script_4f9ce8d249a99f4a;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;

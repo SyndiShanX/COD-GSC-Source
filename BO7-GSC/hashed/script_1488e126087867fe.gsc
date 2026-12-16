@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_1f01ba433c716f7f;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_353e34c229ca1589;
 #using script_7fb36ba07573578a;
 #using scripts\common\callbacks;

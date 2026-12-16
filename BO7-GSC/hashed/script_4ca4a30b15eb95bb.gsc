@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_16703a7a81b5d957;
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_26f5997b01261edd;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_6995a3eb7d571a9f;
-#using script_70ac8a06d80020b0;
+#using scripts\mp\br\gametypes\br_perkpacks.gsc;
 #using script_727f5065e5780977;
 #using script_734dce84c468439b;
 #using script_762e73cd6088bff;

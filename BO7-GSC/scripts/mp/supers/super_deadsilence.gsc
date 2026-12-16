@@ -3,9 +3,9 @@
  * Script: scripts\mp\supers\super_deadsilence.gsc
 ***************************************************/
 
-#using script_1c1c075eae656377;
-#using script_1e6436c24c84ed65;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\scripted_weapons.gsc;
 #using script_74b851b7aa1ef32d;
 #using scripts\common\ae_utility;
 #using scripts\common\utility;

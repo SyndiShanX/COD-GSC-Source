@@ -3,7 +3,7 @@
  * Script: hashed\script_33fda96b9f626dbe.gsc
 **********************************************/
 
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\mega_jump;
 #using scripts\common\values;

@@ -7,10 +7,10 @@
 #using script_16ea1b94f0f381b3;
 #using script_1f0925d68f1e342a;
 #using script_208a12cbcccbfa63;
-#using script_30fd7c8322ed93f2;
+#using scripts\mp\maps\mp_sat_buzzkill\mp_sat_buzzkill_fx.gsc;
 #using script_353e34c229ca1589;
-#using script_363c0206587afa5a;
-#using script_40b48c750bba1b88;
+#using scripts\mp\maps\mp_sat_buzzkill\gen\mp_sat_buzzkill_art.gsc;
+#using scripts\mp\maps\mp_sat_buzzkill\mp_sat_buzzkill_lighting.gsc;
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_734dce84c468439b;

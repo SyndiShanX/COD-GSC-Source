@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_38a2a2c62d6be2ed;
+#using scripts\mp\common\equipment\trophy_system.gsc;
 #using script_49e4a4c208f44b76;
 #using script_7b1e082b2533e255;
 #using scripts\common\utility;

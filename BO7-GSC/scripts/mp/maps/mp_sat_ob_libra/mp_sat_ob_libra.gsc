@@ -3,7 +3,7 @@
  * Script: scripts\mp\maps\mp_sat_ob_libra\mp_sat_ob_libra.gsc
 ***************************************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_5bf2f1ccfbf708c9;
 #using script_6cb474d53fa1382c;
 #using scripts\common\callbacks;

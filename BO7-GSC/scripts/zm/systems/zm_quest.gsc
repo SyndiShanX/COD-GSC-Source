@@ -3,11 +3,11 @@
  * Script: scripts\zm\systems\zm_quest.gsc
 *******************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_162f01e3286930e2;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\vote_system_shared.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_2693dc72a65ba196;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2ed4478111b4ea41;
 #using script_3845c36a88cfa78b;
 #using script_41192eca2fff2db6;
@@ -2375,7 +2375,7 @@ function function_47a12c351658a3fc(var_4757d34809a7954c) {
     if(namespace_e12fcbb77696544e::function_48e94cd3f360f966(var_4757d34809a7954c.var_c5d6516d6e3e76f0, player)) {
       var_dc638735cb3aa17f = arraycontains(var_4757d34809a7954c.var_926b5e4bfc8821e8, player);
       var_47f423505424e8d2 = var_dc638735cb3aa17f ? 1 : -1;
-      var_fdb81b6fd15d75ce = var_dc638735cb3aa17f ? #"hash_55d2e1187af8e733" : #"uin_cer_zm_squadvote_fail";
+      var_fdb81b6fd15d75ce = var_dc638735cb3aa17f ? #"uin_cer_zm_squadvote_success" : #"uin_cer_zm_squadvote_fail";
       var_4757d34809a7954c.var_c5d6516d6e3e76f0 ZMSquadVote::function_f5b1a62012b1ebf7(player, var_47f423505424e8d2);
       var_4757d34809a7954c.var_c5d6516d6e3e76f0 ZMSquadVote::function_6a5a2737882a399d(player, var_47f423505424e8d2);
       player playlocalsound(var_fdb81b6fd15d75ce);

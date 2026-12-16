@@ -3,7 +3,7 @@
  * Script: hashed\script_25c7a5935190c3f0.gsc
 **********************************************/
 
-#using script_52b84e9c2380dcaf;
+#using scripts\mp\killstreaks\chopper_support.gsc;
 #using scripts\common\utility;
 #using scripts\common\vehicle_tracking;
 #using scripts\mp\gametypes\br_lootchopper;

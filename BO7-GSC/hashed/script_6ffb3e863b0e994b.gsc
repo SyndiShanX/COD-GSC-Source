@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_762e73cd6088bff;
 #using scripts\common\callbacks;
 #using scripts\common\system;

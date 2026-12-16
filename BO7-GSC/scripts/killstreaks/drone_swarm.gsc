@@ -3,9 +3,9 @@
  * Script: scripts\killstreaks\drone_swarm.gsc
 ***********************************************/
 
-#using script_1fbeee99aa30f848;
-#using script_42831e17551507bf;
-#using script_608c50392df8c7d1;
+#using scripts\mp\utility\dialog_utility.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\killstreaks\killstreak_shared;

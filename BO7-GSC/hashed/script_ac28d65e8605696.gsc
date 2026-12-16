@@ -8,7 +8,7 @@
 #using script_2a4a5417336c1c58;
 #using script_2f93113e468a4db7;
 #using script_33e3590e7eb028f3;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_e92a9717969a5cd;
 #using scripts\asm\asm_bb;
 #using scripts\common\ai;

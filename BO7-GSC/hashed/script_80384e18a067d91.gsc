@@ -6,7 +6,7 @@
 #using script_1fc20b38e0fc8291;
 #using script_30a611dc97bb45c;
 #using script_46e6a605b00ce67c;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\asm_bb;
 #using scripts\common\math;

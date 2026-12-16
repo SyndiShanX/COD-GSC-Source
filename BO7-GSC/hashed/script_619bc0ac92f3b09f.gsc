@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using scripts\mp\gamescore;
 #using scripts\mp\gametypes\br_public;
 

@@ -3,10 +3,10 @@
  * Script: hashed\script_1aa263aaeb3d6fdd.gsc
 **********************************************/
 
-#using script_31e159e3b40e909e;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
 #using script_33e3590e7eb028f3;
-#using script_77dca3b46e01eb1e;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

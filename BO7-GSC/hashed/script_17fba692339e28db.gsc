@@ -3,11 +3,11 @@
  * Script: hashed\script_17fba692339e28db.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_1ad67fd5a48925d;
 #using script_3b47f32d2aedd4e2;
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_6276e85e5a96fa38;
 #using scripts\common\system;
 #using scripts\mp\armor;
@@ -31,7 +31,7 @@ function function_77d8eaa98a921add() {
   level.var_3fa48f8ded6ca144["wz_consumable_satchel_killstreak"] = 3;
   common_item::function_4b30c091d3b04a25("backpack");
   common_item::function_84174b793b5fe9a7("backpack", #"use", &use_item_backpack);
-  common_item::function_84174b793b5fe9a7("backpack", #"hash_7e229a719d57bfe1", &function_120cfe3dbed5f028);
+  common_item::function_84174b793b5fe9a7("backpack", #"canautouse", &function_120cfe3dbed5f028);
   common_item::function_84174b793b5fe9a7("backpack", #"hash_9e49dfaa7c147654", &function_64134770726cfa85);
   common_item::function_84174b793b5fe9a7("backpack", #"hash_3b20384273982dc8", &function_d25e766d7774e5d);
   common_item::function_84174b793b5fe9a7("backpack", #"hash_3a8f206ff8490fd2", &function_c5e52fc7ce3c9f51);

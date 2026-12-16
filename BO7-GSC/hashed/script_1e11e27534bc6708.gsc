@@ -3,9 +3,9 @@
  * Script: hashed\script_1e11e27534bc6708.gsc
 **********************************************/
 
-#using script_1347bee40d8c5ee9;
+#using scripts\mp\common\equipment\grappling_hook.gsc;
 #using script_400030cfadc03f31;
-#using script_56b9d85267fc33cd;
+#using scripts\mp\gametypes\skirmish_util.gsc;
 #using script_56e2519a4d33f9a2;
 #using scripts\common\devgui;
 #using scripts\common\utility;

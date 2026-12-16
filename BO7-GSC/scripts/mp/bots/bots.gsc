@@ -3,7 +3,7 @@
  * Script: scripts\mp\bots\bots.gsc
 **************************************/
 
-#using script_112673e9f8209cf8;
+#using scripts\common\ai\aitypes\bt_util.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_2105f331571342b9;
 #using script_2444b97a3516cbb0;

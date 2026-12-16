@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_2fe74ee229c972c3;
-#using script_3345b9458f7958dc;
+#using scripts\mp\common\perks\zombie\perk_w_mod.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\utility;

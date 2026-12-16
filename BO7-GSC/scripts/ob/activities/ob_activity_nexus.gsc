@@ -3,13 +3,13 @@
  * Script: scripts\ob\activities\ob_activity_nexus.gsc
 *******************************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_39d11000e476a42a;
 #using script_42f1b4ddcbbf98b4;
 #using script_689f8728d45cb7e6;
 #using script_77873e194e406c6d;
 #using script_7eab314a5c18ea10;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\conditional_container;
@@ -23,7 +23,7 @@
 #namespace ob_activity_nexus;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2661538adaf467e0", undefined, &function_f4681074cda3255f, undefined);
+  system::register(#"ob_activity_nexus", undefined, &function_f4681074cda3255f, undefined);
 }
 
 function private function_f4681074cda3255f() {

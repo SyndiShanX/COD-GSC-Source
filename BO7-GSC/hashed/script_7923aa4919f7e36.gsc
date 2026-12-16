@@ -3,10 +3,10 @@
  * Script: hashed\script_7923aa4919f7e36.gsc
 *********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_2af91afcd2ee0028;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\systems\weapons\zm_damage.gsc;
 #using script_4c1c79908638037;
-#using script_654bc92fd279c444;
+#using scripts\mp\common\weapons\weap_scarabww.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_176a23bf33ecb7df;
+#using scripts\mp\chaff_debuff.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_33e3590e7eb028f3;
 #using script_3c8ea7f78632414c;

@@ -10,7 +10,7 @@
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;
-#using script_5a8c477067090fe4;
+#using scripts\mp\common\equipment\haywire.gsc;
 #using script_7b1e082b2533e255;
 #using script_cb233a7d6343014;
 #using scripts\common\callbacks;

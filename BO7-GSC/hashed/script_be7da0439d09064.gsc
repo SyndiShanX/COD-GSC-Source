@@ -3,13 +3,13 @@
  * Script: hashed\script_be7da0439d09064.gsc
 *********************************************/
 
-#using script_173ce52127e2f80d;
+#using scripts\mp\br\gametypes\br_dev.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_2aa77b5f4dfc2051;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\script;
 #using scripts\common\utility;
 #using scripts\mp\battlechatter_mp;

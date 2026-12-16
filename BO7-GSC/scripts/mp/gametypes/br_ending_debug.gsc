@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_ending_debug.gsc
 ****************************************************/
 
-#using script_db8f38aba9636d6;
+#using scripts\mp\personal_bests.gsc;
 #using scripts\common\anim;
 #using scripts\common\devgui;
 #using scripts\common\math;

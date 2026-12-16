@@ -8,7 +8,7 @@
 #using script_25c7a5935190c3f0;
 #using script_2f2628d802eb2807;
 #using script_3ceee332bf1eaf4b;
-#using script_52b84e9c2380dcaf;
+#using scripts\mp\killstreaks\chopper_support.gsc;
 #using scripts\common\devgui;
 #using scripts\common\trace;
 #using scripts\common\utility;

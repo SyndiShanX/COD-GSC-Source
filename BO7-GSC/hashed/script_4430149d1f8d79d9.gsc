@@ -3,7 +3,7 @@
  * Script: hashed\script_4430149d1f8d79d9.gsc
 **********************************************/
 
-#using script_10ee8387e1dbb150;
+#using scripts\mp\common\equipment\emp_grenade.gsc;
 #using scripts\common\callbacks;
 
 #namespace specialty_broken_plate_emp;

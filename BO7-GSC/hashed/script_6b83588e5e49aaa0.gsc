@@ -5,8 +5,8 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_49e4a4c208f44b76;
-#using script_657b2a82bbbae3f0;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scriptable;

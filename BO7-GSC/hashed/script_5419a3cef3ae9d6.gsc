@@ -3,9 +3,9 @@
  * Script: hashed\script_5419a3cef3ae9d6.gsc
 *********************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_9b5f893c39bde3a;
 #using scripts\common\callbacks;
 #using scripts\common\system;
@@ -28,7 +28,7 @@ function function_dc607716a12e1c4e() {
 
   common_item::function_4b30c091d3b04a25("super");
   common_item::function_84174b793b5fe9a7("super", #"use", &use_super);
-  common_item::function_84174b793b5fe9a7("super", #"hash_7e229a719d57bfe1", &function_e208cd5f6a9243bd);
+  common_item::function_84174b793b5fe9a7("super", #"canautouse", &function_e208cd5f6a9243bd);
   common_item::function_84174b793b5fe9a7("super", #"hash_3b20384273982dc8", &function_5a1ce1edcccf20cc);
   common_item::function_84174b793b5fe9a7("super", #"hash_3a8f206ff8490fd2", &remove_current_super);
   common_item::function_84174b793b5fe9a7("super", #"hash_e8583c899ddff7b", &function_67252f590a08ac4a);
@@ -39,7 +39,7 @@ function function_dc607716a12e1c4e() {
   common_item::function_84174b793b5fe9a7("super", #"hash_88b286fbc68ce7b", &function_20e0f4122e415f1f);
   common_item::function_4b30c091d3b04a25("zmsuper");
   common_item::function_84174b793b5fe9a7("zmsuper", #"use", &use_super);
-  common_item::function_84174b793b5fe9a7("zmsuper", #"hash_7e229a719d57bfe1", &function_e208cd5f6a9243bd);
+  common_item::function_84174b793b5fe9a7("zmsuper", #"canautouse", &function_e208cd5f6a9243bd);
   common_item::function_84174b793b5fe9a7("zmsuper", #"hash_3b20384273982dc8", &function_5a1ce1edcccf20cc);
   common_item::function_84174b793b5fe9a7("zmsuper", #"hash_3a8f206ff8490fd2", &remove_current_super);
   level callback::add(#"player_spawned", &on_player_spawned);

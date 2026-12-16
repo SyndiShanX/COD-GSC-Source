@@ -3,7 +3,7 @@
  * Script: scripts\zm\systems\zm_lighting_visionset.gsc
 ********************************************************/
 
-#using script_59bb0101c6219b18;
+#using scripts\mp\utility\vision_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\lighting_pbg;
 #using scripts\common\scene;

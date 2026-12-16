@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\airstrike_mp.gsc
 ***************************************************/
 
-#using script_568e616e7bced6de;
+#using scripts\mp\killstreaks\airstrike.gsc;
 #using scripts\common\utility;
 #using scripts\mp\killstreaks\killstreaks;
 #using scripts\mp\killstreaks\mapselect;

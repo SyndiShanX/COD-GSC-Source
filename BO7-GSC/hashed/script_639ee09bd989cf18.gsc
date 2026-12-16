@@ -22,7 +22,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"remote_robot", #"use", &function_41912221b1a55d23);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"remote_robot", #"hash_7e229a719d57bfe1", &function_dfb0fe380a2f5f86);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"remote_robot", #"canautouse", &function_dfb0fe380a2f5f86);
   namespace_c6844df2197438db::function_4ac735395b173fe("ztron_pickup_remote_robot_OS", "evt_ztron_pickup_sentry_consumed");
   level thread function_8e6f42288af40642();
 }

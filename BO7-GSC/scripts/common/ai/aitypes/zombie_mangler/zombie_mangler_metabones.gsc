@@ -4,9 +4,9 @@
 *********************************************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_4bc38131d8ecd20b;
-#using script_6be70be4ace2398d;
-#using script_7112516e7848e4db;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\zombie_mangler\zombie_mangler_berserk.gsc;
+#using scripts\common\ai\aitypes\zombie_mangler\zombie_mangler_ranged_attack.gsc;
 #using scripts\asm\asm;
 #using scripts\common\metabone;
 #using scripts\common\utility;

@@ -54,7 +54,7 @@ function function_817d950dda3d14a() {
   val::set("nowhere_but_there", "vehicle_use", 0);
   self.var_a633b562d5641d38 = 1;
   playFX(level._effect["teleport_splash_3p"], self.origin);
-  playsoundatpos(self.origin, #"hash_6273abe8f4a3dada");
+  playsoundatpos(self.origin, #"evt_bgb_awbh_teleport_out");
   wait 0.5;
 
   if(ispointonnavmesh(self.origin)) {

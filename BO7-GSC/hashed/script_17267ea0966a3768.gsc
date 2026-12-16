@@ -4,14 +4,14 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3c8ea7f78632414c;
 #using script_44d041e3f6378fc4;
-#using script_4d5934d09ed188d8;
-#using script_50bca8faff139478;
-#using script_615b2c8d8d9d50db;
-#using script_651411145972e333;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\br\gametypes\br_elite_broken_arrow.gsc;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
 #using script_c0066ee0cb9ef55;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

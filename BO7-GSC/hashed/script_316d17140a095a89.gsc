@@ -3,25 +3,25 @@
  * Script: hashed\script_316d17140a095a89.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_26449e17ccb5e71b;
 #using script_27f04264fa1bb0cd;
 #using script_2913428424697f6c;
-#using script_2af91afcd2ee0028;
+#using scripts\mp\zm\systems\weapons\zm_damage.gsc;
 #using script_2b3f8b011222f912;
 #using script_318bf1750f5608d0;
 #using script_31ee2a173f3499b7;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_3d91366b290e8832;
 #using script_407972ed40797fe5;
 #using script_46a67238111daff0;
 #using script_4cbc77054fb47f6c;
 #using script_4ce55cfc81c444ad;
 #using script_5151aa1c43d055dc;
-#using script_606754bc418969dc;
+#using scripts\common\ai\aitypes\zombie_mimic\zombie_mimic_prop_spawn.gsc;
 #using script_6137b1347e4f3445;
 #using script_678806a161fee2b3;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_764cab28b23ab290;
 #using script_778531fe28c80026;
 #using scripts\common\anim;
@@ -82,7 +82,7 @@ function function_4e68efb7e5ea16ab(room) {
   level callback::add("on_zombie_ai_spawned", &function_c66508b90dc7aa38);
   level zombie_utils::function_dfae6a5bd222c586(&function_3f2d93e30b02b9f8);
   utility::registersharedfunc(#"egg", #"hash_700cc6f35f4590a8", &function_1c69df6c3fd6c1aa);
-  utility::registersharedfunc(#"player", #"hash_37b3f2d6339ef1bd", &function_dd1fa62b48800adb);
+  utility::registersharedfunc(#"player", #"onrejoin", &function_dd1fa62b48800adb);
   level waittill(#"hash_9d2492f7742c7564");
   room.var_95b0aa96f613ed63 = 0;
   room.var_a9c53d70463b786e = [];
@@ -151,7 +151,7 @@ function function_503ca0b44b9896db() {
   level callback::remove("on_zombie_ai_spawned", &function_c66508b90dc7aa38);
   level zombie_utils::function_10c0c35c21e3ed9d(&function_3f2d93e30b02b9f8);
   utility::registersharedfunc(#"egg", #"hash_700cc6f35f4590a8", undefined);
-  utility::registersharedfunc(#"player", #"hash_37b3f2d6339ef1bd", undefined);
+  utility::registersharedfunc(#"player", #"onrejoin", undefined);
   function_1d12678b393b9ea9(0);
   function_de0a56b5ec14699e();
   namespace_a9612201fa22447e::function_8a888030d7860092(-1);
@@ -1238,7 +1238,7 @@ function function_cf672819d8e4e94b(params) {
 
 function function_8dd77aba50b688c3(itemname) {
   isvalid = 1;
-  type = getscriptbundlefieldvalue(itemname, #"hash_19d96f2896a51b3");
+  type = getscriptbundlefieldvalue(itemname, #"genericstring");
 
   if(isDefined(type)) {
     var_8f68bdf2157380d3 = namespace_bf36a39c10a995db::function_230d60331b07b7da(type, #"hash_87300e1dbd3aa856");

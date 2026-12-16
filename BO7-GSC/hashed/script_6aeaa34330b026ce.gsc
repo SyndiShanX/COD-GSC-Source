@@ -4,18 +4,18 @@
 **********************************************/
 
 #using script_16555c1140262e45;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1d595888aac12e52;
 #using script_208a12cbcccbfa63;
 #using script_2399696a9d953451;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_2b51dca51198db31;
 #using script_60cd1c57e94be8d7;
 #using script_61b40095fd0502f0;
 #using script_6dcf9f54cbf3594f;
-#using script_6fd2f8dba4845b5a;
-#using script_f01501ac138f999;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\shared\mp\utility;
 #using scripts\common\activity_nexus\activity_common;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\temp_v_melee_superpower.gsc
 ************************************************************/
 
-#using script_61c8255f1a851f23;
+#using scripts\mp\killstreaks\white_phosphorus.gsc;
 #using scripts\common\damage_effects;
 #using scripts\common\utility;
 #using scripts\common\values;

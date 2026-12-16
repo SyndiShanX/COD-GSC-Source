@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_11eff7198823fe3d;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
-#using script_52000d51c914acf6;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
 #using script_6e06c9de0f7c1b09;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\scriptable;

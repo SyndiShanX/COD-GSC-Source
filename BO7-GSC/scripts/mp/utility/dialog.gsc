@@ -3,7 +3,7 @@
  * Script: scripts\mp\utility\dialog.gsc
 *****************************************/
 
-#using script_1fbeee99aa30f848;
+#using scripts\mp\utility\dialog_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\script;
 #using scripts\common\utility;

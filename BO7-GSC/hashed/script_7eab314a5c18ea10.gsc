@@ -3,14 +3,14 @@
  * Script: hashed\script_7eab314a5c18ea10.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1f139695c61f1549;
 #using script_22aa38b6bedad90a;
-#using script_2838bf44b7dbfea;
-#using script_31805e8ef07bfa53;
+#using scripts\common\activity_nexus\activity_reward_cache_settings.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_56c5d4a1842a6f0c;
-#using script_68283b3e4663b14f;
-#using script_69192f0994851b83;
+#using scripts\common\rewards\managed_reward_cache.gsc;
+#using scripts\common\activity_nexus\activity_nexus_debug.gsc;
 #using script_6d60a2f06878900a;
 #using script_7c98336d01c2aba2;
 #using scripts\common\activity_nexus\activity_common;

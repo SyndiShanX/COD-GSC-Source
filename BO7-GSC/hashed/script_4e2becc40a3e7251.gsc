@@ -8,7 +8,7 @@
 #using script_24ca45b70d66c3c3;
 #using script_30a611dc97bb45c;
 #using script_3c8ea7f78632414c;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_e9bca00ec07d3c6;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\scriptable;

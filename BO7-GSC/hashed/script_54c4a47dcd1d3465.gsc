@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_1f0925d68f1e342a;
-#using script_29270f2819739aa0;
-#using script_34460de4e57118e0;
-#using script_440945a67022a124;
-#using script_713b5c6a5e8d919e;
+#using scripts\mp\maps\mp_sat_freerun_2\gen\mp_sat_freerun_2_art.gsc;
+#using scripts\common\active_env\portals.gsc;
+#using scripts\mp\maps\mp_sat_freerun_2\mp_sat_freerun_2_lighting.gsc;
+#using scripts\mp\maps\mp_sat_freerun_2\mp_sat_freerun_2_fx.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

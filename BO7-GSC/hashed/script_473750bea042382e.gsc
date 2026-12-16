@@ -3,9 +3,9 @@
  * Script: hashed\script_473750bea042382e.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_636bd827a012af12;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\system;

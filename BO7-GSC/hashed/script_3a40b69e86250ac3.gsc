@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_398091378a840fd8;
-#using script_71be54f9648a989a;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\common\weapons\lightning_chain.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

@@ -5,18 +5,18 @@
 
 #using script_1486905dfd57223f;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2357d2da662f08a9;
-#using script_27623f7ac600060c;
-#using script_2aa77b5f4dfc2051;
-#using script_31805e8ef07bfa53;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_49e4a4c208f44b76;
 #using script_53d999e26576a580;
-#using script_569138730a0a130f;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
 #using script_5eb02441641c005e;
-#using script_6a15e432500b045a;
-#using script_6fd2f8dba4845b5a;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\system;

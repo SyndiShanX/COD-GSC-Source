@@ -3,9 +3,9 @@
  * Script: hashed\script_3742356905e69433.gsc
 **********************************************/
 
-#using script_2914bd6e5a14e51e;
-#using script_5712a1156fbe59c0;
-#using script_6f03dccb0e89eda;
+#using scripts\mp\maps\mp_sat_rm_hijacked\mp_sat_rm_hijacked_lighting.gsc;
+#using scripts\mp\maps\mp_sat_rm_hijacked\mp_sat_rm_hijacked_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_hijacked\gen\mp_sat_rm_hijacked_art.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

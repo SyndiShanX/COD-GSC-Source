@@ -5,15 +5,15 @@
 
 #using script_158c8ce1811f30aa;
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_29b32ebeb4c0edb7;
 #using script_3583ff375ab3a91e;
 #using script_36f129f8cf15a219;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using script_3c9b67071a28b0ed;
 #using script_3cb3908b3094b567;
-#using script_43a8093656c84856;
-#using script_562c77a4eda834c6;
+#using scripts\mp\music_br.gsc;
+#using scripts\mp\gestures.gsc;
 #using script_5bc60484d17fa95c;
 #using script_7b5ad7b49edf8d6b;
 #using scripts\common\callbacks;

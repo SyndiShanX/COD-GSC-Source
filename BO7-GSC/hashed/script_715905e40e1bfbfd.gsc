@@ -5,7 +5,7 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_49e4a4c208f44b76;
-#using script_651411145972e333;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
 #using scripts\common\math;
 #using scripts\mp\objidpoolmanager;
 

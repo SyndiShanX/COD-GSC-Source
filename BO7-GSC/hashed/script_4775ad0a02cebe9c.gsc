@@ -7,11 +7,11 @@
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
 #using script_2bf5529af94c9a0;
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using script_734dce84c468439b;
 #using script_762e73cd6088bff;
 #using script_7b1e082b2533e255;
@@ -345,8 +345,8 @@ function canactivate(streak_name) {
     return false;
   }
 
-  if(utility::issharedfuncdefined(var_601e02a7a3cf108f.var_d31dc7187a8cc4db, #"hash_2a902222712ecc30")) {
-    if(!self[[utility::getsharedfunc(var_601e02a7a3cf108f.var_d31dc7187a8cc4db, #"hash_2a902222712ecc30")]]()) {
+  if(utility::issharedfuncdefined(var_601e02a7a3cf108f.var_d31dc7187a8cc4db, #"canactivate")) {
+    if(!self[[utility::getsharedfunc(var_601e02a7a3cf108f.var_d31dc7187a8cc4db, #"canactivate")]]()) {
       function_5316ad8325da7f35();
       return false;
     }

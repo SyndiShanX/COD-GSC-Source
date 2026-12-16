@@ -7,7 +7,7 @@
 #using script_3c73e783818a9a01;
 #using script_3c8ea7f78632414c;
 #using script_3ceee332bf1eaf4b;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
 #using script_63a08d721a3267bc;
 #using script_69ea0c12304c130;

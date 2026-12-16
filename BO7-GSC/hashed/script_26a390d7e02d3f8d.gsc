@@ -4,17 +4,17 @@
 **********************************************/
 
 #using script_1069786fefca321e;
-#using script_12e9f63dac5ec9fe;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2b51dca51198db31;
 #using script_33e3590e7eb028f3;
 #using script_3c73e783818a9a01;
 #using script_3c8ea7f78632414c;
 #using script_3ceee332bf1eaf4b;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_6a15e432500b045a;
-#using script_c1669dee369bdb5;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
 #using scripts\anim\battlechatter;
 #using scripts\asm\asm;
 #using scripts\asm\cap;

@@ -3,16 +3,16 @@
  * Script: scripts\aitypes\zombie_shade\zombie_shade.gsc
 *********************************************************/
 
-#using script_1335ebc4a7ae9df;
-#using script_150c07b55a4c1b5d;
+#using scripts\aitypes\zombie_shade\zombie_shade_loot_consume.gsc;
+#using scripts\aitypes\zombie_shade\zombie_shade_medal.gsc;
 #using script_1b396f50949abc02;
-#using script_223f117d46856f6d;
-#using script_257dd5174d0c73c8;
+#using scripts\aitypes\zombie_shade\zombie_shade_vehicle_attack.gsc;
+#using scripts\aitypes\zombie_shade\zombie_shade_swipe.gsc;
 #using script_38c251115537f16e;
 #using script_3a97a629753d8760;
 #using script_3badb8914eb5ac16;
-#using script_5084a3848de02f10;
-#using script_773edaddc6057794;
+#using scripts\aitypes\zombie_shade\zombie_shade_audio.gsc;
+#using scripts\aitypes\zombie_shade\zombie_shade_dismemberment.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\asm\asm;
 #using scripts\asm\asm_bb;

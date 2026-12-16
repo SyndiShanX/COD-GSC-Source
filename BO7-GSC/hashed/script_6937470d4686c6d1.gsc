@@ -6,7 +6,7 @@
 #using script_194f8050b4a6d3a1;
 #using script_2bf5529af94c9a0;
 #using script_30a611dc97bb45c;
-#using script_45795d34fc12632a;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_76a9469bdb2c8bb1;

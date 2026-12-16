@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_3b78d23dad7ec5be;
-#using script_6279d0c69c456116;
+#using scripts\aitypes\zombie_amalgam\zombie_amalgam_parts.gsc;
 #using script_686729055b66c6e4;
 #using scripts\aitypes\zombie_amalgam\zombie_amalgam;
 #using scripts\common\callbacks;

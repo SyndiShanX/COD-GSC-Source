@@ -10,7 +10,7 @@
 #using script_37a945f9ae16cee7;
 #using script_3c8ea7f78632414c;
 #using script_49e4a4c208f44b76;
-#using script_707c77528d5c41a;
+#using scripts\mp\gametypes\prop_util.gsc;
 #using script_7af4b8f37e520205;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

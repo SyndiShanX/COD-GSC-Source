@@ -3,7 +3,7 @@
  * Script: hashed\script_439e47e82f40e7db.gsc
 **********************************************/
 
-#using script_4b6117e9579324ad;
+#using scripts\mp\common\equipment\monkey_bomb.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 

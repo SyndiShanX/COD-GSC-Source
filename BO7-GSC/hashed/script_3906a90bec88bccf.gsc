@@ -3,7 +3,7 @@
  * Script: hashed\script_3906a90bec88bccf.gsc
 **********************************************/
 
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 
 #namespace br_publicevent_bombardment;
 

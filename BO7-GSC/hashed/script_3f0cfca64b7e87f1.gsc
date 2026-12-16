@@ -3,9 +3,9 @@
  * Script: hashed\script_3f0cfca64b7e87f1.gsc
 **********************************************/
 
-#using script_31e159e3b40e909e;
-#using script_3ca070ee1ba8337c;
-#using script_60f5f171f8299455;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\health_overcharge.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

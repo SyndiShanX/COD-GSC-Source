@@ -3,11 +3,11 @@
  * Script: hashed\script_5ce0088b9c98ef5.gsc
 *********************************************/
 
-#using script_2e8dc5891357c44e;
-#using script_34460de4e57118e0;
+#using scripts\mp\maps\mp_sat_enigma\mp_sat_enigma_fx.gsc;
+#using scripts\common\active_env\portals.gsc;
 #using script_353e34c229ca1589;
-#using script_65b3015514007db2;
-#using script_f2fea4c4d89694;
+#using scripts\mp\maps\mp_sat_enigma\gen\mp_sat_enigma_art.gsc;
+#using scripts\mp\maps\mp_sat_enigma\mp_sat_enigma_lighting.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

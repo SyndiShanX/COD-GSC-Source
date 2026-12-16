@@ -3,7 +3,7 @@
  * Script: hashed\script_7cff251cd610b1fb.gsc
 **********************************************/
 
-#using script_2a32cdb96db94cf;
+#using scripts\zm\zm_player.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\zm\systems\zone_manager;

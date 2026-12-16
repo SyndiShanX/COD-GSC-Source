@@ -5,9 +5,9 @@
 
 #using script_33e3590e7eb028f3;
 #using script_49e4a4c208f44b76;
-#using script_4f1ba8806e6fdf5c;
-#using script_627d5c5d0cb1cbf6;
-#using script_78a0800e64ae2a9a;
+#using scripts\mp\maps\mp_sat_sm_freeway\mp_sat_sm_freeway_lighting.gsc;
+#using scripts\mp\maps\mp_sat_sm_freeway\mp_sat_sm_freeway_fx.gsc;
+#using scripts\mp\maps\mp_sat_sm_freeway\gen\mp_sat_sm_freeway_art.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\compass;
 #using scripts\mp\load;

@@ -6,7 +6,7 @@
 #using script_16ea1b94f0f381b3;
 #using script_49e4a4c208f44b76;
 #using script_54d7585f0a1791e6;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\debug;
 #using scripts\common\devgui;

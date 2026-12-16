@@ -5,7 +5,7 @@
 
 #using script_14d76aa023628152;
 #using script_16ea1b94f0f381b3;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_7af4b8f37e520205;
 #using scripts\common\callbacks;
 #using scripts\common\snapshot;

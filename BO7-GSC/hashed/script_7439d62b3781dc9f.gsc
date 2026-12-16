@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1b7ef6624a424766;
-#using script_1caeae196852962;
-#using script_45795d34fc12632a;
+#using scripts\mp\br\gametypes\br_dmz_inventory.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_486c4bb8f592ed72;
 #using script_4f9ce8d249a99f4a;
 #using script_730ee2ef1439bea7;

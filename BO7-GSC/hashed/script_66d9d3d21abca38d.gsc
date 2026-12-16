@@ -3,16 +3,16 @@
  * Script: hashed\script_66d9d3d21abca38d.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_2aa77b5f4dfc2051;
-#using script_3a9d7a7cfee99885;
-#using script_3b3991e0b89ff57b;
-#using script_4ccf8f7e270f2426;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\weaponmetadata.gsc;
+#using scripts\mp\magicbox.gsc;
 #using script_53d999e26576a580;
-#using script_5925e714a9b193a8;
-#using script_7acec0c0a67ad677;
-#using script_7bef99a2b184bfd5;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\mp\content_manager.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;

@@ -3,14 +3,14 @@
  * Script: hashed\script_25a858e4ffe7ffef.gsc
 **********************************************/
 
-#using script_2829d2db01ee3698;
-#using script_393deb7ee0a7683a;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_boss_fight.gsc;
+#using scripts\mp\zm\gametypes\zm_guided.gsc;
 #using script_49e4a4c208f44b76;
 #using script_53600bb9c82cbdf2;
-#using script_589e3e2722521c84;
-#using script_6439d5e1b48a2ba2;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_fergus.gsc;
 #using script_6d876fa941c49c7;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\utility;
 
 #namespace namespace_20ffae828a153837;

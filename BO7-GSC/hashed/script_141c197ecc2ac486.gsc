@@ -4,18 +4,18 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_2aa77b5f4dfc2051;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_30a611dc97bb45c;
-#using script_4966d09e65e628d2;
+#using scripts\mp\common\equipment\shock_stick.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_515da5efd18c91fc;
+#using scripts\mp\br\gametypes\br_circle_peek.gsc;
 #using script_53d999e26576a580;
-#using script_5925e714a9b193a8;
-#using script_608c50392df8c7d1;
-#using script_73a03aaf11b641f5;
-#using script_7acec0c0a67ad677;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\common\functionals_utility.gsc;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\math;

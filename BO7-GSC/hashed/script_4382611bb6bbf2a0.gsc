@@ -3,11 +3,11 @@
  * Script: hashed\script_4382611bb6bbf2a0.gsc
 **********************************************/
 
-#using script_29f1dd8318cea141;
-#using script_4e3b2b1d9542e66b;
-#using script_54d715ffd004a854;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis_quest_mq.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\mp\zm\systems\zm_music.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 
@@ -115,7 +115,7 @@ function start_foursquare_game(player) {
   level.var_b49919ece4547e3e.var_d04878becc8d2dbc setCanDamage(1);
   level.var_b49919ece4547e3e.var_d04878becc8d2dbc thread function_b46bf153100093c4();
   function_efa287c2419bf4ec(1);
-  playsoundatpos(level.var_b49919ece4547e3e.var_fa795a9c34416db2.origin, #"hash_6eb654c6e1b48d5e");
+  playsoundatpos(level.var_b49919ece4547e3e.var_fa795a9c34416db2.origin, #"evt_mq_game_start_stinger");
   level.var_b49919ece4547e3e.var_ca2d0ce0b3113291 utility::function_7c10ea82c1e305b8("laughter_sound", "playing");
 }
 

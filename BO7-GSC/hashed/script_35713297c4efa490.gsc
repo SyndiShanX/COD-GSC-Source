@@ -3,7 +3,7 @@
  * Script: hashed\script_35713297c4efa490.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\ob_gametype_story_mission;

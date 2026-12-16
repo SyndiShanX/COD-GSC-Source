@@ -3,9 +3,9 @@
  * Script: hashed\script_24044d228e735dc0.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_180a3d9c63ac0435;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_26449e17ccb5e71b;
 #using script_27f04264fa1bb0cd;
 #using script_318bf1750f5608d0;
@@ -14,9 +14,9 @@
 #using script_4ce55cfc81c444ad;
 #using script_5cf687c0317fe818;
 #using script_678806a161fee2b3;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_764cab28b23ab290;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\anim\shared;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;

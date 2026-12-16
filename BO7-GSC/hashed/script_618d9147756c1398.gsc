@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\currency.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

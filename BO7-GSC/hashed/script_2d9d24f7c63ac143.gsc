@@ -3,11 +3,11 @@
  * Script: hashed\script_2d9d24f7c63ac143.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_1c1c075eae656377;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\talking_gun.gsc;
 #using script_3583ff375ab3a91e;
 #using script_3c9b67071a28b0ed;
-#using script_6899515ff500b795;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_b7a9ce0a2282b79;
 #using script_f5a10104d7083d5;
 #using scripts\common\utility;

@@ -14,7 +14,7 @@
 #using script_5ad24b30e5045cbe;
 #using script_629fd7d4479d556d;
 #using script_734dce84c468439b;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\game_utility;
 #using scripts\common\killstreaks\killstreak_shared;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_ending.gsc
 **********************************************/
 
-#using script_4107cebe8eda1cd9;
+#using scripts\mp\killstreaks\manual_turret.gsc;
 #using script_4f69ac46e7de953a;
 #using scripts\common\anim;
 #using scripts\common\callbacks;

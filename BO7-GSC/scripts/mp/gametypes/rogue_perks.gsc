@@ -3,9 +3,9 @@
  * Script: scripts\mp\gametypes\rogue_perks.gsc
 ************************************************/
 
-#using script_4303b9176b116c16;
-#using script_4966d09e65e628d2;
-#using script_57d36367f2709557;
+#using scripts\mp\common\equipment\snapshot_grenade.gsc;
+#using scripts\mp\common\equipment\shock_stick.gsc;
+#using scripts\mp\common\equipment\smoke_grenade.gsc;
 #using script_734dce84c468439b;
 #using scripts\common\utility;
 #using scripts\mp\hud_message;

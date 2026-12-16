@@ -3,10 +3,10 @@
  * Script: hashed\script_180f93ffe3ac9405.gsc
 **********************************************/
 
-#using script_255b8c366a7a3734;
-#using script_32b2ec3e169ca504;
-#using script_35bcd5ffc130c17e;
-#using script_40673177a49021e0;
+#using scripts\mp\maps\mp_sat_karma\mp_sat_karma_audio.gsc;
+#using scripts\mp\maps\mp_sat_karma\mp_sat_karma_lighting.gsc;
+#using scripts\mp\maps\mp_sat_karma\mp_sat_karma_fx.gsc;
+#using scripts\mp\maps\mp_sat_karma\gen\mp_sat_karma_art.gsc;
 #using script_7af4b8f37e520205;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

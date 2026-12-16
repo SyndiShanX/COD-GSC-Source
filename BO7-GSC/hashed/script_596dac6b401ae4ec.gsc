@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_2fe74ee229c972c3;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_5bcddb9b3157c08c;
 #using script_69b551629233b3;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\weapon;

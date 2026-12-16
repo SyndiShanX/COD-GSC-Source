@@ -3,10 +3,10 @@
  * Script: hashed\script_384301a1d0b7e7b4.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_2aa77b5f4dfc2051;
-#using script_651411145972e333;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
 #using scripts\mp\laststand;
 
 #namespace namespace_4ecca4e815229b63;

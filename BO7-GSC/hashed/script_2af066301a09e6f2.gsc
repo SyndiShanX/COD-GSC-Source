@@ -3,16 +3,16 @@
  * Script: hashed\script_2af066301a09e6f2.gsc
 **********************************************/
 
-#using script_11cda78e3d427f80;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\zombie_galileo\zombie_galileo_move.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_3d5d1ae6761453d9;
-#using script_40ca76e11d7c33b5;
-#using script_463d4782331167a7;
-#using script_54d038919fc5b58e;
-#using script_6c2f6a14fa53759e;
-#using script_7249d2bc885b60ef;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\zombie_galileo\zombie_galileo_metabones.gsc;
+#using scripts\common\ai\aitypes\zombie_galileo\zombie_galileo_holographic_attraction.gsc;
+#using scripts\common\ai\aitypes\zombie_galileo\zombie_galileo_audio.gsc;
+#using scripts\common\ai\aitypes\zombie_galileo\zombie_galileo_medal.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_ranged_attack.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\anim\dialogue;
 #using scripts\asm\asm;
 #using scripts\asm\asm_bb;

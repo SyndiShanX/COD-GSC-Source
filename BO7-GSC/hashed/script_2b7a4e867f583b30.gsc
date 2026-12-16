@@ -3,11 +3,11 @@
  * Script: hashed\script_2b7a4e867f583b30.gsc
 **********************************************/
 
-#using script_25a8fa2ac8997425;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
 #using script_2bf5529af94c9a0;
-#using script_3d65c29bb3088049;
-#using script_60f5f171f8299455;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\common\field_upgrades\field_upgrades.gsc;
+#using scripts\mp\health_overcharge.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;
@@ -188,7 +188,7 @@ function function_592cfa6dc8442963(var_5f58d10997355187, var_781435fd5ca75d89, v
     utility::waittill_any_timeout(5, "weapon_catchup_done");
 
     if(isDefined(var_781435fd5ca75d89) && var_781435fd5ca75d89 > 0) {
-      utility::callsharedfunc(#"pack_a_punch", #"hash_4fb89d74adceafac", var_5f58d10997355187, var_781435fd5ca75d89, 1);
+      utility::callsharedfunc(#"pack_a_punch", #"set_pap_level", var_5f58d10997355187, var_781435fd5ca75d89, 1);
     }
 
     if(isDefined(var_a23b5f35d4911e34)) {

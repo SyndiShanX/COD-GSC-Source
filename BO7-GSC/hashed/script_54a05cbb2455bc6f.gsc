@@ -52,9 +52,9 @@ function function_4b268a9ddf9d18b4(var_57bdbf087c8aa0fc, name, var_448981510ad4c
   Fate.sndalias = sndalias;
   level.var_2360311f94f5882d.defs[var_57bdbf087c8aa0fc] = Fate;
   var_e932ba5418b9f26 = namespace_bf36a39c10a995db::function_71e133b37011bee6(var_33da339199c5b005);
-  type = getscriptbundlefieldvalue(var_e932ba5418b9f26, #"hash_19d96f2896a51b3");
+  type = getscriptbundlefieldvalue(var_e932ba5418b9f26, #"genericstring");
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(type, #"use", &function_7579619b39c53b6a);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(type, #"hash_7e229a719d57bfe1", &function_727d21daded00935);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(type, #"canautouse", &function_727d21daded00935);
 
   function_87f4c10c33065d6(Fate);
 }

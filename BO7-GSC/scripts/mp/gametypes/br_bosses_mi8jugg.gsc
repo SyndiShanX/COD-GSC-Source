@@ -4,7 +4,7 @@
 ******************************************************/
 
 #using script_1069786fefca321e;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\mp\ai_mp_controller;
 #using scripts\mp\gametypes\br_bosses;
 #using scripts\mp\juggernaut;

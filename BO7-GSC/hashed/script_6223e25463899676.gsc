@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\zm\systems\zone_manager;

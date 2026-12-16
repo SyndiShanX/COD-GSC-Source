@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_multi_circle.gsc
 ****************************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_43a8093656c84856;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\music_br.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\gasmask;
 #using scripts\common\math;

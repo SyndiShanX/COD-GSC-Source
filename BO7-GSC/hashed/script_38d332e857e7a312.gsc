@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_148f412c569f3293;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_2ac9beb1e2a3768f;
 #using script_33603468db56cdce;
@@ -15,7 +15,7 @@
 #using script_6cb474d53fa1382c;
 #using script_72c560c01b74f3db;
 #using script_74256c1eb0dd700f;
-#using script_b90e9249b83faa5;
+#using scripts\common\activity_nexus\activity_progress_tracking.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\scene;

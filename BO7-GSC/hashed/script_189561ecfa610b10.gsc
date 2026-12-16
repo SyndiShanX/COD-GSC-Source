@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3229728ce5c15282;
-#using script_60f5f171f8299455;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\common\perks\zombie\perk_y_mod.gsc;
+#using scripts\mp\health_overcharge.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\status_effects\status_effects;
 #using scripts\common\system;

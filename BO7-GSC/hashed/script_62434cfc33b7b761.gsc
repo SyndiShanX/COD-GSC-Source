@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_1f0925d68f1e342a;
-#using script_5036410615cd958;
-#using script_5bb025b5f6e60e42;
-#using script_6924ff1310bf9260;
+#using scripts\mp\maps\mp_sat_sm_sora\mp_sat_sm_sora_lighting.gsc;
+#using scripts\mp\maps\mp_sat_sm_sora\mp_sat_sm_sora_fx.gsc;
+#using scripts\mp\maps\mp_sat_sm_sora\gen\mp_sat_sm_sora_art.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\mp\compass;
 #using scripts\mp\load;

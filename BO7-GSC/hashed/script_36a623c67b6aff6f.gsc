@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_1114a03ac886f1ba;
-#using script_17f93ee3913e3182;
+#using scripts\mp\maps\mp_sat_the_forge\mp_sat_the_forge_lighting.gsc;
 #using script_1f0925d68f1e342a;
-#using script_695d5eb1f4db7534;
+#using scripts\mp\maps\mp_sat_the_forge\mp_sat_the_forge_fx.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\animation_suite;

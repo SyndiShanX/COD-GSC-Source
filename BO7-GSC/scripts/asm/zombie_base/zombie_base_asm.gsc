@@ -3,7 +3,7 @@
  * Script: scripts\asm\zombie_base\zombie_base_asm.gsc
 *******************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_26bf705f44166c60;
 #using script_2cd07641bf71242a;
 #using script_359b0b3edb7487ee;
@@ -11,7 +11,7 @@
 #using script_55418e45f89bc1e0;
 #using script_608f661d4a9f5279;
 #using script_66f322ebddc9485b;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_78ded6cdfff8b056;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;

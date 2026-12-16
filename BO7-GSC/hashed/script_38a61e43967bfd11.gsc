@@ -8,10 +8,10 @@
 #using script_190e128009243fcb;
 #using script_1fc20b38e0fc8291;
 #using script_46e6a605b00ce67c;
-#using script_4bc38131d8ecd20b;
-#using script_4fb6443fcc3b4f97;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_cannonball.gsc;
 #using script_647f89a5ad29de54;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\asm\asm;
 #using scripts\common\devgui;

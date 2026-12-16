@@ -5,9 +5,9 @@
 
 #using script_3b6eb865087dc118;
 #using script_49e4a4c208f44b76;
-#using script_4d53992d3c41e0f5;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_assault_rounds.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\utility;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

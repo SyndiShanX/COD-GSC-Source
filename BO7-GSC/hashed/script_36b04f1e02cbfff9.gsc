@@ -8,7 +8,7 @@
 #using script_49e4a4c208f44b76;
 #using script_56e2519a4d33f9a2;
 #using script_5c71abbf7c9f54bc;
-#using script_608c50392df8c7d1;
+#using scripts\common\functionals_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\killstreaks\killstreak_shared;
 #using scripts\common\utility;

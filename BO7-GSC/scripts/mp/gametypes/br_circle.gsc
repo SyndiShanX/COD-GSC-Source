@@ -3,10 +3,10 @@
  * Script: scripts\mp\gametypes\br_circle.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_21c19cfc7139d773;
-#using script_2dd474dd34f5b91d;
-#using script_43a8093656c84856;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\music_br.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\gasmask;
 #using scripts\common\math;

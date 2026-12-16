@@ -3,8 +3,8 @@
  * Script: hashed\script_4be7771096c0eb47.gsc
 **********************************************/
 
-#using script_4e3b2b1d9542e66b;
-#using script_77dca3b46e01eb1e;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
 #using script_7ebf3468c1644f46;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\callbacks;

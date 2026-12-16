@@ -6,14 +6,14 @@
 #using script_14d76aa023628152;
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_3edd59d0d3fc3262;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_51348e81b2177b8b;
+#using scripts\mp\ob\systems\ob_laststand.gsc;
 #using script_636bd827a012af12;
 #using script_7eb3c0a46440cc6c;
-#using script_cd391879f999cb7;
+#using scripts\mp\telemetry_coop.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai\ai_spawn_director;

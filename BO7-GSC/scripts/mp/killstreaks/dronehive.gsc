@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\dronehive.gsc
 ************************************************/
 
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\values;

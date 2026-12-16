@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_13865ca76df87ea;
-#using script_176a23bf33ecb7df;
+#using scripts\mp\chaff_debuff.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_56e2519a4d33f9a2;
-#using script_5a8c477067090fe4;
+#using scripts\mp\common\equipment\haywire.gsc;
 #using script_629fd7d4479d556d;
 #using script_6995a3eb7d571a9f;
 #using scripts\common\utility;

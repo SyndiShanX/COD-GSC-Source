@@ -6,11 +6,11 @@
 #using script_113c055774e81279;
 #using script_124cc8e9fbd972b9;
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
-#using script_1c1c075eae656377;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\talking_gun.gsc;
 #using script_2bf5529af94c9a0;
 #using script_4f69ac46e7de953a;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_5440ce5a82ec5485;
 #using script_5560f3066718e34c;
 #using script_734dce84c468439b;
@@ -38,14 +38,14 @@ function function_14d706fbf76ca1e() {
 
   common_item::function_4b30c091d3b04a25("weapon");
   common_item::function_84174b793b5fe9a7("weapon", #"use", &function_5be1bc100827adc7);
-  common_item::function_84174b793b5fe9a7("weapon", #"hash_7e229a719d57bfe1", &function_be0129e29d04da0c);
+  common_item::function_84174b793b5fe9a7("weapon", #"canautouse", &function_be0129e29d04da0c);
   common_item::function_84174b793b5fe9a7("weapon", #"hash_9e49dfaa7c147654", &function_bf9b7882fe8d3685);
   common_item::function_84174b793b5fe9a7("weapon", #"hash_57438abc2841dfec", &function_80f25240faed80a3);
   common_item::function_84174b793b5fe9a7("weapon", #"hash_3b20384273982dc8", &function_2acdc118d951356c);
   common_item::function_84174b793b5fe9a7("weapon", #"hash_3a8f206ff8490fd2", &function_d5633f7b51532440);
   common_item::function_84174b793b5fe9a7("weapon", #"hash_d2edc28305c6e147", &function_e3ec6d88b3e56f2);
   common_item::function_84174b793b5fe9a7("weapon", #"spawnscriptable", &function_7a22976069e48b5a);
-  common_item::function_84174b793b5fe9a7("weapon", #"hash_3459376aa4403b66", &function_269326131494fb85);
+  common_item::function_84174b793b5fe9a7("weapon", #"getmaxcount", &function_269326131494fb85);
   common_item::function_84174b793b5fe9a7("weapon", #"getspawncount", &function_2b21991746c94c8c);
   common_item::function_84174b793b5fe9a7("weapon", #"bundlenamefromlootid", &function_e067ae02c7bdbfc);
   common_item::function_84174b793b5fe9a7("weapon", #"bundlenamefromitem", &function_72479413545729c8);
@@ -663,7 +663,7 @@ function function_5be1bc100827adc7(itembundle, item, autouse, var_981c264073bf11
   if(item.var_951c89546ec50477 > 0) {
     var_482e9999b75ed3d8 = istrue(utility::callsharedfunc(#"zombie", #"hash_3930894d8d2f0ee6", "specialty_z_mod", #"z_mod_pack_mule"));
     newweaponobj = utility::callsharedfunc(#"pack_a_punch", #"hash_902a07dfe723b1db", newweaponobj, item.var_951c89546ec50477);
-    utility::callsharedfunc(#"pack_a_punch", #"hash_4fb89d74adceafac", newweaponobj, item.var_951c89546ec50477);
+    utility::callsharedfunc(#"pack_a_punch", #"set_pap_level", newweaponobj, item.var_951c89546ec50477);
 
     if(item.var_768b3618cd111c7e) {
       item.count = function_40acef7fe7fe290(newweaponobj);
@@ -681,7 +681,7 @@ function function_5be1bc100827adc7(itembundle, item, autouse, var_981c264073bf11
     }
 
     if(item.var_6828becb300b1c44.var_feda5a8ee8850775) {
-      if(utility::callsharedfunc(#"ammo_mod", #"hash_4f3b91e6539bb512", newweaponobj)) {
+      if(utility::callsharedfunc(#"ammo_mod", #"can_get_ammo_mod", newweaponobj)) {
         if(!utility::callsharedfunc(#"zombie", #"has_ammo_mod", newweaponobj)) {
           var_c9cb5ab941cc2840 = utility::callsharedfunc(#"ammo_mod", #"hash_95a3e80b6315a631");
           utility::callsharedfunc(#"ammo_mod", #"add_ammo_mod_to_weapon", newweaponobj, var_c9cb5ab941cc2840);
@@ -690,7 +690,7 @@ function function_5be1bc100827adc7(itembundle, item, autouse, var_981c264073bf11
     } else if(isDefined(item.var_6828becb300b1c44.var_3b3ea909a13145af)) {
       var_3b3ea909a13145af = item.var_6828becb300b1c44.var_3b3ea909a13145af;
 
-      if(utility::callsharedfunc(#"ammo_mod", #"hash_4f3b91e6539bb512", newweaponobj)) {
+      if(utility::callsharedfunc(#"ammo_mod", #"can_get_ammo_mod", newweaponobj)) {
         if(!utility::callsharedfunc(#"zombie", #"has_ammo_mod", newweaponobj)) {
           utility::callsharedfunc(#"ammo_mod", #"add_ammo_mod_to_weapon", newweaponobj, var_3b3ea909a13145af);
         }
@@ -1024,7 +1024,7 @@ function function_cfd26324d14e4149() {
 }
 
 function private function_3118b195b8da2a95(weaponobj, ammocount, stockammo, autouse, var_2bc2b0a122147bae, var_64a5633315d24c40, item) {
-  var_37ae78e0de4a6e53 = utility::callsharedfunc(#"hash_c78ebca6731008f", #"hash_79fad35fafa507cc", weaponobj);
+  var_37ae78e0de4a6e53 = utility::callsharedfunc(#"common_item_weapon", #"hash_79fad35fafa507cc", weaponobj);
 
   if(var_37ae78e0de4a6e53) {
     weaponobj = var_37ae78e0de4a6e53;
@@ -1134,7 +1134,7 @@ function function_c2ad12bd3e5d5da5(params) {
   spawnoptions.pastteam = self.team;
   spawnoptions.var_86e1dfe484f8411a = self.team;
   spawnoptions.originalowner = self;
-  var_37ae78e0de4a6e53 = utility::callsharedfunc(#"hash_c78ebca6731008f", #"hash_a09b97b1335d2c79", weaponobj);
+  var_37ae78e0de4a6e53 = utility::callsharedfunc(#"common_item_weapon", #"hash_a09b97b1335d2c79", weaponobj);
 
   if(var_37ae78e0de4a6e53) {
     weaponobj = var_37ae78e0de4a6e53;
@@ -2854,7 +2854,7 @@ function private function_b7cc195bab9a5c92(weaponobj, rarity) {
 }
 
 function private function_738e75077335e101(player, weaponobj) {
-  player utility::callsharedfunc(#"pack_a_punch", #"hash_4fb89d74adceafac", weaponobj, undefined);
+  player utility::callsharedfunc(#"pack_a_punch", #"set_pap_level", weaponobj, undefined);
 
   if(isDefined(player.var_60c2ab39157e81d2)) {
     player.var_60c2ab39157e81d2[weaponobj.var_1616e6fbba9a722d] = undefined;
@@ -2942,7 +2942,7 @@ function private function_842bd73027ce0146() {
         function_d6a514964e1e7f2c(weaponstruct.weaponobj);
 
         if(weaponstruct.paplevel > 0) {
-          utility::callsharedfunc(#"pack_a_punch", #"hash_4fb89d74adceafac", weaponstruct.weaponobj, weaponstruct.paplevel, 1);
+          utility::callsharedfunc(#"pack_a_punch", #"set_pap_level", weaponstruct.weaponobj, weaponstruct.paplevel, 1);
         }
 
         utility::callsharedfunc(#"zombie", #"hash_e546039029657cd5", weaponstruct.weaponobj, weaponstruct.rarity);

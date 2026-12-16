@@ -6,30 +6,30 @@
 #using script_11083f13727030d8;
 #using script_124cc8e9fbd972b9;
 #using script_194f8050b4a6d3a1;
-#using script_1e8f3bc97f602082;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\dragonsbreath.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2b51dca51198db31;
-#using script_2ddcac9beaec1ac6;
+#using scripts\mp\br\gametypes\br_challenges.gsc;
 #using script_353e34c229ca1589;
 #using script_3af635ec59e4f533;
 #using script_3c8ea7f78632414c;
 #using script_3e14de319bce19ea;
 #using script_40ba88e19d658263;
-#using script_4303b9176b116c16;
+#using scripts\mp\common\equipment\snapshot_grenade.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4bc071ceee4f6a86;
 #using script_4f69ac46e7de953a;
 #using script_4f9ce8d249a99f4a;
 #using script_50d22460def5c889;
-#using script_52a473ac9352028b;
+#using scripts\mp\winners_circle.gsc;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_5ad24b30e5045cbe;
-#using script_615b2c8d8d9d50db;
+#using scripts\mp\br\gametypes\br_elite_broken_arrow.gsc;
 #using script_629fd7d4479d556d;
 #using script_6995a3eb7d571a9f;
-#using script_6a15e432500b045a;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
 #using script_734dce84c468439b;
 #using script_785265c2027066bf;
 #using script_86dd12fbdc320b2;
@@ -610,7 +610,7 @@ function function_592cb76dd6724256(entry) {
   }
 
   if(entry.weaponxpoverride && level.var_aaa03c7cc5e4f51c) {
-    rank::registerscoreinfo(ref, #"hash_41e5e5c93056da41", entry.weaponxpoverride);
+    rank::registerscoreinfo(ref, #"weaponxpoverride", entry.weaponxpoverride);
   }
 
   if(entry.var_5a9df0e72d6d4e05) {
@@ -644,7 +644,7 @@ function function_592cb76dd6724256(entry) {
   }
 
   if(entry.var_c9f5190087459c78) {
-    rank::registerscoreinfo(ref, #"hash_2322564347237f7", 1);
+    rank::registerscoreinfo(ref, #"skipstreakpoints", 1);
   }
 
   if(entry.streakpoints) {

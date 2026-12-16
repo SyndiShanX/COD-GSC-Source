@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_ending_chopper_to_hq.gsc
 ************************************************************/
 
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using scripts\common\scene;
 #using scripts\common\ui;
 #using scripts\common\utility;

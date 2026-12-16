@@ -3,7 +3,7 @@
  * Script: hashed\script_45e1c753917c8703.gsc
 **********************************************/
 
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_49e4a4c208f44b76;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

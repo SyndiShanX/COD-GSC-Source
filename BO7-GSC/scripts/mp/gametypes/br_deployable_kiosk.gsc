@@ -6,9 +6,9 @@
 #using script_16ea1b94f0f381b3;
 #using script_263974019a8ba3fa;
 #using script_26633cc19c31f1db;
-#using script_2dd474dd34f5b91d;
-#using script_35fb601da585a5f6;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\currency.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\script;
 #using scripts\common\scriptable;

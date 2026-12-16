@@ -3,9 +3,9 @@
  * Script: scripts\zm\systems\zm_fasttravel.gsc
 ************************************************/
 
-#using script_27623f7ac600060c;
-#using script_2a32cdb96db94cf;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\interaction.gsc;
+#using scripts\zm\zm_player.gsc;
+#using scripts\mp\currency.gsc;
 #using script_3b78d23dad7ec5be;
 #using script_4e35f79c2d00bd12;
 #using scripts\common\callbacks;

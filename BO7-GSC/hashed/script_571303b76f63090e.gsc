@@ -5,8 +5,8 @@
 
 #using script_2202b0478c57bf0d;
 #using script_26633cc19c31f1db;
-#using script_2aa77b5f4dfc2051;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\devgui;
 #using scripts\common\math;
 #using scripts\common\system;

@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_49e4a4c208f44b76;
-#using script_692a327a68604abe;
-#using script_733fd6f06f5f7c21;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_ltm_echo_cs.gsc;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_quest_mq.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

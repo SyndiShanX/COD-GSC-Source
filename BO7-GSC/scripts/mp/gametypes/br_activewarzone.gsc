@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_activewarzone.gsc
 *****************************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\mp\ai_behavior;
 #using scripts\mp\ai_mp_controller;
 #using scripts\mp\gametypes\br_circle;
@@ -20,7 +20,6 @@ function activewarzoneinit() {
 }
 
 function function_82e8374a0533d4de() {
-
   agents = function_3b71aa1bfab81002("activeWarzone");
 
   foreach(agent in agents) {
@@ -33,7 +32,6 @@ function function_82e8374a0533d4de() {
 }
 
 function function_8dc9574aa63ad64b() {
-
   agents = function_d396e3986bace4ee("activeWarzone");
 
   foreach(agent in agents) {

@@ -7,7 +7,7 @@
 #using script_17ecb46df92fab1;
 #using script_2ac9beb1e2a3768f;
 #using script_34b50456e3922412;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_4d0423a04b5e07d6;
 #using script_636bd827a012af12;
 #using script_72c560c01b74f3db;
@@ -241,7 +241,7 @@ function function_52f22472fd719fc9(delay = 5) {
   struct.origin = utility::groundpos(level.var_287047003668e438.origin);
   struct.angles = level.var_287047003668e438.angles;
   struct thread scene::play(var_30f1e47bbcbb1fd0, "drop", "scene_sat_nm_rhino_spawn");
-  playsoundatpos(struct.origin, #"hash_7d193990335be69c");
+  playsoundatpos(struct.origin, #"evt_juggerbot_airdrop_impact_thunderous_02");
   var_30f1e47bbcbb1fd0.var_4fb7740c7ac5d31d = 0;
   level.var_30f1e47bbcbb1fd0 = var_30f1e47bbcbb1fd0;
   var_30f1e47bbcbb1fd0 hudoutlineenable("outline_nodepth_orange");

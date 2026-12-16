@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\obj_dogtag.gsc
 ***********************************************/
 
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_353e34c229ca1589;
 #using script_37a945f9ae16cee7;
 #using script_3c8ea7f78632414c;

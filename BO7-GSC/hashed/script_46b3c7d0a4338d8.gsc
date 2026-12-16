@@ -3,10 +3,10 @@
  * Script: hashed\script_46b3c7d0a4338d8.gsc
 *********************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
-#using script_5a457d76a5a4424b;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\equipment\geiger_counter.gsc;
 #using scripts\common\script;
 #using scripts\common\utility;
 #using scripts\mp\ai_fortress;

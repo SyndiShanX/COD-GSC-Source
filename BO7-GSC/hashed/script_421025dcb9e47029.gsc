@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_2bf5529af94c9a0;
-#using script_31e159e3b40e909e;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4f9ce8d249a99f4a;
 #using scripts\common\callbacks;
 #using scripts\common\system;

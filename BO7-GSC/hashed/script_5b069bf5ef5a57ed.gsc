@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16703a7a81b5d957;
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_4ca4a30b15eb95bb;
 #using script_4f9ce8d249a99f4a;
 #using scripts\common\callbacks;

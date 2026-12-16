@@ -6,8 +6,8 @@
 #using script_2bf5529af94c9a0;
 #using script_3c73e783818a9a01;
 #using script_4f9ce8d249a99f4a;
-#using script_501664a0dffc664d;
-#using script_5925e714a9b193a8;
+#using scripts\mp\common\equipment\molotov.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\gasmask;
 #using scripts\common\killstreaks\killstreak_shared;

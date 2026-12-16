@@ -3,11 +3,11 @@
  * Script: hashed\script_299b5dbadaf2b146.gsc
 **********************************************/
 
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_486c4bb8f592ed72;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_599653855a4317f1;
-#using script_5edbbd2b2779b287;
+#using scripts\mp\br\gametypes\br_dmz_extract.gsc;
 #using script_c0066ee0cb9ef55;
 #using scripts\common\scriptable;
 #using scripts\common\utility;

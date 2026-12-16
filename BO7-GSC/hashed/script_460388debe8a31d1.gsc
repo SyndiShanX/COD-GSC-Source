@@ -3,8 +3,8 @@
  * Script: hashed\script_460388debe8a31d1.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_3fe8ff087627520e;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\mtx_weapon.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\equipment;

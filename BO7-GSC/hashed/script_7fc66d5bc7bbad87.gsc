@@ -3,7 +3,7 @@
  * Script: hashed\script_7fc66d5bc7bbad87.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_4e1f1a7ef824ddd5;
 #using script_7c5632db7555b4f5;
 #using scripts\common\player_broadcasting;

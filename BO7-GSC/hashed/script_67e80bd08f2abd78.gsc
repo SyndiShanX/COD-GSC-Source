@@ -3,7 +3,7 @@
  * Script: hashed\script_67e80bd08f2abd78.gsc
 **********************************************/
 
-#using script_250dd6455670190c;
+#using scripts\mp\br\gametypes\br_supply_drops_common.gsc;
 #using script_30a611dc97bb45c;
 #using script_33e3590e7eb028f3;
 #using script_400030cfadc03f31;

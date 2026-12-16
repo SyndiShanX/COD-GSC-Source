@@ -3,7 +3,7 @@
  * Script: hashed\script_3099e12a7555bf85.gsc
 **********************************************/
 
-#using script_f77d02678c2061d;
+#using scripts\mp\utility\rejoin_utility.gsc;
 #using scripts\common\devgui;
 #using scripts\common\script;
 #using scripts\common\system;

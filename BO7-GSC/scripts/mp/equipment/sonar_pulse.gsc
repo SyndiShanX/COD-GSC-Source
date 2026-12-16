@@ -3,10 +3,10 @@
  * Script: scripts\mp\equipment\sonar_pulse.gsc
 ************************************************/
 
-#using script_176a23bf33ecb7df;
-#using script_1e6436c24c84ed65;
-#using script_3d1056703e480320;
-#using script_66e44b031800298f;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\mp\killstreaks\uav_bigmap.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\elevators;
 #using scripts\common\trace;

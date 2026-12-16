@@ -3,14 +3,14 @@
  * Script: scripts\zm\systems\zm_laststand.gsc
 ***********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_1688a5f0cb0df204;
+#using scripts\mp\overlord.gsc;
+#using scripts\zm\zm_ui.gsc;
 #using script_21c19cfc7139d773;
 #using script_2ed4478111b4ea41;
-#using script_575d9c2bc5544ad1;
+#using scripts\mp\utility\musicbank_utility.gsc;
 #using script_596296b8381b144c;
-#using script_616f413c6c20f99;
-#using script_6340bdfe35a88c1c;
+#using scripts\zm\points.gsc;
+#using scripts\zm\systems\zm_vo.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scene;
@@ -909,7 +909,7 @@ function function_3aea5311f0215a4d(revived, var_5f24a9f0b0ddc048) {
       player.br_iseliminated = 1;
       player br_public::function_7813786b92d850ff(1);
       player br_utility::updateplayereliminatedomnvar();
-      player playlocalsound(#"hash_58071393496dd03e");
+      player playlocalsound(#"cin_t10_zm_vig_squad_eliminated");
       player thread playerlogic::spawnintermission(undefined, undefined, 0);
     }
 

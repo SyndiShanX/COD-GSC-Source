@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_4e1f1a7ef824ddd5;
-#using script_7df192c4714a34bb;
+#using scripts\common\string_messaging_util.gsc;
 #using scripts\common\player_broadcasting;
 #using scripts\common\system;
 

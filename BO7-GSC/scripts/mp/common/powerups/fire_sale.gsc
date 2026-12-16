@@ -3,7 +3,7 @@
  * Script: scripts\mp\common\powerups\fire_sale.gsc
 ****************************************************/
 
-#using script_4ccf8f7e270f2426;
+#using scripts\mp\magicbox.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\powerups;

@@ -3,10 +3,10 @@
  * Script: scripts\mp\equipment\claymore.gsc
 *********************************************/
 
-#using script_176a23bf33ecb7df;
-#using script_3d1056703e480320;
-#using script_4c329fef77c1d45a;
-#using script_6fc00a129d5e5f8a;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\mp\scripted_weapons.gsc;
+#using scripts\mp\utility\train_utility.gsc;
 #using scripts\common\elevators;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

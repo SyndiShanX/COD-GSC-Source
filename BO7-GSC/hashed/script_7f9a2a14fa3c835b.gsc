@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_49e4a4c208f44b76;
-#using script_6fed2c217e2e21e7;
-#using script_74f37bb9f65747ec;
+#using scripts\mp\zm\gametypes\zm_rb_survival.gsc;
+#using scripts\mp\zm\maps\zm_sat_firefly\zm_sat_firefly_pap_quest.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

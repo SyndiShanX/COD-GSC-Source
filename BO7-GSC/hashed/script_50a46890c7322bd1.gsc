@@ -27,7 +27,7 @@ function function_3b4dfe5c886830b4() {
   utility::add_fx("power_cores_trail", "vfx_sat_wc_power_cores_trail");
   scriptable::scriptable_addautousecallback(&function_b7553c6c20e4b836);
   scriptable::scriptable_addusedcallback(&function_b7553c6c20e4b836);
-  common_item::function_84174b793b5fe9a7("currency", #"hash_81f5492dbb4688f", &function_b5b809a89d417a27);
+  common_item::function_84174b793b5fe9a7("currency", #"caninteract", &function_b5b809a89d417a27);
   namespace_4bd17a2ee56036fa::function_5cfef02beb796343(#"power_shard");
   callback::add("ob_content_process_create_script", &function_fb9c96141102c14);
 

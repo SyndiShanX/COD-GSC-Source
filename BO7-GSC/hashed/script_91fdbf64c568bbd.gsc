@@ -5,9 +5,9 @@
 
 #using script_169d47bdecd29782;
 #using script_16ea1b94f0f381b3;
-#using script_1e6436c24c84ed65;
-#using script_27623f7ac600060c;
-#using script_64704521879e3d88;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\shadow_rift_common.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\callbacks;
 #using scripts\common\math;

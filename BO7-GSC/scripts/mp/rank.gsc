@@ -216,7 +216,7 @@ function registerscoreinfo(type, category, value) {
     case #"momentummultiplier":
       level.var_cd6b77fc0215dbc9[type] = value;
       break;
-    case #"hash_41e5e5c93056da41":
+    case #"weaponxpoverride":
       level.var_e674bd26c5e05899[type] = value;
       break;
     case #"hash_6eb465a93205967a":
@@ -225,7 +225,7 @@ function registerscoreinfo(type, category, value) {
     case #"hash_2865c6c27207a2a3":
       level.var_233b71c710ec369b[type] = value;
       break;
-    case #"hash_2322564347237f7":
+    case #"skipstreakpoints":
       level.var_20074ec957d5323f[type] = value;
       break;
     case #"hash_aae7781dce5b709f":
@@ -477,11 +477,11 @@ function getscoreinfocategory(type, category) {
       return level.scoreinfo_rarity[type];
     case #"momentummultiplier":
       return level.var_cd6b77fc0215dbc9[type];
-    case #"hash_41e5e5c93056da41":
+    case #"weaponxpoverride":
       return level.var_e674bd26c5e05899[type];
     case #"hash_6eb465a93205967a":
       return level.var_b83f03289fb15612[type];
-    case #"hash_2322564347237f7":
+    case #"skipstreakpoints":
       return function_14b947ee595b8b8e(type);
     case #"streakPoints":
       return function_7aafb4d5ddda41ba(type);

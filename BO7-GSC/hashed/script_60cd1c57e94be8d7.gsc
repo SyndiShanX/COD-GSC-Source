@@ -3,12 +3,12 @@
  * Script: hashed\script_60cd1c57e94be8d7.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_59fa90977ebe24c4;
-#using script_6852b85528e74b9b;
-#using script_73a03aaf11b641f5;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\objective_marker_bundle_helper_mp.gsc;
+#using scripts\common\activity_nexus\activity_objective_markers.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_77873e194e406c6d;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\mp\objidpoolmanager;

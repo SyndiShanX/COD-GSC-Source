@@ -6,12 +6,12 @@
 #using script_14d76aa023628152;
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
-#using script_1e4284c6f878216d;
+#using scripts\mp\cash.gsc;
 #using script_2b062cc62170d7a8;
-#using script_3a9d7a7cfee99885;
-#using script_6578cb0a011753f1;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\squads.gsc;
 #using script_7b1e082b2533e255;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\utility;

@@ -3,20 +3,20 @@
  * Script: scripts\common\ai\aitypes\zombie_callisto\zombie_callisto.gsc
 *************************************************************************/
 
-#using script_151f9510acfc6ac9;
-#using script_15c9783737874618;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\zombie_callisto\zombie_callisto_wound.gsc;
 #using script_1908d1145a408ace;
 #using script_1942f44d7f6a65e1;
 #using script_33fa4c207bbcdc40;
 #using script_402c1890bb8c82c;
 #using script_5dc2c78e95ce5a77;
 #using script_6684597b534dd23d;
-#using script_6c2f6a14fa53759e;
-#using script_7249d2bc885b60ef;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_ranged_attack.gsc;
 #using script_7bb672bdd28d0faf;
-#using script_7c2e89079a7b7f97;
+#using scripts\common\ai\aitypes\zombie_callisto\zombie_callisto_zombeehive.gsc;
 #using script_7ce49309b4472d2b;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

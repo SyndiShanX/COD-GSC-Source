@@ -3,7 +3,7 @@
  * Script: hashed\script_5f89655cb2208cf7.gsc
 **********************************************/
 
-#using script_11f1c46396d1b9f;
+#using scripts\mp\common\equipment\claymore.gsc;
 #using script_3c8ea7f78632414c;
 #using script_7b1e082b2533e255;
 #using script_f3a280c3232484d;

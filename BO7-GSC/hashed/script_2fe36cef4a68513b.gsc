@@ -3,13 +3,13 @@
  * Script: hashed\script_2fe36cef4a68513b.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2304453c69e996e2;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
-#using script_39ed36ec8127fdd0;
-#using script_3a459cb70cbfb426;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\ob\systems\ob_music.gsc;
+#using scripts\mp\common\equipment\at_mine.gsc;
 #using script_3ab6e780a7cbd499;
 #using script_507e5fcbce6623c2;
 #using script_5a7f5653d552ce86;
@@ -17,13 +17,13 @@
 #using script_5fc1b76d5342bc8c;
 #using script_60cd1c57e94be8d7;
 #using script_61b40095fd0502f0;
-#using script_6d32c773f74edb3d;
-#using script_6fd2f8dba4845b5a;
-#using script_73a03aaf11b641f5;
+#using scripts\mp\ob\ob_soldier_util.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_74840acabe6780a2;
 #using script_78c71390bb3043df;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\data_tracker;
 #using scripts\common\script;

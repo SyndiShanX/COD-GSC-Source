@@ -76,7 +76,7 @@ function private function_9cfb2570d3ffbe03() {
   level.var_3b3377d2d3978a1f = undefined;
   level.var_3bcda43567ac2536 = undefined;
   var_a94e36b8cd9ac8b8 = common_item::function_c6f3ef3dcb4c55c0("tactical", #"hash_9e49dfaa7c147654");
-  var_4c2d4eb23a31322b = common_item::function_c6f3ef3dcb4c55c0("tactical", #"hash_81f5492dbb4688f");
+  var_4c2d4eb23a31322b = common_item::function_c6f3ef3dcb4c55c0("tactical", #"caninteract");
 
   if(var_a94e36b8cd9ac8b8 && var_a94e36b8cd9ac8b8 != &function_3e049f836185a4b7) {
     level.var_3b3377d2d3978a1f = var_a94e36b8cd9ac8b8;
@@ -87,7 +87,7 @@ function private function_9cfb2570d3ffbe03() {
   }
 
   common_item::function_84174b793b5fe9a7("tactical", #"hash_9e49dfaa7c147654", &function_3e049f836185a4b7);
-  common_item::function_84174b793b5fe9a7("tactical", #"hash_81f5492dbb4688f", &function_1f1c593e5efd20a2);
+  common_item::function_84174b793b5fe9a7("tactical", #"caninteract", &function_1f1c593e5efd20a2);
   ref = equipment_mp::getcurrentequipment("secondary");
   currammo = equipment_mp::getequipmentammo(ref);
   self.var_54a35883a8a17d8c = spawnStruct();
@@ -138,7 +138,7 @@ function private function_3e92469a1fe78459() {
 
   equipment_mp::takeequipment("secondary");
   common_item::function_84174b793b5fe9a7("tactical", #"hash_9e49dfaa7c147654", level.var_3b3377d2d3978a1f);
-  common_item::function_84174b793b5fe9a7("tactical", #"hash_81f5492dbb4688f", level.var_3bcda43567ac2536);
+  common_item::function_84174b793b5fe9a7("tactical", #"caninteract", level.var_3bcda43567ac2536);
   self setclientomnvar("ui_equipment_is_using_europa_remote_control", 0);
 
   if(self.var_54a35883a8a17d8c.ref) {

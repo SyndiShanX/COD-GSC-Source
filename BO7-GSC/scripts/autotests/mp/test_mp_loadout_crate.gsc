@@ -5,7 +5,7 @@
 
 #using script_117af1647d87ca8e;
 #using script_400030cfadc03f31;
-#using script_6d8b7d16980bf2e6;
+#using scripts\mp\airdrop_loadout_crate.gsc;
 #using scripts\autotests\autotests;
 #using scripts\autotests\autotests_utility;
 #using scripts\autotests\autotests_utility_bot;

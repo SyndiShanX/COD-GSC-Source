@@ -3,12 +3,12 @@
  * Script: hashed\script_1251a562fb9b0cd1.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_608c50392df8c7d1;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using script_62b05181360102cf;
 #using script_686729055b66c6e4;
 #using script_77be8cd2b6610d5;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;
 #using scripts\common\math;

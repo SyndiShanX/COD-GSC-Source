@@ -3,7 +3,7 @@
  * Script: scripts\zm\systems\zm_round_spawning.gsc
 ****************************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_3845c36a88cfa78b;
 #using script_41192eca2fff2db6;

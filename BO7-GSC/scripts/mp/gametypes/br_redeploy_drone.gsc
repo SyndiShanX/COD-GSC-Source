@@ -4,8 +4,8 @@
 ******************************************************/
 
 #using script_263974019a8ba3fa;
-#using script_3d06c41d9bc72c6e;
-#using script_4440095dbe990b46;
+#using scripts\mp\utility\audio_utility.gsc;
+#using scripts\mp\structspawnconfig.gsc;
 #using scripts\common\debug;
 #using scripts\common\devgui;
 #using scripts\common\omnvar_utility;

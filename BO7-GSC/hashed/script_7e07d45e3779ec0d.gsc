@@ -3,12 +3,12 @@
  * Script: hashed\script_7e07d45e3779ec0d.gsc
 **********************************************/
 
-#using script_2b499275e54a90c0;
-#using script_2f9865564c75a1d7;
-#using script_34a396b44ede2542;
-#using script_45795d34fc12632a;
+#using scripts\mp\superdeploy.gsc;
+#using scripts\mp\common\equipment\advanced_supply_drop.gsc;
+#using scripts\mp\br\gametypes\br_armory_kiosk.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_49e4a4c208f44b76;
-#using script_75fa5e2835aeb1ae;
+#using scripts\mp\br\gametypes\br_gametype_truckwar.gsc;
 #using scripts\common\script;
 #using scripts\common\utility;
 #using scripts\common\values;

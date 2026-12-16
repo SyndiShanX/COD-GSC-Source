@@ -3,30 +3,30 @@
  * Script: hashed\script_63a08d721a3267bc.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_1ad67fd5a48925d;
 #using script_1ade2fa7cae9593d;
-#using script_1c1c075eae656377;
-#using script_24d4e30945486681;
-#using script_2aa77b5f4dfc2051;
-#using script_2db0f4bfa718d997;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\br\gametypes\br_strongholds.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_weapons.gsc;
 #using script_353e34c229ca1589;
 #using script_3a5f079804604bc4;
 #using script_3c73e783818a9a01;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
 #using script_5ae27f052cdec39;
-#using script_6071a06f8cd1e95;
-#using script_615b2c8d8d9d50db;
-#using script_6899515ff500b795;
+#using scripts\mp\br\gametypes\br_headgear.gsc;
+#using scripts\mp\br\gametypes\br_elite_broken_arrow.gsc;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_68bfedf2ed730bd;
 #using script_69ea0c12304c130;
-#using script_6a15e432500b045a;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
 #using script_734dce84c468439b;
-#using script_75fa5e2835aeb1ae;
+#using scripts\mp\br\gametypes\br_gametype_truckwar.gsc;
 #using script_7bb4ef26531a632;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\utility;
 #using scripts\common\weapon;
 #using scripts\mp\armor;

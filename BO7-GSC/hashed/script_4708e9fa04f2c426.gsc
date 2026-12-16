@@ -3,10 +3,10 @@
  * Script: hashed\script_4708e9fa04f2c426.gsc
 **********************************************/
 
-#using script_2829d2db01ee3698;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_boss_fight.gsc;
 #using script_2d59c90cd0791757;
-#using script_2f6671165863f84d;
-#using script_3b96202841389309;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_glocke_drop.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_wunderbarrage.gsc;
 #using script_4714f11e284c32a4;
 #using script_53600bb9c82cbdf2;
 #using script_53651341190c5aab;

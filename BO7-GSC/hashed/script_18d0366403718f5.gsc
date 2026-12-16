@@ -4,9 +4,9 @@
 *********************************************/
 
 #using script_1c521c9e075c0194;
-#using script_23487de2136ef24e;
-#using script_607867f00595d494;
-#using script_7034ddd51a6e82c6;
+#using scripts\mp\maps\mp_sat_rm_express\mp_sat_rm_express_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_express\mp_sat_rm_express_lighting.gsc;
+#using scripts\mp\maps\mp_sat_rm_express\gen\mp_sat_rm_express_art.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\compass;
 #using scripts\mp\load;

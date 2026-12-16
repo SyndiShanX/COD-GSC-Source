@@ -3,19 +3,19 @@
  * Script: hashed\script_4d274cc4ff5bdb5.gsc
 *********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_21f6168ac622f17e;
 #using script_260830c4068c44eb;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_40b59d0e3258fa0e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_wander.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5fc1b76d5342bc8c;
 #using script_5fe72c07c7c7fc91;
 #using script_636bd827a012af12;
-#using script_6c2f6a14fa53759e;
-#using script_72ace123f7289772;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\common\equipment\decoy_grenade.gsc;
 #using script_d63697598f8e713;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\scene;

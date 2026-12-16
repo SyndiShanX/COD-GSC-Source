@@ -3,8 +3,8 @@
  * Script: hashed\script_d79f4feed7d0186.gsc
 *********************************************/
 
-#using script_1caeae196852962;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_35ea2ad71d73089b;
 #using script_56e2519a4d33f9a2;
 #using script_6995a3eb7d571a9f;

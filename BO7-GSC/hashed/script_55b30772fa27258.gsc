@@ -5,7 +5,7 @@
 
 #using script_148f412c569f3293;
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2ac9beb1e2a3768f;
 #using script_60cd1c57e94be8d7;
 #using script_636bd827a012af12;

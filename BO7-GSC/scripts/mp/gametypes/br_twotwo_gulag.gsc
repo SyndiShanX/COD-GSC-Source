@@ -7,7 +7,7 @@
 #using script_3583ff375ab3a91e;
 #using script_3c9b67071a28b0ed;
 #using script_3ceee332bf1eaf4b;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_5bc60484d17fa95c;
 #using scripts\common\script;
 #using scripts\common\scriptable;

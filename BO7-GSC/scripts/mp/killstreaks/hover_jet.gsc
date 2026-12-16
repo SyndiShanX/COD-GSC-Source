@@ -4,9 +4,9 @@
 ************************************************/
 
 #using script_100ca300e1fe4dde;
-#using script_42831e17551507bf;
-#using script_52b84e9c2380dcaf;
-#using script_568e616e7bced6de;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\killstreaks\chopper_support.gsc;
+#using scripts\mp\killstreaks\airstrike.gsc;
 #using scripts\common\anim;
 #using scripts\common\trace;
 #using scripts\common\utility;

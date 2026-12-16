@@ -4,12 +4,12 @@
 *********************************************/
 
 #using script_142c4b49b738e3d8;
-#using script_1a6a1f7bdb57d7ff;
-#using script_3ef59a6cab975205;
-#using script_4bc38131d8ecd20b;
-#using script_610d4a9bb9b2d531;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\zombie_amalgam\zombie_amalgam_parts.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

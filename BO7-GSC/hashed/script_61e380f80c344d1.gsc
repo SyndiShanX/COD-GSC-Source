@@ -3,15 +3,15 @@
  * Script: hashed\script_61e380f80c344d1.gsc
 *********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_25a8fa2ac8997425;
-#using script_2e262e1987b0b66f;
-#using script_3b3991e0b89ff57b;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\zm\zm_player.gsc;
+#using scripts\mp\weaponmetadata.gsc;
 #using script_49e4a4c208f44b76;
-#using script_5690feaa6b54a81f;
-#using script_640075fcb077c6bc;
-#using script_657b2a82bbbae3f0;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

@@ -3,17 +3,17 @@
  * Script: scripts\common\ai\aitypes\zombie_shade\zombie_shade.gsc
 *******************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_284f405aa259887b;
 #using script_3d43fcf748e46bdf;
-#using script_5004300c8ee32b35;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_dismemberment.gsc;
 #using script_50409b85a7ae7a30;
 #using script_612512fe7c58049f;
-#using script_64242b56109110ca;
-#using script_6c2f6a14fa53759e;
-#using script_7249d2bc885b60ef;
+#using scripts\common\ai\aitypes\zombie_shade\zombie_shade_loot_consume.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_ranged_attack.gsc;
 #using script_7343985786c83be6;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\asm_bb;
 #using scripts\common\callbacks;

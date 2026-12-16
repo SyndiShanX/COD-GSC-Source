@@ -3,20 +3,20 @@
  * Script: hashed\script_3b2f3564df0aea4.gsc
 *********************************************/
 
-#using script_11e4121d8dd508f;
-#using script_1470d62646b2bd4;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_beam_attack.gsc;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_summon.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_34e282c8975f89d3;
-#using script_3606140c3075cf8a;
-#using script_380194b81c38cd1a;
-#using script_40f3d3cf813a9d9;
-#using script_4d9fe0136c6924a3;
-#using script_592fb75adae93a5;
-#using script_5983334a62b08197;
-#using script_6c2f6a14fa53759e;
-#using script_6f42bff616db8bc3;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_leg.gsc;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_move.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_vox.gsc;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_audio.gsc;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_missile.gsc;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_aetheric_energy.gsc;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_metabones.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_hermes\zombie_hermes_vehicle.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using scripts\asm\asm;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

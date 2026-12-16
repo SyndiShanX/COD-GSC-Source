@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_32d93a194074fa6a;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using scripts\common\progression_utility;
 #using scripts\mp\flags;
 #using scripts\mp\laststand;

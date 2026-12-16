@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_21f6168ac622f17e;
 #using script_2399696a9d953451;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_3774b0533d79d9a0;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
 #using script_3baaedef64f29ab7;
 #using script_49e4a4c208f44b76;
 #using script_4a3480d2e0833b9b;
@@ -19,7 +19,7 @@
 #using script_5fe72c07c7c7fc91;
 #using script_636bd827a012af12;
 #using script_66878054d141dbc0;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_72c560c01b74f3db;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;

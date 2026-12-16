@@ -3,7 +3,7 @@
  * Script: hashed\script_4826e8d989e9435b.gsc
 **********************************************/
 
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using script_f3a280c3232484d;
 #using scripts\common\utility;
 #using scripts\common\weapon;

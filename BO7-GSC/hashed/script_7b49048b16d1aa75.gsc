@@ -3,11 +3,11 @@
  * Script: hashed\script_7b49048b16d1aa75.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_353e34c229ca1589;
 #using script_74e6f1aa7cbd0a56;
 #using script_ae3d6d8e8ba78b9;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

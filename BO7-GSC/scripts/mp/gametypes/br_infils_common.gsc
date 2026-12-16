@@ -8,7 +8,7 @@
 #using script_23eca243497ca70a;
 #using script_26ccbfe3954cacf4;
 #using script_289ea7ea13a4a6cc;
-#using script_43a8093656c84856;
+#using scripts\mp\music_br.gsc;
 #using script_460388debe8a31d1;
 #using scripts\common\notetrack;
 #using scripts\common\script;

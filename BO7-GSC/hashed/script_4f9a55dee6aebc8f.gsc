@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_3c9b67071a28b0ed;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\utility;
 #using scripts\mp\ai_fortress;
 #using scripts\mp\emp_debuff;

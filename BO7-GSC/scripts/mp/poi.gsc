@@ -5,7 +5,7 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_353e34c229ca1589;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using script_3c8ea7f78632414c;
 #using script_44d041e3f6378fc4;
 #using script_49e4a4c208f44b76;

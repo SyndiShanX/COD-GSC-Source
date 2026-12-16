@@ -3,7 +3,7 @@
  * Script: hashed\script_3ff2458477d23489.gsc
 **********************************************/
 
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\br_contract_manager;

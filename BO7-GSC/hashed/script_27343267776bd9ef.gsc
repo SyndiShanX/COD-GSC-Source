@@ -9,7 +9,7 @@
 #using script_407972ed40797fe5;
 #using script_5151aa1c43d055dc;
 #using script_6137b1347e4f3445;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_6d87e612fb874e64;
 #using script_764cab28b23ab290;
 #using script_87170f8cc7bd7f6;

@@ -3,10 +3,10 @@
  * Script: hashed\script_60d89d93809619ff.gsc
 **********************************************/
 
-#using script_34460de4e57118e0;
-#using script_44ff46fb0348dde6;
-#using script_5922e67534ac2424;
-#using script_90af49bdf4dec72;
+#using scripts\common\active_env\portals.gsc;
+#using scripts\mp\maps\mp_sat_flushed\gen\mp_sat_flushed_art.gsc;
+#using scripts\mp\maps\mp_sat_flushed\mp_sat_flushed_fx.gsc;
+#using scripts\mp\maps\mp_sat_flushed\mp_sat_flushed_lighting.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\mp\animation_suite;
 #using scripts\mp\compass;

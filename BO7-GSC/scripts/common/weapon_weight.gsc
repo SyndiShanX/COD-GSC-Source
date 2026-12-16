@@ -3,7 +3,7 @@
  * Script: scripts\common\weapon_weight.gsc
 ********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\weapon;

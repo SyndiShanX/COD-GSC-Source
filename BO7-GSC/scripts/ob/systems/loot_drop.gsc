@@ -3,7 +3,7 @@
  * Script: scripts\ob\systems\loot_drop.gsc
 ********************************************/
 
-#using script_638d701d263ee1ed;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\throttle;
 #using scripts\mp\loot\common_item;

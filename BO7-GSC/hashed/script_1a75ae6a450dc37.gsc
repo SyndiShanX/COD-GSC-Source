@@ -3,8 +3,8 @@
  * Script: hashed\script_1a75ae6a450dc37.gsc
 *********************************************/
 
-#using script_4bc38131d8ecd20b;
-#using script_6a3265fb13279b84;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\zombie_viper_mini\zombie_viper_mini.gsc;
 #using scripts\asm\asm;
 #using scripts\common\metabone;
 #using scripts\common\values;

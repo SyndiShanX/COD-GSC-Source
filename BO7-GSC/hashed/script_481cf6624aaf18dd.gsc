@@ -3,9 +3,9 @@
  * Script: hashed\script_481cf6624aaf18dd.gsc
 **********************************************/
 
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_53c2c322b3861114;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_691964752cc35e6;
 #using script_6a5bf3f75430c3e9;
 #using scripts\common\ai\ai_spawn_director;

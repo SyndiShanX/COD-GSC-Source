@@ -3,12 +3,12 @@
  * Script: hashed\script_5cdea9fec9d024f8.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
-#using script_29f1dd8318cea141;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis_quest_mq.gsc;
 #using script_4382611bb6bbf2a0;
-#using script_54d715ffd004a854;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_music.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 

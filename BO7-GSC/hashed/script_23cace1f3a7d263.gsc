@@ -3,11 +3,11 @@
  * Script: hashed\script_23cace1f3a7d263.gsc
 *********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2888c85c23421a20;
-#using script_608c50392df8c7d1;
-#using script_73a03aaf11b641f5;
-#using script_f01501ac138f999;
+#using scripts\common\functionals_utility.gsc;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\math;

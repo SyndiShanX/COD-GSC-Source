@@ -3,18 +3,18 @@
  * Script: hashed\script_3ba698d227d93aa7.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16555c1140262e45;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1d595888aac12e52;
 #using script_2399696a9d953451;
 #using script_2a9058c1321cd25d;
 #using script_2b51dca51198db31;
-#using script_2f9543776d129cd;
-#using script_31805e8ef07bfa53;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_3865eabfc59f0765;
-#using script_398091378a840fd8;
-#using script_39ed36ec8127fdd0;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\ob\systems\ob_music.gsc;
 #using script_3ab6e780a7cbd499;
 #using script_3edd59d0d3fc3262;
 #using script_42808e5693e44510;
@@ -22,8 +22,8 @@
 #using script_60cd1c57e94be8d7;
 #using script_61b40095fd0502f0;
 #using script_6dcf9f54cbf3594f;
-#using script_6fd2f8dba4845b5a;
-#using script_f01501ac138f999;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai;

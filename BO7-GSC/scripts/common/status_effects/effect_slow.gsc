@@ -4,7 +4,7 @@
 *********************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3774b0533d79d9a0;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\asm_bb;
 #using scripts\common\ai;

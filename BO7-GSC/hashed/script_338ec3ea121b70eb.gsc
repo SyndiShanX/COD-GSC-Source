@@ -3,15 +3,15 @@
  * Script: hashed\script_338ec3ea121b70eb.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_159e69834267c720;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_1c638c54a5ece5f7;
 #using script_2cd07641bf71242a;
-#using script_40b59d0e3258fa0e;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_wander.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_5fbb037f63a7a8a1;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

@@ -3,19 +3,19 @@
  * Script: hashed\script_2b352aad1f80b92.gsc
 *********************************************/
 
-#using script_1667bc66bcc6e6e2;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
-#using script_2301d27669c5a079;
-#using script_27623f7ac600060c;
-#using script_2af91afcd2ee0028;
-#using script_2e262e1987b0b66f;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\zm\points.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\weapons\zm_damage.gsc;
+#using scripts\mp\zm\zm_player.gsc;
 #using script_38234c6dc0321d2a;
-#using script_3ca070ee1ba8337c;
-#using script_53640cdf4c3c6c0c;
-#using script_54d715ffd004a854;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\maps\zm_sat_scarab\zm_sat_scarab_rb.gsc;
+#using scripts\mp\zm\systems\zm_music.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\trace;
@@ -1021,7 +1021,7 @@ function private function_f3663348c5c3d079(tile, var_d40e9ee4eeeb5444) {
     tile moveTo(tile.var_b7b6b076095da147 - (0, 0, 750), 1.5, 0.1);
     playworldsound(tile.origin, #"hash_ea0886f3ed8cfc9a");
     wait 60;
-    playworldsound(tile.origin + (0, 0, 750), #"hash_4782acdb9598c0a6");
+    playworldsound(tile.origin + (0, 0, 750), #"evt_scarab_mq_tilepuzzle_tile_reset");
     tile moveTo(tile.var_8ce8a6b3be830a39 + (0, 0, 1), 3, 0, 2);
     tile waittill(#"movedone");
     tile moveTo(tile.var_8ce8a6b3be830a39, 0.3, 0.2, 0.1);
@@ -1030,7 +1030,7 @@ function private function_f3663348c5c3d079(tile, var_d40e9ee4eeeb5444) {
     return false;
   }
 
-  tile playSound(#"hash_718f4a1c42a81084");
+  tile playSound(#"evt_scarab_mq_tilepuzzle_tile_complete");
 
   iprintlnbold("<dev string:x69>" + var_d40e9ee4eeeb5444);
 

@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1caec33966b9b38;
+#using scripts\mp\maps\mp_sat_tilted\mp_sat_tilted_lighting.gsc;
 #using script_1f0925d68f1e342a;
-#using script_2d24748f8927d092;
+#using scripts\mp\maps\mp_sat_tilted\gen\mp_sat_tilted_art.gsc;
 #using script_353e34c229ca1589;
 #using script_49ad4836e54c2e6b;
-#using script_7c60e9457f57b5a2;
+#using scripts\mp\maps\mp_sat_tilted\mp_sat_tilted_fx.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\common\scriptable;
 #using scripts\common\utility;

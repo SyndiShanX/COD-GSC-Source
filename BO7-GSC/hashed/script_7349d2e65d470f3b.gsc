@@ -5,7 +5,7 @@
 
 #using script_35ea2ad71d73089b;
 #using script_56e2519a4d33f9a2;
-#using script_593d3c2f92cbc61b;
+#using scripts\mp\common\equipment\ammo_box.gsc;
 #using script_785265c2027066bf;
 #using scripts\common\utility;
 #using scripts\common\values;

@@ -3,18 +3,18 @@
  * Script: hashed\script_b08cfd938b4688f.gsc
 *********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1667bc66bcc6e6e2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_214060780e647f61;
 #using script_236edd51aea4c314;
-#using script_27623f7ac600060c;
-#using script_2af91afcd2ee0028;
-#using script_3ca070ee1ba8337c;
-#using script_54d715ffd004a854;
-#using script_589e3e2722521c84;
-#using script_640075fcb077c6bc;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\weapons\zm_damage.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_music.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\debug;
@@ -1170,7 +1170,7 @@ function private function_39d77a454dfa20b3() {
   utility::flag_wait("scriptables_ready");
 
   foreach(layer in var_c4ee686de4669900) {
-    layer setscriptablepartstate(#"hash_35914e46e8f06952", hashcat(#"hash_19c81b7638d27c71", layer.idx + 1));
+    layer setscriptablepartstate(#"sat_zm_prop_uther_arrow", hashcat(#"hash_19c81b7638d27c71", layer.idx + 1));
   }
 }
 
@@ -1424,7 +1424,7 @@ function private function_86677aab8cb180f6(skipped = 0) {
 
       foreach(layer in self.var_c4ee686de4669900) {
         layer show();
-        layer setscriptablepartstate(#"hash_35914e46e8f06952", hashcat(#"hash_19c81b7638d27c71", layer.idx + 1));
+        layer setscriptablepartstate(#"sat_zm_prop_uther_arrow", hashcat(#"hash_19c81b7638d27c71", layer.idx + 1));
       }
 
       self.rotations = 0;

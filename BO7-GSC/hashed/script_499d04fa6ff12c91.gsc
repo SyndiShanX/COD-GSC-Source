@@ -4,18 +4,18 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_15cfcb3ef3b9c20b;
-#using script_1aae2eb1ef28b239;
-#using script_1caeae196852962;
-#using script_27623f7ac600060c;
-#using script_398091378a840fd8;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4e547d9fe57999c6;
+#using scripts\mp\vehicles\palfa_shared.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_569138730a0a130f;
-#using script_7bef99a2b184bfd5;
-#using script_b90e9249b83faa5;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
+#using scripts\mp\content_manager.gsc;
+#using scripts\common\activity_nexus\activity_progress_tracking.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\anim\utility_common;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;

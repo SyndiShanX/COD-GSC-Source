@@ -3,7 +3,7 @@
  * Script: hashed\script_53600bb9c82cbdf2.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_2d59c90cd0791757;
 #using script_3aa124d2660239e3;
@@ -11,9 +11,9 @@
 #using script_4714f11e284c32a4;
 #using script_4f9ce8d249a99f4a;
 #using script_63715c31ee91a2d9;
-#using script_640075fcb077c6bc;
-#using script_6c2f6a14fa53759e;
-#using script_7129baf8ee832ed2;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

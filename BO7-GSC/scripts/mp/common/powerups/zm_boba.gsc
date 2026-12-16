@@ -4,10 +4,10 @@
 **************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_25a8fa2ac8997425;
-#using script_3ca070ee1ba8337c;
-#using script_4f24ca7a470a5fa8;
-#using script_640075fcb077c6bc;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
 #using scripts\common\powerups;
 #using scripts\common\utility;
 #using scripts\common\values;

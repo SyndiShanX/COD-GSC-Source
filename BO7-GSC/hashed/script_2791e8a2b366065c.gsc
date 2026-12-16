@@ -3,9 +3,9 @@
  * Script: hashed\script_2791e8a2b366065c.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\mp\hud_message;
@@ -25,7 +25,7 @@ function function_390dbcb5f7a7164a() {
 
   common_item::function_4b30c091d3b04a25("revive");
   common_item::function_84174b793b5fe9a7("revive", #"use", &use_revive);
-  common_item::function_84174b793b5fe9a7("revive", #"hash_7e229a719d57bfe1", &function_f184dea31c227de3);
+  common_item::function_84174b793b5fe9a7("revive", #"canautouse", &function_f184dea31c227de3);
   common_item::function_84174b793b5fe9a7("revive", #"hash_9e49dfaa7c147654", &function_d97178d5e4eaf320);
   common_item::function_84174b793b5fe9a7("revive", #"hash_3b20384273982dc8", &function_b7597c8d2f248468);
   common_item::function_84174b793b5fe9a7("revive", #"hash_3a8f206ff8490fd2", &remove_current_revive);

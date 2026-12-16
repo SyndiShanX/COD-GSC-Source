@@ -3,15 +3,15 @@
  * Script: hashed\script_191ba368ff79359f.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_3ab6e780a7cbd499;
-#using script_59fa90977ebe24c4;
+#using scripts\mp\objective_marker_bundle_helper_mp.gsc;
 #using script_5cb6af9395d116c0;
 #using script_636bd827a012af12;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;

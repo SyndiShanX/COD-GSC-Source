@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_1f0925d68f1e342a;
-#using script_4139f613384f5744;
+#using scripts\mp\maps\mp_sat_frontier\mp_sat_frontier_lighting.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_5b4184c9fd46024a;
-#using script_5ba0e34a56072ebe;
+#using scripts\mp\maps\mp_sat_frontier\gen\mp_sat_frontier_art.gsc;
+#using scripts\mp\maps\mp_sat_frontier\mp_sat_frontier_fx.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\compass;

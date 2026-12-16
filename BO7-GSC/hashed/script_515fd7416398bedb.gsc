@@ -3,8 +3,8 @@
  * Script: hashed\script_515fd7416398bedb.gsc
 **********************************************/
 
-#using script_2e262e1987b0b66f;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\zm_player.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

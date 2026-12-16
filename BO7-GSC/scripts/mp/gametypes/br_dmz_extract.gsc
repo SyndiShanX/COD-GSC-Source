@@ -3,12 +3,12 @@
  * Script: scripts\mp\gametypes\br_dmz_extract.gsc
 ***************************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_2d9d24f7c63ac143;
 #using script_3aacf02225ca0da5;
 #using script_3c9b67071a28b0ed;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using script_5c65d346ac65390c;
 #using script_b7a9ce0a2282b79;
 #using scripts\common\callbacks;

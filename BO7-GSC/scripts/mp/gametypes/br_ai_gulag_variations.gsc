@@ -4,7 +4,7 @@
 ***********************************************************/
 
 #using script_3583ff375ab3a91e;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\asm_bb;
 #using scripts\common\cap;

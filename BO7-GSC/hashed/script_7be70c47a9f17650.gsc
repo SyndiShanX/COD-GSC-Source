@@ -17,7 +17,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boots", #"use", &Use);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boots", #"hash_7e229a719d57bfe1", &function_7d25c181433c3617);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boots", #"canautouse", &function_7d25c181433c3617);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boots", #"canspawn", &function_87641838b6d07c);
   utility::add_fx("ztron_player_speed_boots", "vfx_sat_zm_boots_ztron");
 }

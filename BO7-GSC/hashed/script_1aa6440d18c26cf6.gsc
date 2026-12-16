@@ -3,9 +3,9 @@
  * Script: hashed\script_1aa6440d18c26cf6.gsc
 **********************************************/
 
-#using script_685fe4333d8372d8;
-#using script_6c2f6a14fa53759e;
-#using script_6ed201c5af7d130e;
+#using scripts\mp\common\weapons\ww_shared.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\debug;
@@ -825,7 +825,7 @@ function private function_2e9f68e848c8e907(paplevel) {
     playFX(utility::getfx("vfx_sat_gameplay_zm_weapons_ww_hornet_cat_despawning"), var_a79c68ae0ee765e9);
   }
 
-  playsoundatpos(var_a79c68ae0ee765e9, #"hash_25b2334a431ab8e8");
+  playsoundatpos(var_a79c68ae0ee765e9, #"evt_cat_transformation_spawn_out");
   level.var_7bc412eb0d83936e = arrayremove(level.var_7bc412eb0d83936e, self);
   self delete();
 }

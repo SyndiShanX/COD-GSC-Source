@@ -4,14 +4,14 @@
 *********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_1caeae196852962;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_1e11556dad6c9df0;
-#using script_27623f7ac600060c;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\currency.gsc;
 #using script_53d999e26576a580;
-#using script_7acec0c0a67ad677;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

@@ -7,7 +7,7 @@
 #using script_380ce71bf263d28b;
 #using script_5151aa1c43d055dc;
 #using script_764cab28b23ab290;
-#using script_76cd7ded40cbb9ae;
+#using scripts\mp\challenges\zombie_challenges.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\telemetry_utils;
 #using scripts\common\utility;

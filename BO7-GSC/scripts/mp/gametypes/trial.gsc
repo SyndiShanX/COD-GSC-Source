@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\trial.gsc
 ******************************************/
 
-#using script_28320ecc98c34e49;
+#using scripts\mp\br\gametypes\br.gsc;
 #using script_353e34c229ca1589;
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;

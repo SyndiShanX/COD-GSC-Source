@@ -3,17 +3,17 @@
  * Script: hashed\script_4c1e16e1162d066f.gsc
 **********************************************/
 
-#using script_1e8bac323888e21b;
-#using script_2c52716c770ac80c;
-#using script_3772e1b53b6011dc;
-#using script_398091378a840fd8;
+#using scripts\mp\common\equipment\combataxe.gsc;
+#using scripts\mp\common\equipment\mini_sentry.gsc;
+#using scripts\mp\common\equipment\sensor_grenade.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_4a3480d2e0833b9b;
 #using script_4d0423a04b5e07d6;
-#using script_501664a0dffc664d;
-#using script_5734f982c50530c8;
+#using scripts\mp\common\equipment\molotov.gsc;
+#using scripts\mp\common\equipment\c4.gsc;
 #using script_6549c4611bbb9960;
-#using script_6c2f6a14fa53759e;
-#using script_72ace123f7289772;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\common\equipment\decoy_grenade.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\status_effects\effect_slow;
 #using scripts\common\utility;

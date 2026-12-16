@@ -3,10 +3,10 @@
  * Script: hashed\script_f98fbfa0e7dab5.gsc
 ********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_589e3e2722521c84;
-#using script_6439d5e1b48a2ba2;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_fergus.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

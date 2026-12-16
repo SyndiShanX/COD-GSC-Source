@@ -3,11 +3,11 @@
  * Script: hashed\script_374203d4d751df0e.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_1667bc66bcc6e6e2;
-#using script_27623f7ac600060c;
-#using script_30970d772ce45da1;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\zm_rabbithole.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;
@@ -500,7 +500,7 @@ function function_851c146b4db9eaca(interact, player) {
 }
 
 function function_5b79c559993eed2(player) {
-  playworldsound(level.var_6d2d6283c0a475b4.origin + (0, 0, 25), #"hash_5f13eee5e0b0dcaf");
+  playworldsound(level.var_6d2d6283c0a475b4.origin + (0, 0, 25), #"uin_zm_common_pickup_item_paper");
   self freescriptable();
   level.var_6d2d6283c0a475b4 delete();
   level utility::flag_set("toy_picked_up");

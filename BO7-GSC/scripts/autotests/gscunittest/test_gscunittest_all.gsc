@@ -92,7 +92,6 @@ function test() {
   autotests::function_6bea76bb2060a98a("atomic");
   autotests::function_fd908a9139754710(var_e0643153a905428);
   waitframe();
-
 }
 
 function error() {}

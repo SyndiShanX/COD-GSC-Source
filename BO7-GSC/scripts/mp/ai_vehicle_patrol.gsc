@@ -4,7 +4,7 @@
 ********************************************/
 
 #using script_33e3590e7eb028f3;
-#using script_5f2318e436282ba1;
+#using scripts\mp\br\gametypes\br_dmz_radiation.gsc;
 #using script_d63697598f8e713;
 #using scripts\common\callbacks;
 #using scripts\common\math;

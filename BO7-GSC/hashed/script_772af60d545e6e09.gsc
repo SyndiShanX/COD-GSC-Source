@@ -3,11 +3,11 @@
  * Script: hashed\script_772af60d545e6e09.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_1ddfc951cf926b09;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\common\activity_nexus\activity_voting.gsc;
 #using script_2b062cc62170d7a8;
-#using script_31805e8ef07bfa53;
-#using script_569138730a0a130f;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
 #using script_76a9469bdb2c8bb1;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\data_tracker;

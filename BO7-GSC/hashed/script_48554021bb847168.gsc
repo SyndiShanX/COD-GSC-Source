@@ -5,8 +5,8 @@
 
 #using script_21eb8cfd25d4abbc;
 #using script_33e2342dc25f36ce;
-#using script_4a1f816afb4feb90;
-#using script_568e616e7bced6de;
+#using scripts\mp\killstreaks\auto_drone.gsc;
+#using scripts\mp\killstreaks\airstrike.gsc;
 #using script_68c9c628ce1ce624;
 #using script_6d10c19a2fe783a4;
 #using script_7e6e889d00ab1286;

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_1069786fefca321e;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_5c65d346ac65390c;
 #using scripts\anim\dialogue;
 #using scripts\common\anim;

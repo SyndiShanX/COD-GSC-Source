@@ -3,15 +3,15 @@
  * Script: scripts\common\ai\aitypes\zombie_base\zombie_base.gsc
 *****************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_1e201f103b99a7a8;
-#using script_480d8775b87d1c2a;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_liveragdoll.gsc;
 #using script_4d74c7d12528d777;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
-#using script_7249d2bc885b60ef;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_ranged_attack.gsc;
 #using script_791efa6e26314cd5;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

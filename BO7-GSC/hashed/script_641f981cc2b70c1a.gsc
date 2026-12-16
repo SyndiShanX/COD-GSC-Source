@@ -3,18 +3,18 @@
  * Script: hashed\script_641f981cc2b70c1a.gsc
 **********************************************/
 
-#using script_176a23bf33ecb7df;
-#using script_191ec2bcea8f4f11;
-#using script_1bc41c41033b33a0;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\outofrange.gsc;
 #using script_2bf5529af94c9a0;
 #using script_33e3590e7eb028f3;
 #using script_35ea2ad71d73089b;
 #using script_49e4a4c208f44b76;
 #using script_4bc071ceee4f6a86;
 #using script_4f9ce8d249a99f4a;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_56e2519a4d33f9a2;
-#using script_5a8c477067090fe4;
+#using scripts\mp\common\equipment\haywire.gsc;
 #using script_69b805511ed79cb8;
 #using script_70d399b96f8edd30;
 #using script_785265c2027066bf;

@@ -3,17 +3,17 @@
  * Script: scripts\common\ai\aitypes\zombie_viper\zombie_viper.gsc
 *******************************************************************/
 
-#using script_151f9510acfc6ac9;
-#using script_1622db5f27c31c3f;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_projectile_attack.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_3063a3a5a2e024a0;
-#using script_610d4a9bb9b2d531;
-#using script_61f9761e9c332cde;
-#using script_6c2f6a14fa53759e;
-#using script_770bd05c6f9502a8;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_leap_attack.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
+#using scripts\common\ai\aitypes\zombie_viper\zombie_viper_shield.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_viper\zombie_viper_leap_attack.gsc;
 #using script_790c61e9438e5f33;
-#using script_7e916efe0ee8c563;
-#using script_84fa446b89e25f5;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
+#using scripts\common\ai\aitypes\zombie_viper\zombie_viper_audio.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\trace;

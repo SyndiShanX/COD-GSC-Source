@@ -9,8 +9,8 @@
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_51e351e3fad4f9d2;
-#using script_55beca462718d1fa;
-#using script_56b9d85267fc33cd;
+#using scripts\mp\gametypes\skirmish_bounty.gsc;
+#using scripts\mp\gametypes\skirmish_util.gsc;
 #using script_7af4b8f37e520205;
 #using script_d661692006989e6;
 #using scripts\common\omnvar_utility;

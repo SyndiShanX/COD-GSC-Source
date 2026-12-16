@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_2ed4478111b4ea41;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using script_9880b9dc28bc25e;
 #using scripts\aitypes\zombie_base\zombie_base_dismemberment;
 #using scripts\common\ai;

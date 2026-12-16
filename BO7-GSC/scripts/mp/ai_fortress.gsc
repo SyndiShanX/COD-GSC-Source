@@ -4,14 +4,14 @@
 **************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
-#using script_24d4e30945486681;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_strongholds.gsc;
 #using script_30a611dc97bb45c;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_47921c3b43f0ab85;
 #using script_49e4a4c208f44b76;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\ai_mp_controller;

@@ -3,8 +3,8 @@
  * Script: hashed\script_50fb9476adfdc82b.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_585fd210247abadb;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\ob\ob_dialogue_util.gsc;
 #using scripts\common\utility;
 
 #namespace namespace_a445344683b95f2d;

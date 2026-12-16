@@ -5,8 +5,8 @@
 
 #using script_1ade2fa7cae9593d;
 #using script_2b51dca51198db31;
-#using script_38a2a2c62d6be2ed;
-#using script_52f6e21d675cefec;
+#using scripts\mp\common\equipment\trophy_system.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_762e73cd6088bff;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;

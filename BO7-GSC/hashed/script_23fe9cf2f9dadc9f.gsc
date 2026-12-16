@@ -3,11 +3,11 @@
  * Script: hashed\script_23fe9cf2f9dadc9f.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_2aa77b5f4dfc2051;
-#using script_4d5934d09ed188d8;
-#using script_5b1a7d2a95d1348b;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\br\gametypes\br_jugg_common.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\system;
 

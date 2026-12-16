@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\throwback_marker.gsc
 *******************************************************/
 
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 #using scripts\mp\utility\inventory_utility;

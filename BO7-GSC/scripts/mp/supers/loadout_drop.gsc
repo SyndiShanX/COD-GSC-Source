@@ -3,9 +3,9 @@
  * Script: scripts\mp\supers\loadout_drop.gsc
 **********************************************/
 
-#using script_2dd474dd34f5b91d;
-#using script_42831e17551507bf;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\scripted_weapons.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\utility;
 #using scripts\common\values;

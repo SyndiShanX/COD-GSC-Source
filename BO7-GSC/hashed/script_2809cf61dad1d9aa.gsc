@@ -3,27 +3,27 @@
  * Script: hashed\script_2809cf61dad1d9aa.gsc
 **********************************************/
 
-#using script_153326c39c6d37eb;
-#using script_1667bc66bcc6e6e2;
+#using scripts\common\puzzles\frequency_matching_puzzle.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_208a12cbcccbfa63;
-#using script_213d03d2e07274e2;
+#using scripts\common\interactive_notes.gsc;
 #using script_236edd51aea4c314;
-#using script_27623f7ac600060c;
-#using script_2af91afcd2ee0028;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\weapons\zm_damage.gsc;
 #using script_2bf5529af94c9a0;
-#using script_3b96202841389309;
-#using script_3ca070ee1ba8337c;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_wunderbarrage.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\scripted_weapons.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_589e3e2722521c84;
-#using script_58a7afb94c0d7832;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\common\field_upgrades\field_upgrades_wiley_fox.gsc;
 #using script_5efe37e054c73937;
-#using script_640075fcb077c6bc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
 #using script_6549c4611bbb9960;
-#using script_6a3544644b02bfb7;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\debug;
 #using scripts\common\devgui;

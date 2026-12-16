@@ -10,9 +10,9 @@
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;
-#using script_5cc5299a9510992c;
+#using scripts\mp\emote.gsc;
 #using script_60e83c26eb0cc317;
-#using script_75101949899dfa98;
+#using scripts\mp\sprays.gsc;
 #using script_7af4b8f37e520205;
 #using script_7b1e082b2533e255;
 #using script_96c87e3da36868b;

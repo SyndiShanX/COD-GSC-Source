@@ -5,9 +5,9 @@
 
 #using script_13865ca76df87ea;
 #using script_16ea1b94f0f381b3;
-#using script_176a23bf33ecb7df;
-#using script_1e6436c24c84ed65;
-#using script_3d1056703e480320;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\equipment\haywire.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\elevators;
 #using scripts\common\trace;

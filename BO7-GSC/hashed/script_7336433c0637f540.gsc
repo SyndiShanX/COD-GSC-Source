@@ -3,7 +3,7 @@
  * Script: hashed\script_7336433c0637f540.gsc
 **********************************************/
 
-#using script_4eb10b8076cd40c;
+#using scripts\common\ai\aitypes\stealth.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

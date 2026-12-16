@@ -5,8 +5,8 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_2ed4478111b4ea41;
-#using script_3a9d7a7cfee99885;
-#using script_5a3ddb5a243b5221;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\equipmentroundscaling.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\throttle;

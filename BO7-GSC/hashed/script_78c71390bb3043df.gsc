@@ -3,10 +3,10 @@
  * Script: hashed\script_78c71390bb3043df.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_52000d51c914acf6;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
 #using script_5cc4a9ffe5bb8433;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

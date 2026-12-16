@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_3c8ea7f78632414c;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\supers;

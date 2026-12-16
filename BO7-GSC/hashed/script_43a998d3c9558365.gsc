@@ -3,7 +3,7 @@
  * Script: hashed\script_43a998d3c9558365.gsc
 **********************************************/
 
-#using script_6dd193bc79f364c6;
+#using scripts\mp\supers\teleport.gsc;
 #using scripts\asm\shared\mp\utility;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

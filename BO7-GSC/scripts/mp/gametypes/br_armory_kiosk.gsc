@@ -4,16 +4,16 @@
 ****************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_263974019a8ba3fa;
 #using script_2d9d24f7c63ac143;
 #using script_3583ff375ab3a91e;
-#using script_35fb601da585a5f6;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\currency.gsc;
 #using script_3c9b67071a28b0ed;
-#using script_4440095dbe990b46;
+#using scripts\mp\structspawnconfig.gsc;
 #using script_67cc94c07ab18d3a;
-#using script_6fc00a129d5e5f8a;
+#using scripts\mp\utility\train_utility.gsc;
 #using script_b7a9ce0a2282b79;
 #using scripts\common\ae_utility;
 #using scripts\common\damage_effects;

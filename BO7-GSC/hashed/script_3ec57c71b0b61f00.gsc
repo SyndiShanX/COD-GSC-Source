@@ -3,8 +3,8 @@
  * Script: hashed\script_3ec57c71b0b61f00.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_45795d34fc12632a;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_695729716dc6f653;
 #using scripts\common\trace;

@@ -4,21 +4,21 @@
 *********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_23f891c802b5e501;
+#using scripts\mp\br\gametypes\br_multi_circle_objectives.gsc;
 #using script_281f743dd62ba3d7;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
-#using script_3270b3444900be78;
-#using script_343d8973eb2ce99a;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_gametype_resurgence.gsc;
+#using scripts\mp\br\gametypes\br_rewards.gsc;
 #using script_353e34c229ca1589;
 #using script_3c8ea7f78632414c;
 #using script_3ceee332bf1eaf4b;
 #using script_44d041e3f6378fc4;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_5925e714a9b193a8;
-#using script_6e874715492d7515;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
 #using script_72af5a878a9d3397;
 #using script_7b1e082b2533e255;
 #using script_7c5632db7555b4f5;

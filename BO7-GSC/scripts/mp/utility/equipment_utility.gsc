@@ -3,7 +3,7 @@
  * Script: scripts\mp\utility\equipment_utility.gsc
 ****************************************************/
 
-#using script_1fbeee99aa30f848;
+#using scripts\mp\utility\dialog_utility.gsc;
 #using scripts\mp\class;
 #using scripts\mp\loot\common_item;
 #using scripts\mp\supers;

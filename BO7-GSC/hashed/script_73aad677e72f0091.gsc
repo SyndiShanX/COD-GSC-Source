@@ -3,9 +3,9 @@
  * Script: hashed\script_73aad677e72f0091.gsc
 **********************************************/
 
-#using script_249d3192df9d2276;
-#using script_6de77768959b3652;
-#using script_7bb9048e77d4e768;
+#using scripts\mp\maps\mp_sat_rm_vertigo\gen\mp_sat_rm_vertigo_art.gsc;
+#using scripts\mp\maps\mp_sat_rm_vertigo\mp_sat_rm_vertigo_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_vertigo\mp_sat_rm_vertigo_lighting.gsc;
 #using scripts\mp\animation_suite;
 #using scripts\mp\compass;
 #using scripts\mp\load;

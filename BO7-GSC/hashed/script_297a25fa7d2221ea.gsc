@@ -3,14 +3,14 @@
  * Script: hashed\script_297a25fa7d2221ea.gsc
 **********************************************/
 
-#using script_176a23bf33ecb7df;
+#using scripts\mp\chaff_debuff.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_2d110487966779fc;
 #using script_3c8ea7f78632414c;
 #using script_40ba88e19d658263;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_5a8c477067090fe4;
+#using scripts\mp\common\equipment\haywire.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;
 #using scripts\common\elevators;

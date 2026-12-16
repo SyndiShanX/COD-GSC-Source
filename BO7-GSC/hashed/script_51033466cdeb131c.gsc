@@ -3,7 +3,7 @@
  * Script: hashed\script_51033466cdeb131c.gsc
 **********************************************/
 
-#using script_2301d27669c5a079;
+#using scripts\mp\zm\points.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\callbacks;
 #using scripts\common\system;

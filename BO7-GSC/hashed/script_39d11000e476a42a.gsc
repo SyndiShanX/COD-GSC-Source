@@ -3,8 +3,8 @@
  * Script: hashed\script_39d11000e476a42a.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_5690feaa6b54a81f;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\rewards\reward_cache_settings;
 #using scripts\ob\activities\ob_activity_definition_utils;
 #using scripts\ob\activities\ob_objective_rewards;

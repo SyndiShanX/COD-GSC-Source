@@ -4,7 +4,7 @@
 ***********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_568e616e7bced6de;
+#using scripts\mp\killstreaks\airstrike.gsc;
 #using script_76006a1eb71d956e;
 #using scripts\common\callbacks;
 #using scripts\common\debug;

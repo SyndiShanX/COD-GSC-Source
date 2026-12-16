@@ -3,10 +3,10 @@
  * Script: hashed\script_b1029dbd1504632.gsc
 *********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_3ca070ee1ba8337c;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\powerups;
 #using scripts\common\system;

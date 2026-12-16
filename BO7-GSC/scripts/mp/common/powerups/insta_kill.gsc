@@ -4,8 +4,8 @@
 *****************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_398091378a840fd8;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;
 #using scripts\common\powerups;

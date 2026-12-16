@@ -3,10 +3,10 @@
  * Script: hashed\script_670486d63d6d8151.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_6549c4611bbb9960;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;
 #using scripts\common\devgui;

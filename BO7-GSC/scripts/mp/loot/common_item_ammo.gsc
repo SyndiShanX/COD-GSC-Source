@@ -3,8 +3,8 @@
  * Script: scripts\mp\loot\common_item_ammo.gsc
 ************************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_5fcd2d34484df23e;
 #using scripts\common\callbacks;
 #using scripts\common\dev;
@@ -33,9 +33,9 @@ function function_5799dc3336ba7d41() {
     common_item::function_4b30c091d3b04a25("ammo");
     common_item::function_84174b793b5fe9a7("ammo", #"use", &function_fd3c87baab9eedaf);
     common_item::function_84174b793b5fe9a7("ammo", #"hash_9e49dfaa7c147654", &function_b50569e72cb85739);
-    common_item::function_84174b793b5fe9a7("ammo", #"hash_7e229a719d57bfe1", &function_42d729879edb5ba0);
+    common_item::function_84174b793b5fe9a7("ammo", #"canautouse", &function_42d729879edb5ba0);
     common_item::function_84174b793b5fe9a7("ammo", #"hash_e2da6c78fc49f200", &function_8e04ccac15648db9);
-    common_item::function_84174b793b5fe9a7("ammo", #"hash_3459376aa4403b66", &function_bc44ebafb97454a0);
+    common_item::function_84174b793b5fe9a7("ammo", #"getmaxcount", &function_bc44ebafb97454a0);
     common_item::function_84174b793b5fe9a7("ammo", #"database_additem", &function_87d214afcb21b724);
     callback::add(#"player_connect", &function_98ca9e69b4af4858);
     callback::add(#"reload", &function_bfcdd6e7049ff664);

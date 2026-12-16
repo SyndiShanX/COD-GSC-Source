@@ -3,14 +3,14 @@
  * Script: hashed\script_48505f7e75c56920.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
-#using script_25faf487ae3aa165;
-#using script_436fb062b77116ec;
-#using script_4ae5a886f2360ac8;
-#using script_6b2a11261011d331;
-#using script_6c2f6a14fa53759e;
-#using script_794430f1d1bae664;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\zombie_abom\zombie_abom_audio.gsc;
+#using scripts\common\ai\aitypes\zombie_abom\zombie_abom_heads.gsc;
+#using scripts\common\ai\aitypes\zombie_abom\zombie_abom_medal.gsc;
+#using scripts\common\ai\aitypes\zombie_abom\zombie_abom_crawler_deploy.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_abom\zombie_abom_swallow.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\common\ai\aitypes\zombie_abom\zombie_abom_metabones;
 #using scripts\common\callbacks;
 #using scripts\common\metabone;

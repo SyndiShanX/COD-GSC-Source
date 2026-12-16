@@ -4,18 +4,18 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_1c1c075eae656377;
-#using script_2aa77b5f4dfc2051;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3c8ea7f78632414c;
 #using script_3ceee332bf1eaf4b;
 #using script_400030cfadc03f31;
 #using script_4f9ce8d249a99f4a;
-#using script_5690feaa6b54a81f;
-#using script_651411145972e333;
-#using script_6a15e432500b045a;
-#using script_7acec0c0a67ad677;
-#using script_f01501ac138f999;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

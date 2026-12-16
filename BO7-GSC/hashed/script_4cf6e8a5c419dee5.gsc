@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_2bf5529af94c9a0;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_486c4bb8f592ed72;
 #using script_4f9ce8d249a99f4a;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_599653855a4317f1;
 #using script_7f744468f2c6a371;
 #using script_c0066ee0cb9ef55;

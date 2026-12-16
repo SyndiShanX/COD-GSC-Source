@@ -8,7 +8,7 @@
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5c65d346ac65390c;
-#using script_5edbbd2b2779b287;
+#using scripts\mp\br\gametypes\br_dmz_extract.gsc;
 #using scripts\common\utility;
 #using scripts\common\vehicle;
 #using scripts\common\vehicle_damage;

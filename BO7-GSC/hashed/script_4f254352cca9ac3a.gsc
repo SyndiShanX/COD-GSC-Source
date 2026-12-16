@@ -3,7 +3,7 @@
  * Script: hashed\script_4f254352cca9ac3a.gsc
 **********************************************/
 
-#using script_73f8a94f71cc2f5c;
+#using scripts\mp\gametypes\frun_free_run.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\hud_util;
 #using scripts\common\utility;

@@ -3,8 +3,8 @@
  * Script: hashed\script_c31a91c9bc0e9a1.gsc
 *********************************************/
 
-#using script_31e159e3b40e909e;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_734dce84c468439b;

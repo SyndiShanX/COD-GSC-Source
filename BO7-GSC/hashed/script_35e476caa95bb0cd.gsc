@@ -5,19 +5,19 @@
 
 #using script_148f412c569f3293;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_3ab6e780a7cbd499;
 #using script_49e4a4c208f44b76;
 #using script_60cd1c57e94be8d7;
 #using script_636bd827a012af12;
-#using script_6c2f6a14fa53759e;
-#using script_6fd2f8dba4845b5a;
-#using script_7129baf8ee832ed2;
-#using script_73a03aaf11b641f5;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

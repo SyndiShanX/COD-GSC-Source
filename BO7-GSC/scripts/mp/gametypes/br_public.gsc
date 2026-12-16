@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_2d9d24f7c63ac143;
-#using script_3d06c41d9bc72c6e;
-#using script_4107cebe8eda1cd9;
+#using scripts\mp\utility\audio_utility.gsc;
+#using scripts\mp\killstreaks\manual_turret.gsc;
 #using scripts\common\script;
 #using scripts\common\trace;
 #using scripts\common\utility;

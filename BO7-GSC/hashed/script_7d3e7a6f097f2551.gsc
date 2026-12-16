@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_19043531c52c0356;
-#using script_1aae2eb1ef28b239;
-#using script_398091378a840fd8;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_47921c3b43f0ab85;
-#using script_6899515ff500b795;
-#using script_c92f8fcc00de7bc;
+#using scripts\mp\loot\common_instance_inventory.gsc;
+#using scripts\mp\dmz_poi.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\dev;
 #using scripts\common\devgui;

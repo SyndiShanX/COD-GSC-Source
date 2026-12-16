@@ -3,20 +3,20 @@
  * Script: hashed\script_512c6996a5254737.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_1caeae196852962;
-#using script_27623f7ac600060c;
-#using script_2aa77b5f4dfc2051;
-#using script_31805e8ef07bfa53;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_3c8ea7f78632414c;
 #using script_4f9ce8d249a99f4a;
 #using script_53d999e26576a580;
-#using script_5925e714a9b193a8;
-#using script_6a15e432500b045a;
-#using script_6fd2f8dba4845b5a;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

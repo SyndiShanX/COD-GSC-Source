@@ -3,9 +3,9 @@
  * Script: hashed\script_72c82d786b54f0bd.gsc
 **********************************************/
 
-#using script_112673e9f8209cf8;
-#using script_4c317673c276d697;
-#using script_7cfee4b69f710eed;
+#using scripts\common\ai\aitypes\bt_util.gsc;
+#using scripts\mp\agents\agent_init.gsc;
+#using scripts\common\ai\aitypes\aitype.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\asm_mp;
 #using scripts\common\ai;

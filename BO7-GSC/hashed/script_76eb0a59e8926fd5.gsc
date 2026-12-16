@@ -6,7 +6,7 @@
 #using script_16ea1b94f0f381b3;
 #using script_35ea2ad71d73089b;
 #using script_50689c1d9e3ef00a;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\common\values;

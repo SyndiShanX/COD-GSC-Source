@@ -4,19 +4,19 @@
 **********************************************/
 
 #using script_26f5997b01261edd;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
-#using script_2db0f4bfa718d997;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_weapons.gsc;
 #using script_353e34c229ca1589;
 #using script_3c8ea7f78632414c;
 #using script_44d041e3f6378fc4;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_583ac8bf721412aa;
+#using scripts\mp\br\gametypes\br_infils_util.gsc;
 #using script_596b87215f1ff115;
-#using script_67cea73211d30669;
-#using script_6bc35f11e905835a;
-#using script_6e874715492d7515;
+#using scripts\mp\br\gametypes\br_infils_legacy.gsc;
+#using scripts\mp\common\equipment\concussion_grenade.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;
 #using scripts\common\game_utility;

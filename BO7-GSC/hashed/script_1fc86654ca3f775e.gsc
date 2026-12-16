@@ -5,17 +5,17 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_1caeae196852962;
-#using script_2aa77b5f4dfc2051;
-#using script_3290191a2f4fb417;
-#using script_3f84bc66c0578a76;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\common\equipment\geiger_counter.gsc;
+#using scripts\mp\br\gametypes\br_bunker_utility.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
-#using script_5925e714a9b193a8;
-#using script_615b2c8d8d9d50db;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_elite_broken_arrow.gsc;
 #using script_63a08d721a3267bc;
-#using script_86b2d0e5abc6da7;
+#using scripts\mp\br\gametypes\br_scavenger_quest.gsc;
 #using script_c0066ee0cb9ef55;
 #using scripts\common\script;
 #using scripts\mp\ai_fortress;

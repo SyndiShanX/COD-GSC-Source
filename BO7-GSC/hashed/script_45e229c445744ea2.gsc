@@ -3,7 +3,7 @@
  * Script: hashed\script_45e229c445744ea2.gsc
 **********************************************/
 
-#using script_65c7da768b1c1e60;
+#using scripts\zm\systems\zm_exfil_sat.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

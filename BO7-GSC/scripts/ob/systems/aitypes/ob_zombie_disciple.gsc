@@ -3,7 +3,7 @@
  * Script: scripts\ob\systems\aitypes\ob_zombie_disciple.gsc
 *************************************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\common\utility;
 
 #namespace ob_zombie_disciple;

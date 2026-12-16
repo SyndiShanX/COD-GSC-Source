@@ -3,9 +3,9 @@
  * Script: hashed\script_1e63d959d0730fb1.gsc
 **********************************************/
 
-#using script_17df36e2dc5d9db2;
-#using script_1c8bc1e0064ff656;
-#using script_412aa3e41bfadc48;
+#using scripts\mp\maps\mp_sat_sm_onsen\mp_sat_sm_onsen_fx.gsc;
+#using scripts\mp\maps\mp_sat_sm_onsen\gen\mp_sat_sm_onsen_art.gsc;
+#using scripts\mp\maps\mp_sat_sm_onsen\mp_sat_sm_onsen_lighting.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

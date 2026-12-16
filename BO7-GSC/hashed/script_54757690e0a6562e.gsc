@@ -9,7 +9,7 @@
 #using script_3d2770dc09c1243;
 #using script_49e4a4c208f44b76;
 #using script_6276e85e5a96fa38;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using script_66a15b717418650a;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;

@@ -3,8 +3,8 @@
  * Script: hashed\script_fe797d0f2980f96.gsc
 *********************************************/
 
-#using script_638d701d263ee1ed;
-#using script_73a03aaf11b641f5;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using scripts\common\conditional_container;
 #using scripts\common\devgui;
 #using scripts\ob\systems\ob_activity_manager;

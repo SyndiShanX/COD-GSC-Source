@@ -3,7 +3,7 @@
  * Script: hashed\script_24d9ebec72235fa7.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_4b11abe9ede11aac;
 #using scripts\common\utility;
 #using scripts\mp\ai_mp_controller;

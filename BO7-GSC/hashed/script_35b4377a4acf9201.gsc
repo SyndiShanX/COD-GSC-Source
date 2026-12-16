@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;

@@ -78,7 +78,7 @@ function private function_99a5fcdf9057076c(item) {
   }
 
   bundlename = namespace_bf36a39c10a995db::function_2f7a695f25056625(item);
-  itemtype = getscriptbundlefieldvalue(bundlename, #"hash_19d96f2896a51b3");
+  itemtype = getscriptbundlefieldvalue(bundlename, #"genericstring");
   return itemtype == #"money" || itemtype == #"coin" || itemtype == #"boost" || itemtype == #"nuke";
 }
 

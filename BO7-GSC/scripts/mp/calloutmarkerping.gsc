@@ -8,11 +8,11 @@
 #using script_1ade2fa7cae9593d;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;
 #using script_7af4b8f37e520205;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\utility;

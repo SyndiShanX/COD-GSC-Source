@@ -3,14 +3,14 @@
  * Script: hashed\script_48f9d5bebaf0b897.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
-#using script_31805e8ef07bfa53;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_353e34c229ca1589;
 #using script_49e4a4c208f44b76;
 #using script_74e6f1aa7cbd0a56;
 #using script_ae3d6d8e8ba78b9;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\devgui;

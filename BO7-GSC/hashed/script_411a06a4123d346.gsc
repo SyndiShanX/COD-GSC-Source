@@ -4,8 +4,8 @@
 *********************************************/
 
 #using script_148f412c569f3293;
-#using script_15ce43f40ea0fd2b;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2399696a9d953451;
 #using script_2ac9beb1e2a3768f;
 #using script_34b50456e3922412;

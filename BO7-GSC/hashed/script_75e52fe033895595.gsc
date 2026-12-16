@@ -5,17 +5,17 @@
 
 #using script_1069786fefca321e;
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_2bf5529af94c9a0;
 #using script_376710f138a3aae7;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_486c4bb8f592ed72;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_56e2519a4d33f9a2;
 #using script_599653855a4317f1;
 #using script_5c65d346ac65390c;
-#using script_5edbbd2b2779b287;
+#using scripts\mp\br\gametypes\br_dmz_extract.gsc;
 #using script_629fd7d4479d556d;
 #using script_c0066ee0cb9ef55;
 #using scripts\anim\dialogue;

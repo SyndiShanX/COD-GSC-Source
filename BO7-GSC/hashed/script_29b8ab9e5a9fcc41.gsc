@@ -3,16 +3,16 @@
  * Script: hashed\script_29b8ab9e5a9fcc41.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1667bc66bcc6e6e2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
-#using script_23131bd305bbd11b;
-#using script_27623f7ac600060c;
-#using script_35ed54fdb5439a9a;
-#using script_3ca070ee1ba8337c;
-#using script_4ccf8f7e270f2426;
-#using script_c1369b1abe9a0d1;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\crafting_table.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_ee_nya_cs.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\magicbox.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\powerups;

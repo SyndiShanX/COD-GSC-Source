@@ -3,11 +3,11 @@
  * Script: hashed\script_750a10afe6d2ba0d.gsc
 **********************************************/
 
-#using script_3a6bad88bb71f15d;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_weather_ash.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4fb7a9021a570c8a;
 #using script_726b7f033a90911c;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

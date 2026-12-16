@@ -5,15 +5,15 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_1caeae196852962;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_22bf2244ec619ed7;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_53d999e26576a580;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_596b87215f1ff115;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

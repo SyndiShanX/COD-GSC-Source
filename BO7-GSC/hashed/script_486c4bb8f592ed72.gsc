@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_4f9ce8d249a99f4a;
-#using script_5f2318e436282ba1;
+#using scripts\mp\br\gametypes\br_dmz_radiation.gsc;
 #using script_df8c162c8d4de02;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

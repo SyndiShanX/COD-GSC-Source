@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using script_49e4a4c208f44b76;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\telemetry_utils;
@@ -32,7 +32,7 @@ function function_8f66f3d6c219c850() {
 
   common_item::function_4b30c091d3b04a25("currency");
   common_item::function_84174b793b5fe9a7("currency", #"use", &use_currency);
-  common_item::function_84174b793b5fe9a7("currency", #"hash_7e229a719d57bfe1", &function_625d8e667af2580d);
+  common_item::function_84174b793b5fe9a7("currency", #"canautouse", &function_625d8e667af2580d);
   common_item::function_84174b793b5fe9a7("currency", #"hash_9e49dfaa7c147654", &function_625d8e667af2580d);
   common_item::function_84174b793b5fe9a7("currency", #"hash_3b20384273982dc8", &get_currency);
   common_item::function_84174b793b5fe9a7("currency", #"hash_5fe1ba8c30bcba11", &function_a3eadb2d3c329589);

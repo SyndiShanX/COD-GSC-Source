@@ -3,8 +3,8 @@
  * Script: hashed\script_5a394a0da1540be7.gsc
 **********************************************/
 
-#using script_1e6436c24c84ed65;
-#using script_63155964030ba08f;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\player\grapple.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\equipment;
 #using scripts\mp\supers;

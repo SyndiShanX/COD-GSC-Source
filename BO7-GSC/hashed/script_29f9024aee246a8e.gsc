@@ -7,7 +7,7 @@
 #using script_2d110487966779fc;
 #using script_376710f138a3aae7;
 #using script_3c8ea7f78632414c;
-#using script_4221e47f12606ece;
+#using scripts\mp\common\equipment\tactical_cover.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_7b1e082b2533e255;

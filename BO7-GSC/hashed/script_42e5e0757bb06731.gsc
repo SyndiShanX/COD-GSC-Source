@@ -3,8 +3,8 @@
  * Script: hashed\script_42e5e0757bb06731.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_2f9543776d129cd;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\system;

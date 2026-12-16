@@ -5,10 +5,10 @@
 
 #using script_169d47bdecd29782;
 #using script_16ea1b94f0f381b3;
-#using script_398091378a840fd8;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\scripted_weapons.gsc;
 #using script_5bb86c1a1c095034;
-#using script_61c8255f1a851f23;
+#using scripts\mp\killstreaks\white_phosphorus.gsc;
 #using script_74b851b7aa1ef32d;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;
@@ -415,8 +415,8 @@ function gas_onentertrigger(trigger) {
   thread function_5f57379dc2327524(trigger.owner, trigger);
 
   if(getdvarint(@ "hash_9ae216012f64affd") && isDefined(trigger.owner.chemist)) {
-    if(utility::issharedfuncdefined(#"hash_6f4577c4f42f3e5e", #"hash_7ef70708834b835d")) {
-      thread utility::callsharedfunc(#"hash_6f4577c4f42f3e5e", #"hash_7ef70708834b835d", trigger.owner.chemist.gasdamage, trigger.owner.chemist.var_2c66d0398d75957f, trigger.owner);
+    if(utility::issharedfuncdefined(#"warlord_chemist", #"hash_7ef70708834b835d")) {
+      thread utility::callsharedfunc(#"warlord_chemist", #"hash_7ef70708834b835d", trigger.owner.chemist.gasdamage, trigger.owner.chemist.var_2c66d0398d75957f, trigger.owner);
     }
 
     if(isDefined(self.gasmaskhealth)) {
@@ -429,8 +429,8 @@ function gas_onentertrigger(trigger) {
       }
     }
 
-    if(utility::issharedfuncdefined(#"hash_6f4577c4f42f3e5e", #"hash_2ad4ca7499ce1811") && !self.gasmaskequipped) {
-      thread utility::callsharedfunc(#"hash_6f4577c4f42f3e5e", #"hash_2ad4ca7499ce1811");
+    if(utility::issharedfuncdefined(#"warlord_chemist", #"hash_2ad4ca7499ce1811") && !self.gasmaskequipped) {
+      thread utility::callsharedfunc(#"warlord_chemist", #"hash_2ad4ca7499ce1811");
     }
   }
 
@@ -478,9 +478,9 @@ function gas_onentertrigger(trigger) {
 
   player::codcastersetplayerstatuseffect("gas", -1);
 
-  if(getdvarint(@ "hash_9ae216012f64affd") && !self.var_14914c04d961f6ca && utility::issharedfuncdefined(#"hash_6f4577c4f42f3e5e", #"hash_32b9b34a4ceaf5bb")) {
+  if(getdvarint(@ "hash_9ae216012f64affd") && !self.var_14914c04d961f6ca && utility::issharedfuncdefined(#"warlord_chemist", #"hash_32b9b34a4ceaf5bb")) {
     self.var_14914c04d961f6ca = 1;
-    thread utility::callsharedfunc(#"hash_6f4577c4f42f3e5e", #"hash_32b9b34a4ceaf5bb");
+    thread utility::callsharedfunc(#"warlord_chemist", #"hash_32b9b34a4ceaf5bb");
   }
 
   if(self getscriptablehaspart(#"cradle_gas") && self getscriptablepartstate(#"cradle_gas", 1, 1) != #"hash_66a7c138a22878ef") {

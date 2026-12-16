@@ -3,7 +3,7 @@
  * Script: hashed\script_5fd79768b8941cfb.gsc
 **********************************************/
 
-#using script_35fb601da585a5f6;
+#using scripts\mp\loot\common_kiosk.gsc;
 #using script_67cc94c07ab18d3a;
 #using scripts\common\math;
 #using scripts\common\utility;

@@ -3,8 +3,8 @@
  * Script: scripts\mp\utility\player.gsc
 *****************************************/
 
-#using script_3fe8ff087627520e;
-#using script_61c8255f1a851f23;
+#using scripts\mp\mtx_weapon.gsc;
+#using scripts\mp\killstreaks\white_phosphorus.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\values;

@@ -10,7 +10,7 @@
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;
 #using script_5b21ba28a2525703;
-#using script_6899515ff500b795;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_96c87e3da36868b;
 #using scripts\common\utility;
 #using scripts\mp\ammorestock;

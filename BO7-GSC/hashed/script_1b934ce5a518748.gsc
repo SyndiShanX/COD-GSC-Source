@@ -3,9 +3,9 @@
  * Script: hashed\script_1b934ce5a518748.gsc
 *********************************************/
 
-#using script_6c2f6a14fa53759e;
-#using script_6cff0e2cbf0ff341;
-#using script_d6d19e875fd7d86;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_spit.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_toxic_gas.gsc;
 #using scripts\asm\asm;
 #using scripts\common\devgui;
 #using scripts\common\utility;

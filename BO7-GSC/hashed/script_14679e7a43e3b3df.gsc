@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_1301524c1c5465db;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_2cd07641bf71242a;
 #using script_6b518f9d5a2dd127;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

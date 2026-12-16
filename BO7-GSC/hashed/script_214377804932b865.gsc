@@ -6,12 +6,12 @@
 #using script_188008b85f8b14d4;
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_6e874715492d7515;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
 #using script_7439d62b3781dc9f;
 #using script_75ec3104e260fc21;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\gamelogic;

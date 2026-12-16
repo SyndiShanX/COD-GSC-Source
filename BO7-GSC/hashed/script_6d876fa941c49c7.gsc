@@ -3,28 +3,28 @@
  * Script: hashed\script_6d876fa941c49c7.gsc
 *********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1667bc66bcc6e6e2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_208a12cbcccbfa63;
 #using script_2498b7c75f1dee2d;
-#using script_27623f7ac600060c;
-#using script_34eac2866008a02;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\interaction.gsc;
+#using scripts\common\puzzles\lockpick.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4714f11e284c32a4;
-#using script_4966d09e65e628d2;
-#using script_4e3b2b1d9542e66b;
+#using scripts\mp\common\equipment\shock_stick.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_53d9b43dfecd95ed;
-#using script_54d715ffd004a854;
-#using script_589e3e2722521c84;
-#using script_610d4a9bb9b2d531;
-#using script_640075fcb077c6bc;
-#using script_64242b56109110ca;
-#using script_6439d5e1b48a2ba2;
-#using script_6c2f6a14fa53759e;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\ammomods\ammo_mod.gsc;
+#using scripts\mp\zm\systems\zm_music.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\common\ai\aitypes\zombie_shade\zombie_shade_loot_consume.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_fergus.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\asm\asm;
 #using scripts\asm\asm_bb;
@@ -1488,7 +1488,7 @@ function private function_3771f3e19332a345() {
   var_54225e2ede4c9bb7 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_c075a5c8360fa936");
 
   foreach(jar in var_755c586c3e207bf6) {
-    jar setscriptablepartstate(#"hash_42e6a0256861f957", #"disabled");
+    jar setscriptablepartstate(#"sat_zm_prop_kenneth", #"disabled");
     jar setscriptablepartstate(#"usable", #"disabled");
   }
 
@@ -1498,7 +1498,7 @@ function private function_3771f3e19332a345() {
   for(i = 0; i < var_4d9b7f27068bc944.size; i++) {
     jar = var_87692895afac9198[i];
     var_bec0d18ac8cca0ac = var_4d9b7f27068bc944[i];
-    jar setscriptablepartstate(#"hash_42e6a0256861f957", hashcat(#"hash_cb1ce1d343afe605", var_bec0d18ac8cca0ac));
+    jar setscriptablepartstate(#"sat_zm_prop_kenneth", hashcat(#"hash_cb1ce1d343afe605", var_bec0d18ac8cca0ac));
     var_d30ba273f76d392e = 0;
 
     if(i < var_755c586c3e207bf6.size) {
@@ -1593,7 +1593,7 @@ function private function_a89fbd5ee0078d9e() {
 function private function_a0d370b03091f4c9(player) {
   if(self.var_5411e9605c1d79a0 < 2 && level.var_b547902c5dc4bf22.var_52cf00fe62f2a886.size > 0 && !self.activated && !self.var_92312339e02c8408) {
     namespace_e495dd30b8e3f508::function_63a23256772ea1b9(player);
-    self setscriptablepartstate(#"hash_5f519be37105531b", #"unusable");
+    self setscriptablepartstate(#"sat_zm_prop_kenton", #"unusable");
     var_755c586c3e207bf6 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_cf19467c1279d6df");
 
     for(i = 0; i < var_755c586c3e207bf6.size; i++) {
@@ -1604,7 +1604,7 @@ function private function_a0d370b03091f4c9(player) {
       }
 
       jar.placed = 1;
-      jar setscriptablepartstate(#"hash_42e6a0256861f957", hashcat(#"hash_cb1ce1d343afe605", level.var_b547902c5dc4bf22.var_52cf00fe62f2a886[0].var_bec0d18ac8cca0ac));
+      jar setscriptablepartstate(#"sat_zm_prop_kenneth", hashcat(#"hash_cb1ce1d343afe605", level.var_b547902c5dc4bf22.var_52cf00fe62f2a886[0].var_bec0d18ac8cca0ac));
       jar setscriptablepartstate(#"fx", #"placed");
       jar.var_1620fc17817f1c6c = level.var_b547902c5dc4bf22.var_52cf00fe62f2a886[0];
 
@@ -1638,7 +1638,7 @@ function private function_a0d370b03091f4c9(player) {
     if(var_85ff618f419e3493) {
       thread function_1ac7bfe22cdffedd();
     } else {
-      utility::delaycall(1, &setscriptablepartstate, #"hash_5f519be37105531b", #"usable");
+      utility::delaycall(1, &setscriptablepartstate, #"sat_zm_prop_kenton", #"usable");
     }
 
     if(zm_quest::function_b0a5181ebe7bb905() && utility::flag("mq_rm_core") && utility::flag("mq_rp_step_01_b")) {
@@ -1648,7 +1648,7 @@ function private function_a0d370b03091f4c9(player) {
         var_94ee07dfa370e720 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_58290f97ca66b849");
 
         foreach(jar in var_94ee07dfa370e720) {
-          if(jar getscriptablepartstate(#"hash_42e6a0256861f957") != "disabled") {
+          if(jar getscriptablepartstate(#"sat_zm_prop_kenneth") != "disabled") {
             jar setscriptablepartstate(#"objective", #"enabled");
           }
         }
@@ -1660,7 +1660,7 @@ function private function_a0d370b03091f4c9(player) {
 
   if(self.var_92312339e02c8408) {
     namespace_e495dd30b8e3f508::function_63a23256772ea1b9(player);
-    self setscriptablepartstate(#"hash_5f519be37105531b", #"unusable");
+    self setscriptablepartstate(#"sat_zm_prop_kenton", #"unusable");
 
     if(!self.var_73a63ba937fd338b && player zm_vo::function_c8eac744bb525580()) {
       player thread zm_vo::function_8c1a12974bd11f01(#"hash_8f5c700f06be8441");
@@ -1668,7 +1668,7 @@ function private function_a0d370b03091f4c9(player) {
     }
 
     var_bd69b7ed499b81e4 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_2d3e8588dd9589cf");
-    var_bd69b7ed499b81e4 setscriptablepartstate(#"hash_5379d8d9c4ed2cbe", #"disabled");
+    var_bd69b7ed499b81e4 setscriptablepartstate(#"sat_zm_prop_kenneth_02", #"disabled");
     var_bd69b7ed499b81e4 setscriptablepartstate(#"fx", #"picked_up");
 
     if(zm_quest::function_b0a5181ebe7bb905()) {
@@ -1694,8 +1694,8 @@ function private function_a0d370b03091f4c9(player) {
 
   if(level.var_b547902c5dc4bf22.var_52cf00fe62f2a886.size < 1 && self.var_5411e9605c1d79a0 > 0) {
     namespace_e495dd30b8e3f508::function_63a23256772ea1b9(player);
-    self setscriptablepartstate(#"hash_5f519be37105531b", #"unusable");
-    utility::delaycall(1, &setscriptablepartstate, #"hash_5f519be37105531b", #"usable");
+    self setscriptablepartstate(#"sat_zm_prop_kenton", #"unusable");
+    utility::delaycall(1, &setscriptablepartstate, #"sat_zm_prop_kenton", #"usable");
     var_755c586c3e207bf6 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_cf19467c1279d6df");
 
     for(i = var_755c586c3e207bf6.size - 1; i > -1; i--) {
@@ -1706,7 +1706,7 @@ function private function_a0d370b03091f4c9(player) {
       }
 
       jar.placed = 0;
-      jar setscriptablepartstate(#"hash_42e6a0256861f957", #"disabled");
+      jar setscriptablepartstate(#"sat_zm_prop_kenneth", #"disabled");
       jar setscriptablepartstate(#"fx", #"picked_up");
       jar.hidden = 1;
 
@@ -1739,7 +1739,7 @@ function private function_a0d370b03091f4c9(player) {
 function private function_1ac7bfe22cdffedd() {
   level endon(#"game_ended");
   level endon(#"mq_rp_step_01_c");
-  self setscriptablepartstate(#"hash_5f519be37105531b", #"unusable");
+  self setscriptablepartstate(#"sat_zm_prop_kenton", #"unusable");
   self setscriptablepartstate(#"fx", #"on");
   self.activated = 1;
   var_bd69b7ed499b81e4 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_2d3e8588dd9589cf");
@@ -1747,9 +1747,9 @@ function private function_1ac7bfe22cdffedd() {
   wait 5;
   self.activated = 0;
   self.var_92312339e02c8408 = 1;
-  self setscriptablepartstate(#"hash_5f519be37105531b", #"usable");
+  self setscriptablepartstate(#"sat_zm_prop_kenton", #"usable");
   var_bd69b7ed499b81e4 setscriptablepartstate(#"fx", #"off");
-  var_bd69b7ed499b81e4 setscriptablepartstate(#"hash_5379d8d9c4ed2cbe", hashcat(#"hash_9974aadae3d43296", level.var_b547902c5dc4bf22.var_3ff4b2737e042ae + 1));
+  var_bd69b7ed499b81e4 setscriptablepartstate(#"sat_zm_prop_kenneth_02", hashcat(#"hash_9974aadae3d43296", level.var_b547902c5dc4bf22.var_3ff4b2737e042ae + 1));
 
   if(zm_quest::function_b0a5181ebe7bb905()) {
     utility::flag_set(#"hash_f86abad0731a55c2");
@@ -1779,7 +1779,7 @@ function private function_513f657b3a0db609(player) {
     }
 
     namespace_e495dd30b8e3f508::function_63a23256772ea1b9(player);
-    self setscriptablepartstate(#"hash_42e6a0256861f957", hashcat(#"hash_cb1ce1d343afe605", level.var_b547902c5dc4bf22.var_52cf00fe62f2a886[0].var_bec0d18ac8cca0ac));
+    self setscriptablepartstate(#"sat_zm_prop_kenneth", hashcat(#"hash_cb1ce1d343afe605", level.var_b547902c5dc4bf22.var_52cf00fe62f2a886[0].var_bec0d18ac8cca0ac));
     self setscriptablepartstate(#"fx", #"placed");
     self setscriptablepartstate(#"usable", #"disabled");
     utility::delaycall(1, &setscriptablepartstate, #"usable", #"enabled");
@@ -1791,7 +1791,7 @@ function private function_513f657b3a0db609(player) {
       var_94ee07dfa370e720 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_58290f97ca66b849");
 
       foreach(jar in var_94ee07dfa370e720) {
-        if(jar getscriptablepartstate(#"hash_42e6a0256861f957") != "disabled") {
+        if(jar getscriptablepartstate(#"sat_zm_prop_kenneth") != "disabled") {
           jar setscriptablepartstate(#"objective", #"enabled");
         }
       }
@@ -1820,7 +1820,7 @@ function private function_513f657b3a0db609(player) {
   }
 
   namespace_e495dd30b8e3f508::function_63a23256772ea1b9(player);
-  self setscriptablepartstate(#"hash_42e6a0256861f957", #"disabled");
+  self setscriptablepartstate(#"sat_zm_prop_kenneth", #"disabled");
   self setscriptablepartstate(#"fx", #"picked_up");
   self setscriptablepartstate(#"usable", #"disabled");
   utility::delaycall(1, &setscriptablepartstate, #"usable", #"enabled");
@@ -1854,10 +1854,10 @@ function private function_5d102b0de182e79a(player) {
 
   if(!level.var_b547902c5dc4bf22.var_1ed4540bb3e16a0d) {
     machine = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_f48d6a93accac874");
-    machine utility::delaycall(1, &setscriptablepartstate, #"hash_5f519be37105531b", #"usable");
+    machine utility::delaycall(1, &setscriptablepartstate, #"sat_zm_prop_kenton", #"usable");
     utility::delaycall(1, &setscriptablepartstate, #"fx", #"off");
     var_bd69b7ed499b81e4 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_2d3e8588dd9589cf");
-    var_bd69b7ed499b81e4 setscriptablepartstate(#"hash_5379d8d9c4ed2cbe", #"empty");
+    var_bd69b7ed499b81e4 setscriptablepartstate(#"sat_zm_prop_kenneth_02", #"empty");
     var_bd69b7ed499b81e4 setscriptablepartstate(#"fx", #"placed");
     level.var_b547902c5dc4bf22.var_afad28a32492da42 = 0;
 
@@ -1897,7 +1897,7 @@ function private function_99eeed03928060ea() {
 
   if(namespace_e495dd30b8e3f508::function_3112dc4740eb8499(#"hash_f48d6a93accac874")) {
     machine = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_f48d6a93accac874");
-    machine setscriptablepartstate(#"hash_5f519be37105531b", #"unusable");
+    machine setscriptablepartstate(#"sat_zm_prop_kenton", #"unusable");
   }
 }
 
@@ -2050,7 +2050,7 @@ function private function_ace89b93a2d40a3c(var_f89a7397c1a35821 = 0) {
 
     foreach(jar in var_87692895afac9198) {
       if(jar.var_1620fc17817f1c6c.var_d30ba273f76d392e) {
-        jar setscriptablepartstate(#"hash_42e6a0256861f957", #"disabled");
+        jar setscriptablepartstate(#"sat_zm_prop_kenneth", #"disabled");
 
         if(jar.var_51975fe7144b5f7b) {
           jar.var_51975fe7144b5f7b delete();
@@ -2075,7 +2075,7 @@ function private function_ace89b93a2d40a3c(var_f89a7397c1a35821 = 0) {
       }
 
       jar.placed = 1;
-      jar setscriptablepartstate(#"hash_42e6a0256861f957", hashcat(#"hash_cb1ce1d343afe605", level.var_b547902c5dc4bf22.var_52cf00fe62f2a886[0].var_bec0d18ac8cca0ac));
+      jar setscriptablepartstate(#"sat_zm_prop_kenneth", hashcat(#"hash_cb1ce1d343afe605", level.var_b547902c5dc4bf22.var_52cf00fe62f2a886[0].var_bec0d18ac8cca0ac));
       jar.var_1620fc17817f1c6c = level.var_b547902c5dc4bf22.var_52cf00fe62f2a886[0];
 
       if(jar.var_1620fc17817f1c6c.var_d30ba273f76d392e) {
@@ -2459,7 +2459,7 @@ function private function_9e2e68fbafa18958() {
 
   if(namespace_e495dd30b8e3f508::function_3112dc4740eb8499(#"hash_f28be2826848a39b")) {
     item = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_f28be2826848a39b");
-    item setscriptablepartstate(#"hash_f54e0398dbf3ac7", #"hash_cbc3080af5749a0");
+    item setscriptablepartstate(#"sat_locust_zm_jerry_animated", #"hash_cbc3080af5749a0");
     item setscriptablepartstate(#"hash_b555b0a861d91419", #"hash_aec6707d268cc2b5");
   }
 
@@ -2807,7 +2807,7 @@ function private function_66f87d6979309cf4(skipped, var_e4988207ae5366a6) {
     if(namespace_e495dd30b8e3f508::function_3112dc4740eb8499(#"hash_f28be2826848a39b")) {
       function_65c1a456423d0491();
       backpack = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_f28be2826848a39b");
-      backpack setscriptablepartstate(#"hash_f54e0398dbf3ac7", #"hash_793e16548e41c6d7");
+      backpack setscriptablepartstate(#"sat_locust_zm_jerry_animated", #"hash_793e16548e41c6d7");
     }
 
     utility::flag_set("mq_rp_step_03_a");
@@ -2842,7 +2842,7 @@ function private function_cf6ac29d40bb7847(player) {
 
     if(utility::flag("mq_rp_step_01_a") && utility::flag("mq_rp_step_01_b") && utility::flag("mq_rp_step_01_c")) {
       backpack = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_f28be2826848a39b");
-      backpack setscriptablepartstate(#"hash_f54e0398dbf3ac7", #"hash_793e16548e41c6d7");
+      backpack setscriptablepartstate(#"sat_locust_zm_jerry_animated", #"hash_793e16548e41c6d7");
       utility::flag_set("mq_rp_step_03_a");
       namespace_e495dd30b8e3f508::function_82f9bbbcb47ef102(#"hash_7b26a8bb39d7312", #"hash_2cef9c3030e3aba9", "All 3 Uranium inserted into backpack, backpack closing");
     }
@@ -2929,7 +2929,7 @@ function private function_8f5a48f6b3ecb5fe() {
   var_514041e713ec83b5 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_b1cb1a1565681e0e");
 
   if(!var_514041e713ec83b5.var_b71fe93f69521a61) {
-    var_514041e713ec83b5 setscriptablepartstate(#"hash_24bc16f2bd4f9d51", #"activate");
+    var_514041e713ec83b5 setscriptablepartstate(#"sat_zm_prop_xavier", #"activate");
   }
 
   position = {
@@ -2995,7 +2995,7 @@ function private function_bf913327479640a7(player) {
   var_514041e713ec83b5 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_b1cb1a1565681e0e");
 
   if(!var_514041e713ec83b5.var_b71fe93f69521a61) {
-    var_514041e713ec83b5 setscriptablepartstate(#"hash_24bc16f2bd4f9d51", #"deactivate");
+    var_514041e713ec83b5 setscriptablepartstate(#"sat_zm_prop_xavier", #"deactivate");
   }
 
   if(self.var_d46b85cfdf61574e) {
@@ -3341,7 +3341,7 @@ function private function_bdd18514a0abf73e() {
 
   if(!var_90126c8b3bc5c34.immovable) {
     if(var_90126c8b3bc5c34.var_b71fe93f69521a61) {
-      self setscriptablepartstate(#"hash_24bc16f2bd4f9d51", #"close");
+      self setscriptablepartstate(#"sat_zm_prop_xavier", #"close");
       wait 1;
       self.var_b71fe93f69521a61 = var_90126c8b3bc5c34.var_b71fe93f69521a61;
       var_90126c8b3bc5c34.var_b71fe93f69521a61.var_bb91e8ffe7407567 = undefined;
@@ -3378,7 +3378,7 @@ function private function_bdd18514a0abf73e() {
         var_90126c8b3bc5c34.var_b71fe93f69521a61 hudoutlineenableforclient(player, "outline_depth_white");
       }
 
-      self setscriptablepartstate(#"hash_24bc16f2bd4f9d51", #"open");
+      self setscriptablepartstate(#"sat_zm_prop_xavier", #"open");
       wait 1;
     }
   }
@@ -3401,7 +3401,7 @@ function private function_86ad03dce76c8f74(rod) {
   function_eea01053d85bbda7();
   trackers = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_c503768fae0a13d4");
   tracker = trackers[level.var_b547902c5dc4bf22.claw_machine.var_d7090ddafafb33c2.size];
-  tracker.scriptable setscriptablepartstate(#"hash_5349d26d08c678ae", #"inactive");
+  tracker.scriptable setscriptablepartstate(#"sat_zm_prop_jasper_tracker", #"inactive");
 }
 
 function private function_c675dbd0b1c5a363() {
@@ -3410,7 +3410,7 @@ function private function_c675dbd0b1c5a363() {
   function_eea01053d85bbda7();
   trackers = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_c503768fae0a13d4");
   tracker = trackers[level.var_b547902c5dc4bf22.claw_machine.var_d7090ddafafb33c2.size - 1];
-  tracker.scriptable setscriptablepartstate(#"hash_5349d26d08c678ae", #"active");
+  tracker.scriptable setscriptablepartstate(#"sat_zm_prop_jasper_tracker", #"active");
 
   if(level.var_b547902c5dc4bf22.claw_machine.var_c680c886cc22b5c2 == 3) {
     function_9e7a31065a561940();
@@ -3821,7 +3821,7 @@ function private function_8c5193effdf61af6() {
   }
 
   if(var_514041e713ec83b5.var_b71fe93f69521a61) {
-    var_514041e713ec83b5 setscriptablepartstate(#"hash_24bc16f2bd4f9d51", #"open");
+    var_514041e713ec83b5 setscriptablepartstate(#"sat_zm_prop_xavier", #"open");
   }
 
   var_64fcb53e2644816b = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_7ecfedc2a3d24b60").var_6ded2c88d12cb997[1];
@@ -3833,7 +3833,7 @@ function private function_8c5193effdf61af6() {
   trackers = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_c503768fae0a13d4");
 
   foreach(tracker in trackers) {
-    tracker.scriptable setscriptablepartstate(#"hash_5349d26d08c678ae", #"inactive");
+    tracker.scriptable setscriptablepartstate(#"sat_zm_prop_jasper_tracker", #"inactive");
   }
 }
 
@@ -3896,7 +3896,7 @@ function private function_64cf844649f00e87() {
   trackers = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_c503768fae0a13d4");
 
   for(i = 0; i < level.var_b547902c5dc4bf22.claw_machine.var_d7090ddafafb33c2.size; i++) {
-    trackers[i].scriptable setscriptablepartstate(#"hash_5349d26d08c678ae", #"active");
+    trackers[i].scriptable setscriptablepartstate(#"sat_zm_prop_jasper_tracker", #"active");
   }
 
   if(zm_quest::function_b0a5181ebe7bb905()) {
@@ -4100,7 +4100,7 @@ function private function_cc5d9d69c3749594(skipped, var_e4988207ae5366a6) {
   if(skipped || var_e4988207ae5366a6) {
     var_d56a377264620898 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d11214935188b417");
     var_d56a377264620898 setscriptablepartstate("usable", "disabled");
-    var_d56a377264620898 setscriptablepartstate(#"hash_464e1eac733f1b41", "enabled");
+    var_d56a377264620898 setscriptablepartstate(#"sat_zm_prop_manfred", "enabled");
     power_switch = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d6b4a5a27116bd73");
     power_switch setscriptablepartstate(#"hash_beb4801638493b3d", #"unusable_up");
 
@@ -4154,7 +4154,7 @@ function private function_63f7c8e95093d2f0(player) {
     player function_17ac1c25a68d440b();
     var_d56a377264620898 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d11214935188b417");
     var_d56a377264620898 setscriptablepartstate("usable", "disabled");
-    var_d56a377264620898 setscriptablepartstate(#"hash_464e1eac733f1b41", "enabled");
+    var_d56a377264620898 setscriptablepartstate(#"sat_zm_prop_manfred", "enabled");
 
     if(zm_quest::function_b0a5181ebe7bb905()) {
       utility::flag_set(#"hash_f86db9d0731c89e6");
@@ -4198,7 +4198,7 @@ function private function_7d6d653ab952c93d(skipped, var_e4988207ae5366a6) {
       var_d56a377264620898 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d11214935188b417");
       var_d56a377264620898 setscriptablepartstate(#"usable", #"enabled");
       var_d56a377264620898 setscriptablepartstate(#"model", #"disabled");
-      var_d56a377264620898 setscriptablepartstate(#"hash_464e1eac733f1b41", "disabled");
+      var_d56a377264620898 setscriptablepartstate(#"sat_zm_prop_manfred", "disabled");
       item_spawn = utility::getStruct("mqpo_po_so_it");
       item = utility::spawn_model(%"sat_locust_zm_jerry_animated", item_spawn.origin, item_spawn.angles);
       namespace_e495dd30b8e3f508::function_295a36ef38f5acae(#"hash_f28be2826848a39b", item);
@@ -4292,8 +4292,8 @@ function private function_71a73b4b8d51bf6c() {
   Generator.power_switch setscriptablepartstate(#"hash_beb4801638493b3d", #"unusable_up");
   Generator.power_switch setscriptablepartstate(#"electrical_sparks", #"on");
   Generator.power_switch.var_71c9a16b5c02c3aa setscriptablepartstate(#"hash_9add7fcdb84636c6", #"turn_on");
-  Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"hash_c9835ddae1e14f9e");
-  Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"CHARGING");
+  Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"hash_c9835ddae1e14f9e");
+  Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"CHARGING");
   params = {
     #var_aad97459ddb147b7: 15, #var_88cfec949544ba31: "sprint", #var_d346909023f61570: 5, #var_8c952aadf2e827bc: 0, #aitypes: [{
       #type: "zombie_base", #weight: 50
@@ -4330,13 +4330,13 @@ function private function_24e836053723796d() {
   self.damaged = 1;
   Battery = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_45e3edcfb16c3655");
   Battery.Electrified = 0;
-  Battery.var_662a8a084e491f16 setscriptablepartstate(#"hash_464e1eac733f1b41", "disabled");
+  Battery.var_662a8a084e491f16 setscriptablepartstate(#"sat_zm_prop_manfred", "disabled");
   self.power_switch setscriptablepartstate(#"hash_beb4801638493b3d", #"hash_48fdee3a60f96dba");
   self.power_switch setscriptablepartstate(#"electrical_sparks", #"off");
   self.power_switch interaction::function_9dc19595e406d839(&function_db99ac92c7ccb789);
   self.power_switch.var_71c9a16b5c02c3aa setscriptablepartstate(#"hash_9add7fcdb84636c6", #"damaged_loop");
-  self.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"off");
-  self.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"disabled");
+  self.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"off");
+  self.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"disabled");
   function_31cd0186d4560b6d();
 
   level notify(#"hash_75d3f590944763b3");
@@ -4430,11 +4430,11 @@ function private function_1a5469f011e6584e() {
 
   if(level.var_b547902c5dc4bf22.var_46d2b00d2d79f33a) {
     Generator.power_switch.var_71c9a16b5c02c3aa setscriptablepartstate(#"hash_9add7fcdb84636c6", #"turn_on");
-    Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"hash_c9835ddae1e14f9e");
-    Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"CHARGING");
+    Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"hash_c9835ddae1e14f9e");
+    Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"CHARGING");
     Battery = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_45e3edcfb16c3655");
     Battery.Electrified = 1;
-    Battery.var_662a8a084e491f16 setscriptablepartstate(#"hash_464e1eac733f1b41", "charging");
+    Battery.var_662a8a084e491f16 setscriptablepartstate(#"sat_zm_prop_manfred", "charging");
     var_566887de7f4205e5 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d11214935188b417");
     var_566887de7f4205e5 function_5db2ffc65c240541();
     zombies = getaiarrayinradius(Battery.origin, 100);
@@ -4460,12 +4460,12 @@ function private function_1a5469f011e6584e() {
       level thread function_3b0df729eeb45fce();
       Generator.power_switch setscriptablepartstate(#"hash_beb4801638493b3d", #"unusable_up");
       Generator.power_switch.var_71c9a16b5c02c3aa setscriptablepartstate(#"hash_9add7fcdb84636c6", #"turn_on");
-      Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"hash_c9835ddae1e14f9e");
-      Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"CHARGING");
+      Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"hash_c9835ddae1e14f9e");
+      Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"CHARGING");
     } else {
       Generator.power_switch.var_71c9a16b5c02c3aa setscriptablepartstate(#"hash_9add7fcdb84636c6", #"off");
-      Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"off");
-      Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"disabled");
+      Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"off");
+      Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"disabled");
     }
   }
 
@@ -4486,7 +4486,7 @@ function private function_a27a31b3bebe5545() {
   level.var_b547902c5dc4bf22.var_ab09c26e2f6e7587 = [];
   level.var_b547902c5dc4bf22.var_d677ec7c06731e67 = 0;
   Battery = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_45e3edcfb16c3655");
-  Battery.var_662a8a084e491f16 setscriptablepartstate(#"hash_464e1eac733f1b41", #"CHARGING");
+  Battery.var_662a8a084e491f16 setscriptablepartstate(#"sat_zm_prop_manfred", #"CHARGING");
   Battery.var_662a8a084e491f16 thread function_f1f3ebb72fdeec2e();
 
   level notify(#"hash_75d3f590944763b3");
@@ -4691,8 +4691,8 @@ function private function_513f4d842e502a53(success = 0) {
   }
 
   Generator.power_switch setscriptablepartstate(#"electrical_sparks", #"off");
-  Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"off");
-  Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"disabled");
+  Generator.power_switch.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"off");
+  Generator.power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"disabled");
   utility::flag_clear(#"hash_621593d8eea24f40");
 
   if(success) {
@@ -4711,7 +4711,7 @@ function private function_513f4d842e502a53(success = 0) {
   }
 
   level.var_b547902c5dc4bf22.var_46d2b00d2d79f33a = 0;
-  Battery.var_662a8a084e491f16 setscriptablepartstate(#"hash_464e1eac733f1b41", "disabled");
+  Battery.var_662a8a084e491f16 setscriptablepartstate(#"sat_zm_prop_manfred", "disabled");
   Battery.var_662a8a084e491f16 setscriptablepartstate(#"model", "disabled");
   var_21c3b67f1a74cd8e = utility::array_random(Battery.var_662a8a084e491f16.var_fc48cc6608c8d82c).origin;
   params = {
@@ -4779,7 +4779,7 @@ function private function_a3cc451e3b3c3e0(player) {
   level callback::remove("quest_item_used", &function_7de4a7186bdcc032);
   var_d56a377264620898 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d11214935188b417");
   var_d56a377264620898 setscriptablepartstate("usable", "disabled");
-  var_d56a377264620898 setscriptablepartstate(#"hash_464e1eac733f1b41", "enabled");
+  var_d56a377264620898 setscriptablepartstate(#"sat_zm_prop_manfred", "enabled");
   level.var_b547902c5dc4bf22.var_cf29b30fac966d56 = 1;
 
   if(zm_quest::function_b0a5181ebe7bb905()) {
@@ -4797,8 +4797,8 @@ function private function_47ff9aeafb4641c2(player) {
   self setscriptablepartstate(#"hash_beb4801638493b3d", #"hash_bcdc7dd2eb35c6ff");
   self setscriptablepartstate(#"electrical_sparks", #"on");
   self.var_71c9a16b5c02c3aa setscriptablepartstate(#"hash_9add7fcdb84636c6", #"turn_on");
-  self.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"hash_c9835ddae1e14f9e");
-  self.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"CHARGING");
+  self.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"hash_c9835ddae1e14f9e");
+  self.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"CHARGING");
 
   if(zm_quest::function_b0a5181ebe7bb905()) {
     utility::flag_set("mq_rp_step_04_b");
@@ -4871,7 +4871,7 @@ function private function_1529189de92bdd20(skipped, var_e4988207ae5366a6) {
   item = namespace_e495dd30b8e3f508::function_ad467a9e3a104c8e(params);
   item setscriptablepartstate(#"objective", #"enabled");
   namespace_e495dd30b8e3f508::function_295a36ef38f5acae(#"hash_8c446a7ac3c0792a", item);
-  var_d56a377264620898 setscriptablepartstate(#"hash_464e1eac733f1b41", "disabled");
+  var_d56a377264620898 setscriptablepartstate(#"sat_zm_prop_manfred", "disabled");
   var_d56a377264620898 setscriptablepartstate(#"model", "disabled");
   level callback::add("quest_item_used", &function_817f642ee9152369);
   utility::flag_wait("mq_rp_step_06_a");
@@ -4893,7 +4893,7 @@ function private function_af8e3269ae6a5403(skipped, var_e4988207ae5366a6) {
 
     namespace_e495dd30b8e3f508::function_a70056d3a99eace5(#"hash_8c446a7ac3c0792a");
     var_d56a377264620898 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d11214935188b417");
-    var_d56a377264620898 setscriptablepartstate(#"hash_464e1eac733f1b41", "disabled");
+    var_d56a377264620898 setscriptablepartstate(#"sat_zm_prop_manfred", "disabled");
     var_d56a377264620898 setscriptablepartstate(#"model", "disabled");
     utility::flag_set("mq_rp_step_06_a");
   }
@@ -5507,13 +5507,13 @@ function private function_e3ad6e75ba84f9f2() {
   var_4f4b64594f55ca94 utility::scriptable_setparententity(var_26835cda1e4b4b28);
   pops_arm rotateTo((48.3309, 342.009, -51.3428), 10, 1, 5.5);
   earthquake(0.25, 1.25, pops_arm.origin, 5000);
-  pops_arm setscriptablepartstate(#"hash_6673373e4137e6b3", #"move");
+  pops_arm setscriptablepartstate(#"sat_zm_pops_arm", #"move");
   wait 10;
-  pops_arm setscriptablepartstate(#"hash_6673373e4137e6b3", #"move_stop");
+  pops_arm setscriptablepartstate(#"sat_zm_pops_arm", #"move_stop");
   pops_wrist unlink();
   pops_wrist rotateroll(5000, 15, 7.5, 3);
   earthquake(0.25, 1.25, pops_arm.origin, 5000);
-  pops_wrist setscriptablepartstate(#"hash_18f57fec496fa7ae", #"spin");
+  pops_wrist setscriptablepartstate(#"sat_zm_pops_wrist", #"spin");
   wait 1.5;
   var_26835cda1e4b4b28 moveTo(pops_wrist gettagorigin("tag_fx"), 10, 2.5);
   var_26835cda1e4b4b28 rotateby((randomintrange(180, 720), randomintrange(180, 720), randomintrange(180, 720)), 10);
@@ -5530,13 +5530,13 @@ function private function_e3ad6e75ba84f9f2() {
 
 function private function_503b251c1cc7e118(pops_wrist, pops_arm) {
   pops_wrist waittill(#"rotatedone");
-  pops_wrist setscriptablepartstate(#"hash_18f57fec496fa7ae", #"hash_c137a5655c3821ea");
+  pops_wrist setscriptablepartstate(#"sat_zm_pops_wrist", #"hash_c137a5655c3821ea");
   pops_wrist linkTo(pops_arm, "tag_origin");
   pops_arm rotateTo(pops_arm.starting_angles, 20, 10, 6);
   earthquake(0.25, 1.25, pops_arm.origin, 5000);
-  pops_arm setscriptablepartstate(#"hash_6673373e4137e6b3", #"move");
+  pops_arm setscriptablepartstate(#"sat_zm_pops_arm", #"move");
   wait 20;
-  pops_arm setscriptablepartstate(#"hash_6673373e4137e6b3", #"move_stop");
+  pops_arm setscriptablepartstate(#"sat_zm_pops_arm", #"move_stop");
 }
 
 function private function_95950b29f03d76b1() {
@@ -5556,7 +5556,7 @@ function private function_95950b29f03d76b1() {
 
   if(namespace_e495dd30b8e3f508::function_3112dc4740eb8499(#"hash_cb1438cc2faf190c")) {
     scriptable = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_cb1438cc2faf190c");
-    scriptable setscriptablepartstate(#"hash_309c5e055e65bfdc", #"close");
+    scriptable setscriptablepartstate(#"sat_zm_pops_head_fx", #"close");
   }
 
   activateworldevent("we_sat_zm_visor");
@@ -5628,13 +5628,13 @@ function private function_c7a2d48b783373e() {
   beam_end linkTo(var_7e4ab9184003381, "tag_r_chest");
   beam_end forcenetfieldhighlod(1);
   namespace_e495dd30b8e3f508::function_222215ce3aef9da1(#"hash_1cf4ba6e1d1f2feb", beam_end);
-  var_e9c3c1dfaddba7a6 setscriptablepartstate(#"hash_7fc18af812c86a0b", #"start");
+  var_e9c3c1dfaddba7a6 setscriptablepartstate(#"sat_zm_pops_beam_start", #"start");
   wait 2;
-  var_e9c3c1dfaddba7a6 setscriptablepartstate(#"hash_7fc18af812c86a0b", #"beam");
+  var_e9c3c1dfaddba7a6 setscriptablepartstate(#"sat_zm_pops_beam_start", #"beam");
   beam = playfxontagsbetweenclients(utility::getfx("pops_beam"), var_e9c3c1dfaddba7a6, "tag_origin", beam_end, "tag_origin");
   beam forcenetfieldhighlod(1);
   namespace_e495dd30b8e3f508::function_295a36ef38f5acae(#"pops_beam", beam);
-  beam_end setscriptablepartstate(#"hash_4162504689627ee", #"start");
+  beam_end setscriptablepartstate(#"sat_zm_pops_beam_end", #"start");
   wait 1.5;
   earthquake(0.5, 0.85, var_7e4ab9184003381.origin, 10000);
   playFX(utility::getfx("virgil_impact"), var_a5b121e06aeeec2a);
@@ -6156,10 +6156,10 @@ function private function_190db8adfb451183(params) {
   level.var_b547902c5dc4bf22.var_3ff4b2737e042ae = 0;
   var_f7b6fa769da6da46 setscriptablepartstate(#"fx", hashcat(#"hash_5cedf1055483f5d1", level.var_b547902c5dc4bf22.var_3ff4b2737e042ae + 1));
   machine = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_f48d6a93accac874");
-  machine utility::delaycall(1, &setscriptablepartstate, #"hash_5f519be37105531b", #"usable");
+  machine utility::delaycall(1, &setscriptablepartstate, #"sat_zm_prop_kenton", #"usable");
   var_f7b6fa769da6da46 utility::delaycall(1, &setscriptablepartstate, #"fx", #"off");
   var_bd69b7ed499b81e4 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_2d3e8588dd9589cf");
-  var_bd69b7ed499b81e4 setscriptablepartstate(#"hash_5379d8d9c4ed2cbe", #"empty");
+  var_bd69b7ed499b81e4 setscriptablepartstate(#"sat_zm_prop_kenneth_02", #"empty");
   var_bd69b7ed499b81e4 setscriptablepartstate(#"fx", #"placed");
   level.var_b547902c5dc4bf22.var_afad28a32492da42 = 0;
 }
@@ -6242,8 +6242,8 @@ function private function_1128542591dc3841() {
   power_switch setscriptablepartstate(#"hash_beb4801638493b3d", #"hash_bcdc7dd2eb35c6ff");
   power_switch setscriptablepartstate(#"electrical_sparks", #"on");
   power_switch.var_71c9a16b5c02c3aa setscriptablepartstate(#"hash_9add7fcdb84636c6", #"turn_on");
-  power_switch.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"hash_c9835ddae1e14f9e");
-  power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"CHARGING");
+  power_switch.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"hash_c9835ddae1e14f9e");
+  power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"CHARGING");
   level thread function_3b0df729eeb45fce();
 }
 
@@ -6263,7 +6263,7 @@ function private function_24ffe92e975b8952() {
   }
 
   var_b4cd9a1bf7d8a482 = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d11214935188b417");
-  var_b4cd9a1bf7d8a482 setscriptablepartstate(#"hash_464e1eac733f1b41", #"enabled");
+  var_b4cd9a1bf7d8a482 setscriptablepartstate(#"sat_zm_prop_manfred", #"enabled");
   var_b4cd9a1bf7d8a482 setscriptablepartstate(#"usable", #"disabled");
   function_ae8a2b6e508d8b02();
 
@@ -6275,8 +6275,8 @@ function private function_24ffe92e975b8952() {
   if(namespace_e495dd30b8e3f508::function_3112dc4740eb8499(#"hash_d6b4a5a27116bd73")) {
     power_switch = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"hash_d6b4a5a27116bd73");
     power_switch.var_71c9a16b5c02c3aa setscriptablepartstate(#"hash_9add7fcdb84636c6", #"off");
-    power_switch.var_740d182f52e2f973 setscriptablepartstate(#"hash_4ede107568966059", #"off");
-    power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"hash_38a9e78795f464", #"disabled");
+    power_switch.var_740d182f52e2f973 setscriptablepartstate(#"sat_zm_prop_talbot_02", #"off");
+    power_switch.var_e6e1c8bda496a9a3 setscriptablepartstate(#"sat_zm_prop_manfred_02", #"disabled");
   }
 
   level notify(#"hash_78c619f6d08786ef");
@@ -6375,13 +6375,13 @@ function private function_a142586187d0808d() {
   pops_arm = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"pops_arm");
   pops_arm.origin = pops_arm.starting_origin;
   pops_arm.angles = pops_arm.starting_angles;
-  pops_arm setscriptablepartstate(#"hash_6673373e4137e6b3", #"idle");
+  pops_arm setscriptablepartstate(#"sat_zm_pops_arm", #"idle");
   pops_wrist = namespace_e495dd30b8e3f508::function_57c0bf693b4063cd(#"pops_wrist");
   pops_wrist unlink();
   pops_wrist.origin = pops_wrist.starting_origin;
   pops_wrist.angles = pops_wrist.starting_angles;
   pops_wrist linkTo(pops_arm);
-  pops_wrist setscriptablepartstate(#"hash_18f57fec496fa7ae", #"idle");
+  pops_wrist setscriptablepartstate(#"sat_zm_pops_wrist", #"idle");
   namespace_e495dd30b8e3f508::function_a70056d3a99eace5(#"hash_59d80432a1a3fdb9");
   function_8e792b5c68afa0cb();
   namespace_e495dd30b8e3f508::function_a70056d3a99eace5(#"hash_cf19809092486e9a");

@@ -6,8 +6,8 @@
 #using script_194f8050b4a6d3a1;
 #using script_30a611dc97bb45c;
 #using script_3c8ea7f78632414c;
-#using script_3f84bc66c0578a76;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_bunker_utility.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\utility;

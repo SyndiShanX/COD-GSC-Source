@@ -3,7 +3,7 @@
  * Script: hashed\script_317e8342967ad296.gsc
 **********************************************/
 
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\supers;
 #using scripts\mp\utility\points;

@@ -3,14 +3,14 @@
  * Script: hashed\script_348c82d9ed961912.gsc
 **********************************************/
 
-#using script_27623f7ac600060c;
-#using script_2778910d68a42532;
-#using script_28b0cdf016eaa576;
-#using script_4b576523c81e6ee3;
-#using script_4f24ca7a470a5fa8;
-#using script_5ea0eb587b53c5f2;
-#using script_789c50e394f0bf40;
-#using script_7b92812967b04687;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\common_training_course.gsc;
+#using scripts\mp\augments\zombie_augments.gsc;
+#using scripts\mp\perk_machines.gsc;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\zm\gametypes\training_course.gsc;
+#using scripts\mp\zm\systems\zm_exfil_sat.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_9b5f893c39bde3a;
 #using scripts\common\system;
 #using scripts\common\utility;

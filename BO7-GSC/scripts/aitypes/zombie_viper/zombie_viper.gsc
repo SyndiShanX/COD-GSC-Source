@@ -9,9 +9,9 @@
 #using script_38c251115537f16e;
 #using script_3badb8914eb5ac16;
 #using script_4a8c20678bd6a83e;
-#using script_6c0ae670e61a50f7;
-#using script_70732e9c09059883;
-#using script_75922e963d2ef2d6;
+#using scripts\aitypes\zombie_viper\zombie_viper_leap_attack.gsc;
+#using scripts\aitypes\zombie_viper\zombie_viper_shield.gsc;
+#using scripts\aitypes\zombie_viper\zombie_viper_audio.gsc;
 #using script_7edf952f8921aa6b;
 #using script_d8a0176f1f1a4d5;
 #using scripts\asm\asm;

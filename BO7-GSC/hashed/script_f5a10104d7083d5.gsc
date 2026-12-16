@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_3ceee332bf1eaf4b;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\br_gametypes;

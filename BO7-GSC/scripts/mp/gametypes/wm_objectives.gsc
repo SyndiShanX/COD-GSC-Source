@@ -7,10 +7,10 @@
 #using script_26f5997b01261edd;
 #using script_2d110487966779fc;
 #using script_35439e42e052044a;
-#using script_3ba0d6b2ea8bbfb1;
+#using scripts\mp\agents\agent_juggernaut.gsc;
 #using script_3c8ea7f78632414c;
 #using script_400030cfadc03f31;
-#using script_4221e47f12606ece;
+#using scripts\mp\common\equipment\tactical_cover.gsc;
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;

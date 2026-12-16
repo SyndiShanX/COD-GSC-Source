@@ -5,13 +5,13 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_1ade2fa7cae9593d;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5ae27f052cdec39;
 #using script_63a08d721a3267bc;
 #using script_6995a3eb7d571a9f;
 #using script_69ea0c12304c130;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\mp\challenges;
 #using scripts\mp\equipment;
 #using scripts\mp\flags;

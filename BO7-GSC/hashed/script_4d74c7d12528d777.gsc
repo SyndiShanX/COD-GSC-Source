@@ -3,8 +3,8 @@
  * Script: hashed\script_4d74c7d12528d777.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\values;
 

@@ -3,8 +3,8 @@
  * Script: hashed\script_74e6f1aa7cbd0a56.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\omnvar_utility;
 #using scripts\common\utility;
 

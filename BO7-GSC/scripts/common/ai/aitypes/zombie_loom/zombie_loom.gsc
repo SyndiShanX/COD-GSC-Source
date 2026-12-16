@@ -4,16 +4,16 @@
 *****************************************************************/
 
 #using script_1005a9f8fa0fdb60;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_56fb7c2044a9e31c;
-#using script_63f793d4434ae05d;
+#using scripts\common\ai\aitypes\zombie_loom\zombie_loom_ride.gsc;
 #using script_6a9a620aff3ca20c;
-#using script_6c2f6a14fa53759e;
-#using script_7249d2bc885b60ef;
-#using script_7e916efe0ee8c563;
-#using script_97d8348d617ab4a;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_ranged_attack.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
+#using scripts\common\ai\aitypes\zombie_loom\zombie_loom_cocoon.gsc;
 #using script_a6bb89f435fae48;
-#using script_abf203d95a8ff29;
+#using scripts\common\ai\aitypes\zombie_loom\zombie_loom_web.gsc;
 #using script_caf88c4d4d9c8c3;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

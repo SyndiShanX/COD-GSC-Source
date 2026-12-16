@@ -3,7 +3,7 @@
  * Script: hashed\script_35439e42e052044a.gsc
 **********************************************/
 
-#using script_68b97d9e79132ec0;
+#using scripts\mp\anim_scene.gsc;
 #using scripts\common\scriptable;
 
 #namespace namespace_f3c239118aea59ac;

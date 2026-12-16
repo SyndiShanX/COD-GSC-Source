@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_1f0925d68f1e342a;
-#using script_236a1485fb895aee;
-#using script_288d34bb7f49c1b4;
-#using script_44643e63805c1dec;
+#using scripts\mp\maps\mp_sat_sm_blackheart\mp_sat_sm_blackheart_fx.gsc;
+#using scripts\mp\maps\mp_sat_sm_blackheart\mp_sat_sm_blackheart_lighting.gsc;
+#using scripts\mp\maps\mp_sat_sm_blackheart\gen\mp_sat_sm_blackheart_art.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\common\utility;
 #using scripts\mp\animation_suite;

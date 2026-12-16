@@ -4,13 +4,13 @@
 ***********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_31805e8ef07bfa53;
-#using script_3a9d7a7cfee99885;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
+#using scripts\mp\currency.gsc;
 #using script_45f92bdf8beeb527;
-#using script_4f24ca7a470a5fa8;
-#using script_638d701d263ee1ed;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using script_6c127c3e52a25f42;
-#using script_cd391879f999cb7;
+#using scripts\mp\telemetry_coop.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\telemetry;

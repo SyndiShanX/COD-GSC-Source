@@ -3,8 +3,8 @@
  * Script: hashed\script_29b32ebeb4c0edb7.gsc
 **********************************************/
 
-#using script_2aa77b5f4dfc2051;
-#using script_50bca8faff139478;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;
@@ -27,7 +27,7 @@ function init() {
   common_item::function_84174b793b5fe9a7("gulag_token", #"hash_9e49dfaa7c147654", &function_4e88e10e7a03e87e);
   common_item::function_84174b793b5fe9a7("gulag_token", #"hash_3b20384273982dc8", &function_40888a5fae129832);
   common_item::function_84174b793b5fe9a7("gulag_token", #"hash_3a8f206ff8490fd2", &function_38cabd015a870970);
-  utility::registersharedfunc(#"game", #"hash_6b72f04a5e268f64", &function_930089fa4b1ddf76);
+  utility::registersharedfunc(#"game", #"gulagtokendisabled", &function_930089fa4b1ddf76);
   level.commonitem.var_1a2dcc64a08f0324 = getdvarint(@ "scr_br_gulag_token", 1);
   level.commonitem.var_7dc8a97db7af6e3 = getdvarint(@ "hash_2df02ec7e7efe5c9", 1);
   level callback::add(#"hash_a20e721cf931b9d0", &function_533c1312826918cc);

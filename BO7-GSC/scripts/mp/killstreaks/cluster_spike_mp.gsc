@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\cluster_spike_mp.gsc
 *******************************************************/
 
-#using script_3209986df625a813;
+#using scripts\mp\killstreaks\cluster_spike.gsc;
 #using scripts\common\utility;
 #using scripts\mp\killstreaks\killstreaks;
 

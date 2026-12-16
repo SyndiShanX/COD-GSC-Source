@@ -3,11 +3,11 @@
  * Script: hashed\script_73df76c4cac28cf7.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
-#using script_31805e8ef07bfa53;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_3455b106458253e7;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
@@ -16,8 +16,8 @@
 #using script_78c71390bb3043df;
 #using script_7c5632db7555b4f5;
 #using script_96d3ed6f46e10f4;
-#using script_a27124fa08ab811;
-#using script_f01501ac138f999;
+#using scripts\mp\ob\systems\ob_humans.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\math;

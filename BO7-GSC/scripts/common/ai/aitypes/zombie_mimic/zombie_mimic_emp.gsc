@@ -4,9 +4,9 @@
 ***********************************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_380194b81c38cd1a;
-#using script_606754bc418969dc;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_vox.gsc;
+#using scripts\common\ai\aitypes\zombie_mimic\zombie_mimic_prop_spawn.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

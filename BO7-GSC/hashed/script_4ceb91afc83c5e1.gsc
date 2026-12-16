@@ -4,21 +4,21 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_18317bad0c071e03;
-#using script_1eaed13c599e2b34;
-#using script_1edc39044588162b;
-#using script_25a8fa2ac8997425;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\systems\zm_exfil.gsc;
+#using scripts\mp\zm\systems\agent_manager.gsc;
+#using scripts\mp\zm\spawners\zone_spawner.gsc;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_44cd18225e55c2ac;
 #using script_49e4a4c208f44b76;
-#using script_4e3b2b1d9542e66b;
-#using script_4f24ca7a470a5fa8;
-#using script_6a3544644b02bfb7;
-#using script_6c2f6a14fa53759e;
-#using script_76cd7ded40cbb9ae;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
-#using script_7fb33ffa16b6839a;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\challenges\zombie_challenges.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\challenges\zombie_shared_challenges.gsc;
 #using scripts\common\ai;
 #using scripts\common\ai\aitypes\zombie_abom\zombie_abom_metabones;
 #using scripts\common\callbacks;

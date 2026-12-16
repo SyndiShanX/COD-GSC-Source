@@ -3,9 +3,9 @@
  * Script: hashed\script_57365093871d509c.gsc
 **********************************************/
 
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using script_2ca01d1d60f1384f;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;
 #using scripts\common\trace;

@@ -3,17 +3,17 @@
  * Script: hashed\script_7873888781757e2f.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1f01ba433c716f7f;
 #using script_22aa38b6bedad90a;
 #using script_3ab6e780a7cbd499;
 #using script_4dbf393b22261d86;
-#using script_52000d51c914acf6;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
 #using script_772af60d545e6e09;
 #using script_77873e194e406c6d;
 #using script_7eab314a5c18ea10;
 #using script_7eca8aa39a084054;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\conditional_container;
@@ -23,7 +23,7 @@
 #namespace namespace_6dd844686205602d;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_2661538adaf467e0", undefined, &function_f4681074cda3255f, undefined);
+  system::register(#"ob_activity_nexus", undefined, &function_f4681074cda3255f, undefined);
 }
 
 function private function_f4681074cda3255f() {

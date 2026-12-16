@@ -3,9 +3,9 @@
  * Script: hashed\script_3fd1ccf8cac96cfa.gsc
 **********************************************/
 
-#using script_2e262e1987b0b66f;
-#using script_3a9d7a7cfee99885;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_player.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4478f81b31480314;
 #using scripts\common\callbacks;
 #using scripts\common\system;

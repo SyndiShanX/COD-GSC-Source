@@ -6,7 +6,7 @@
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_6549c4611bbb9960;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scene;
 #using scripts\common\utility;

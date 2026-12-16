@@ -3,32 +3,32 @@
  * Script: hashed\script_475f3ad3be79ccbf.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
-#using script_14bca90b87a324c;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
+#using scripts\mp\br\gametypes\br_maphints.gsc;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
-#using script_2db0f4bfa718d997;
-#using script_45795d34fc12632a;
-#using script_46c74a41a5ef9f4b;
-#using script_4b19eeae27382e36;
-#using script_4bff9d64f9f711a3;
-#using script_4d5934d09ed188d8;
-#using script_5925e714a9b193a8;
-#using script_6071a06f8cd1e95;
-#using script_615b2c8d8d9d50db;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_weapons.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
+#using scripts\mp\br\gametypes\br_utility.gsc;
+#using scripts\mp\br\gametypes\br_c130.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_headgear.gsc;
+#using scripts\mp\br\gametypes\br_elite_broken_arrow.gsc;
 #using script_6962ddc481c4af49;
-#using script_6a15e432500b045a;
-#using script_6a17e01ba790f073;
-#using script_6a98156eaac648ed;
-#using script_6e874715492d7515;
-#using script_7acec0c0a67ad677;
-#using script_8706ed8c5212a15;
-#using script_c1669dee369bdb5;
-#using script_d635bcdc5850bf7;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\br\gametypes\br_spectate.gsc;
+#using scripts\mp\br\gametypes\br_armor.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\mp\br\gametypes\br_killstreaks.gsc;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
+#using scripts\mp\br\gametypes\br_ending.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\utility;
 #using scripts\mp\loot;
 

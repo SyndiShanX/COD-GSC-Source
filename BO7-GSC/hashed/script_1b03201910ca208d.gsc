@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_49e4a4c208f44b76;
-#using script_640075fcb077c6bc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
 #using script_7a4449de12f6946e;
 #using scripts\common\callbacks;
 #using scripts\common\system;

@@ -3,9 +3,9 @@
  * Script: hashed\script_496824bf1de5dd83.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_23eca243497ca70a;
 #using script_2444b97a3516cbb0;
 #using script_26ccbfe3954cacf4;
@@ -13,18 +13,18 @@
 #using script_3b47f32d2aedd4e2;
 #using script_49e4a4c208f44b76;
 #using script_4a7080e904a6380e;
-#using script_4bff9d64f9f711a3;
+#using scripts\mp\br\gametypes\br_c130.gsc;
 #using script_4c9bd9a3bf3f8cf7;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_559a5ee3e046d0e4;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_5ebd466e28731b7a;
 #using script_6276e85e5a96fa38;
 #using script_6995a3eb7d571a9f;
-#using script_7acec0c0a67ad677;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

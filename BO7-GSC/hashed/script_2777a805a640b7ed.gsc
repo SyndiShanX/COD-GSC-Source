@@ -3,11 +3,11 @@
  * Script: hashed\script_2777a805a640b7ed.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_5bf2f1ccfbf708c9;
 #using script_5d30a758244a430c;
-#using script_6b49335f7b9a1336;
-#using script_6c204334176dab9c;
+#using scripts\mp\maps\mp_sat_ob_libra\mp_sat_ob_libra_fx.gsc;
+#using scripts\mp\maps\mp_sat_ob_libra\mp_sat_ob_libra_lighting.gsc;
 #using script_6cb474d53fa1382c;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;

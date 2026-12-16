@@ -141,7 +141,7 @@ function private function_3d72a454dcc442e7() {
 
   foreach(itemname in itemnames) {
     params = spawnStruct();
-    type = getscriptbundlefieldvalue(itemname, #"hash_19d96f2896a51b3");
+    type = getscriptbundlefieldvalue(itemname, #"genericstring");
 
     if(type == #"gem") {
       if(!isDefined(params.launchforce)) {

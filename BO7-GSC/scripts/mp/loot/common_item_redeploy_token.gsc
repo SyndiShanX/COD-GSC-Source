@@ -3,8 +3,8 @@
  * Script: scripts\mp\loot\common_item_redeploy_token.gsc
 **********************************************************/
 
-#using script_2aa77b5f4dfc2051;
-#using script_50bca8faff139478;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\mp\loot\common_item;

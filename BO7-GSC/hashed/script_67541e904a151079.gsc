@@ -3,7 +3,7 @@
  * Script: hashed\script_67541e904a151079.gsc
 **********************************************/
 
-#using script_6c7fb6f99395d552;
+#using scripts\common\ai\aitypes\aries_boss\aries_boss.gsc;
 #using scripts\common\metabone;
 
 #namespace namespace_ece462b22e72f447;

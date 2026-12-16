@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_26633cc19c31f1db;
-#using script_2c52716c770ac80c;
+#using scripts\mp\common\equipment\mini_sentry.gsc;
 #using script_400030cfadc03f31;
-#using script_57d36367f2709557;
+#using scripts\mp\common\equipment\smoke_grenade.gsc;
 #using script_785265c2027066bf;
 #using scripts\common\scene;
 #using scripts\common\utility;

@@ -53,7 +53,7 @@ function private init() {
 
 function function_59c61a62c20441d6(streakinfo) {
   bundle = level.streakglobals.streakbundles["dawg"];
-  streakinfo.streakduration = getscriptbundlefieldvalue(hashcat(%"dawgaisettings:", bundle.var_faafbd977112553b), #"hash_2b033641024e837f");
+  streakinfo.streakduration = getscriptbundlefieldvalue(hashcat(%"dawgaisettings:", bundle.var_faafbd977112553b), #"dawglifetime");
 
   if(utility::issharedfuncdefined(#"dawg", #"hash_28d193e27816d942")) {
     self thread[[utility::getsharedfunc(#"dawg", #"hash_28d193e27816d942")]](streakinfo);

@@ -5,10 +5,10 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_214060780e647f61;
-#using script_53a8a0e046082048;
+#using scripts\common\status_effects\effect_frost.gsc;
 #using script_608016ec77eb8910;
-#using script_6b7b57fa7cab7915;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_frost_aoe.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

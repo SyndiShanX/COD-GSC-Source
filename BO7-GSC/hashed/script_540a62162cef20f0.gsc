@@ -26,8 +26,8 @@ function private autoexec __init__system__() {
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"mutant_injection", #"use", &function_c311a6e3210783c3);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"hash_a3297583b6e264ec", #"use", &function_c311a6e3210783c3);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"mutant_injection", #"hash_7e229a719d57bfe1", &function_dfb0fe380a2f5f86);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"hash_a3297583b6e264ec", #"hash_7e229a719d57bfe1", &function_dfb0fe380a2f5f86);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"mutant_injection", #"canautouse", &function_dfb0fe380a2f5f86);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"hash_a3297583b6e264ec", #"canautouse", &function_dfb0fe380a2f5f86);
   namespace_c6844df2197438db::function_4ac735395b173fe("ztron_pickup_mutant_injection_OS", "evt_ztron_mutant_injection_start");
   level thread function_8e6f42288af40642();
 }

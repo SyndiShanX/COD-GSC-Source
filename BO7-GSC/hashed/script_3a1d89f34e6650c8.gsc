@@ -3,9 +3,9 @@
  * Script: hashed\script_3a1d89f34e6650c8.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_40e8ba8dfcf352d0;
-#using script_52000d51c914acf6;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\utility;

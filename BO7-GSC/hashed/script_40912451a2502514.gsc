@@ -3,24 +3,24 @@
  * Script: hashed\script_40912451a2502514.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_18efd858026d70d2;
-#using script_1a6a1f7bdb57d7ff;
-#using script_27623f7ac600060c;
-#using script_2af91afcd2ee0028;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\player_banter.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\weapons\zm_damage.gsc;
 #using script_35ea2ad71d73089b;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;
-#using script_589e3e2722521c84;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
 #using script_5ad24b30e5045cbe;
-#using script_640075fcb077c6bc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
 #using script_75cfaf905999d816;
 #using script_7b1e082b2533e255;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\debug;

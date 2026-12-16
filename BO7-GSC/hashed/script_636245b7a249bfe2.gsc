@@ -3,9 +3,9 @@
  * Script: hashed\script_636245b7a249bfe2.gsc
 **********************************************/
 
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_4c1c79908638037;
-#using script_fe9edf8a6fd1adb;
+#using scripts\mp\zm\maps\zm_sat_firefly\zm_sat_firefly_script_intel_cs.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\system;
 #using scripts\common\utility;

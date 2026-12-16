@@ -3,10 +3,10 @@
  * Script: hashed\script_4046370003980477.gsc
 **********************************************/
 
-#using script_40b59d0e3258fa0e;
-#using script_41b1474d00ad9bdd;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_wander.gsc;
+#using scripts\common\ai\aitypes\zombie_loom_minion\zombie_loom_minion_web.gsc;
 #using script_60cc31ea91d0ad55;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 

@@ -276,7 +276,6 @@ function plant(grenade, data) {
       grenade dontinterpolate();
       grenade.origin = position;
       grenade.angles = angles;
-
     } else {
       return var_afdcb46723975d70;
     }
@@ -296,7 +295,6 @@ function plant(grenade, data) {
     grenade dontinterpolate();
     grenade.origin = position;
     grenade.angles = angles;
-
   }
 
   var_afdcb46723975d70.result = 1;

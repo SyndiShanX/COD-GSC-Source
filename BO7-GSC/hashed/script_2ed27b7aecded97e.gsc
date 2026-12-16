@@ -3,18 +3,18 @@
  * Script: hashed\script_2ed27b7aecded97e.gsc
 **********************************************/
 
-#using script_2c52716c770ac80c;
+#using scripts\mp\common\equipment\mini_sentry.gsc;
 #using script_2dd5c93ae114e652;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_43c259a9986a0a9e;
 #using script_49e4a4c208f44b76;
 #using script_54d7585f0a1791e6;
 #using script_61b40095fd0502f0;
-#using script_6367c716a6f4211a;
+#using scripts\mp\common\equipment\smart_seeker.gsc;
 #using script_71028291285363d;
-#using script_71be54f9648a989a;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
+#using scripts\mp\common\weapons\lightning_chain.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_e4e57e4e5925ee0;
 #using scripts\common\callbacks;
 #using scripts\common\math;
@@ -616,7 +616,7 @@ function function_934c783b411fa6cc(teleportpos, var_286b39d8acb3f3a7, var_9ca714
   var_aa556f8dd719defb = (0, 0, 45);
   var_e8d9fadbe8ca5ae1 = teleportpos + var_aa556f8dd719defb + var_9ca7146197d77830;
   playFX(level._effect["firefly_vehicle_teleport_in"], var_e8d9fadbe8ca5ae1);
-  playsoundatpos(var_e8d9fadbe8ca5ae1, #"hash_566a3821ead83944");
+  playsoundatpos(var_e8d9fadbe8ca5ae1, #"evt_vehicle_summon_portal_spawn");
   wait vehicle.bundledata.var_65585eb1a70cafe9 - 0.4;
   playFX(level._effect["firefly_vehicle_teleport_out"], vehicle.origin);
   playsoundatpos(vehicle.origin, #"evt_vehicle_teleport_out");

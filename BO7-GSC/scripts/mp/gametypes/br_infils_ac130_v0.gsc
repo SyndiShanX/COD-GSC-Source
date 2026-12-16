@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_infils_ac130_v0.gsc
 *******************************************************/
 
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using scripts\common\anim;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\br_infils_common;

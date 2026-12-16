@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_2d788a41d439ad56;
-#using script_4ccf8f7e270f2426;
+#using scripts\mp\magicbox.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\utility\game_utility;

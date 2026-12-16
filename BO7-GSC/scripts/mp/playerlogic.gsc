@@ -28,14 +28,14 @@
 #using script_6276e85e5a96fa38;
 #using script_629fd7d4479d556d;
 #using script_6549c4611bbb9960;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using script_6995a3eb7d571a9f;
 #using script_72af5a878a9d3397;
 #using script_7b1e082b2533e255;
 #using script_7cab86232cdd30ba;
 #using script_96c87e3da36868b;
 #using script_d661692006989e6;
-#using script_db8f38aba9636d6;
+#using scripts\mp\personal_bests.gsc;
 #using scripts\common\battle_tracks;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;

@@ -6,7 +6,7 @@
 #using script_16ea1b94f0f381b3;
 #using script_3165c40d8ffefb64;
 #using script_4b94ecf8923b8f55;
-#using script_53a8a0e046082048;
+#using scripts\common\status_effects\effect_frost.gsc;
 #using script_7edf952f8921aa6b;
 #using script_9413399028c8ee9;
 #using scripts\common\callbacks;

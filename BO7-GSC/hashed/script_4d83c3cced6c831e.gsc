@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_35ea2ad71d73089b;
 #using script_400030cfadc03f31;
-#using script_6dfd03280678b65d;
-#using script_7b92812967b04687;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\values;

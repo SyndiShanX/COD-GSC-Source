@@ -3,13 +3,13 @@
  * Script: hashed\script_395a6bcc7fd838a6.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_1746f14cc7bde851;
 #using script_194f8050b4a6d3a1;
 #using script_26ccbfe3954cacf4;
-#using script_28320ecc98c34e49;
-#using script_6a17e01ba790f073;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_spectate.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\utility;
 #using scripts\mp\bots\bots_gametype_br_super;
 #using scripts\mp\bots\bots_gametype_super_shared;

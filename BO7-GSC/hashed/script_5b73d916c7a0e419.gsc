@@ -7,11 +7,11 @@
 #using script_169d47bdecd29782;
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_49e4a4c208f44b76;
-#using script_53d9b43dfecd95ed;
-#using script_6899515ff500b795;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\ammomods\ammo_mod.gsc;
+#using scripts\mp\loot\common_instance_inventory.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_79385a9417dacb61;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -511,7 +511,7 @@ function function_7914d6a9d11654d2(params) {
       var_b0da27edf99ed2e = 0;
 
       foreach(var_68ffb124ecf20c1c in self.loadoutSkills) {
-        skillbundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+        skillbundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
         if(isDefined(skillbundle)) {
           var_b0da27edf99ed2e++;
@@ -533,7 +533,7 @@ function function_7914d6a9d11654d2(params) {
       var_b0da27edf99ed2e = 0;
 
       foreach(var_68ffb124ecf20c1c in self.loadoutSkills) {
-        skillbundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+        skillbundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
         if(isDefined(skillbundle)) {
           var_b0da27edf99ed2e++;
@@ -593,7 +593,7 @@ function function_6ae0a787a1d6b10b() {
     }
   } else if(self.loadoutSkills) {
     foreach(var_68ffb124ecf20c1c in self.loadoutSkills) {
-      bundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_3cffcc4b5cef55c4", #"skillCategory"]);
+      bundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"skilllevel", #"skillCategory"]);
 
       if(isDefined(bundle.skilllevel) && bundle.skillcategory != #"end_game" && bundle.skillcategory != #"nightmare" && bundle.skillcategory != #"ability") {
         var_61049c84782d521b += bundle.skilllevel + 1;

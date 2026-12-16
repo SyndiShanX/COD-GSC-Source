@@ -3,7 +3,7 @@
  * Script: hashed\script_3e201e31212eaecb.gsc
 **********************************************/
 
-#using script_1f7b0304d26d6272;
+#using scripts\mp\zm\systems\loot_drops.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\system;
 

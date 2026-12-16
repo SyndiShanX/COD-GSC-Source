@@ -3,7 +3,7 @@
  * Script: hashed\script_79b3a34359b5441e.gsc
 **********************************************/
 
-#using script_21ccec1b02773674;
+#using scripts\mp\utility\callback_group.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

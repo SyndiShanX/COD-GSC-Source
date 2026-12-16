@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_11083f13727030d8;
-#using script_2dcd5249c38ac422;
+#using scripts\mp\gametypes\ctdm.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\dom;

@@ -3,13 +3,13 @@
  * Script: hashed\script_74fde225cfcd4c0b.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_1b934ce5a518748;
 #using script_2bc77267b8616bd7;
 #using script_31af9060592e982c;
-#using script_40b59d0e3258fa0e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_wander.gsc;
 #using script_6b56d7e66ae770bc;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\utility;

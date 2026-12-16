@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_infils_ac130.gsc
 ****************************************************/
 
-#using script_3d06c41d9bc72c6e;
-#using script_575d9c2bc5544ad1;
+#using scripts\mp\utility\audio_utility.gsc;
+#using scripts\mp\utility\musicbank_utility.gsc;
 #using scripts\common\anim;
 #using scripts\common\math;
 #using scripts\common\utility;

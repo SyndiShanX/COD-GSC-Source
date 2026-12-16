@@ -3,9 +3,9 @@
  * Script: hashed\script_3d10274bc7d2c045.gsc
 **********************************************/
 
-#using script_1df817d36e649e82;
-#using script_35d5b9765d7459be;
-#using script_61152833c9dfea44;
+#using scripts\mp\maps\mp_sat_rm_nightclub\gen\mp_sat_rm_nightclub_art.gsc;
+#using scripts\mp\maps\mp_sat_rm_nightclub\mp_sat_rm_nightclub_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_nightclub\mp_sat_rm_nightclub_lighting.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

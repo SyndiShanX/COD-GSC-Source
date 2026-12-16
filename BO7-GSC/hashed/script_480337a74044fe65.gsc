@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_49e4a4c208f44b76;
-#using script_4ccf8f7e270f2426;
-#using script_535e38c05fbe9765;
-#using script_53e368ef3105d29;
-#using script_681a06cc8e9fcb34;
-#using script_6fed2c217e2e21e7;
-#using script_7b92812967b04687;
+#using scripts\mp\magicbox.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_survival_lighthouse_fishing_cs.gsc;
+#using scripts\mp\doorbuy.gsc;
+#using scripts\mp\zm\gametypes\zm_rb_survival.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

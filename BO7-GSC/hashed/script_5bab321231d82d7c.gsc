@@ -6,8 +6,8 @@
 #using script_13865ca76df87ea;
 #using script_16ea1b94f0f381b3;
 #using script_261ee98fc6c735cc;
-#using script_4107cebe8eda1cd9;
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\manual_turret.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using script_76006a1eb71d956e;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

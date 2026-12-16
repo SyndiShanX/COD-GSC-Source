@@ -4,15 +4,15 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_30a611dc97bb45c;
 #using script_33e3590e7eb028f3;
 #using script_3c8ea7f78632414c;
-#using script_46c74a41a5ef9f4b;
-#using script_5a8c477067090fe4;
-#using script_608c50392df8c7d1;
-#using script_6a15e432500b045a;
-#using script_6afc6be6181e8577;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
+#using scripts\mp\common\equipment\haywire.gsc;
+#using scripts\common\functionals_utility.gsc;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\br\gametypes\br_redeploy_drone.gsc;
 #using script_7b1e082b2533e255;
 #using script_d661692006989e6;
 #using scripts\common\ae_utility;

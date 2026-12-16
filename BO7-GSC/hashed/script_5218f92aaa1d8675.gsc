@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_46881a911642c15b;
+#using scripts\mp\br\gametypes\br_lootchopper.gsc;
 #using script_695729716dc6f653;
 #using scripts\common\utility;
 #using scripts\common\vehicle_tracking;

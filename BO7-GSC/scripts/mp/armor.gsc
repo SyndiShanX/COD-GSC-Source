@@ -4,9 +4,9 @@
 **************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_1ade2fa7cae9593d;
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_2b51dca51198db31;
 #using script_2bf5529af94c9a0;
 #using script_35ea2ad71d73089b;
@@ -19,8 +19,8 @@
 #using script_56e2519a4d33f9a2;
 #using script_5d9e9c912716b012;
 #using script_6276e85e5a96fa38;
-#using script_6578cb0a011753f1;
-#using script_67605b5c43809ec1;
+#using scripts\mp\squads.gsc;
+#using scripts\mp\quickprompt.gsc;
 #using script_734dce84c468439b;
 #using script_76a9469bdb2c8bb1;
 #using script_7b1e082b2533e255;

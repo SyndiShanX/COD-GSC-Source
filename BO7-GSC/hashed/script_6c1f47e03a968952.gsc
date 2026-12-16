@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
-#using script_2301d27669c5a079;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\zm\points.gsc;
 #using script_2734ab7e314a0bd3;
-#using script_4f24ca7a470a5fa8;
-#using script_6c2f6a14fa53759e;
-#using script_7b92812967b04687;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_ac28d65e8605696;
 #using scripts\anim\shared;
 #using scripts\common\callbacks;

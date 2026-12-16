@@ -3,18 +3,18 @@
  * Script: hashed\script_7d8c2891e960dfce.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1d595888aac12e52;
-#using script_25bf71578e00560d;
+#using scripts\common\puzzles\signal_detected.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
-#using script_3a459cb70cbfb426;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\common\equipment\at_mine.gsc;
 #using script_3ab6e780a7cbd499;
-#using script_5690feaa6b54a81f;
-#using script_6d32c773f74edb3d;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\ob\ob_soldier_util.gsc;
 #using script_78c71390bb3043df;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\scene;

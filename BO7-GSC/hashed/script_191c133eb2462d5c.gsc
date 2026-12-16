@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using scripts\common\anim;
 #using scripts\common\callbacks;
 #using scripts\common\math;

@@ -4,18 +4,18 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
 #using script_2b51dca51198db31;
-#using script_2f9543776d129cd;
-#using script_31805e8ef07bfa53;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_3ab6e780a7cbd499;
 #using script_61b40095fd0502f0;
-#using script_6d32c773f74edb3d;
-#using script_6fd2f8dba4845b5a;
+#using scripts\mp\ob\ob_soldier_util.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
 #using script_7775f591698cd091;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai\ai_spawn_director;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\ammo_box.gsc
 *********************************************/
 
-#using script_4ee830036b13cf86;
+#using scripts\mp\killstreaks\juggernaut.gsc;
 #using scripts\common\interactive;
 #using scripts\common\utility;
 #using scripts\common\values;

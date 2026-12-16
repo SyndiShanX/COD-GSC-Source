@@ -3,8 +3,8 @@
  * Script: scripts\mp\equipment\at_mine.gsc
 ********************************************/
 
-#using script_176a23bf33ecb7df;
-#using script_3d1056703e480320;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\equipment\haywire.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\elevators;
 #using scripts\common\swim_common;

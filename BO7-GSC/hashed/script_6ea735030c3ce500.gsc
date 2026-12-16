@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_4c1c79908638037;
-#using script_5245ca0fbb61ecd9;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_script_intel_cs.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\system;
 #using scripts\common\utility;

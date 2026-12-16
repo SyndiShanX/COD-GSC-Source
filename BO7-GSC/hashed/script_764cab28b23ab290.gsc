@@ -3,10 +3,10 @@
  * Script: hashed\script_764cab28b23ab290.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_26449e17ccb5e71b;
-#using script_398091378a840fd8;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_407972ed40797fe5;
 #using script_456cc4da5869140b;
 #using script_49e4a4c208f44b76;

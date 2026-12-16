@@ -3,7 +3,7 @@
  * Script: scripts\ob\systems\ob_content_manager.gsc
 *****************************************************/
 
-#using script_638d701d263ee1ed;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\utility;
 
 #namespace ob_content_manager;

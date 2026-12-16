@@ -3,7 +3,7 @@
  * Script: hashed\script_156ce82f4d965fc0.gsc
 **********************************************/
 
-#using script_501664a0dffc664d;
+#using scripts\mp\common\equipment\molotov.gsc;
 #using script_50689c1d9e3ef00a;
 #using script_6995a3eb7d571a9f;
 #using scripts\common\utility;

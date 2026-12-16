@@ -3,15 +3,15 @@
  * Script: hashed\script_7d7eba89751f6149.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_1667bc66bcc6e6e2;
-#using script_1f85f092265ed2e2;
-#using script_2e7868af1d8923cf;
-#using script_3ca070ee1ba8337c;
-#using script_640075fcb077c6bc;
-#using script_65da5c4e10ce96dd;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_ee_pew_cs.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_murder_holes.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\common\field_upgrades\field_upgrades_aether_shroud.gsc;
 #using script_9b5f893c39bde3a;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\system;

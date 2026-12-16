@@ -8,7 +8,7 @@
 #using script_3b78d23dad7ec5be;
 #using script_4a8c20678bd6a83e;
 #using script_686729055b66c6e4;
-#using script_7bef99a2b184bfd5;
+#using scripts\mp\content_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\status_effects\effect_burn;

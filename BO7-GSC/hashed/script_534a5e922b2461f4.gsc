@@ -3,7 +3,7 @@
  * Script: hashed\script_534a5e922b2461f4.gsc
 **********************************************/
 
-#using script_31e159e3b40e909e;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

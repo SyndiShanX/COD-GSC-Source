@@ -5,9 +5,9 @@
 
 #using script_2bf5529af94c9a0;
 #using script_35efc59124dbb5db;
-#using script_640075fcb077c6bc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
 #using script_6f175ab567ad9495;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\damage;

@@ -4,13 +4,13 @@
 **********************************************/
 
 #using script_26ccbfe3954cacf4;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2b51dca51198db31;
 #using script_44d041e3f6378fc4;
-#using script_4966d09e65e628d2;
+#using scripts\mp\common\equipment\shock_stick.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_734dce84c468439b;
-#using script_7ca5b222c6505db8;
+#using scripts\mp\gametypes\shock_buff.gsc;
 #using script_a195974d0e328b0;
 #using scripts\common\callbacks;
 #using scripts\common\telemetry_utils;

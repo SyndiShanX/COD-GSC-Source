@@ -5,7 +5,7 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_2b51dca51198db31;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_762e73cd6088bff;
 #using scripts\common\callbacks;
 #using scripts\common\system;

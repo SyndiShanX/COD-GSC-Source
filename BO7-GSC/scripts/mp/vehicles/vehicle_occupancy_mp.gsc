@@ -3,11 +3,11 @@
  * Script: scripts\mp\vehicles\vehicle_occupancy_mp.gsc
 ********************************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_2bf5529af94c9a0;
 #using script_33e3590e7eb028f3;
-#using script_45e06723853e90bc;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\common\equipment\disguise.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4ca4a30b15eb95bb;
 #using script_4f9ce8d249a99f4a;
@@ -15,7 +15,7 @@
 #using script_69ea0c12304c130;
 #using script_734dce84c468439b;
 #using script_762e73cd6088bff;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 #using scripts\common\vehicle;

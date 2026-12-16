@@ -9,7 +9,7 @@
 #using script_49e4a4c208f44b76;
 #using script_4d4114209b393d5;
 #using script_4f9ce8d249a99f4a;
-#using script_55cd2da8630bf6e8;
+#using scripts\common\status_effects\status_tracking.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

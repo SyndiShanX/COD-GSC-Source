@@ -3,24 +3,24 @@
  * Script: hashed\script_354b7d73ef5d4ead.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_208a12cbcccbfa63;
 #using script_21a04df18edbd7c9;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
-#using script_35fb601da585a5f6;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\currency.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4a3480d2e0833b9b;
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_5925e714a9b193a8;
-#using script_651411145972e333;
-#using script_6a15e432500b045a;
-#using script_6e874715492d7515;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using script_d661692006989e6;
 #using scripts\common\callbacks;
 #using scripts\common\script;

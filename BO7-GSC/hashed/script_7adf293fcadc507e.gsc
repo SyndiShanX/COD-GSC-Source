@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_3b78d23dad7ec5be;
 #using scripts\aitypes\zombie_base\zombie_base_dismemberment;
 #using scripts\common\trace;

@@ -11,7 +11,7 @@
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_596b87215f1ff115;
-#using script_62a52ff6ad67ce4c;
+#using scripts\mp\common\equipment\temp_v.gsc;
 #using script_6995a3eb7d571a9f;
 #using scripts\common\callbacks;
 #using scripts\mp\codcasterclientmatchdata;

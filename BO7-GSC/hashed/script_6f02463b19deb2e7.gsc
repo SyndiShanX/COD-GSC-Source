@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3c2b2f398f9b93e1;
-#using script_588a1ed0140d0178;
+#using scripts\mp\equipment\monkey_bomb.gsc;
+#using scripts\zm\systems\zm_equipment_oob.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

@@ -3,8 +3,8 @@
  * Script: hashed\script_1e201f103b99a7a8.gsc
 **********************************************/
 
-#using script_3774b0533d79d9a0;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

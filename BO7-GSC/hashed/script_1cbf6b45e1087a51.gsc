@@ -3,7 +3,7 @@
  * Script: hashed\script_1cbf6b45e1087a51.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\mp\ai_behavior;
 #using scripts\mp\ai_mp_controller;
 #using scripts\mp\gametypes\br_jugg_common;

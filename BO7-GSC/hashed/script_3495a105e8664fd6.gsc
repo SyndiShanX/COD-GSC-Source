@@ -15,7 +15,7 @@ function autoexec main() {
 function private function_85a13dae44241367(var_1257ca33be4bdda3) {
   missile = var_1257ca33be4bdda3.missile;
 
-  if(missile.weapon_object.frontpiece != #"hash_5fb963ef95fbdb0d") {
+  if(missile.weapon_object.frontpiece != #"sat_bar_spear_ar_falcon") {
     return;
   }
 

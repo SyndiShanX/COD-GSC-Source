@@ -5,14 +5,14 @@
 
 #using script_169d47bdecd29782;
 #using script_16ea1b94f0f381b3;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_734dce84c468439b;
 #using script_79385a9417dacb61;
 #using script_7b1e082b2533e255;
-#using script_7fb33ffa16b6839a;
+#using scripts\mp\challenges\zombie_shared_challenges.gsc;
 #using script_bebae958191bdf3;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ae_utility;

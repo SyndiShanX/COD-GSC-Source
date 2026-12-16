@@ -3,7 +3,7 @@
  * Script: scripts\common\ai\aitypes\zombie_amalgam\zombie_amalgam_metabones.gsc
 *********************************************************************************/
 
-#using script_3ef59a6cab975205;
+#using scripts\common\ai\aitypes\zombie_amalgam\zombie_amalgam_parts.gsc;
 #using scripts\common\metabone;
 
 #namespace zombie_amalgam_metabones;

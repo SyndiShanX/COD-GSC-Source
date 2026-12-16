@@ -3,13 +3,13 @@
  * Script: scripts\common\ai\aitypes\zombie_ghoul\zombie_ghoul.gsc
 *******************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_3c932a9341d37f4e;
 #using script_4c628d19ac1a7128;
 #using script_4fc8c3b82dff2cee;
-#using script_6c2f6a14fa53759e;
-#using script_7b959fbe197bb9da;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_ghoul\zombie_ghoul_blast_attack.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

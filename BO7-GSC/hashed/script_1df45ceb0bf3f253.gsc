@@ -3,7 +3,7 @@
  * Script: hashed\script_1df45ceb0bf3f253.gsc
 **********************************************/
 
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_c0066ee0cb9ef55;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

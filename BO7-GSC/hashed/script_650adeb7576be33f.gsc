@@ -3,9 +3,9 @@
  * Script: hashed\script_650adeb7576be33f.gsc
 **********************************************/
 
-#using script_28320ecc98c34e49;
-#using script_3270b3444900be78;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_gametype_resurgence.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_a195974d0e328b0;
 #using scripts\common\utility;
 #using scripts\mp\flags;

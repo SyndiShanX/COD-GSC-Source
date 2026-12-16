@@ -165,7 +165,6 @@ function function_d9144b81cd9502a9(dangercircleorigin, dangercircleradius, thres
 }
 
 function function_cfd14b927e016846() {
-
   if(isDefined(level.var_6b09a5bedb4b1dd9)) {
     foreach(var_51b8d621f112d544, callback in level.var_6b09a5bedb4b1dd9) {
       hiddenobjects = [[callback]]();

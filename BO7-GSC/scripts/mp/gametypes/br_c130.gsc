@@ -742,12 +742,12 @@ function function_3817a624426a8b3() {
     return;
   }
 
-  level notify(#"hash_7526a1e34e43ac74");
+  level notify(#"devtestpointinbounds");
   level.var_3817a624426a8b3 = undefined;
 }
 
 function function_630d20d372ba56e2() {
-  level endon(#"hash_7526a1e34e43ac74");
+  level endon(#"devtestpointinbounds");
   host = gamelogic_mp::gethostplayer();
 
   if(!isDefined(host)) {

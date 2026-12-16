@@ -7,7 +7,7 @@
 #using script_14d76aa023628152;
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
-#using script_1c42ccce845bc50;
+#using scripts\mp\swim_cp_mp.gsc;
 #using script_2b51dca51198db31;
 #using script_2bf5529af94c9a0;
 #using script_353e34c229ca1589;
@@ -23,11 +23,11 @@
 #using script_6276e85e5a96fa38;
 #using script_629fd7d4479d556d;
 #using script_6549c4611bbb9960;
-#using script_67605b5c43809ec1;
+#using scripts\mp\quickprompt.gsc;
 #using script_762e73cd6088bff;
 #using script_7af4b8f37e520205;
 #using script_7b1e082b2533e255;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using script_c81008889f9230;
 #using script_d661692006989e6;
 #using scripts\common\ae_utility;

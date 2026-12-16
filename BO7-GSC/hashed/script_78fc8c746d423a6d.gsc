@@ -5,8 +5,8 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_2aa77b5f4dfc2051;
-#using script_45795d34fc12632a;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_49e4a4c208f44b76;
 #using scripts\common\callbacks;
 #using scripts\common\system;

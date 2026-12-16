@@ -3,13 +3,13 @@
  * Script: scripts\common\ai\aitypes\zombie_neptune\zombie_neptune.gsc
 ***********************************************************************/
 
-#using script_11d7fbb29c23868d;
-#using script_151f9510acfc6ac9;
-#using script_15cfcb3ef3b9c20b;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\zombie_neptune\zombie_neptune_melee.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_68af0df7ea34684e;
-#using script_6c2f6a14fa53759e;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_fd54ba823d404ad;
 #using scripts\asm\asm;
 #using scripts\asm\asm_bb;

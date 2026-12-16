@@ -6,7 +6,7 @@
 #using script_223a7dcb8f1c31b9;
 #using script_353e34c229ca1589;
 #using script_37a945f9ae16cee7;
-#using script_73f8a94f71cc2f5c;
+#using scripts\mp\gametypes\frun_free_run.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\utility;
 #using scripts\mp\damagefeedback;

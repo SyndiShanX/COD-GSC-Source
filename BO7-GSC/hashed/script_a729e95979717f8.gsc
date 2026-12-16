@@ -3,15 +3,15 @@
  * Script: hashed\script_a729e95979717f8.gsc
 *********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1e4284c6f878216d;
+#using scripts\mp\cash.gsc;
 #using script_353e34c229ca1589;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5419a3cef3ae9d6;
-#using script_6899515ff500b795;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_df8c162c8d4de02;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;

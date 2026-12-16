@@ -3,7 +3,7 @@
  * Script: hashed\script_3e92f2666b75a897.gsc
 **********************************************/
 
-#using script_3f14905e6bfa4fbb;
+#using scripts\common\ai\aitypes\combat.gsc;
 #using scripts\asm\asm_bb;
 #using scripts\asm\shared\utility;
 #using scripts\common\utility;

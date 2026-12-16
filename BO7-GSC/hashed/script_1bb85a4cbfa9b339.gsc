@@ -3,10 +3,10 @@
  * Script: hashed\script_1bb85a4cbfa9b339.gsc
 **********************************************/
 
-#using script_1e6436c24c84ed65;
-#using script_398091378a840fd8;
-#using script_3d1056703e480320;
-#using script_608c50392df8c7d1;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\math;
 #using scripts\common\omnvar_utility;

@@ -3,9 +3,9 @@
  * Script: scripts\mp\gametypes\br_spawnrespawn.gsc
 ****************************************************/
 
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_5bc60484d17fa95c;
-#using script_67605b5c43809ec1;
+#using scripts\mp\quickprompt.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;
 #using scripts\common\math;

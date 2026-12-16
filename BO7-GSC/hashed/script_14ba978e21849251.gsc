@@ -3,19 +3,19 @@
  * Script: hashed\script_14ba978e21849251.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_21f6168ac622f17e;
 #using script_2a9058c1321cd25d;
 #using script_2cd07641bf71242a;
 #using script_4c1e16e1162d066f;
 #using script_4f9ce8d249a99f4a;
-#using script_4fb6443fcc3b4f97;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_cannonball.gsc;
 #using script_5fe72c07c7c7fc91;
 #using script_636bd827a012af12;
 #using script_6549c4611bbb9960;
 #using script_66878054d141dbc0;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;

@@ -4,9 +4,9 @@
 *************************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_2f4866552f0ba818;
-#using script_35fb601da585a5f6;
+#using scripts\mp\loot\common_kiosk.gsc;
 #using script_596b87215f1ff115;
 #using scripts\common\trace;
 #using scripts\common\utility;

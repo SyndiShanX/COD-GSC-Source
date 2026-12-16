@@ -3,8 +3,8 @@
  * Script: hashed\script_606e2df9a1cbce1b.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\powerups;
 #using scripts\common\scriptable;
 #using scripts\common\system;

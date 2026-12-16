@@ -3,16 +3,16 @@
  * Script: hashed\script_6a5d140c45dd59e1.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1da5e5086386a243;
-#using script_3b3991e0b89ff57b;
-#using script_3ca070ee1ba8337c;
-#using script_5690feaa6b54a81f;
-#using script_640075fcb077c6bc;
-#using script_657b2a82bbbae3f0;
-#using script_6c2f6a14fa53759e;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\mp\zm\systems\time_travel.gsc;
+#using scripts\mp\weaponmetadata.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\powerups;

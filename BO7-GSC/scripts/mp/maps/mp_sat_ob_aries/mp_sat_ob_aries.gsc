@@ -3,11 +3,11 @@
  * Script: scripts\mp\maps\mp_sat_ob_aries\mp_sat_ob_aries.gsc
 ***************************************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_25f60d241ab08921;
 #using script_3256648b54dbcce4;
 #using script_636bd827a012af12;
-#using script_cd391879f999cb7;
+#using scripts\mp\telemetry_coop.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\compass;

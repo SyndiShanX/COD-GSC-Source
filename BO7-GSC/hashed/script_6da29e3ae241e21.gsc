@@ -3,10 +3,10 @@
  * Script: hashed\script_6da29e3ae241e21.gsc
 *********************************************/
 
-#using script_29f1dd8318cea141;
-#using script_54d715ffd004a854;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis_quest_mq.gsc;
+#using scripts\mp\zm\systems\zm_music.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\ai;
 #using scripts\common\utility;
 #using scripts\common\values;

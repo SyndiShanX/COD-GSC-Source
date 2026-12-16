@@ -5,7 +5,7 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_49ad4836e54c2e6b;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_762e73cd6088bff;
 #using scripts\common\devgui;
 #using scripts\common\scripted_widgets;

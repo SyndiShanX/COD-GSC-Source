@@ -3,7 +3,7 @@
  * Script: scripts\autotests\mp\test_mp_structspawnconfig.gsc
 **************************************************************/
 
-#using script_4440095dbe990b46;
+#using scripts\mp\structspawnconfig.gsc;
 #using scripts\autotests\autotests;
 #using scripts\autotests\autotests_utility;
 #using scripts\autotests\autotests_utility_player;

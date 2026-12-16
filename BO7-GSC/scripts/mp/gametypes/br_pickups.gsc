@@ -4,12 +4,12 @@
 ***********************************************/
 
 #using script_1193c0b83fce13b;
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
-#using script_1c1c075eae656377;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\talking_gun.gsc;
 #using script_21c19cfc7139d773;
-#using script_21ccec1b02773674;
+#using scripts\mp\utility\callback_group.gsc;
 #using script_2d9d24f7c63ac143;
 #using script_3583ff375ab3a91e;
 #using script_3c9b67071a28b0ed;
@@ -18,8 +18,8 @@
 #using script_439d01e25d19543b;
 #using script_5419a3cef3ae9d6;
 #using script_5bc60484d17fa95c;
-#using script_61c8255f1a851f23;
-#using script_67605b5c43809ec1;
+#using scripts\mp\killstreaks\white_phosphorus.gsc;
+#using scripts\mp\quickprompt.gsc;
 #using script_b7a9ce0a2282b79;
 #using scripts\common\ae_utility;
 #using scripts\common\gasmask;

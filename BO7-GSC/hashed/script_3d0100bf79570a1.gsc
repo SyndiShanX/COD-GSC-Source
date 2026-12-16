@@ -6,7 +6,7 @@
 #using script_14d76aa023628152;
 #using script_2fe74ee229c972c3;
 #using script_49e4a4c208f44b76;
-#using script_6899515ff500b795;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_79385a9417dacb61;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -224,7 +224,7 @@ function private function_315ca51712e9e354() {
     }
   } else if(self.loadoutSkills) {
     foreach(var_68ffb124ecf20c1c in self.loadoutSkills) {
-      bundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_3cffcc4b5cef55c4", #"skillCategory"]);
+      bundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"skilllevel", #"skillCategory"]);
 
       if(isDefined(bundle.skilllevel) && bundle.skillcategory != #"end_game" && bundle.skillcategory != #"nightmare" && bundle.skillcategory != #"ability") {
         var_61049c84782d521b += bundle.skilllevel + 1;

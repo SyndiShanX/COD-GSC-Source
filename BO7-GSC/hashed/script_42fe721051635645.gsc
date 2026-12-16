@@ -3,10 +3,10 @@
  * Script: hashed\script_42fe721051635645.gsc
 **********************************************/
 
-#using script_21c10f0b0fdc8bbe;
-#using script_3745ca272cb6fcd6;
+#using scripts\mp\maps\mp_sat_green_screen\mp_sat_green_screen_fx.gsc;
+#using scripts\mp\maps\mp_sat_green_screen\gen\mp_sat_green_screen_art.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_7eb466ad2bbf0c44;
+#using scripts\mp\maps\mp_sat_green_screen\mp_sat_green_screen_lighting.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\compass;
 #using scripts\mp\load;

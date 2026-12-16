@@ -3,7 +3,7 @@
  * Script: hashed\script_540a3f755c0992c1.gsc
 **********************************************/
 
-#using script_5abafbdd7190b879;
+#using scripts\br\laststand.gsc;
 #using scripts\mp\gamelogic;
 #using scripts\mp\loot;
 

@@ -3,14 +3,14 @@
  * Script: scripts\ob\activities\ob_objective_rewards.gsc
 **********************************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_39d11000e476a42a;
-#using script_5690feaa6b54a81f;
-#using script_638d701d263ee1ed;
-#using script_68283b3e4663b14f;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\rewards\managed_reward_cache.gsc;
 #using script_686729055b66c6e4;
 #using script_6d60a2f06878900a;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

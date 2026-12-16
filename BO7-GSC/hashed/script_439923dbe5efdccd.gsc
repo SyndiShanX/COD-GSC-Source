@@ -5,11 +5,11 @@
 
 #using script_14d76aa023628152;
 #using script_16ea1b94f0f381b3;
-#using script_25a8fa2ac8997425;
-#using script_27623f7ac600060c;
-#using script_285497d06aec3901;
-#using script_3a9d7a7cfee99885;
-#using script_4f24ca7a470a5fa8;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\ob\jailbreak_machine.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\pack_a_punch.gsc;
 #using script_9b5f893c39bde3a;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\devgui;

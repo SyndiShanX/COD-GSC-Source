@@ -3,9 +3,9 @@
  * Script: hashed\script_6871428755a3f5b5.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_5440ce5a82ec5485;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

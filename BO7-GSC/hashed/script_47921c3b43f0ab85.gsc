@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2db0f4bfa718d997;
-#using script_398091378a840fd8;
+#using scripts\mp\br\gametypes\br_weapons.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_49e4a4c208f44b76;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
-#using script_a5e53c9730a706d;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\health_chunks.gsc;
 #using script_fce6a4f48ce9847;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

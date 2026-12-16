@@ -3,7 +3,7 @@
  * Script: hashed\script_35bbcf189db9367e.gsc
 **********************************************/
 
-#using script_1c60ab21d797632e;
+#using scripts\common\squad_notification.gsc;
 #using script_41ca4cfec8297132;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\utility;

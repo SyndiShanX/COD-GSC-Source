@@ -5,7 +5,7 @@
 
 #using script_11083f13727030d8;
 #using script_3c8ea7f78632414c;
-#using script_707c77528d5c41a;
+#using scripts\mp\gametypes\prop_util.gsc;
 #using script_7af4b8f37e520205;
 #using scripts\common\trace;
 #using scripts\common\utility;

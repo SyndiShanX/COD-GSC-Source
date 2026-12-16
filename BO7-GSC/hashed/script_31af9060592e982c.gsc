@@ -3,10 +3,10 @@
  * Script: hashed\script_31af9060592e982c.gsc
 **********************************************/
 
-#using script_3ff59e7e6c39c05f;
-#using script_4d010b95de45c8b1;
-#using script_6cff0e2cbf0ff341;
-#using script_7bacc3dc7e169bff;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_collision.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_head.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_spit.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_roar.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\math;

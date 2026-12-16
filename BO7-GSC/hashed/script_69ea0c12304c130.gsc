@@ -3,13 +3,13 @@
  * Script: hashed\script_69ea0c12304c130.gsc
 *********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_1b7ef6624a424766;
-#using script_2aa77b5f4dfc2051;
-#using script_45795d34fc12632a;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_dmz_inventory.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_63a08d721a3267bc;
 #using scripts\common\ae_utility;
 #using scripts\common\gasmask;

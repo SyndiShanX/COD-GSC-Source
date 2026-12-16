@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_49e4a4c208f44b76;
-#using script_76cd7ded40cbb9ae;
+#using scripts\mp\challenges\zombie_challenges.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

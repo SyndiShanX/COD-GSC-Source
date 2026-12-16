@@ -3,7 +3,7 @@
  * Script: hashed\script_280045197f0e405e.gsc
 **********************************************/
 
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\system;
 
 #namespace namespace_9843df8802e465bd;

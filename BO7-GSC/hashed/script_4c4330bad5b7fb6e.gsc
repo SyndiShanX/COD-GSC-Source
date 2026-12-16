@@ -3,7 +3,7 @@
  * Script: hashed\script_4c4330bad5b7fb6e.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\system;
 

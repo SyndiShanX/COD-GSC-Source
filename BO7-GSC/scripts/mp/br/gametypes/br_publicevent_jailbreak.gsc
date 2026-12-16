@@ -3,13 +3,13 @@
  * Script: scripts\mp\br\gametypes\br_publicevent_jailbreak.gsc
 ****************************************************************/
 
-#using script_12e9f63dac5ec9fe;
-#using script_2aa77b5f4dfc2051;
-#using script_43d9ab9f7b0ea793;
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_twotwo_gulag.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using script_68bfedf2ed730bd;
 #using script_6962ddc481c4af49;
-#using script_6e874715492d7515;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
 #using scripts\common\utility;
 
 #namespace br_publicevent_jailbreak;

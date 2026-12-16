@@ -3,10 +3,10 @@
  * Script: scripts\mp\br\gametypes\br_publicevent_firesale.gsc
 ***************************************************************/
 
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_354b7d73ef5d4ead;
-#using script_4d5934d09ed188d8;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\hud_util;
 

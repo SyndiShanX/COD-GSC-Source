@@ -4,26 +4,26 @@
 *********************************************/
 
 #using script_14d76aa023628152;
-#using script_15cfcb3ef3b9c20b;
-#using script_1aae2eb1ef28b239;
-#using script_2f9543776d129cd;
-#using script_31805e8ef07bfa53;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_3528d80049ffbcc0;
 #using script_3edd59d0d3fc3262;
 #using script_400030cfadc03f31;
 #using script_4e1f1a7ef824ddd5;
-#using script_4eb10b8076cd40c;
-#using script_52000d51c914acf6;
-#using script_5690feaa6b54a81f;
-#using script_569138730a0a130f;
+#using scripts\common\ai\aitypes\stealth.gsc;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
 #using script_56e2519a4d33f9a2;
 #using script_61b40095fd0502f0;
-#using script_6d32c773f74edb3d;
+#using scripts\mp\ob\ob_soldier_util.gsc;
 #using script_6dcf9f54cbf3594f;
 #using script_78c71390bb3043df;
 #using script_86dd12fbdc320b2;
 #using script_dfecf18a43ad5ed;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\throttle;
 #using scripts\common\trace;

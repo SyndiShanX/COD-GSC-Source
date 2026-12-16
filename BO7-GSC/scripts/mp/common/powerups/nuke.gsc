@@ -3,7 +3,7 @@
  * Script: scripts\mp\common\powerups\nuke.gsc
 ***********************************************/
 
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\powerups;
 #using scripts\common\utility;

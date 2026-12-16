@@ -3,7 +3,7 @@
  * Script: hashed\script_4e6fbfce8b467256.gsc
 **********************************************/
 
-#using script_2097ba89a07c57e4;
+#using scripts\common\intel.gsc;
 #using script_353e34c229ca1589;
 #using script_49e4a4c208f44b76;
 #using scripts\common\callbacks;

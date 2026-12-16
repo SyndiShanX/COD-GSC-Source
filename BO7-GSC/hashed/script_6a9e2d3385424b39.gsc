@@ -3,7 +3,7 @@
  * Script: hashed\script_6a9e2d3385424b39.gsc
 **********************************************/
 
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\script;
 #using scripts\common\scriptable;
 #using scripts\mp\gametypes\activity_manager;

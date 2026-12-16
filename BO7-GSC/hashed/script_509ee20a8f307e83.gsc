@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_19aec99df234f03a;
-#using script_27a52f376e386eb;
+#using scripts\mp\gametypes\multi_mode.gsc;
 #using script_37a945f9ae16cee7;
 #using script_3c8ea7f78632414c;
 #using scripts\common\callbacks;

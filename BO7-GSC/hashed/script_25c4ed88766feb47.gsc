@@ -3,9 +3,9 @@
  * Script: hashed\script_25c4ed88766feb47.gsc
 **********************************************/
 
-#using script_18efd858026d70d2;
+#using scripts\mp\player_banter.gsc;
 #using script_35efc59124dbb5db;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\utility;

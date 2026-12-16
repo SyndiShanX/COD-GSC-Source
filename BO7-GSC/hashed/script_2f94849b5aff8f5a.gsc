@@ -6,7 +6,7 @@
 #using script_208a12cbcccbfa63;
 #using script_2c8ce58377654932;
 #using script_33cd8a7250381109;
-#using script_56b9d85267fc33cd;
+#using scripts\mp\gametypes\skirmish_util.gsc;
 #using scripts\mp\hud_message;
 
 #namespace namespace_a0bf8ee672af8086;

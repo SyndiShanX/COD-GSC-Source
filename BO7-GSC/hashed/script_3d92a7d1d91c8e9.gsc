@@ -4,20 +4,20 @@
 *********************************************/
 
 #using script_14d76aa023628152;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_37e6b1587adf7c3d;
 #using script_3ab6e780a7cbd499;
 #using script_400030cfadc03f31;
-#using script_4cd18ca9a7233a86;
-#using script_6d32c773f74edb3d;
-#using script_6fd2f8dba4845b5a;
+#using scripts\mp\uav_tower.gsc;
+#using scripts\mp\ob\ob_soldier_util.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
 #using script_7775f591698cd091;
 #using script_7eca8aa39a084054;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

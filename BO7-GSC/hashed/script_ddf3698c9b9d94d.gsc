@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1d1eb2e41a985cd2;
+#using scripts\mp\common\equipment\tactical_camera.gsc;
 #using script_3c8ea7f78632414c;
 #using script_4f9ce8d249a99f4a;
 #using script_5ad24b30e5045cbe;

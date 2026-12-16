@@ -6,7 +6,7 @@
 #using script_16ea1b94f0f381b3;
 #using script_21f5dabc5643eba5;
 #using script_4a8c20678bd6a83e;
-#using script_7bef99a2b184bfd5;
+#using scripts\mp\content_manager.gsc;
 #using script_7edf952f8921aa6b;
 #using script_a12e958c96b6c57;
 #using scripts\aitypes\zombie_base\zombie_base_dismemberment;
@@ -589,7 +589,6 @@ function function_4b24dfc341ff5baa(potential_enemies) {
   level endon(#"game_ended");
 
   if(isDefined(potential_enemies) && potential_enemies.size != 0) {
-
     var_716a1d27a49e3861 = [];
     var_8a24917f6d586fa3 = damage_utility::function_cf1c753aefa70ea1(self.team);
 

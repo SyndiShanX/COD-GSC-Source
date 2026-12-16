@@ -4,7 +4,7 @@
 **************************************/
 
 #using script_11083f13727030d8;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_353e34c229ca1589;
 #using script_49e4a4c208f44b76;
 #using script_5ad24b30e5045cbe;

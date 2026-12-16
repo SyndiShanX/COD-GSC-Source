@@ -3,9 +3,9 @@
  * Script: hashed\script_4e1f1a7ef824ddd5.gsc
 **********************************************/
 
-#using script_569138730a0a130f;
-#using script_73a03aaf11b641f5;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\data_tracker;
 #using scripts\common\player_broadcasting;
 #using scripts\common\progress_tracker;

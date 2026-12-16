@@ -4,16 +4,16 @@
 **********************************************/
 
 #using script_1251a562fb9b0cd1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
 #using script_39d11000e476a42a;
 #using script_4fa7e9e11630166c;
 #using script_53c2c322b3861114;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_60cd1c57e94be8d7;
-#using script_638d701d263ee1ed;
-#using script_73a03aaf11b641f5;
-#using script_f01501ac138f999;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\aitypes\zombie_mangler\zombie_mangler_berserk;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;

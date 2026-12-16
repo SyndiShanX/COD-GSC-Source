@@ -3,7 +3,7 @@
  * Script: hashed\script_2958cf46654f90e9.gsc
 **********************************************/
 
-#using script_7df061afe12b8318;
+#using scripts\mp\wallbuy.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\system;
 

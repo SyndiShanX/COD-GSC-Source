@@ -3,7 +3,7 @@
  * Script: hashed\script_528b573c2e6fc70a.gsc
 **********************************************/
 
-#using script_3d1056703e480320;
+#using scripts\mp\equipment\haywire.gsc;
 #using scripts\common\elevators;
 #using scripts\mp\emp_debuff;
 #using scripts\mp\ent_manager;

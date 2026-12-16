@@ -3,7 +3,7 @@
  * Script: hashed\script_14b386d73d058eb8.gsc
 **********************************************/
 
-#using script_15c9783737874618;
+#using scripts\common\ai\aitypes\zombie_callisto\zombie_callisto_wound.gsc;
 #using scripts\common\math;
 #using scripts\common\utility;
 

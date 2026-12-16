@@ -4,12 +4,12 @@
 ***********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1e4284c6f878216d;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\cash.gsc;
+#using scripts\mp\currency.gsc;
 #using script_3c9b67071a28b0ed;
-#using script_3d06c41d9bc72c6e;
-#using script_4440095dbe990b46;
-#using script_50bca8faff139478;
+#using scripts\mp\utility\audio_utility.gsc;
+#using scripts\mp\structspawnconfig.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_6395e6ab2f9d20a6;
 #using script_b7a9ce0a2282b79;
 #using scripts\common\anim;

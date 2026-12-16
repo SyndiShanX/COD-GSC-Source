@@ -5,9 +5,9 @@
 
 #using script_13865ca76df87ea;
 #using script_16ea1b94f0f381b3;
-#using script_26f6d13ef5209bb4;
-#using script_42831e17551507bf;
-#using script_7155003efc264976;
+#using scripts\mp\utility\render_utility.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\killstreaks\recon_drone.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\trace;

@@ -80,8 +80,8 @@ function private function_9bfd433507cf0531(key) {
   if(!utility::ent_flag(key)) {
     utility::ent_flag_set(key);
 
-    if(utility::issharedfuncdefined(#"ww_shared", #"hash_66e0d6e3ecfe1da1")) {
-      self thread[[utility::getsharedfunc(#"ww_shared", #"hash_66e0d6e3ecfe1da1")]](&"SAT_WEAPON/ZM_SL_NEMBUS_TUTORIAL_MESSAGE", 4);
+    if(utility::issharedfuncdefined(#"ww_shared", #"show_hud_tutorial_message")) {
+      self thread[[utility::getsharedfunc(#"ww_shared", #"show_hud_tutorial_message")]](&"SAT_WEAPON/ZM_SL_NEMBUS_TUTORIAL_MESSAGE", 4);
     }
   }
 }

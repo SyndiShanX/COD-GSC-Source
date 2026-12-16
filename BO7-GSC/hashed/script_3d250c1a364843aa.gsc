@@ -3,8 +3,8 @@
  * Script: hashed\script_3d250c1a364843aa.gsc
 **********************************************/
 
-#using script_3ca070ee1ba8337c;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

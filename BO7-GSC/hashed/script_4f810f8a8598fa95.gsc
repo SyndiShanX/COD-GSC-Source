@@ -4,13 +4,13 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_2b51dca51198db31;
-#using script_3774b0533d79d9a0;
-#using script_398091378a840fd8;
-#using script_3d65c29bb3088049;
-#using script_5a3ddb5a243b5221;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\common\field_upgrades\field_upgrades.gsc;
+#using scripts\mp\equipmentroundscaling.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_762e73cd6088bff;
 #using script_7b1e082b2533e255;
 #using scripts\asm\asm;

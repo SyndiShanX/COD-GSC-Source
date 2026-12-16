@@ -4,19 +4,19 @@
 **********************************************/
 
 #using script_26633cc19c31f1db;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_353e34c229ca1589;
-#using script_35fb601da585a5f6;
-#using script_3f84bc66c0578a76;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\br\gametypes\br_bunker_utility.gsc;
 #using script_400030cfadc03f31;
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_5690feaa6b54a81f;
-#using script_5925e714a9b193a8;
-#using script_6e874715492d7515;
-#using script_7acec0c0a67ad677;
-#using script_86b2d0e5abc6da7;
-#using script_b548cb1b912a827;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\mp\br\gametypes\br_scavenger_quest.gsc;
+#using scripts\mp\br\gametypes\br_deployable_kiosk.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

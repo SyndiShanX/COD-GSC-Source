@@ -3,9 +3,9 @@
  * Script: hashed\script_4fa7e9e11630166c.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2399696a9d953451;
-#using script_31805e8ef07bfa53;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using scripts\mp\flags;
 
 #namespace namespace_b451b5202140ccde;

@@ -3,8 +3,8 @@
  * Script: hashed\script_6684597b534dd23d.gsc
 **********************************************/
 
-#using script_1ef7929fc3abf81c;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\status_effects\effect_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\status_effects\status_effects;

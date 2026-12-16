@@ -3,9 +3,9 @@
  * Script: hashed\script_2aa897a6ab0a9fe6.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
-#using script_638d701d263ee1ed;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 
@@ -87,7 +87,6 @@ function function_4c3bd700506293e0() {
   }
 
   level thread function_5443a432bd7cf1aa();
-
 }
 
 function function_3db94790db78ccd() {

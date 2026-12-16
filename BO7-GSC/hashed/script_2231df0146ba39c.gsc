@@ -3,16 +3,16 @@
  * Script: hashed\script_2231df0146ba39c.gsc
 *********************************************/
 
-#using script_1347bee40d8c5ee9;
+#using scripts\mp\common\equipment\grappling_hook.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_2ca476d6cde2b048;
 #using script_2f94849b5aff8f5a;
 #using script_33cd8a7250381109;
 #using script_353e34c229ca1589;
 #using script_463bd284119a8f5;
-#using script_488991890ba9d8b8;
+#using scripts\mp\gametypes\skirmish_activities.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_56b9d85267fc33cd;
+#using scripts\mp\gametypes\skirmish_util.gsc;
 #using script_df8c162c8d4de02;
 #using scripts\common\utility;
 #using scripts\mp\matchdata;

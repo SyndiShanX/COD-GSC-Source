@@ -7,7 +7,7 @@
 #using script_353e34c229ca1589;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
-#using script_5ae77e5c120fd54;
+#using scripts\mp\common\equipment\battlerage.gsc;
 #using script_734dce84c468439b;
 #using script_762e73cd6088bff;
 #using script_df8c162c8d4de02;

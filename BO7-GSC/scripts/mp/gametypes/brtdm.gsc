@@ -5,7 +5,7 @@
 
 #using script_3bdadfff7554ceba;
 #using script_540a3f755c0992c1;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

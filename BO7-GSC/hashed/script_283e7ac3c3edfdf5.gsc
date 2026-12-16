@@ -3,8 +3,8 @@
  * Script: hashed\script_283e7ac3c3edfdf5.gsc
 **********************************************/
 
-#using script_685fe4333d8372d8;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\common\weapons\ww_shared.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\trace;

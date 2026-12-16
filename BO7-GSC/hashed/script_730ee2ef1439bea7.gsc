@@ -3,10 +3,10 @@
  * Script: hashed\script_730ee2ef1439bea7.gsc
 **********************************************/
 
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_214377804932b865;
-#using script_398091378a840fd8;
-#using script_45795d34fc12632a;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_486c4bb8f592ed72;
 #using script_4f9ce8d249a99f4a;
 #using scripts\common\utility;

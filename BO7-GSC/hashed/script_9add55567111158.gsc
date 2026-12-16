@@ -3,9 +3,9 @@
  * Script: hashed\script_9add55567111158.gsc
 *********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
-#using script_6c2f6a14fa53759e;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\common\status_effects\effect_burn;
 #using scripts\common\utility;
 

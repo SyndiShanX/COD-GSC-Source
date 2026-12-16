@@ -4,22 +4,22 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1eaed13c599e2b34;
-#using script_1edc39044588162b;
+#using scripts\mp\zm\systems\agent_manager.gsc;
+#using scripts\mp\zm\spawners\zone_spawner.gsc;
 #using script_2bf5529af94c9a0;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4775ad0a02cebe9c;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_54198e0a02e4a0cd;
-#using script_640075fcb077c6bc;
-#using script_657b2a82bbbae3f0;
+#using scripts\mp\ammo_cache.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
 #using script_6995a3eb7d571a9f;
-#using script_6c2f6a14fa53759e;
-#using script_789c50e394f0bf40;
-#using script_7b92812967b04687;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zm_exfil_sat.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_7c5632db7555b4f5;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -150,7 +150,7 @@ function private function_3f9353521140519a(player) {
   player utility::ent_flag_set("dmp_loadout_saved");
   level thread function_ec810f013ce9dc70(player, getdvarint(@ "hash_fed72ff304b8fb85", 90));
   wait 1;
-  player playlocalsound(#"hash_680a14192b7a5ddd");
+  player playlocalsound(#"evt_ee_dmps_memory_oneshot_1");
   level thread function_7938ae2780b6c1a9();
   level thread function_5da12109f922c4a9("ee_dempsey_scene_node_1st");
   level thread function_5da12109f922c4a9("ee_dempsey_scene_node_2nd");
@@ -184,7 +184,7 @@ function private function_3f9353521140519a(player) {
   level utility::flag_set("stop_dempsey_anguished_thoughts");
   level utility::flag_waitopen("stop_dempsey_anguished_thoughts");
   level thread function_ec810f013ce9dc70(player, getdvarint(@ "hash_fed72df304b8f71f", 150));
-  player playlocalsound(#"hash_680a12192b7a5a77");
+  player playlocalsound(#"evt_ee_dmps_memory_oneshot_3");
   var_6863f9805cfbcaf6 = utility::getStruct("ee_dempsey_path_3_1", "script_noteworthy");
   level function_ae078525075bf167(var_6863f9805cfbcaf6, 0);
   var_6863f8805cfbc8c3 = utility::getStruct("ee_dempsey_path_3_2", "script_noteworthy");
@@ -230,7 +230,7 @@ function private function_369a9e46dcc66b79() {
   level utility::flag_clear("stop_dempsey_anguished_thoughts");
   var_7525af8065b12a38 = utility::getStruct("ee_dempsey_path_2_2", "script_noteworthy");
   function_c4ee29c73ef1fcd4(var_7525af8065b12a38.origin, 0.95);
-  self playlocalsound(#"hash_680a11192b7a58c4");
+  self playlocalsound(#"evt_ee_dmps_memory_oneshot_2");
   zm_quest::function_d5ef98341fd6a057([#"hash_35748fc8737d2439"], [self]);
   level utility::flag_wait("ee_dempsey_player_aproach_2nd");
   function_4d0081e243efa5a7();
@@ -605,7 +605,7 @@ function private function_f9a11ebb2a692ae7(player) {
   player player::hideminimap(1);
   namespace_9d8e359c3b1041e5::fadetoblackforplayersharedfunc(player, 1, 1);
   player.w_current = player getcurrentweapon();
-  player playlocalsound(#"hash_3c3bb4ecbf5b07d1");
+  player playlocalsound(#"evt_ee_dmps_intro_oneshot_design");
   level musicbank_utility::function_5aca66c390aa347d(player, #"dmps_ee");
   level.dempsey_ee.var_f49b6a5d2ee8687f utility::function_7c10ea82c1e305b8("base", "hide");
   player inventory_utility::givegunlessweapon();
@@ -654,7 +654,7 @@ function private function_2752e506ed65c7e2(player, var_a434aa2bbfdadfea) {
   player player::showminimap();
   level musicbank_utility::function_4f253fd35ec68cbc(player, #"dmps_ee");
   player thread namespace_543b7a436c37c5c8::function_6fa2b0b46d2abcf7(1);
-  player playlocalsound(#"hash_528238f734971bd2");
+  player playlocalsound(#"evt_ee_dmps_outro_oneshot_design");
   player val::set("dempsey_scene_end", "allow_battlechatter_vo", 0);
   player val::set("dempsey_scene_end", "ignore_playable_area_check", 1);
 

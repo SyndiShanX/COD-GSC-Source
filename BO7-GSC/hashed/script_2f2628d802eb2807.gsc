@@ -3,7 +3,7 @@
  * Script: hashed\script_2f2628d802eb2807.gsc
 **********************************************/
 
-#using script_7df6b557bf691551;
+#using scripts\mp\killstreaks\chopper_gunner.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\vehicle_aianim;

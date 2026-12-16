@@ -3,8 +3,8 @@
  * Script: scripts\ob\systems\ob_achievements.gsc
 **************************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_638d701d263ee1ed;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\throttle;

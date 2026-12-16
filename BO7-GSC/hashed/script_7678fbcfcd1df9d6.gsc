@@ -5,8 +5,8 @@
 
 #using script_30a611dc97bb45c;
 #using script_4f9ce8d249a99f4a;
-#using script_5925e714a9b193a8;
-#using script_62a52ff6ad67ce4c;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\common\equipment\temp_v.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\trace;
 #using scripts\common\utility;

@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_1f0925d68f1e342a;
-#using script_2dd95dd802920384;
-#using script_7f30d4108a755876;
-#using script_da6e8b8ef6513fe;
+#using scripts\mp\maps\mp_sat_co_rm_hacienda_alt\mp_sat_co_rm_hacienda_alt_lighting.gsc;
+#using scripts\mp\maps\mp_sat_co_rm_hacienda_alt\gen\mp_sat_co_rm_hacienda_alt_art.gsc;
+#using scripts\mp\maps\mp_sat_co_rm_hacienda_alt\mp_sat_co_rm_hacienda_alt_fx.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\common\scriptable;
 #using scripts\common\utility;

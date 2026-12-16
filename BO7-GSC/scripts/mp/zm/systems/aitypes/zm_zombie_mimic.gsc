@@ -3,9 +3,9 @@
  * Script: scripts\mp\zm\systems\aitypes\zm_zombie_mimic.gsc
 *************************************************************/
 
-#using script_398091378a840fd8;
-#using script_606754bc418969dc;
-#using script_7b92812967b04687;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_mimic\zombie_mimic_prop_spawn.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_7ebf3468c1644f46;
 #using scripts\common\ai\aitypes\zombie_mimic\zombie_mimic;
 #using scripts\common\callbacks;

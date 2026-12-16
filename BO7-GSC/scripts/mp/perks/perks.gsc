@@ -3,8 +3,8 @@
  * Script: scripts\mp\perks\perks.gsc
 **************************************/
 
-#using script_1c1c075eae656377;
-#using script_50bca8faff139478;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_c81008889f9230;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

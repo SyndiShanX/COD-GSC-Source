@@ -3,7 +3,7 @@
  * Script: hashed\script_495022338d50407e.gsc
 **********************************************/
 
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\utility;
 #using scripts\mp\ai_behavior;

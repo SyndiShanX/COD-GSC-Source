@@ -3,7 +3,7 @@
  * Script: hashed\script_5ddd50535e31b320.gsc
 **********************************************/
 
-#using script_2a32cdb96db94cf;
+#using scripts\zm\zm_player.gsc;
 #using script_76a5a0fecaa92dae;
 #using scripts\anim\utility;
 #using scripts\common\callbacks;
@@ -24,7 +24,7 @@ function private pre_main() {
   utility::registersharedfunc(#"bgb", #"hash_6a2d092be9b7041e", &function_9ecd75f64d86a93f);
   utility::registersharedfunc(#"bgb", #"hash_56f7ba41e3b2f7b8", &function_f6c20f50c45b4e6b);
   utility::registersharedfunc(#"bgb", #"hash_8f6e526f4e3003f9", &function_5e53a4c5e5a4250e);
-  utility::registersharedfunc(#"bgb", #"hash_24958efd2d514701", &function_64fa2014af44a6ca);
+  utility::registersharedfunc(#"bgb", #"player_proximity_watcher", &function_64fa2014af44a6ca);
   utility::registersharedfunc(#"bgb", #"hash_349f74e0fc3395e7", &function_91c0d4bf38001b08);
 }
 

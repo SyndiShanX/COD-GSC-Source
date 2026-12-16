@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_2fe74ee229c972c3;
-#using script_36829d569f45fae5;
+#using scripts\mp\augments\phd_flopper_augments.gsc;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\common;
 #using scripts\mp\weapons;

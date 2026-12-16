@@ -4,10 +4,10 @@
 *********************************************/
 
 #using script_1f0925d68f1e342a;
-#using script_28f9a92968ddcf4e;
-#using script_398aa56ac8535f02;
+#using scripts\mp\maps\mp_sat_rm_mountain\mp_sat_rm_mountain_lighting.gsc;
+#using scripts\mp\maps\mp_sat_rm_mountain\gen\mp_sat_rm_mountain_art.gsc;
 #using script_49e4a4c208f44b76;
-#using script_5ca59342b730b8b0;
+#using scripts\mp\maps\mp_sat_rm_mountain\mp_sat_rm_mountain_fx.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

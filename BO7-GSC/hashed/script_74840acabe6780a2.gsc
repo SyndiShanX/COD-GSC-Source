@@ -3,26 +3,26 @@
  * Script: hashed\script_74840acabe6780a2.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_3528d80049ffbcc0;
 #using script_353e34c229ca1589;
-#using script_39ed36ec8127fdd0;
+#using scripts\mp\ob\systems\ob_music.gsc;
 #using script_3ab6e780a7cbd499;
 #using script_4f9ce8d249a99f4a;
 #using script_5c67a8e3564266df;
 #using script_5fc1b76d5342bc8c;
 #using script_60cd1c57e94be8d7;
-#using script_6c2f6a14fa53759e;
-#using script_6d32c773f74edb3d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\ob\ob_soldier_util.gsc;
 #using script_6e05fdc2c6f5fa06;
 #using script_78c71390bb3043df;
 #using script_7b1e082b2533e255;
 #using script_7eca8aa39a084054;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\script;

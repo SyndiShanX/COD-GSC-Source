@@ -3,8 +3,8 @@
  * Script: hashed\script_2d65125a9787d413.gsc
 **********************************************/
 
-#using script_25a8fa2ac8997425;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\currency.gsc;
 #using script_4ca4a30b15eb95bb;
 #using script_734dce84c468439b;
 #using script_762e73cd6088bff;

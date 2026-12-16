@@ -5,10 +5,10 @@
 
 #using script_13865ca76df87ea;
 #using script_16ea1b94f0f381b3;
-#using script_3d1056703e480320;
-#using script_4107cebe8eda1cd9;
-#using script_42831e17551507bf;
-#using script_608c50392df8c7d1;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\mp\killstreaks\manual_turret.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\utility;

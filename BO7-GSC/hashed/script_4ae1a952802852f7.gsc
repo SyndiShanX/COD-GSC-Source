@@ -3,7 +3,7 @@
  * Script: hashed\script_4ae1a952802852f7.gsc
 **********************************************/
 
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_d74ae0b4aa21186;
 #using scripts\common\utility;
 #using scripts\mp\bots\bots_gametype_super_shared;

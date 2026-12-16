@@ -12,7 +12,7 @@
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_57d36367f2709557;
+#using scripts\mp\common\equipment\smoke_grenade.gsc;
 #using script_596b87215f1ff115;
 #using script_5c71abbf7c9f54bc;
 #using script_fdd8ac7015d0006;

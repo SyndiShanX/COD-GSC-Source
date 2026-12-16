@@ -4,8 +4,8 @@
 ********************************************/
 
 #using script_1069786fefca321e;
-#using script_3ba0d6b2ea8bbfb1;
-#using script_638d701d263ee1ed;
+#using scripts\mp\agents\agent_juggernaut.gsc;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\anim\battlechatter;
 #using scripts\anim\squadmanager;
 #using scripts\common\ai\ai_spawn_director;

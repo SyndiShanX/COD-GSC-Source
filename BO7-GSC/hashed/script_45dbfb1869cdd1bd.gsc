@@ -21,7 +21,7 @@ function initialize() {
     return;
   }
 
-  level.collectiblesettings = game_utility_mp::function_4b7180ed8c2e9742(#"hash_28398ed5b5a5af54");
+  level.collectiblesettings = game_utility_mp::function_4b7180ed8c2e9742(#"collectiblesettings");
 
   if(!level.collectiblesettings) {
     logstring("<dev string:x24>");

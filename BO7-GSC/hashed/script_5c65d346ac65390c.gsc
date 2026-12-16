@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1c1c075eae656377;
-#using script_1caeae196852962;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_30a611dc97bb45c;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;

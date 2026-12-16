@@ -3,7 +3,7 @@
  * Script: hashed\script_2913428424697f6c.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_27f04264fa1bb0cd;
 #using script_678806a161fee2b3;
 #using script_764cab28b23ab290;
@@ -21,9 +21,9 @@ function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"egg", #"hash_1f119304435ec399", &function_f68125cfa52c596b);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"golden_egg", #"hash_1f119304435ec399", &function_7fab9278098b5d75);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"big_egg", #"hash_1f119304435ec399", &function_c6756d39b8b8298a);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"egg", #"hash_7e229a719d57bfe1", &function_c76acc85010f00dc);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"golden_egg", #"hash_7e229a719d57bfe1", &function_c76acc85010f00dc);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"big_egg", #"hash_7e229a719d57bfe1", &function_c76acc85010f00dc);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"egg", #"canautouse", &function_c76acc85010f00dc);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"golden_egg", #"canautouse", &function_c76acc85010f00dc);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"big_egg", #"canautouse", &function_c76acc85010f00dc);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"egg", #"hash_3836c356bfe5bc30", &function_3329baeeb894491b);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"golden_egg", #"hash_3836c356bfe5bc30", &function_3329baeeb894491b);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"big_egg", #"hash_3836c356bfe5bc30", &function_3329baeeb894491b);

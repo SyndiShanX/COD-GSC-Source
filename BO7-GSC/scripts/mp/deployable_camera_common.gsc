@@ -11,7 +11,7 @@
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5ee6e4822826d120;
-#using script_7897affa175bfab6;
+#using scripts\mp\common\equipment\nvg.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\interactive;
 #using scripts\common\math;

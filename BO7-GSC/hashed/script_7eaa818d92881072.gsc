@@ -3,11 +3,11 @@
  * Script: hashed\script_7eaa818d92881072.gsc
 **********************************************/
 
-#using script_18efd858026d70d2;
-#using script_25a8fa2ac8997425;
+#using scripts\mp\player_banter.gsc;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
 #using script_49e4a4c208f44b76;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\utility;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

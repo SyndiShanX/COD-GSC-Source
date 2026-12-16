@@ -3,9 +3,9 @@
  * Script: hashed\script_3d233b68b12aac63.gsc
 **********************************************/
 
-#using script_2167bb17f6da435d;
+#using scripts\mp\common\perks\zombie\perk_phd_flopper.gsc;
 #using script_2fe74ee229c972c3;
-#using script_36829d569f45fae5;
+#using scripts\mp\augments\phd_flopper_augments.gsc;
 #using scripts\common\utility;
 
 #namespace namespace_419e611fe49f2fae;

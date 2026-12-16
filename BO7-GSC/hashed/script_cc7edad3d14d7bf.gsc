@@ -5,11 +5,11 @@
 
 #using script_26449e17ccb5e71b;
 #using script_380ce71bf263d28b;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_456cc4da5869140b;
 #using script_46a67238111daff0;
 #using script_489951dd86bc3532;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_678806a161fee2b3;
 #using script_764cab28b23ab290;
 #using scripts\common\system;

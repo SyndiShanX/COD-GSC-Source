@@ -6,9 +6,9 @@
 #using script_16ea1b94f0f381b3;
 #using script_21c19cfc7139d773;
 #using script_2d9d24f7c63ac143;
-#using script_35fb601da585a5f6;
-#using script_5bc1d5d7770ff171;
-#using script_f77d02678c2061d;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\loot\common_kiosk_data.gsc;
+#using scripts\mp\utility\rejoin_utility.gsc;
 #using scripts\common\anim;
 #using scripts\common\callbacks;
 #using scripts\common\omnvar_utility;

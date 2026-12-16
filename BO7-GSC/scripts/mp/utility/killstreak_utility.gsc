@@ -5,11 +5,11 @@
 
 #using script_13865ca76df87ea;
 #using script_16ea1b94f0f381b3;
-#using script_176a23bf33ecb7df;
-#using script_1fbeee99aa30f848;
-#using script_3d1056703e480320;
-#using script_42831e17551507bf;
-#using script_66e44b031800298f;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\utility\dialog_utility.gsc;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\killstreaks\uav_bigmap.gsc;
 #using script_76006a1eb71d956e;
 #using scripts\common\callbacks;
 #using scripts\common\elevator;

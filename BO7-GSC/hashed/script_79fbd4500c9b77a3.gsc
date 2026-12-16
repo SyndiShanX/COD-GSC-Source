@@ -3,11 +3,11 @@
  * Script: hashed\script_79fbd4500c9b77a3.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_49e4a4c208f44b76;
-#using script_5925e714a9b193a8;
-#using script_7acec0c0a67ad677;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\conditional_container;

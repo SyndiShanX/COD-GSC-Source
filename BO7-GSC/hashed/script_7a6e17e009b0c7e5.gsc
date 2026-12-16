@@ -5,9 +5,9 @@
 
 #using script_14d76aa023628152;
 #using script_194f8050b4a6d3a1;
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_2b51dca51198db31;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\scripted_weapons.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_7af4b8f37e520205;

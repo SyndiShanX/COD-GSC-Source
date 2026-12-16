@@ -8,7 +8,7 @@
 #using script_3e4f26df9dc4b465;
 #using script_4d5690421d14cda9;
 #using script_4fa22bc28608e9bd;
-#using script_57ec8ea135516733;
+#using scripts\aitypes\zombie_disciple\zombie_disciple_medal.gsc;
 #using script_7edf952f8921aa6b;
 #using script_ac32c5a74321662;
 #using scripts\common\ai;

@@ -3,8 +3,8 @@
  * Script: hashed\script_1f483f01a517da79.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_285497d06aec3901;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\ob\jailbreak_machine.gsc;
 #using script_3464887eb0720108;
 #using script_3d4b3584d0660f20;
 #using script_441ed1e831256735;

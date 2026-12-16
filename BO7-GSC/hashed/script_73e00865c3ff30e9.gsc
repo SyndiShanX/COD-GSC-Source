@@ -3,22 +3,22 @@
  * Script: hashed\script_73e00865c3ff30e9.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_1a97eb337367385f;
-#using script_1edc39044588162b;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_floating_rocks.gsc;
+#using scripts\mp\zm\spawners\zone_spawner.gsc;
 #using script_236edd51aea4c314;
-#using script_27623f7ac600060c;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4ccf8f7e270f2426;
-#using script_53af0b407d523d4;
-#using script_589e3e2722521c84;
-#using script_640075fcb077c6bc;
-#using script_7b92812967b04687;
+#using scripts\mp\magicbox.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_sa.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_7c5632db7555b4f5;
 #using script_7ebf3468c1644f46;
 #using script_aa3bac81ad4fc8e;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\debug;

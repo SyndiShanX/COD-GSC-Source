@@ -3,15 +3,15 @@
  * Script: hashed\script_1369f66fa8958a74.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_33603468db56cdce;
 #using script_3d4b3584d0660f20;
 #using script_5fc1b76d5342bc8c;
 #using script_636bd827a012af12;
 #using script_6cb474d53fa1382c;
 #using script_b6e1b91bd537d5b;
-#using script_b90e9249b83faa5;
+#using scripts\common\activity_nexus\activity_progress_tracking.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\hints;
@@ -664,7 +664,7 @@ function function_81626d49ac642bf() {
     }
 
     wait wait_time;
-    playsoundatpos(sound_org, #"hash_283c74a755bcbdd8");
+    playsoundatpos(sound_org, #"evt_leo_security_nodes_node_beep");
   }
 }
 

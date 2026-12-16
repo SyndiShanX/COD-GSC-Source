@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_dev_phoenix.gsc
 ***************************************************/
 
-#using script_56413c6de5ff86d4;
+#using scripts\mp\killstreaks\uav.gsc;
 #using scripts\common\utility;
 #using scripts\mp\gamelogic;
 #using scripts\mp\gamescore;

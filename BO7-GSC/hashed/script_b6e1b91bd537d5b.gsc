@@ -3,7 +3,7 @@
  * Script: hashed\script_b6e1b91bd537d5b.gsc
 *********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_2ac9beb1e2a3768f;
 #using script_66878054d141dbc0;
 #using scripts\anim\dialogue;

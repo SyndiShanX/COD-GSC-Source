@@ -7,8 +7,8 @@
 #using script_13865ca76df87ea;
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
-#using script_1c1c075eae656377;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2d110487966779fc;
 #using script_353e34c229ca1589;
 #using script_35ea2ad71d73089b;
@@ -18,11 +18,11 @@
 #using script_4ca4a30b15eb95bb;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
-#using script_562c77a4eda834c6;
+#using scripts\mp\gestures.gsc;
 #using script_56e2519a4d33f9a2;
 #using script_5ad24b30e5045cbe;
 #using script_5c71abbf7c9f54bc;
-#using script_608c50392df8c7d1;
+#using scripts\common\functionals_utility.gsc;
 #using script_60e83c26eb0cc317;
 #using script_629fd7d4479d556d;
 #using script_69ea0c12304c130;

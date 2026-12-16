@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_3b0670880a9f4b4f;
 #using script_486c4bb8f592ed72;
-#using script_5f2318e436282ba1;
+#using scripts\mp\br\gametypes\br_dmz_radiation.gsc;
 #using script_65d213c1ef6ac784;
 #using script_6a2ae28ba4b2c002;
 #using script_c0066ee0cb9ef55;

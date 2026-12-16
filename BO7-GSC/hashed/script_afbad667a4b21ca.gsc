@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_12c13822ade2c7b7;
-#using script_3063a3a5a2e024a0;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_leap_attack.gsc;
 #using script_359c9cda9983c8fc;
 #using script_3a014b542599e1e;
 #using script_3d224bcd5ba96094;

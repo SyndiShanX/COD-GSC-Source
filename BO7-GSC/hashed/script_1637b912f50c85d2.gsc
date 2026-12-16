@@ -4,14 +4,14 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_250dd6455670190c;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_supply_drops_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_400030cfadc03f31;
-#using script_5925e714a9b193a8;
-#using script_615b2c8d8d9d50db;
-#using script_6d8b7d16980bf2e6;
-#using script_7acec0c0a67ad677;
-#using script_86b2d0e5abc6da7;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_elite_broken_arrow.gsc;
+#using scripts\mp\airdrop_loadout_crate.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\mp\br\gametypes\br_scavenger_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\script;
 #using scripts\common\utility;

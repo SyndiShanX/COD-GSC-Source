@@ -5,9 +5,9 @@
 
 #using script_11083f13727030d8;
 #using script_1548e8035f3c2213;
-#using script_1e4284c6f878216d;
+#using scripts\mp\cash.gsc;
 #using script_26449e17ccb5e71b;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_318bf1750f5608d0;
 #using script_31ee2a173f3499b7;
 #using script_380ce71bf263d28b;

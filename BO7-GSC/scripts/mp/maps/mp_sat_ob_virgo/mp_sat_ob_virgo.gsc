@@ -3,7 +3,7 @@
  * Script: scripts\mp\maps\mp_sat_ob_virgo\mp_sat_ob_virgo.gsc
 ***************************************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_34b50456e3922412;
 #using script_50fb9476adfdc82b;
 #using script_7dfad52114571a85;

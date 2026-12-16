@@ -3,13 +3,13 @@
  * Script: hashed\script_7bd7b80526d849fb.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_2ed27b7aecded97e;
-#using script_6ed201c5af7d130e;
-#using script_71be54f9648a989a;
-#using script_771b9bc8f33eea8c;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
+#using scripts\mp\common\weapons\lightning_chain.gsc;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_ee_turret_cs.gsc;
 #using script_7c5632db7555b4f5;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\trace;

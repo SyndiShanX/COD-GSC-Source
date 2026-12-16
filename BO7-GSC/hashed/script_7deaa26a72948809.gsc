@@ -3,10 +3,10 @@
  * Script: hashed\script_7deaa26a72948809.gsc
 **********************************************/
 
-#using script_12c61af5248a6ef0;
+#using scripts\mp\maps\mp_sat_volt\mp_sat_volt_lighting.gsc;
 #using script_1f0925d68f1e342a;
-#using script_6518b5ea7bdc7e0a;
-#using script_658a4487280c165a;
+#using scripts\mp\maps\mp_sat_volt\gen\mp_sat_volt_art.gsc;
+#using scripts\mp\maps\mp_sat_volt\mp_sat_volt_fx.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\animation_suite;
 #using scripts\mp\compass;

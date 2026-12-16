@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_2bf5529af94c9a0;
-#using script_4f24ca7a470a5fa8;
-#using script_685fe4333d8372d8;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\common\weapons\ww_shared.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

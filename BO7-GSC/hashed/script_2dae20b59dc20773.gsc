@@ -3,27 +3,27 @@
  * Script: hashed\script_2dae20b59dc20773.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1d595888aac12e52;
 #using script_2a9058c1321cd25d;
 #using script_2b51dca51198db31;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_3ab6e780a7cbd499;
 #using script_3ec57c71b0b61f00;
 #using script_3edd59d0d3fc3262;
 #using script_48437a83a49fc22f;
 #using script_49e4a4c208f44b76;
 #using script_5560f3066718e34c;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_5f4167d72f7173b;
 #using script_60cd1c57e94be8d7;
 #using script_636bd827a012af12;
-#using script_6fd2f8dba4845b5a;
-#using script_7129baf8ee832ed2;
-#using script_73a03aaf11b641f5;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_7c5632db7555b4f5;
-#using script_a27124fa08ab811;
-#using script_f01501ac138f999;
+#using scripts\mp\ob\systems\ob_humans.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\scriptable;

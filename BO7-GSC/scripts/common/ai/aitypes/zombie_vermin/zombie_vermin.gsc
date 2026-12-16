@@ -3,16 +3,16 @@
  * Script: scripts\common\ai\aitypes\zombie_vermin\zombie_vermin.gsc
 *********************************************************************/
 
-#using script_140e2289cda24f40;
-#using script_151f9510acfc6ac9;
-#using script_3205c5c0897fe540;
-#using script_610d4a9bb9b2d531;
-#using script_6937db634c2ea27d;
-#using script_6c2f6a14fa53759e;
-#using script_73416159552abb7f;
-#using script_789003d7d335c6c0;
-#using script_7e916efe0ee8c563;
-#using script_f10936e542bd38f;
+#using scripts\common\ai\aitypes\zombie_vermin\zombie_vermin_medal.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\zombie_vermin\zombie_vermin_leap_attack.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
+#using scripts\common\ai\aitypes\zombie_vermin\zombie_vermin_audio.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\common\weapons\weap_manglercannon.gsc;
+#using scripts\common\ai\aitypes\zombie_vermin\zombie_vermin_emergence_spawning.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
+#using scripts\common\ai\aitypes\zombie_vermin\zombie_vermin_ranged_attack.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

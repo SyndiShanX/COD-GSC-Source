@@ -1000,7 +1000,7 @@ function private function_52234c4101999057(streakinfo) {
     function_43626612808ab66c();
 
     foreach(entry in self.var_c0d9eb119c60f3b8) {
-      entry.var_f5171632a192cd55 playLoopSound(#"hash_1828cba7b4098ddd");
+      entry.var_f5171632a192cd55 playLoopSound(#"kls_gamma_core_shell_lp");
     }
 
     var_defe2d0089c0ddeb = gettime();
@@ -1306,7 +1306,7 @@ function private function_b88e64ca59c3d374(turret) {
   var_f5171632a192cd55 showonlytoplayer(self);
 
   if(turret.radiationradius > 0) {
-    var_f5171632a192cd55 playLoopSound(#"hash_1828cba7b4098ddd");
+    var_f5171632a192cd55 playLoopSound(#"kls_gamma_core_shell_lp");
   }
 
   turret.var_c0d9eb119c60f3b8[playerid] = {

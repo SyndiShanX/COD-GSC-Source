@@ -12,7 +12,7 @@
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_6995a3eb7d571a9f;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_70fa7df687b2e3bf;
 #using script_7dfc17b47c17946f;
 #using scripts\common\callbacks;
@@ -251,7 +251,7 @@ function function_41e0f10f7224e3d6() {
   var_68d6f533e6ede86b = utility::getStruct("eating_corpse");
   scene::add_scene_func(var_68d6f533e6ede86b, &function_a92e0e105908a3ae, "callback_init");
   var_68d6f533e6ede86b thread function_29a94f48e7bf7390(undefined, "looping_idle");
-  var_68d6f533e6ede86b waittill(#"hash_5f9f4cb1596b728a");
+  var_68d6f533e6ede86b waittill(#"scene_init_internal");
   var_af40da5c0a40f62c = var_68d6f533e6ede86b scene::get_entity("Actor 1");
   var_10e7215b96a23e52 = var_68d6f533e6ede86b scene::get_entity("Actor 2");
   var_3b6440d754c366c6 = var_68d6f533e6ede86b scene::get_entity("Actor 3");
@@ -288,7 +288,7 @@ function function_41e0f10f7224e3d6() {
 
 function function_a92e0e105908a3ae() {
   var_68d6f533e6ede86b = self;
-  var_68d6f533e6ede86b notify(#"hash_5f9f4cb1596b728a");
+  var_68d6f533e6ede86b notify(#"scene_init_internal");
 }
 
 function function_54f1d2254e3d19bf() {

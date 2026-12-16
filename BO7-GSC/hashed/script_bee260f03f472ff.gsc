@@ -3,12 +3,12 @@
  * Script: hashed\script_bee260f03f472ff.gsc
 *********************************************/
 
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3c8ea7f78632414c;
 #using script_400030cfadc03f31;
-#using script_46881a911642c15b;
-#using script_4d5934d09ed188d8;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_lootchopper.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_695729716dc6f653;
 #using script_82cbfe0aa31e91f;
 #using scripts\common\script;

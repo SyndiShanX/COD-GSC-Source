@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_2399696a9d953451;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_50689c1d9e3ef00a;
 #using script_58e3e625f502a4f;
 #using script_636bd827a012af12;
-#using script_6ed201c5af7d130e;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\hints;
@@ -528,7 +528,6 @@ function private function_226c4842238e2a93() {
 function private function_51103bbed4297d06(yaw) {
   self.var_59354e9a25240953 = angleclamp180(yaw);
   self function_af99635258e79543(self.var_59354e9a25240953);
-
 }
 
 function function_8c62ee3a032b4b7() {

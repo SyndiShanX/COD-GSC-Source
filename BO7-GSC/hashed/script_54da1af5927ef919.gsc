@@ -3,18 +3,18 @@
  * Script: hashed\script_54da1af5927ef919.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
-#using script_3774b0533d79d9a0;
-#using script_398091378a840fd8;
-#using script_3d40ac27f779e9e9;
-#using script_480d8775b87d1c2a;
-#using script_4bc38131d8ecd20b;
-#using script_4fb6443fcc3b4f97;
-#using script_6c2f6a14fa53759e;
-#using script_7249d2bc885b60ef;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_bite.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_liveragdoll.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_cannonball.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_ranged_attack.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\shared\mp\utility;
 #using scripts\asm\traverse;

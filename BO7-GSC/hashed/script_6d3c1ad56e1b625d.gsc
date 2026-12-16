@@ -7,10 +7,10 @@
 #using script_169d47bdecd29782;
 #using script_16ea1b94f0f381b3;
 #using script_208a12cbcccbfa63;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_44d041e3f6378fc4;
-#using script_64704521879e3d88;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\shadow_rift_common.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\math;

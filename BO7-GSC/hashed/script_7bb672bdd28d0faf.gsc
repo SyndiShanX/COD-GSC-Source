@@ -3,7 +3,7 @@
  * Script: hashed\script_7bb672bdd28d0faf.gsc
 **********************************************/
 
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\devgui;
 #using scripts\common\utility;

@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_5ad24b30e5045cbe;
-#using script_685fe4333d8372d8;
-#using script_6ed201c5af7d130e;
+#using scripts\mp\common\weapons\ww_shared.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scene;

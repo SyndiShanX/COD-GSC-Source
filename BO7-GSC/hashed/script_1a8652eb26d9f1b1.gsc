@@ -3,7 +3,7 @@
  * Script: hashed\script_1a8652eb26d9f1b1.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_17ecb46df92fab1;
 #using script_2a9058c1321cd25d;
@@ -13,7 +13,7 @@
 #using script_6cb474d53fa1382c;
 #using script_6e89a33620f0ed2d;
 #using script_72c560c01b74f3db;
-#using script_a27124fa08ab811;
+#using scripts\mp\ob\systems\ob_humans.gsc;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;
 #using scripts\common\scene;

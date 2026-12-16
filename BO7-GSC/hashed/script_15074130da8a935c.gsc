@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_4440095dbe990b46;
-#using script_50bca8faff139478;
+#using scripts\mp\structspawnconfig.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\debug;
 #using scripts\common\devgui;
 #using scripts\common\gasmask;

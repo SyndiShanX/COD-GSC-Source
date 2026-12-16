@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_175692a62b8813a2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_vehicle_attack.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\utility;

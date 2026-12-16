@@ -5,9 +5,9 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_1b396f50949abc02;
-#using script_1e2b21a2f6c06fac;
+#using scripts\aitypes\zombie_hellhound\zombie_hellhound_audio.gsc;
 #using script_23b580b08abe064f;
-#using script_310397f2ad072bde;
+#using scripts\aitypes\zombie_hellhound\zombie_hellhound_knockdown.gsc;
 #using script_38c251115537f16e;
 #using script_3b78d23dad7ec5be;
 #using script_3badb8914eb5ac16;

@@ -3,7 +3,7 @@
  * Script: hashed\script_1b6cce9c863b0b89.gsc
 **********************************************/
 
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_76a5a0fecaa92dae;
 #using scripts\common\system;
 #using scripts\common\utility;

@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_3c8ea7f78632414c;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_70fa7df687b2e3bf;
 #using scripts\asm\shared\mp\utility;
 #using scripts\common\callbacks;

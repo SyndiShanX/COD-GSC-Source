@@ -4,14 +4,14 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1eaed13c599e2b34;
+#using scripts\mp\zm\systems\agent_manager.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_524a786d8eddd2bd;
-#using script_640075fcb077c6bc;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
-#using script_77dca3b46e01eb1e;
-#using script_c1369b1abe9a0d1;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_bloat.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

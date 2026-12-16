@@ -5,7 +5,7 @@
 
 #using script_35efc59124dbb5db;
 #using script_3ee737e622a49ddb;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\battlechatter_mp;

@@ -3,7 +3,7 @@
  * Script: hashed\script_611b35d0279eb120.gsc
 **********************************************/
 
-#using script_4440095dbe990b46;
+#using scripts\mp\structspawnconfig.gsc;
 #using scripts\common\devgui;
 #using scripts\common\trace;
 #using scripts\common\utility;

@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
-#using script_50bca8faff139478;
-#using script_5b121f3f88da3bac;
-#using script_6700457f2595c5c8;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\ob\ob_reward_select.gsc;
+#using scripts\ob\ob_skill_select.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\script;
@@ -415,7 +415,7 @@ function private function_5e5c7083dfb3c733(instance, player, index, var_bc9fa6df
   newitembundle = getscriptbundle(option.name);
 
   if(newitembundle.subtype == "exotic_skill" || newitembundle.subtype == "nightmare_skill") {
-    skillbundle = getscriptbundlefieldvalues(hashcat(%"hash_80f4bb558dad723", newitembundle.ref), [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4", #"hash_cec10972b7814dd0"]);
+    skillbundle = getscriptbundlefieldvalues(hashcat(%"hash_80f4bb558dad723", newitembundle.ref), [#"hash_8a8689a416ba2897", #"skilllevel", #"hash_cec10972b7814dd0"]);
 
     if(!skillbundle.skillref) {
       return;
@@ -567,7 +567,7 @@ function private function_5e5c7083dfb3c733(instance, player, index, var_bc9fa6df
 }
 
 function private function_56480c009bae5d9d(instance) {
-  return instance.isexotic && (instance.type == #"obloot_item_select_exotic_skill" || instance.type == #"hash_503c88f924f51139");
+  return instance.isexotic && (instance.type == #"obloot_item_select_exotic_skill" || instance.type == #"obloot_item_select_nightmare_skill");
 }
 
 function private function_52f1736c4c1b06d4(instance) {
@@ -674,7 +674,7 @@ function private function_f5c0d2bd620169a4(params) {
 
 function private function_cd34c925ad699236(params) {
   params.item endon(#"death");
-  params.item notify(#"hash_3ae3c300e1469d62");
+  params.item notify(#"items_scriptable_waitandcleanup");
   wait params.itembundle.lifetime ?? 90;
 
   while(params.item.var_dc255ce39a079844 > 0) {

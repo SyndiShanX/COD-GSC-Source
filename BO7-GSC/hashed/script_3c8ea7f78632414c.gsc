@@ -11,7 +11,7 @@
 #using script_629fd7d4479d556d;
 #using script_6995a3eb7d571a9f;
 #using script_734dce84c468439b;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\vehicle;
@@ -300,7 +300,7 @@ function giveunifiedpoints(event, objweapon, pointsoverride, xpoverride, victim,
       streakinfo.score += points;
     }
 
-    var_98941849f0ec3cd8 = rank::getscoreinfocategory(event, #"hash_2322564347237f7");
+    var_98941849f0ec3cd8 = rank::getscoreinfocategory(event, #"skipstreakpoints");
 
     if(!var_c9f5190087459c78 && !var_98941849f0ec3cd8 && function_25a6a379d12750a8(self, objweapon, event, eventinfo, cankillchain)) {
       if(level.gametypebundle.var_f92c278498819d44 && getdvarint(@ "hash_fde6241a6a888ee5", 0) == 1) {

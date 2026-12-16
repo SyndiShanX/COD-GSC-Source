@@ -4,11 +4,11 @@
 *******************************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1819b9c80af14b9b;
+#using scripts\aitypes\zombie_viper_mini\zombie_viper_mini_shield.gsc;
 #using script_2920146f5bc9df0a;
 #using script_3b78d23dad7ec5be;
 #using script_3badb8914eb5ac16;
-#using script_77daf6b23bad2d0e;
+#using scripts\aitypes\zombie_viper_mini\zombie_viper_mini_audio.gsc;
 #using script_7edf952f8921aa6b;
 #using script_9add55567111158;
 #using scripts\asm\asm;

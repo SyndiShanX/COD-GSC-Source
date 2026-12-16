@@ -3,12 +3,12 @@
  * Script: hashed\script_341a012b76248cee.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_25632053f2663648;
 #using script_33b5501b1af0e7d9;
 #using script_5c9c11d1cc293dbf;
 #using script_6592742921d4bd1c;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\common\values;

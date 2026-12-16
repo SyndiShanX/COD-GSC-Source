@@ -3,8 +3,8 @@
  * Script: scripts\mp\killstreaks\nuke.gsc
 *******************************************/
 
-#using script_42831e17551507bf;
-#using script_568e616e7bced6de;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\killstreaks\airstrike.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\gasmask;
 #using scripts\common\scene;

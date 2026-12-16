@@ -7,7 +7,7 @@
 #using script_27f04264fa1bb0cd;
 #using script_318bf1750f5608d0;
 #using script_31ee2a173f3499b7;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_407972ed40797fe5;
 #using script_4f9ce8d249a99f4a;
 #using script_5151aa1c43d055dc;

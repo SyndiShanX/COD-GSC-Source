@@ -3,16 +3,16 @@
  * Script: hashed\script_3371aa142c17e024.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1667bc66bcc6e6e2;
-#using script_1eaed13c599e2b34;
-#using script_2cf1bf4b82319a9d;
-#using script_3ca070ee1ba8337c;
-#using script_4e3b2b1d9542e66b;
-#using script_610d4a9bb9b2d531;
-#using script_6c2f6a14fa53759e;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\systems\agent_manager.gsc;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_ee_bongo_cs.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\ai\subclass_to_aitype_map;
 #using scripts\common\callbacks;
 #using scripts\common\scene;

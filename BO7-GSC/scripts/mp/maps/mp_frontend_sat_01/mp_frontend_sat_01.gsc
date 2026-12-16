@@ -3,7 +3,7 @@
  * Script: scripts\mp\maps\mp_frontend_sat_01\mp_frontend_sat_01.gsc
 *********************************************************************/
 
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using script_5ee6e4822826d120;
 #using scripts\common\anim;
 #using scripts\common\scene;

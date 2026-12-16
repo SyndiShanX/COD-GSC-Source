@@ -4,10 +4,10 @@
 ******************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using script_37a945f9ae16cee7;
 #using script_60f3b2e56c70ef11;
-#using script_61c8255f1a851f23;
+#using scripts\mp\killstreaks\white_phosphorus.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\gasmask;
 #using scripts\common\utility;

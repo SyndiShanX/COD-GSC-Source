@@ -6,7 +6,7 @@
 #using script_194f8050b4a6d3a1;
 #using script_2444b97a3516cbb0;
 #using script_4c9bd9a3bf3f8cf7;
-#using script_6a17e01ba790f073;
+#using scripts\mp\br\gametypes\br_spectate.gsc;
 #using script_d74ae0b4aa21186;
 #using scripts\common\math;
 #using scripts\common\trace;

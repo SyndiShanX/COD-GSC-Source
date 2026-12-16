@@ -5,8 +5,8 @@
 
 #using script_169d47bdecd29782;
 #using script_2fe74ee229c972c3;
-#using script_4bc38131d8ecd20b;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\debug;
 #using scripts\common\trace;
 #using scripts\common\utility;

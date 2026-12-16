@@ -3,12 +3,12 @@
  * Script: hashed\script_4ecd97e5462490d4.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_27623f7ac600060c;
-#using script_2e262e1987b0b66f;
-#using script_589e3e2722521c84;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\zm_player.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

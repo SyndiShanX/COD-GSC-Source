@@ -3,7 +3,7 @@
  * Script: scripts\aitypes\zombie_base\zombie_base_audio.gsc
 *************************************************************/
 
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using script_595089f78ef8e11b;
 #using scripts\aitypes\zombie_base\zombie_base_dismemberment;
 #using scripts\asm\asm_bb;

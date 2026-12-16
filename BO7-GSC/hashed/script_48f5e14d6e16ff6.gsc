@@ -8,7 +8,7 @@
 #using script_194f8050b4a6d3a1;
 #using script_3edd59d0d3fc3262;
 #using script_49e4a4c208f44b76;
-#using script_5b124833ce74c747;
+#using scripts\mp\ob\systems\ob_exfil.gsc;
 #using scripts\common\save;
 #using scripts\common\ui;
 #using scripts\common\utility;

@@ -3,16 +3,16 @@
  * Script: hashed\script_6fa9fb305445d76a.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_23b580b08abe064f;
 #using script_468b83303606e795;
 #using script_4c50b97d3697e30f;
-#using script_501664a0dffc664d;
-#using script_6c2f6a14fa53759e;
-#using script_7249d2bc885b60ef;
-#using script_7e916efe0ee8c563;
+#using scripts\mp\common\equipment\molotov.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_ranged_attack.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

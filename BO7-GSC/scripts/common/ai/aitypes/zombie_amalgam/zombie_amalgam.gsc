@@ -4,14 +4,14 @@
 ***********************************************************************/
 
 #using script_142c4b49b738e3d8;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_18a87900fcfe1bc;
 #using script_2421dcafb2a93ef1;
-#using script_3ef59a6cab975205;
-#using script_610d4a9bb9b2d531;
-#using script_6c2f6a14fa53759e;
-#using script_7249d2bc885b60ef;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\zombie_amalgam\zombie_amalgam_parts.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_ranged_attack.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using script_f5fde6d7a94a9dc;
 #using scripts\asm\asm;
 #using scripts\asm\shared\variant_asm;

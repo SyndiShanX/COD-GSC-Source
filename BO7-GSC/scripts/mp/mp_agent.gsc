@@ -5,7 +5,7 @@
 
 #using script_169d47bdecd29782;
 #using script_2e61bcf54eaedd23;
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using script_4f69ac46e7de953a;
 #using script_5560f3066718e34c;
 #using scripts\asm\asm;

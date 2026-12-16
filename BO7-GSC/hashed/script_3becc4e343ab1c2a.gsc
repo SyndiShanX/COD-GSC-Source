@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_486c4bb8f592ed72;
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;

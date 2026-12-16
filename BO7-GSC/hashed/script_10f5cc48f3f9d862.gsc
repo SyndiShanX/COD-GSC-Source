@@ -35,7 +35,7 @@ function init() {
   }
 
   utility::registersharedfunc(#"killstreak_juggernaut_recon", #"hash_6a6ddfa2a5228ad1", &function_d2ed23c7a88cbca4);
-  utility::registersharedfunc(#"killstreak_juggernaut_recon", #"hash_de6e33eee211848", &function_7dc26fb61f208ae9);
+  utility::registersharedfunc(#"killstreak_juggernaut_recon", #"tryusejuggernautrecon", &function_7dc26fb61f208ae9);
   level.var_f7b85bb96725910a = spawnStruct();
   thread function_4a741db2bcc4a3d5();
 }

@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_perkpacks.gsc
 *************************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_3c9b67071a28b0ed;
 #using scripts\mp\class;
 #using scripts\mp\flags;

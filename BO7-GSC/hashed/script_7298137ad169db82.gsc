@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_2aa77b5f4dfc2051;
-#using script_4bff9d64f9f711a3;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_c130.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\mp\objidpoolmanager;
 #using scripts\mp\parachute;

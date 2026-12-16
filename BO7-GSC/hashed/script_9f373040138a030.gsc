@@ -3,8 +3,8 @@
  * Script: hashed\script_9f373040138a030.gsc
 *********************************************/
 
-#using script_3a9d7a7cfee99885;
-#using script_616f413c6c20f99;
+#using scripts\mp\currency.gsc;
+#using scripts\zm\points.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

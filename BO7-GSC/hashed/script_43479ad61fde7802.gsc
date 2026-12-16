@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_2aa77b5f4dfc2051;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_53d999e26576a580;
-#using script_6a15e432500b045a;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\system;

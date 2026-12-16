@@ -3,7 +3,7 @@
  * Script: hashed\script_300adfad41dfeed4.gsc
 **********************************************/
 
-#using script_45795d34fc12632a;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\ai_mp_controller;
@@ -78,8 +78,7 @@ function private function_11b4d752306118dd(params) {
   return 1;
 }
 
-function function_3c128b5a32057282() {
-}
+function function_3c128b5a32057282() {}
 
 function function_bbf594df09859fa2() {
   return isDefined(level.var_1d43e6e89a526030);
@@ -403,9 +402,9 @@ function function_38f5f8bfce21d5ee(startracker) {
   roll = randomint(100);
 
   if(roll < 50) {
-    utility::callsharedfunc(#"OVERLORD", #"hash_82f680233629c231", #"hash_68f9eab667cec302", playerlist);
+    utility::callsharedfunc(#"OVERLORD", #"hash_82f680233629c231", #"dx_br_dmzo_star_ovld_thrs", playerlist);
   } else {
-    utility::callsharedfunc(#"OVERLORD", #"hash_82f680233629c231", #"hash_3617c693894d9807", playerlist);
+    utility::callsharedfunc(#"OVERLORD", #"hash_82f680233629c231", #"dx_br_dmzo_wost_ovld_es01", playerlist);
   }
 
   if(utility::issharedfuncdefined(#"hash_f58dbb01e8e99825", #"hash_be0e47b8ee8968ef")) {
@@ -421,7 +420,7 @@ function function_23b7b9dd43499bb1(startracker) {
   if(roll < 50) {
     utility::callsharedfunc(#"OVERLORD", #"hash_82f680233629c231", #"hash_f426be50087e9482", playerlist);
   } else {
-    utility::callsharedfunc(#"OVERLORD", #"hash_82f680233629c231", #"hash_361b49938950ac77", playerlist);
+    utility::callsharedfunc(#"OVERLORD", #"hash_82f680233629c231", #"dx_br_dmzo_wost_ovld_es12", playerlist);
   }
 
   if(utility::issharedfuncdefined(#"hash_f58dbb01e8e99825", #"hash_be0e47b8ee8968ef")) {

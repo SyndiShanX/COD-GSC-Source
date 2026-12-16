@@ -6,9 +6,9 @@
 #using script_1069786fefca321e;
 #using script_16ea1b94f0f381b3;
 #using script_2d9d24f7c63ac143;
-#using script_2dd474dd34f5b91d;
-#using script_398091378a840fd8;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\utility\audio_utility.gsc;
 #using script_47921c3b43f0ab85;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

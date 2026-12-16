@@ -4,8 +4,8 @@
 *************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_4107cebe8eda1cd9;
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\manual_turret.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\turret;

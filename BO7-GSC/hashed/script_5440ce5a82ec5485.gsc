@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_1ade2fa7cae9593d;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;
@@ -30,13 +30,13 @@ function function_b847a3344456118d() {
 
   common_item::function_4b30c091d3b04a25("lethal");
   common_item::function_84174b793b5fe9a7("lethal", #"use", &use_equipment);
-  common_item::function_84174b793b5fe9a7("lethal", #"hash_7e229a719d57bfe1", &function_d626232f300ceace);
+  common_item::function_84174b793b5fe9a7("lethal", #"canautouse", &function_d626232f300ceace);
   common_item::function_84174b793b5fe9a7("lethal", #"hash_3b20384273982dc8", &function_e9df1741d677f1bb);
   common_item::function_84174b793b5fe9a7("lethal", #"hash_3a8f206ff8490fd2", &remove_current_lethal);
   common_item::function_84174b793b5fe9a7("lethal", #"bundlenamefromlootid", &function_b0aeb46b6ba652ce);
   common_item::function_4b30c091d3b04a25("tactical");
   common_item::function_84174b793b5fe9a7("tactical", #"use", &use_equipment);
-  common_item::function_84174b793b5fe9a7("tactical", #"hash_7e229a719d57bfe1", &function_d626232f300ceace);
+  common_item::function_84174b793b5fe9a7("tactical", #"canautouse", &function_d626232f300ceace);
   common_item::function_84174b793b5fe9a7("tactical", #"hash_3b20384273982dc8", &function_c6a7cabfb1d70632);
   common_item::function_84174b793b5fe9a7("tactical", #"hash_3a8f206ff8490fd2", &remove_current_tactical);
   common_item::function_84174b793b5fe9a7("tactical", #"bundlenamefromlootid", &function_b0aeb46b6ba652ce);

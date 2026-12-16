@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_281f743dd62ba3d7;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_76a5a0fecaa92dae;
 #using scripts\common\callbacks;
 #using scripts\common\system;

@@ -3,17 +3,17 @@
  * Script: hashed\script_5cdd368b8be4e967.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1667bc66bcc6e6e2;
-#using script_1a6a1f7bdb57d7ff;
-#using script_27623f7ac600060c;
-#using script_3a9d7a7cfee99885;
-#using script_3ca070ee1ba8337c;
-#using script_4966d09e65e628d2;
-#using script_589e3e2722521c84;
-#using script_640075fcb077c6bc;
-#using script_7b7f99557a837539;
-#using script_c1369b1abe9a0d1;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\common\equipment\shock_stick.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\ammomods\brainrot.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\status_effects\effect_charm;
@@ -265,7 +265,7 @@ function private function_60062148e78b7470(skipped, var_e4988207ae5366a6) {
 
   if(skipped || var_e4988207ae5366a6) {
     utility::flag_set(#"hash_9527c0e220258d3b");
-    trap setscriptablepartstate(#"hash_14ca31e393eb6f81", #"enabled");
+    trap setscriptablepartstate(#"sat_zm_prop_william_trap", #"enabled");
     trap setscriptablepartstate(#"usable", #"enabled");
     trap setscriptablepartstate(#"ping", #"enabled");
     trap.var_65873e981588c2d0 thread function_c711c89c6fc28018();
@@ -321,7 +321,7 @@ function private function_b42488b3108612d7(player) {
   self notify(#"hash_94cabf4a1fe4c8c9");
 
   if(result) {
-    self setscriptablepartstate(#"hash_14ca31e393eb6f81", #"enabled");
+    self setscriptablepartstate(#"sat_zm_prop_william_trap", #"enabled");
     self setscriptablepartstate(#"ping", #"enabled");
     thread function_1df6e3952535592(player);
     player thread utility::callsharedfunc(#"intel", #"collect_intel", "zmintel_sat_locust_artifact_1");

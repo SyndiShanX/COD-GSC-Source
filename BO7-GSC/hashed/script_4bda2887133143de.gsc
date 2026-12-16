@@ -6,11 +6,11 @@
 #using script_26449e17ccb5e71b;
 #using script_2b3f8b011222f912;
 #using script_30a611dc97bb45c;
-#using script_3774b0533d79d9a0;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
 #using script_456cc4da5869140b;
 #using script_489951dd86bc3532;
 #using script_678806a161fee2b3;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\trace;

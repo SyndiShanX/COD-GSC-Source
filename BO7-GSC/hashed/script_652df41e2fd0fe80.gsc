@@ -4,19 +4,19 @@
 **********************************************/
 
 #using script_12c13822ade2c7b7;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_3233cd241127112b;
 #using script_359c9cda9983c8fc;
 #using script_3a014b542599e1e;
-#using script_3b2bc94f89bfce04;
+#using scripts\mp\agents\nearby_player_scaling.gsc;
 #using script_3d224bcd5ba96094;
 #using script_4f9ce8d249a99f4a;
 #using script_670486d63d6d8151;
 #using script_675ee9e46245ef85;
 #using script_69e82e1f2f6d8101;
-#using script_6c2f6a14fa53759e;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_7b4d6e13aa956aac;
 #using script_afb92aa9b64cf81;
 #using script_afbad667a4b21ca;

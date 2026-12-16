@@ -3,15 +3,15 @@
  * Script: hashed\script_37bba89395d2ed92.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1d595888aac12e52;
 #using script_2a9058c1321cd25d;
 #using script_3ab6e780a7cbd499;
 #using script_3edd59d0d3fc3262;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_78c71390bb3043df;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\system;

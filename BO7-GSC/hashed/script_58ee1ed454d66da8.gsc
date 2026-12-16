@@ -4,15 +4,15 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_18efd858026d70d2;
-#using script_2e262e1987b0b66f;
-#using script_315d0ecfeb067b1c;
-#using script_3ca070ee1ba8337c;
-#using script_4bc38131d8ecd20b;
-#using script_4e3b2b1d9542e66b;
-#using script_5004300c8ee32b35;
-#using script_6c2f6a14fa53759e;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\player_banter.gsc;
+#using scripts\mp\zm\zm_player.gsc;
+#using scripts\mp\zm\systems\zm_armor.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_dismemberment.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

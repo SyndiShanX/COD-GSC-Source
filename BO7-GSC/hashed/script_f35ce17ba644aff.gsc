@@ -4,9 +4,9 @@
 *********************************************/
 
 #using script_3528d80049ffbcc0;
-#using script_3791920b43e07b7a;
-#using script_67b76555c6b18f72;
-#using script_a47e1f49d04df24;
+#using scripts\mp\maps\mp_sat_synapse\gen\mp_sat_synapse_art.gsc;
+#using scripts\mp\maps\mp_sat_synapse\mp_sat_synapse_lighting.gsc;
+#using scripts\mp\maps\mp_sat_synapse\mp_sat_synapse_fx.gsc;
 #using scripts\mp\animation_suite;
 #using scripts\mp\compass;
 #using scripts\mp\load;

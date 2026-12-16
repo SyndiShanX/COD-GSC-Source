@@ -3,11 +3,11 @@
  * Script: hashed\script_4d2fc60b215c93d3.gsc
 **********************************************/
 
-#using script_10ee8387e1dbb150;
-#using script_15ce43f40ea0fd2b;
+#using scripts\mp\common\equipment\emp_grenade.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_4a3480d2e0833b9b;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\anim\battlechatter;
 #using scripts\common\callbacks;

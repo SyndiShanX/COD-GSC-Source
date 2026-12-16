@@ -4,9 +4,9 @@
 *********************************************/
 
 #using script_169d47bdecd29782;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_44d041e3f6378fc4;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\shared\mp\utility;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;

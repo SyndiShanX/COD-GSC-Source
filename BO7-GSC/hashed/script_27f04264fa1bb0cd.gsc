@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_11083f13727030d8;
-#using script_209f40b97ba0bbe7;
+#using scripts\mp\common\weapons\weap_jetgun.gsc;
 #using script_26449e17ccb5e71b;
 #using script_380ce71bf263d28b;
 #using script_5151aa1c43d055dc;
@@ -323,7 +323,7 @@ function spawnitem(bundlename, origin, offset = 0, var_92c6a259d9d62b22 = undefi
     assertmsg("<dev string:x31>" + getxhashsourcename(bundlename));
   }
 
-  type = getscriptbundlefieldvalue(bundlename, #"hash_19d96f2896a51b3");
+  type = getscriptbundlefieldvalue(bundlename, #"genericstring");
 
   if(isDefined(level.ztron.itemdef.itemcallbacks[type]["note"])) {
     level notify(level.ztron.itemdef.itemcallbacks[type]["note"]);
@@ -724,7 +724,7 @@ function private function_97ad3cdeaa446b75(player) {
 
   if(itemdata.soundalias) {
     speaker = player.var_6f2c4e98502eac9b;
-    itemtype = getscriptbundlefieldvalue(self.var_8593f17418a81b6e, #"hash_19d96f2896a51b3");
+    itemtype = getscriptbundlefieldvalue(self.var_8593f17418a81b6e, #"genericstring");
 
     if(isDefined(itemtype)) {
       var_8f68bdf2157380d3 = function_230d60331b07b7da(itemtype, #"hash_bf9815990d609ba5");
@@ -744,7 +744,7 @@ function private function_2ceef8dac4e8ac3f(params) {
   itemtype = params.bundle.genericstring;
 
   if(isDefined(itemtype)) {
-    var_8f68bdf2157380d3 = function_230d60331b07b7da(itemtype, #"hash_7e229a719d57bfe1");
+    var_8f68bdf2157380d3 = function_230d60331b07b7da(itemtype, #"canautouse");
 
     if(isDefined(var_8f68bdf2157380d3)) {
       return [[var_8f68bdf2157380d3]](params);
@@ -763,7 +763,7 @@ function private function_e40dc148ba189702(bundlename, params) {
     return;
   }
 
-  itemtype = getscriptbundlefieldvalue(bundlename, #"hash_19d96f2896a51b3");
+  itemtype = getscriptbundlefieldvalue(bundlename, #"genericstring");
 
   if(isDefined(itemtype)) {
     var_8f68bdf2157380d3 = function_230d60331b07b7da(itemtype, #"hash_3836c356bfe5bc30");
@@ -888,7 +888,7 @@ function function_5dce405b07e4f28c(player) {
 
   if(isent(self)) {
     assert(self.var_fb5173a28bd7132d);
-    canusefunc = function_230d60331b07b7da(self.var_fb5173a28bd7132d.genericstring, #"hash_7e229a719d57bfe1");
+    canusefunc = function_230d60331b07b7da(self.var_fb5173a28bd7132d.genericstring, #"canautouse");
     usefunc = function_230d60331b07b7da(self.var_fb5173a28bd7132d.genericstring, #"use");
     canuse = isDefined(canusefunc) ? self[[canusefunc]]() : 1;
 
@@ -1369,7 +1369,7 @@ function private function_ac7ee3673d6e340d() {
   var_5a58df37fdc7e547 = [];
 
   foreach(bundlename, data in level.ztron.itemdef.itemdata) {
-    bundle = getscriptbundlefieldvalues(bundlename, [#"ref", #"hash_19d96f2896a51b3"]);
+    bundle = getscriptbundlefieldvalues(bundlename, [#"ref", #"genericstring"]);
     type = data.category;
 
     switch (type) {

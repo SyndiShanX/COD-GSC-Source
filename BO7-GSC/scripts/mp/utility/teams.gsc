@@ -4,7 +4,7 @@
 ****************************************/
 
 #using script_96c87e3da36868b;
-#using script_ed5ec1cbfbd9d8f;
+#using scripts\mp\factions.gsc;
 #using scripts\common\script;
 #using scripts\mp\playerlogic;
 #using scripts\mp\utility\game;

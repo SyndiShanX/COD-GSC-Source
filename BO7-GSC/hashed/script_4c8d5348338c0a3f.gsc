@@ -3,9 +3,9 @@
  * Script: hashed\script_4c8d5348338c0a3f.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
-#using script_3ca070ee1ba8337c;
-#using script_7b92812967b04687;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\callbacks;
 
 #namespace namespace_d8d97dd3e0ec29cc;

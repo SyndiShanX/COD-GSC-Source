@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_26633cc19c31f1db;
-#using script_5690feaa6b54a81f;
-#using script_5925e714a9b193a8;
-#using script_6e874715492d7515;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\script;

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_3974b3af2266f240;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_596b87215f1ff115;
 #using script_d63697598f8e713;
 #using scripts\common\utility;

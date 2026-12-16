@@ -3,11 +3,11 @@
  * Script: hashed\script_3d3a4f9a13038759.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
-#using script_34a396b44ede2542;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
+#using scripts\mp\br\gametypes\br_armory_kiosk.gsc;
 #using script_35ee5e2cef30eea2;
-#using script_5925e714a9b193a8;
-#using script_6e874715492d7515;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
 
 #namespace ftue_logic;
 

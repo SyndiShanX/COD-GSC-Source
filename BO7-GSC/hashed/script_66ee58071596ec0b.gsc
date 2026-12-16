@@ -3,12 +3,12 @@
  * Script: hashed\script_66ee58071596ec0b.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1a6a1f7bdb57d7ff;
-#using script_31869f64547eafa9;
-#using script_48cc39a686b43438;
-#using script_5004300c8ee32b35;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\zm\maps\zm_sat_scarab\zm_sat_scarab_script_traps_cs.gsc;
+#using scripts\mp\zm\traps\trap_core.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_dismemberment.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scene;
@@ -180,7 +180,6 @@ function function_5f3cc3c607b1d8df(clip, part_name) {
   }
 
   clip linkTo(self, part_name, var_31ce0e5f4372e7b8, var_53f9b12fa8ce1fd2);
-
 }
 
 function function_3a77d822c915a0d0(hitent, penetration) {

@@ -3,7 +3,7 @@
  * Script: hashed\script_7a68a98cd7062371.gsc
 **********************************************/
 
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\trace;

@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_3ceee332bf1eaf4b;
-#using script_4b19eeae27382e36;
-#using script_6e874715492d7515;
+#using scripts\mp\br\gametypes\br_utility.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
 #using scripts\common\utility;
 #using scripts\mp\loot;
 

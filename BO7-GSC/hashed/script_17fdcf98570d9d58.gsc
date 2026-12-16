@@ -3,7 +3,7 @@
  * Script: hashed\script_17fdcf98570d9d58.gsc
 **********************************************/
 
-#using script_1ef7929fc3abf81c;
+#using scripts\common\status_effects\effect_stun.gsc;
 #using script_24c1c6fb2b0b5b1b;
 #using script_686729055b66c6e4;
 #using scripts\common\callbacks;

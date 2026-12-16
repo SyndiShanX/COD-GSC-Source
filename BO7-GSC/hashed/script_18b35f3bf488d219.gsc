@@ -3,16 +3,16 @@
  * Script: hashed\script_18b35f3bf488d219.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_1aae2eb1ef28b239;
-#using script_35fb601da585a5f6;
-#using script_43a8093656c84856;
-#using script_4cd18ca9a7233a86;
-#using script_568e616e7bced6de;
-#using script_575d9c2bc5544ad1;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\music_br.gsc;
+#using scripts\mp\uav_tower.gsc;
+#using scripts\mp\killstreaks\airstrike.gsc;
+#using scripts\mp\utility\musicbank_utility.gsc;
 #using script_604b4c12747c1966;
 #using script_77b19757279786b6;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

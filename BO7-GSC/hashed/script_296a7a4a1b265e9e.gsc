@@ -3,16 +3,16 @@
  * Script: hashed\script_296a7a4a1b265e9e.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
-#using script_1caeae196852962;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_319c90e90d9e6ecb;
 #using script_49e4a4c208f44b76;
-#using script_5925e714a9b193a8;
-#using script_651411145972e333;
-#using script_6e874715492d7515;
-#using script_c1669dee369bdb5;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

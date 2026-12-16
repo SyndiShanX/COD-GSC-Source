@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
-#using script_46d1e884b696efc3;
+#using scripts\mp\interaction.gsc;
+#using scripts\common\spatial_grid.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\string;
 #using scripts\common\system;

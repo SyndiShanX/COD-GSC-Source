@@ -3,9 +3,9 @@
  * Script: hashed\script_5fa29f2a86f9ead.gsc
 *********************************************/
 
-#using script_4966d09e65e628d2;
+#using scripts\mp\common\equipment\shock_stick.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_62a52ff6ad67ce4c;
+#using scripts\mp\common\equipment\temp_v.gsc;
 #using script_762e73cd6088bff;
 #using scripts\common\ae_utility;
 #using scripts\common\utility;

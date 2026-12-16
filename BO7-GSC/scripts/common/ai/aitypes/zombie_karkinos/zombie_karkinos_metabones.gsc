@@ -4,7 +4,7 @@
 ***********************************************************************************/
 
 #using script_1442463ff6d46b11;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_6710c984c2db5429;
 #using scripts\asm\asm;
 #using scripts\common\ai\aitypes\zombie_karkinos\zombie_karkinos;

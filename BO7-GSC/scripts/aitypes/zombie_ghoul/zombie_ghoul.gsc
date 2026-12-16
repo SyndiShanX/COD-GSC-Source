@@ -6,9 +6,9 @@
 #using script_38c251115537f16e;
 #using script_3badb8914eb5ac16;
 #using script_3c932a9341d37f4e;
-#using script_693e9ea0b13320bb;
-#using script_6d4a23ce25e69571;
-#using script_77754f71f74dfbf5;
+#using scripts\aitypes\zombie_ghoul\zombie_ghoul_blast_attack.gsc;
+#using scripts\aitypes\zombie_ghoul\zombie_ghoul_medal.gsc;
+#using scripts\aitypes\zombie_ghoul\zombie_ghoul_evolve.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

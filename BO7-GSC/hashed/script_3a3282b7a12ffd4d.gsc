@@ -3,11 +3,11 @@
  * Script: hashed\script_3a3282b7a12ffd4d.gsc
 **********************************************/
 
-#using script_11d518ed499cc3d6;
+#using scripts\mp\maps\mp_sat_beacon\mp_sat_beacon_fx.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_1f0925d68f1e342a;
-#using script_425efcacda04ae8e;
-#using script_d3b2db80a50653c;
+#using scripts\mp\maps\mp_sat_beacon\gen\mp_sat_beacon_art.gsc;
+#using scripts\mp\maps\mp_sat_beacon\mp_sat_beacon_lighting.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\compass;
 #using scripts\mp\load;

@@ -3,7 +3,7 @@
  * Script: hashed\script_3031e3046fae7a98.gsc
 **********************************************/
 
-#using script_6a1b268260f5489a;
+#using scripts\mp\common\equipment\support_box.gsc;
 #using scripts\common\utility;
 #using scripts\mp\damagefeedback;
 #using scripts\mp\equipment;

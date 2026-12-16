@@ -4,8 +4,8 @@
 ***************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_176a23bf33ecb7df;
-#using script_1e6436c24c84ed65;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\supers\supers.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\snapshot;

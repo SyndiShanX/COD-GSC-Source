@@ -4,10 +4,10 @@
 **************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_2d9d24f7c63ac143;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\scriptable_door;
@@ -1527,7 +1527,6 @@ function function_e620bce5dc20b6c() {
   level.var_dbc763981a7a23ab[4][level.var_dbc763981a7a23ab[4].size] = "post_office_stronghold";
   level.var_dbc763981a7a23ab[4][level.var_dbc763981a7a23ab[4].size] = "control_tower";
   level.var_dbc763981a7a23ab[4][level.var_dbc763981a7a23ab[4].size] = "exhume_warehouse";
-
 }
 
 function function_6cfc3c4b7773481c(tier1ok, tier2ok, tier3ok, herook, tier1chance, tier2chance, tier3chance, herochance, pristinechance, usedchance, wornchance) {

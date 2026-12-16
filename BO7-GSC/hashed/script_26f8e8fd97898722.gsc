@@ -3,10 +3,10 @@
  * Script: hashed\script_26f8e8fd97898722.gsc
 **********************************************/
 
-#using script_175692a62b8813a2;
-#using script_1ef7929fc3abf81c;
-#using script_3ca070ee1ba8337c;
-#using script_4e3b2b1d9542e66b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_vehicle_attack.gsc;
+#using scripts\common\status_effects\effect_stun.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\throttle;

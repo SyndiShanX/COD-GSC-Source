@@ -3,7 +3,7 @@
  * Script: hashed\script_16c06a86fae8411.gsc
 *********************************************/
 
-#using script_10ee8387e1dbb150;
+#using scripts\mp\common\equipment\emp_grenade.gsc;
 #using script_5560f3066718e34c;
 #using script_734dce84c468439b;
 #using scripts\common\callbacks;

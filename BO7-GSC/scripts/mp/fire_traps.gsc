@@ -41,7 +41,6 @@ function init() {
   level.firetraps.traps["gasLeak"].isactive = isactive;
   level thread function_d14ea69ad7d4a63a();
   scriptable::scriptable_adddamagedcallback(&function_64e66710f1c81687);
-
 }
 
 function function_d14ea69ad7d4a63a() {

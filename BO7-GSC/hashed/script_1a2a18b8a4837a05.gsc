@@ -3,7 +3,7 @@
  * Script: hashed\script_1a2a18b8a4837a05.gsc
 **********************************************/
 
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using scripts\common\scene;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\br_infils_util;

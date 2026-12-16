@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_2de83d6261680959;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;

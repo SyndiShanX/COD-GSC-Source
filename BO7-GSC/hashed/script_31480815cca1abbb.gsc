@@ -8,8 +8,8 @@
 #using script_30a611dc97bb45c;
 #using script_353e34c229ca1589;
 #using script_49e4a4c208f44b76;
-#using script_4cd18ca9a7233a86;
-#using script_6578cb0a011753f1;
+#using scripts\mp\uav_tower.gsc;
+#using scripts\mp\squads.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\dev;
 #using scripts\common\system;

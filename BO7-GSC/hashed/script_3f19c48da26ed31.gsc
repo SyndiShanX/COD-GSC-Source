@@ -4,13 +4,13 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_2bf5529af94c9a0;
 #using script_49e4a4c208f44b76;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\scripted_weapons.gsc;
 #using script_6549c4611bbb9960;
 #using script_7b1e082b2533e255;
-#using script_a5bc690f45a1cd1;
+#using scripts\common\gas_common.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\gasmask;
 #using scripts\common\math;

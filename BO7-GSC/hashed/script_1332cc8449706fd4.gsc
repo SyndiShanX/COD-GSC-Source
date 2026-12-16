@@ -3,12 +3,12 @@
  * Script: hashed\script_1332cc8449706fd4.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_49e4a4c208f44b76;
-#using script_657b2a82bbbae3f0;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_7c5632db7555b4f5;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scene;
@@ -129,7 +129,7 @@ function function_1a8c1cec23118bd0(players) {
         player.var_bee25557c00cac5d = 0;
         player notify(#"hash_409ba4727ce201f7");
         player stoplocalsound("evt_ee_ts_tv_stare_riser");
-        player playlocalsound(#"hash_268a30637a07c64b");
+        player playlocalsound(#"evt_ee_ts_tv_stare_riser_cancel");
       }
     }
 

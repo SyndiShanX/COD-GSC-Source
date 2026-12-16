@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
@@ -592,13 +592,13 @@ function function_34dd512bd473fbe3() {
       }
 
       if(!isDefined(player.var_57fa68dfcf92a6b6) || currtime - player.var_57fa68dfcf92a6b6 > 1000) {
-        player playsoundtoplayer(#"hash_7bc6765cdaf6adca", player);
+        player playsoundtoplayer(#"fup_combat_link_connect_plr", player);
         player.var_57fa68dfcf92a6b6 = currtime;
       }
 
       if(var_de302feef869d040) {
         if(!isDefined(var_de302feef869d040.var_57fa68dfcf92a6b6) || currtime - var_de302feef869d040.var_57fa68dfcf92a6b6 > 1000) {
-          var_de302feef869d040 playsoundtoplayer(#"hash_7bc6765cdaf6adca", var_de302feef869d040);
+          var_de302feef869d040 playsoundtoplayer(#"fup_combat_link_connect_plr", var_de302feef869d040);
           var_de302feef869d040.var_57fa68dfcf92a6b6 = currtime;
         }
       }

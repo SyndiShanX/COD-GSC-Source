@@ -144,7 +144,6 @@ function private function_7dee8822cf05e2b5() {
     }
 
     waitframe();
-
   }
 }
 

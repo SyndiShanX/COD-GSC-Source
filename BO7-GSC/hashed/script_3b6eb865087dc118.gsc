@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
-#using script_31e159e3b40e909e;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_657e27b4628aaf50;
-#using script_77dca3b46e01eb1e;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

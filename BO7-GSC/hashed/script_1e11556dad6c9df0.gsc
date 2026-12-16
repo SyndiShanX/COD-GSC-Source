@@ -4,18 +4,18 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_2aa77b5f4dfc2051;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_354b7d73ef5d4ead;
-#using script_35fb601da585a5f6;
+#using scripts\mp\loot\common_kiosk.gsc;
 #using script_3c8ea7f78632414c;
-#using script_43a8093656c84856;
+#using scripts\mp\music_br.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_62f2f17deb39ce40;
 #using script_74530594ba110aa8;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

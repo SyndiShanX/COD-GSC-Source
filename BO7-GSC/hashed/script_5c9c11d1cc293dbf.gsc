@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_35efc59124dbb5db;
-#using script_640075fcb077c6bc;
-#using script_7c8eac47648e6881;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

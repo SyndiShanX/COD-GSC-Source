@@ -6,7 +6,7 @@
 #using script_169d47bdecd29782;
 #using script_2b51dca51198db31;
 #using script_2fe74ee229c972c3;
-#using script_3643f31d2cb3f26;
+#using scripts\mp\common\perks\zombie\perk_m_mod.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;
 #using scripts\common\trace;

@@ -5,16 +5,16 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
-#using script_24d4e30945486681;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_strongholds.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2bf5529af94c9a0;
 #using script_3c73e783818a9a01;
 #using script_4f9ce8d249a99f4a;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_6549c4611bbb9960;
-#using script_65b3f2452e7f22e0;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\common\equipment\flash_grenade.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using script_c0066ee0cb9ef55;
 #using scripts\common\game_utility;
 #using scripts\common\utility;

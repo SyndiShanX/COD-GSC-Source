@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1e6436c24c84ed65;
-#using script_398091378a840fd8;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;
 #using scripts\common\trace;

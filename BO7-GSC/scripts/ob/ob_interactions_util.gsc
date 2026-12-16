@@ -4,7 +4,7 @@
 ***********************************************/
 
 #using script_24f7ed44210ca8cc;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using scripts\anim\utility;
 #using scripts\common\devgui;
 #using scripts\common\utility;

@@ -5,11 +5,11 @@
 
 #using script_2444b97a3516cbb0;
 #using script_26ccbfe3954cacf4;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_49e4a4c208f44b76;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_6276e85e5a96fa38;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using script_d74ae0b4aa21186;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;

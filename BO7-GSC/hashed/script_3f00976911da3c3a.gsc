@@ -3,7 +3,7 @@
  * Script: hashed\script_3f00976911da3c3a.gsc
 **********************************************/
 
-#using script_638d701d263ee1ed;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\debug;
 #using scripts\common\devgui;
 #using scripts\common\scriptable;

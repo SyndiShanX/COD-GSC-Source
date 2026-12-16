@@ -3,9 +3,9 @@
  * Script: hashed\script_7b8fe70bd985fa9d.gsc
 **********************************************/
 
-#using script_1843fdaaa82a606c;
-#using script_1c05d12f53fece46;
-#using script_e803cec73e27e7e;
+#using scripts\mp\maps\mp_sat_roji\mp_sat_roji_lighting.gsc;
+#using scripts\mp\maps\mp_sat_roji\mp_sat_roji_fx.gsc;
+#using scripts\mp\maps\mp_sat_roji\gen\mp_sat_roji_art.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\compass;
 #using scripts\mp\load;

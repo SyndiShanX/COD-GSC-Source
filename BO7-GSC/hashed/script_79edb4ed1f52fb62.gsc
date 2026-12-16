@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3ca070ee1ba8337c;
-#using script_4fb6443fcc3b4f97;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_cannonball.gsc;
 #using script_4fb7a9021a570c8a;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_75753577a55139f3;
 #using scripts\asm\asm;
 #using scripts\common\devgui;

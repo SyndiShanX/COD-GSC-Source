@@ -3,14 +3,14 @@
  * Script: scripts\asm\zombie_disciple\zombie_disciple_asm.gsc
 ***************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_2cd07641bf71242a;
 #using script_3e4f26df9dc4b465;
-#using script_40b59d0e3258fa0e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_wander.gsc;
 #using script_4d5690421d14cda9;
 #using script_4fa22bc28608e9bd;
 #using script_63647a1499c0ba49;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_7729cb692e91498a;
 #using scripts\asm\asm;
 #using scripts\asm\shared\utility;

@@ -5,10 +5,10 @@
 
 #using script_169d47bdecd29782;
 #using script_16ea1b94f0f381b3;
-#using script_1ef7929fc3abf81c;
-#using script_29a753ac909d294b;
-#using script_4bc38131d8ecd20b;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\status_effects\effect_stun.gsc;
+#using scripts\mp\ammomods\deadwire.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\throttle;

@@ -4,17 +4,17 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1c2bfe43ceaf96ef;
-#using script_1c525881cb5d316;
-#using script_29a753ac909d294b;
-#using script_4fb6443fcc3b4f97;
-#using script_610d4a9bb9b2d531;
-#using script_62f0521afcf9e13f;
-#using script_633a6a3dbebf725c;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
-#using script_70f7beddf801a87e;
-#using script_7b7f99557a837539;
+#using scripts\mp\augments\brainrot_augments.gsc;
+#using scripts\mp\augments\cryofreeze_augments.gsc;
+#using scripts\mp\ammomods\deadwire.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_cannonball.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
+#using scripts\mp\ammomods\napalmburst.gsc;
+#using scripts\mp\ammomods\shadowvortex.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
+#using scripts\mp\ammomods\cryofreeze.gsc;
+#using scripts\mp\ammomods\brainrot.gsc;
 #using scripts\asm\asm_bb;
 #using scripts\asm\shared\mp\utility;
 #using scripts\common\callbacks;

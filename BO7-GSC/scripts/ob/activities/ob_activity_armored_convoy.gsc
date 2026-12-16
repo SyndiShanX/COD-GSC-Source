@@ -6,11 +6,11 @@
 #using script_1284b3cfbb3c5dff;
 #using script_41b44f1eb238e6ff;
 #using script_42f1b4ddcbbf98b4;
-#using script_4a2005cdcbf64b88;
+#using scripts\common\activity_nexus\activity_scriptables.gsc;
 #using script_53c2c322b3861114;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_5f501fbedf0953f;
-#using script_638d701d263ee1ed;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -23,7 +23,7 @@
 #namespace ob_activity_armored_convoy;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_1e792c98047cfa28", #"activity_common", &function_7e507f17a2c1ccc0, undefined);
+  system::register(#"ob_activity_armored_convoy", #"activity_common", &function_7e507f17a2c1ccc0, undefined);
 }
 
 function private function_7e507f17a2c1ccc0() {

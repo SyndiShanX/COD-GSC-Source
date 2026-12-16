@@ -3,10 +3,10 @@
  * Script: hashed\script_2c0d2bdaac4d051d.gsc
 **********************************************/
 
-#using script_307695074c174f9c;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis_boss_fight.gsc;
 #using script_3ee737e622a49ddb;
 #using script_467dfbfe670c1b03;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\utility;
 
 #namespace namespace_a2abfdbbd7a98995;

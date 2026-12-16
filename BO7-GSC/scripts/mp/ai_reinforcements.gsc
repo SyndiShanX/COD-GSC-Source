@@ -7,11 +7,11 @@
 #using script_30a611dc97bb45c;
 #using script_3528d80049ffbcc0;
 #using script_3974b3af2266f240;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_49e4a4c208f44b76;
 #using script_530ac533f0eacf4c;
 #using script_596b87215f1ff115;
-#using script_5f2318e436282ba1;
+#using scripts\mp\br\gametypes\br_dmz_radiation.gsc;
 #using script_d63697598f8e713;
 #using scripts\common\devgui;
 #using scripts\common\script;

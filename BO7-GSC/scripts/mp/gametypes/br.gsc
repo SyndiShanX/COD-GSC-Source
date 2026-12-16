@@ -4,43 +4,43 @@
 ***************************************/
 
 #using script_15038e9b270f1b31;
-#using script_15cfcb3ef3b9c20b;
-#using script_19050e12e1446bb4;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\tripwire.gsc;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_1a9ae995d1464ec3;
-#using script_1e4284c6f878216d;
+#using scripts\mp\cash.gsc;
 #using script_21ad721b4ad82ddf;
 #using script_21c19cfc7139d773;
 #using script_261e315c49e5e4ef;
 #using script_26ccbfe3954cacf4;
 #using script_2d9d24f7c63ac143;
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_3583ff375ab3a91e;
-#using script_35fb601da585a5f6;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\currency.gsc;
 #using script_3aacf02225ca0da5;
 #using script_3cb3908b3094b567;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using script_3d673608ac7d4738;
 #using script_439d01e25d19543b;
 #using script_47921c3b43f0ab85;
 #using script_496bca60906d089e;
 #using script_4f69ac46e7de953a;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_540a3f755c0992c1;
 #using script_5419a3cef3ae9d6;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_5bc60484d17fa95c;
 #using script_619bc0ac92f3b09f;
 #using script_61e9127abbb5a38;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using script_72af5a878a9d3397;
 #using script_76125e8a73a1539c;
 #using script_7eafd8f2b77a1870;
-#using script_db8f38aba9636d6;
+#using scripts\mp\personal_bests.gsc;
 #using script_ef36a50d9b4627d;
 #using script_f5a10104d7083d5;
-#using script_f77d02678c2061d;
+#using scripts\mp\utility\rejoin_utility.gsc;
 #using scripts\br\ammorestock;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;
@@ -1137,8 +1137,8 @@ function initstandardloadout(tablename, classindex) {
 }
 
 function givestandardtableloadout(classindex, quickloadout, noextraammo) {
-  if(utility::issharedfuncdefined(#"gametype", #"hash_6c05b3acbd2dd56b")) {
-    argsstruct = utility::callsharedfunc(#"gametype", #"hash_6c05b3acbd2dd56b");
+  if(utility::issharedfuncdefined(#"gametype", #"getrespawnloadout")) {
+    argsstruct = utility::callsharedfunc(#"gametype", #"getrespawnloadout");
     respawnloadout = argsstruct.respawnloadout;
     noextraammo = argsstruct.noextraammo;
     quickloadout = argsstruct.quickloadout;
@@ -10654,7 +10654,7 @@ function function_6ed043163481a439(itemname, iscustomweapon) {
     return false;
   }
 
-  if(itemname == "brloot_gulag_token" && utility::callsharedfunc(#"game", #"hash_6b72f04a5e268f64")) {
+  if(itemname == "brloot_gulag_token" && utility::callsharedfunc(#"game", #"gulagtokendisabled")) {
     return false;
   }
 

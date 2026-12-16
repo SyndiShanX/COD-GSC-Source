@@ -3,7 +3,7 @@
  * Script: hashed\script_70be3bb599f8b788.gsc
 **********************************************/
 
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\anim;
 #using scripts\common\callbacks;
 #using scripts\common\targetmarkergroups;

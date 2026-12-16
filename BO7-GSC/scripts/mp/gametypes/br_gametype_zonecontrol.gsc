@@ -4,8 +4,8 @@
 ************************************************************/
 
 #using script_3ceee332bf1eaf4b;
-#using script_3d06c41d9bc72c6e;
-#using script_575d9c2bc5544ad1;
+#using scripts\mp\utility\audio_utility.gsc;
+#using scripts\mp\utility\musicbank_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;
 #using scripts\common\devgui;

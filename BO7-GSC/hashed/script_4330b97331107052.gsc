@@ -3,8 +3,8 @@
  * Script: hashed\script_4330b97331107052.gsc
 **********************************************/
 
-#using script_42831e17551507bf;
-#using script_61c8255f1a851f23;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\killstreaks\white_phosphorus.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\killstreaks\killstreak_shared;

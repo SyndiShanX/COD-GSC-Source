@@ -3,11 +3,11 @@
  * Script: scripts\mp\equipment\support_box.gsc
 ************************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_1e6436c24c84ed65;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\supers\supers.gsc;
 #using script_263974019a8ba3fa;
-#using script_3d1056703e480320;
-#using script_50bca8faff139478;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\common\ae_utility;
 #using scripts\common\devgui;

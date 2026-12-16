@@ -5,8 +5,8 @@
 
 #using script_1069786fefca321e;
 #using script_38ba916553bffa9e;
-#using script_398091378a840fd8;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\utility\audio_utility.gsc;
 #using script_47921c3b43f0ab85;
 #using script_76125e8a73a1539c;
 #using scripts\common\callbacks;

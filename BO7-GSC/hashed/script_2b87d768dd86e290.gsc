@@ -3,7 +3,7 @@
  * Script: hashed\script_2b87d768dd86e290.gsc
 **********************************************/
 
-#using script_34460de4e57118e0;
+#using scripts\common\active_env\portals.gsc;
 #using script_353e34c229ca1589;
 #using script_37a945f9ae16cee7;
 #using script_44280f644740bac;

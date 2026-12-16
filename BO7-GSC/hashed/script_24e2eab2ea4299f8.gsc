@@ -3,8 +3,8 @@
  * Script: hashed\script_24e2eab2ea4299f8.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_175692a62b8813a2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_vehicle_attack.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\callbacks;
 #using scripts\common\scene;

@@ -8,7 +8,7 @@
 #using script_3b78d23dad7ec5be;
 #using script_48223b96171804c0;
 #using script_4a8c20678bd6a83e;
-#using script_60f5f171f8299455;
+#using scripts\mp\health_overcharge.gsc;
 #using script_686729055b66c6e4;
 #using script_7edf952f8921aa6b;
 #using scripts\aitypes\zombie_base\zombie_base_dismemberment;

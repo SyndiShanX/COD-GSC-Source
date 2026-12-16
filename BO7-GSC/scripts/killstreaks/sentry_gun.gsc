@@ -5,7 +5,7 @@
 
 #using script_13865ca76df87ea;
 #using script_16ea1b94f0f381b3;
-#using script_608c50392df8c7d1;
+#using scripts\common\functionals_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\damage_tuning;
 #using scripts\common\trace;

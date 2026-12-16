@@ -3,15 +3,15 @@
  * Script: hashed\script_3c5ffedd68cd2a5b.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_162f01e3286930e2;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\vote_system_shared.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_24f7ed44210ca8cc;
-#using script_27623f7ac600060c;
-#using script_27f5d47794a87e30;
+#using scripts\mp\interaction.gsc;
+#using scripts\ob\systems\countdown_timer.gsc;
 #using script_42f1b4ddcbbf98b4;
-#using script_59fa90977ebe24c4;
-#using script_6578cb0a011753f1;
+#using scripts\mp\objective_marker_bundle_helper_mp.gsc;
+#using scripts\mp\squads.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scripted_widgets;
 #using scripts\common\system;

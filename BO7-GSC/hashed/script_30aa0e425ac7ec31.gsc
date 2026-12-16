@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_121ee71a912a39c8;
-#using script_2bb2ed7c6d53e732;
+#using scripts\mp\maps\mp_sat_scar\mp_sat_scar_fx.gsc;
 #using script_353e34c229ca1589;
-#using script_eec8b7c8408eaf2;
+#using scripts\mp\maps\mp_sat_scar\gen\mp_sat_scar_art.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\animation_suite;

@@ -3,9 +3,9 @@
  * Script: hashed\script_501e973adc9ad69c.gsc
 **********************************************/
 
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\scripted_weapons.gsc;
 #using script_5560f3066718e34c;
 #using script_74b851b7aa1ef32d;
 #using script_762e73cd6088bff;

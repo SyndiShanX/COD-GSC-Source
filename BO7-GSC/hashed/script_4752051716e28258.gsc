@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_1847cd33f2e06647;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_27f04264fa1bb0cd;
 #using script_5151aa1c43d055dc;
 #using script_678806a161fee2b3;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using script_764cab28b23ab290;
 #using scripts\common\system;
 #using scripts\common\utility;

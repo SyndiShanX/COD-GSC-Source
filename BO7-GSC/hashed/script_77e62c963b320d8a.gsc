@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_4107cebe8eda1cd9;
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\manual_turret.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using script_76006a1eb71d956e;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
@@ -996,7 +996,7 @@ function private function_52234c4101999057(streakinfo) {
     function_43626612808ab66c();
 
     foreach(entry in self.var_c0d9eb119c60f3b8) {
-      entry.var_f5171632a192cd55 playLoopSound(#"hash_1828cba7b4098ddd");
+      entry.var_f5171632a192cd55 playLoopSound(#"kls_gamma_core_shell_lp");
     }
 
     var_defe2d0089c0ddeb = gettime();
@@ -1294,7 +1294,7 @@ function private function_b88e64ca59c3d374(turret) {
   var_f5171632a192cd55 showonlytoplayer(self);
 
   if(turret.radiationradius > 0) {
-    var_f5171632a192cd55 playLoopSound(#"hash_1828cba7b4098ddd");
+    var_f5171632a192cd55 playLoopSound(#"kls_gamma_core_shell_lp");
   }
 
   turret.var_c0d9eb119c60f3b8[playerid] = {

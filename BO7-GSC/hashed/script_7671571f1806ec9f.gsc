@@ -5,9 +5,9 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_28903b44edf078c7;
-#using script_36bfef3500280c3;
+#using scripts\mp\killstreaks\dawg_mp.gsc;
 #using script_3865eabfc59f0765;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_3e54bde0664cdff4;
 #using scripts\anim\battlechatter;
 #using scripts\asm\asm;

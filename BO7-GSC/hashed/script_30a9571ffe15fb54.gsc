@@ -3,7 +3,7 @@
  * Script: hashed\script_30a9571ffe15fb54.gsc
 **********************************************/
 
-#using script_41b1474d00ad9bdd;
+#using scripts\common\ai\aitypes\zombie_loom_minion\zombie_loom_minion_web.gsc;
 #using scripts\asm\asm;
 #using scripts\common\utility;
 

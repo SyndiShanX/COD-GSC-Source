@@ -5,7 +5,7 @@
 
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_62a52ff6ad67ce4c;
+#using scripts\mp\common\equipment\temp_v.gsc;
 #using script_762e73cd6088bff;
 #using script_7b1e082b2533e255;
 #using scripts\common\trace;

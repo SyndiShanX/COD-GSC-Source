@@ -4,13 +4,13 @@
 **********************************************/
 
 #using script_1637b912f50c85d2;
-#using script_1aae2eb1ef28b239;
-#using script_255deb6b2aeb2dfd;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_assassination_quest.gsc;
 #using script_3953cae29477fdd4;
 #using script_400030cfadc03f31;
 #using script_53d999e26576a580;
 #using script_6e841597aa154b0f;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\utility;
 #using scripts\mp\calloutmarkerping;
 #using scripts\mp\flags;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\circle_peek.gsc
 **************************************************/
 
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\br_contract_manager;
 #using scripts\mp\gametypes\br_public;

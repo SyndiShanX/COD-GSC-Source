@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_142c4b49b738e3d8;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\asm\shared\variant_asm;
 #using scripts\common\ai\aitypes\zombie_amalgam\zombie_amalgam;
 #using scripts\common\callbacks;

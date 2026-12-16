@@ -3,7 +3,7 @@
  * Script: hashed\script_781de0ee4cd5153.gsc
 *********************************************/
 
-#using script_2db0f4bfa718d997;
+#using scripts\mp\br\gametypes\br_weapons.gsc;
 #using script_376710f138a3aae7;
 #using scripts\common\weapon;
 #using scripts\mp\loot\common_item;

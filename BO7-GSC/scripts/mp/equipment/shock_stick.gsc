@@ -4,10 +4,10 @@
 ************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2b499275e54a90c0;
-#using script_3209986df625a813;
+#using scripts\mp\superdeploy.gsc;
+#using scripts\mp\killstreaks\cluster_spike.gsc;
 #using script_3b191b2e09722437;
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using script_5bb86c1a1c095034;
 #using script_74b851b7aa1ef32d;
 #using scripts\asm\asm_bb;

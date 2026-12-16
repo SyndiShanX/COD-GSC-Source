@@ -3,9 +3,9 @@
  * Script: scripts\killstreaks\juggernaut_recon.gsc
 ****************************************************/
 
-#using script_2dd474dd34f5b91d;
-#using script_42831e17551507bf;
-#using script_4ee830036b13cf86;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\killstreaks\juggernaut.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\vehicle_tracking;
@@ -35,7 +35,7 @@ function init() {
   }
 
   utility::registersharedfunc(#"killstreak_juggernaut_recon", #"hash_6a6ddfa2a5228ad1", &function_d2ed23c7a88cbca4);
-  utility::registersharedfunc(#"killstreak_juggernaut_recon", #"hash_de6e33eee211848", &function_7dc26fb61f208ae9);
+  utility::registersharedfunc(#"killstreak_juggernaut_recon", #"tryusejuggernautrecon", &function_7dc26fb61f208ae9);
   level.var_f7b85bb96725910a = spawnStruct();
   thread function_4a741db2bcc4a3d5();
 }

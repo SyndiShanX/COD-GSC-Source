@@ -3,12 +3,12 @@
  * Script: hashed\script_5181bc20b17bf91.gsc
 *********************************************/
 
-#using script_38d4166e7c6f4e4e;
+#using scripts\mp\common\equipment\iodine_pills.gsc;
 #using script_4ca4a30b15eb95bb;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_5560f3066718e34c;
 #using script_5fcd2d34484df23e;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\dev;
 #using scripts\common\system;
@@ -30,7 +30,7 @@ function private init() {
 
   common_item::function_4b30c091d3b04a25("backpack_consumable");
   common_item::function_84174b793b5fe9a7("backpack_consumable", #"use", &function_dfe912348cc84452);
-  common_item::function_84174b793b5fe9a7("backpack_consumable", #"hash_7e229a719d57bfe1", &utility::always_false);
+  common_item::function_84174b793b5fe9a7("backpack_consumable", #"canautouse", &utility::always_false);
   common_item::function_84174b793b5fe9a7("backpack_consumable", #"hash_9e49dfaa7c147654", &utility::always_false);
   common_item::function_84174b793b5fe9a7("backpack_consumable", #"hash_2d3b76ff260f2d68", &function_60de033329bbd305);
 

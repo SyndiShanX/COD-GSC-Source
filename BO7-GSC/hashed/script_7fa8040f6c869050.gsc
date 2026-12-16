@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_250dd6455670190c;
-#using script_28320ecc98c34e49;
-#using script_45795d34fc12632a;
+#using scripts\mp\br\gametypes\br_supply_drops_common.gsc;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_4f9ce8d249a99f4a;
 #using scripts\common\utility;
 #using scripts\mp\flags;

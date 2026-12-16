@@ -3,8 +3,8 @@
  * Script: scripts\ob\ob_infils.gsc
 **************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\utility\audio_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scene;

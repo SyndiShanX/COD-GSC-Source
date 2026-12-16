@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_3b3247e33b6a3339;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using script_731b537f6a761603;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

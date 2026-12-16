@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\advanced_supply_drop.gsc
 *********************************************************/
 
-#using script_6d8b7d16980bf2e6;
+#using scripts\mp\airdrop_loadout_crate.gsc;
 #using scripts\common\script;
 #using scripts\common\system;
 #using scripts\common\trace;

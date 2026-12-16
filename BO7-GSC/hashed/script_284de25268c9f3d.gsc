@@ -38,7 +38,7 @@ function function_817d950dda3d14a() {
 
   streamhint::playerstreamhintlocation(var_1e4139ca72a33905.origin);
   playFX(level._effect["teleport_splash_3p"], self.origin);
-  playsoundatpos(self.origin, #"hash_6273abe8f4a3dada");
+  playsoundatpos(self.origin, #"evt_bgb_awbh_teleport_out");
   wait 0.5;
   parent = self getlinkedparent();
 

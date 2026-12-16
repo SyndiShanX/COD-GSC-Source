@@ -9,9 +9,9 @@
 #using script_194f8050b4a6d3a1;
 #using script_2b51dca51198db31;
 #using script_3e14de319bce19ea;
-#using script_53d9b43dfecd95ed;
-#using script_6ed201c5af7d130e;
-#using script_a27124fa08ab811;
+#using scripts\mp\ammomods\ammo_mod.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
+#using scripts\mp\ob\systems\ob_humans.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\game_utility;

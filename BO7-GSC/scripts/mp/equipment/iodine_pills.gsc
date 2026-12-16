@@ -4,7 +4,7 @@
 *************************************************/
 
 #using script_2d9d24f7c63ac143;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\scripted_weapons.gsc;
 #using scripts\common\gasmask;
 #using scripts\common\utility;
 #using scripts\common\values;

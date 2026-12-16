@@ -3,8 +3,8 @@
  * Script: scripts\mp\killstreaks\target_marker.gsc
 ****************************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_42831e17551507bf;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\values;

@@ -3,25 +3,25 @@
  * Script: hashed\script_13d1045efbac1c12.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2399696a9d953451;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_3a459cb70cbfb426;
+#using scripts\mp\common\equipment\at_mine.gsc;
 #using script_3edd59d0d3fc3262;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_5560f3066718e34c;
 #using script_5fc1b76d5342bc8c;
 #using script_60cd1c57e94be8d7;
 #using script_636bd827a012af12;
 #using script_66878054d141dbc0;
-#using script_6c2f6a14fa53759e;
-#using script_6d32c773f74edb3d;
-#using script_6fd2f8dba4845b5a;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\ob\ob_soldier_util.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
 #using script_96d3ed6f46e10f4;
-#using script_a27124fa08ab811;
+#using scripts\mp\ob\systems\ob_humans.gsc;
 #using scripts\anim\shared;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;

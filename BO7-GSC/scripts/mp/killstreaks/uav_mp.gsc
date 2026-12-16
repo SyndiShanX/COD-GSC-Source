@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\uav_mp.gsc
 *********************************************/
 
-#using script_56413c6de5ff86d4;
+#using scripts\mp\killstreaks\uav.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\killstreaks\killstreaks;

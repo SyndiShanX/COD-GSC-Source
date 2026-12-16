@@ -3,8 +3,8 @@
  * Script: hashed\script_b5c3028255f05a7.gsc
 *********************************************/
 
-#using script_343d8973eb2ce99a;
-#using script_6d8b7d16980bf2e6;
+#using scripts\mp\br\gametypes\br_rewards.gsc;
+#using scripts\mp\airdrop_loadout_crate.gsc;
 
 #namespace ftue_loadout;
 

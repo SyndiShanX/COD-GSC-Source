@@ -3,7 +3,7 @@
  * Script: hashed\script_7cf71d8fc5759771.gsc
 **********************************************/
 
-#using script_1c42ccce845bc50;
+#using scripts\mp\swim_cp_mp.gsc;
 #using scripts\common\callbacks;
 
 #namespace specialty_underwater_breath_time_scaler;

@@ -6,11 +6,11 @@
 #using script_169d47bdecd29782;
 #using script_208a12cbcccbfa63;
 #using script_2fe74ee229c972c3;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_46770d2f87eb2745;
 #using script_4f9ce8d249a99f4a;
 #using script_5fdf68c7957b0d13;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\status_effects\effect_slow;
 #using scripts\common\trace;
 #using scripts\common\utility;

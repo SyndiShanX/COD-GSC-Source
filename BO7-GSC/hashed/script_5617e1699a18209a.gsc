@@ -5,15 +5,15 @@
 
 #using script_148f412c569f3293;
 #using script_169d47bdecd29782;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
-#using script_285497d06aec3901;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\ob\jailbreak_machine.gsc;
 #using script_2a9058c1321cd25d;
 #using script_2ac9beb1e2a3768f;
 #using script_33603468db56cdce;
 #using script_4d6ddd547bcd9399;
 #using script_56e2519a4d33f9a2;
-#using script_59fa90977ebe24c4;
+#using scripts\mp\objective_marker_bundle_helper_mp.gsc;
 #using script_5ee6e4822826d120;
 #using script_636bd827a012af12;
 #using script_6cb474d53fa1382c;

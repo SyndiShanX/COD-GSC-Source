@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_2ed4478111b4ea41;
-#using script_3a9d7a7cfee99885;
-#using script_3b3991e0b89ff57b;
-#using script_616f413c6c20f99;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\weaponmetadata.gsc;
+#using scripts\zm\points.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

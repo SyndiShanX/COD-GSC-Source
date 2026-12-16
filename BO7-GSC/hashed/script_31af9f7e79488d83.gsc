@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_1294ecea75d87e21;
-#using script_36829d569f45fae5;
+#using scripts\mp\augments\phd_flopper_augments.gsc;
 #using script_459d37d348a75c7f;
 #using scripts\common\utility;
 

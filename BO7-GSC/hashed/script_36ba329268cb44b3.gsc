@@ -3,14 +3,14 @@
  * Script: hashed\script_36ba329268cb44b3.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_2ed4478111b4ea41;
-#using script_3a9d7a7cfee99885;
-#using script_4f24ca7a470a5fa8;
-#using script_50bca8faff139478;
-#using script_53d9b43dfecd95ed;
-#using script_6700457f2595c5c8;
-#using script_6899515ff500b795;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\ammomods\ammo_mod.gsc;
+#using scripts\ob\ob_skill_select.gsc;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_6d8d00b4a51d0e01;
 #using scripts\common\callbacks;
 #using scripts\common\system;
@@ -645,7 +645,7 @@ function private function_cbe484a956b4bf6f(player, operatorinstance, var_d501198
 
         if(!isDefined(lootinfo) || !isDefined(lootinfo.itemref)) {} else {
           if(isDefined(player.var_dca458d5323eaa16)) {
-            skillbundle = getscriptbundlefieldvalues(lootinfo.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+            skillbundle = getscriptbundlefieldvalues(lootinfo.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
             if(isDefined(skillbundle)) {
               player utility::callsharedfunc(#"skills", #"hash_81c597e30e6a6cd1", skillbundle.skillref, skillbundle.skilllevel);
@@ -700,7 +700,7 @@ function private function_92bd4d3ab324a52b(player, operatorinstance, var_d501198
 
       if(!isDefined(lootinfo) || !isDefined(lootinfo.itemref)) {} else {
         if(isDefined(player.var_dca458d5323eaa16)) {
-          skillbundle = getscriptbundlefieldvalues(lootinfo.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+          skillbundle = getscriptbundlefieldvalues(lootinfo.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
           if(isDefined(skillbundle)) {
             player utility::callsharedfunc(#"skills", #"hash_81c597e30e6a6cd1", skillbundle.skillref, skillbundle.skilllevel);
@@ -755,7 +755,7 @@ function private function_c6ea33f95d1d0080(player, operatorinstance, var_d501198
       lootinfo = getlootiteminfofromid(lootid);
 
       if(!isDefined(lootinfo) || !isDefined(lootinfo.itemref)) {} else {
-        skillbundle = getscriptbundlefieldvalues(lootinfo.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4", #"hash_cec10972b7814dd0", #"skillcategory"]);
+        skillbundle = getscriptbundlefieldvalues(lootinfo.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"skilllevel", #"hash_cec10972b7814dd0", #"skillcategory"]);
 
         if(!skillbundle) {} else {
           var_32b157686e3fd7fb = level.var_5ff959d4abc65644[skillbundle.skillref][0].lootid;
@@ -930,7 +930,7 @@ function private function_73b90e9083e45a14(player) {
         var_ba2c2ad890b378f3 = getlootiteminfofromid(var_f367e40e57c6b1ab);
 
         if(var_ba2c2ad890b378f3.var_63b0f277ef6cd40a) {
-          var_7e6f0420e4cb6325 = getscriptbundlefieldvalues(var_ba2c2ad890b378f3.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+          var_7e6f0420e4cb6325 = getscriptbundlefieldvalues(var_ba2c2ad890b378f3.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
           if(var_7e6f0420e4cb6325.skillref) {
             player.var_37fab1707f1681e8[0] = level.var_5ff959d4abc65644[var_7e6f0420e4cb6325.skillref][var_7e6f0420e4cb6325.skilllevel];
@@ -940,7 +940,7 @@ function private function_73b90e9083e45a14(player) {
         var_7e75289d3053c9e0 = getlootiteminfofromid(var_f367e30e57c6af78);
 
         if(var_7e75289d3053c9e0.var_63b0f277ef6cd40a) {
-          var_655f312d31ff42aa = getscriptbundlefieldvalues(var_7e75289d3053c9e0.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+          var_655f312d31ff42aa = getscriptbundlefieldvalues(var_7e75289d3053c9e0.var_63b0f277ef6cd40a, [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
           if(var_655f312d31ff42aa.skillref) {
             player.var_37fab1707f1681e8[1] = level.var_5ff959d4abc65644[var_655f312d31ff42aa.skillref][var_655f312d31ff42aa.skilllevel];

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_53a8a0e046082048;
+#using scripts\common\status_effects\effect_frost.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\callbacks;
 #using scripts\common\math;

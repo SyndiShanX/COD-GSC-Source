@@ -4,8 +4,8 @@
 *************************************************/
 
 #using script_13865ca76df87ea;
-#using script_176a23bf33ecb7df;
-#using script_3d1056703e480320;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\equipment\haywire.gsc;
 #using scripts\common\utility;
 #using scripts\common\vehicle;
 #using scripts\common\vehicle_damage;

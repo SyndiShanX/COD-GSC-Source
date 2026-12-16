@@ -3,8 +3,8 @@
  * Script: hashed\script_77d6949263d1af43.gsc
 **********************************************/
 
-#using script_3b96202841389309;
-#using script_4a3f958f74fe194e;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_wunderbarrage.gsc;
+#using scripts\mp\zm\systems\killstreaks\zm_robot_controller.gsc;
 #using script_56e2519a4d33f9a2;
 #using script_6995a3eb7d571a9f;
 #using scripts\common\killstreaks\killstreak_shared;

@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_49e4a4c208f44b76;
-#using script_56390e796fe4d6b0;
+#using scripts\mp\zm\maps\zm_sat_firefly\zm_sat_firefly_ltm_echo_cs.gsc;
 #using scripts\common\system;
 
 #namespace namespace_fb8dcd9a631c7fe6;

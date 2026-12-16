@@ -3,8 +3,8 @@
  * Script: scripts\mp\zm\systems\aitypes\zm_zombie_ghoul.gsc
 *************************************************************/
 
-#using script_1edc39044588162b;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\spawners\zone_spawner.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 
 #namespace namespace_5a60cf4e32d28e8c;
 

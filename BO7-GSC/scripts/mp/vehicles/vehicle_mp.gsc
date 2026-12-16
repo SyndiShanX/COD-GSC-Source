@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_33e3590e7eb028f3;
-#using script_34a396b44ede2542;
-#using script_38a2a2c62d6be2ed;
+#using scripts\mp\br\gametypes\br_armory_kiosk.gsc;
+#using scripts\mp\common\equipment\trophy_system.gsc;
 #using script_5560f3066718e34c;
 #using script_70843a09189799b6;
 #using scripts\common\callbacks;

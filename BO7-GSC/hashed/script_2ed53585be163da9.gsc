@@ -6,7 +6,7 @@
 #using script_10343fae3f38f32a;
 #using script_16ea1b94f0f381b3;
 #using script_3099e12a7555bf85;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

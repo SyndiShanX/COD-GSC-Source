@@ -3,7 +3,7 @@
  * Script: scripts\mp\supers\super_riotshield.gsc
 **************************************************/
 
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\interactive;
 #using scripts\common\utility;

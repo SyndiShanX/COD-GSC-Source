@@ -3,7 +3,7 @@
  * Script: hashed\script_458ce44388c14a5f.gsc
 **********************************************/
 
-#using script_28320ecc98c34e49;
+#using scripts\mp\br\gametypes\br.gsc;
 
 #namespace ftue_inventory;
 

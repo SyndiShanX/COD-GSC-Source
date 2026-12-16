@@ -3,9 +3,9 @@
  * Script: hashed\script_cb94a9c7d3f687a.gsc
 *********************************************/
 
-#using script_31e159e3b40e909e;
-#using script_3ca070ee1ba8337c;
-#using script_681a06cc8e9fcb34;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\doorbuy.gsc;
 #using script_734dce84c468439b;
 #using scripts\common\callbacks;
 #using scripts\common\system;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\utility\trigger.gsc
 ******************************************/
 
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using scripts\common\utility;
 
 #namespace trigger;

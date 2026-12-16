@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_25a8fa2ac8997425;
-#using script_3a9d7a7cfee99885;
-#using script_4f24ca7a470a5fa8;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_762e73cd6088bff;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
@@ -95,7 +95,7 @@ function function_7d7c6a7334105586() {
     }
 
     if(isDefined(self.var_15c8a1faad39f870)) {
-      utility::callsharedfunc(#"pack_a_punch", #"hash_4fb89d74adceafac", self.var_3bf72dcd2775aa78, self.var_15c8a1faad39f870, 0);
+      utility::callsharedfunc(#"pack_a_punch", #"set_pap_level", self.var_3bf72dcd2775aa78, self.var_15c8a1faad39f870, 0);
     }
 
     if(isDefined(self.var_bbc0991cb44019fc)) {
@@ -395,7 +395,7 @@ function private function_33384cc73651f22f() {
     }
 
     if(isDefined(packlv)) {
-      utility::callsharedfunc(#"pack_a_punch", #"hash_4fb89d74adceafac", weaponobj, packlv, 0);
+      utility::callsharedfunc(#"pack_a_punch", #"set_pap_level", weaponobj, packlv, 0);
     }
 
     if(isDefined(ammomodname)) {

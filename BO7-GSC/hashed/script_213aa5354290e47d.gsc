@@ -3,9 +3,9 @@
  * Script: hashed\script_213aa5354290e47d.gsc
 **********************************************/
 
-#using script_1d39a5cfaa26c5f;
+#using scripts\mp\br\gametypes\br_infils_common.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_583ac8bf721412aa;
+#using scripts\mp\br\gametypes\br_infils_util.gsc;
 #using script_df8c162c8d4de02;
 #using scripts\common\utility;
 #using scripts\mp\music_and_dialog;

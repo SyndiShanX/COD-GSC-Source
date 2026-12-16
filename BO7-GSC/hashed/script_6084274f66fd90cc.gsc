@@ -3,12 +3,12 @@
  * Script: hashed\script_6084274f66fd90cc.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_3edd59d0d3fc3262;
 #using script_4807fa09430c799f;
 #using script_50fb9476adfdc82b;
 #using script_636bd827a012af12;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_7e49e414c2648d6f;
 #using script_cea808c219d9690;
 #using scripts\common\activity_nexus\activity_common;

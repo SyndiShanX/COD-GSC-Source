@@ -3,12 +3,12 @@
  * Script: hashed\script_6ef2e3a0c3a592d9.gsc
 **********************************************/
 
-#using script_10fc60cf3d8eb213;
-#using script_1aae2eb1ef28b239;
-#using script_4d5934d09ed188d8;
-#using script_5925e714a9b193a8;
-#using script_b548cb1b912a827;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_publicevent_flybuy.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_deployable_kiosk.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\system;
 

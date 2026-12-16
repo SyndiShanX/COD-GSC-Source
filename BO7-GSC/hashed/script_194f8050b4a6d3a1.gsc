@@ -8,7 +8,7 @@
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;
 #using script_96c87e3da36868b;
-#using script_ed5ec1cbfbd9d8f;
+#using scripts\mp\factions.gsc;
 #using scripts\common\script;
 #using scripts\mp\playerlogic;
 

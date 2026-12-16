@@ -3,18 +3,18 @@
  * Script: hashed\script_69318f8d1ba7f072.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_21453148428dc2c0;
 #using script_28f8e299bbcf2c00;
 #using script_2de83d6261680959;
 #using script_315f1c0a3c1a8527;
-#using script_3b2bc94f89bfce04;
+#using scripts\mp\agents\nearby_player_scaling.gsc;
 #using script_4fb7a9021a570c8a;
-#using script_5c391fd6c0860dcf;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_talisman.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_6d4c5bf7d72d6d4a;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_726b7f033a90911c;
 #using script_75753577a55139f3;
 #using script_79edb4ed1f52fb62;

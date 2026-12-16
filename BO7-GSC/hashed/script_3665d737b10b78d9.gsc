@@ -3,7 +3,7 @@
  * Script: hashed\script_3665d737b10b78d9.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_47921c3b43f0ab85;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

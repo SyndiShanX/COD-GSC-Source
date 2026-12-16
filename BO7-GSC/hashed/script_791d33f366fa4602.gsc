@@ -7,7 +7,7 @@
 #using script_32ab226b6fbdeba;
 #using script_3b5f1fa53313feda;
 #using script_3c8ea7f78632414c;
-#using script_41e8717f431a2fbe;
+#using scripts\mp\gametypes\frune_free_run_evo.gsc;
 #using script_7c5632db7555b4f5;
 #using script_7e874027fd36f44f;
 #using script_d462bf8415aa69a;

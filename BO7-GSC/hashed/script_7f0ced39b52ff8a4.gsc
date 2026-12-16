@@ -3,17 +3,17 @@
  * Script: hashed\script_7f0ced39b52ff8a4.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_2301d27669c5a079;
-#using script_25a8fa2ac8997425;
-#using script_2bebb4f5a2ed42a0;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\points.gsc;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\wallbuy_armor.gsc;
 #using script_2bf5529af94c9a0;
-#using script_315d0ecfeb067b1c;
+#using scripts\mp\zm\systems\zm_armor.gsc;
 #using script_353e34c229ca1589;
-#using script_3a9d7a7cfee99885;
-#using script_3b3991e0b89ff57b;
-#using script_3ca070ee1ba8337c;
-#using script_4e3b2b1d9542e66b;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\weaponmetadata.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
 #using script_4f69ac46e7de953a;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
@@ -2640,7 +2640,6 @@ function function_c34de3b091f47c3a(overrideparams) {
 }
 
 function function_dd66afea8a124c1e(overrideparams, position) {
-
   electric_field = spawnscriptable(%"zm_sat_hornet_relic_electricity", position);
   players = getplayersinradius(position, overrideparams.damageradius);
 

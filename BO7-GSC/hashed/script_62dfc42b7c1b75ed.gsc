@@ -16,7 +16,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"armor_plate", #"use", &Use);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"armor_plate", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"armor_plate", #"canautouse", &function_c2243f35e77648b2);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"armor_plate", #"canspawn", &function_2e2835fa3b5c2a9e);
   namespace_c6844df2197438db::function_4ac735395b173fe("armopr_plate_pickup_OS", "evt_ztron_armorplate_get");
 }

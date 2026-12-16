@@ -7,7 +7,7 @@
 #using script_3c8ea7f78632414c;
 #using script_3f883e880904e5df;
 #using script_400030cfadc03f31;
-#using script_6afc6be6181e8577;
+#using scripts\mp\br\gametypes\br_redeploy_drone.gsc;
 #using scripts\common\script;
 #using scripts\common\system;
 #using scripts\common\trace;

@@ -3,9 +3,9 @@
  * Script: scripts\mp\zm\livingworld\zm_sat_livingworld.gsc
 ************************************************************/
 
-#using script_110f3a07c5099e1c;
-#using script_1a6a1f7bdb57d7ff;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\zm\systems\zm_livingworld.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scene;
 #using scripts\common\system;

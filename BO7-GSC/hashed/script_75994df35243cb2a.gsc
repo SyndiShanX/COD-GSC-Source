@@ -23,7 +23,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boost", #"use", &function_c21ab6cad052f40c);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boost", #"hash_7e229a719d57bfe1", &function_27464e2f1d09b8e1);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boost", #"canautouse", &function_27464e2f1d09b8e1);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boost", #"hash_3836c356bfe5bc30", &function_2c983537c15e53e7);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"boost", #"hash_87300e1dbd3aa856", &function_27464e2f1d09b8e1);
   namespace_c6844df2197438db::function_4ac735395b173fe("player_boost", "evt_ztron_player_dash");

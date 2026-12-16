@@ -3,24 +3,24 @@
  * Script: hashed\script_2b3f8b011222f912.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_26449e17ccb5e71b;
 #using script_318bf1750f5608d0;
 #using script_35a342a0af11a9c1;
 #using script_380ce71bf263d28b;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_451a85c4240fcc59;
 #using script_456cc4da5869140b;
 #using script_46a67238111daff0;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_5151aa1c43d055dc;
 #using script_678806a161fee2b3;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using script_764cab28b23ab290;
 #using script_76f5f1eaf33e3f1b;
-#using script_791c08c42f9bc356;
+#using scripts\mp\zm\spawners\agent_spawner.gsc;
 #using script_aa3bac81ad4fc8e;
 #using script_cc7edad3d14d7bf;
 #using scripts\asm\asm;

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_338ec3ea121b70eb;
-#using script_70732e9c09059883;
+#using scripts\aitypes\zombie_viper\zombie_viper_shield.gsc;
 #using scripts\common\metabone;
 #using scripts\common\utility;
 

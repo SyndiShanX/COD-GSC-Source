@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_2d110487966779fc;
-#using script_5a8c477067090fe4;
-#using script_6e1394801a4730cb;
+#using scripts\mp\common\equipment\haywire.gsc;
+#using scripts\mp\common\equipment\sound_veil.gsc;
 #using scripts\common\elevators;
 #using scripts\common\vehicle;
 #using scripts\mp\damage;

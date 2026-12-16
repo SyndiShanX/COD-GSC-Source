@@ -3,7 +3,7 @@
  * Script: hashed\script_23c516eef2246627.gsc
 **********************************************/
 
-#using script_31e159e3b40e909e;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
 #using scripts\common\powerups;
 #using scripts\common\system;
 #using scripts\common\utility;

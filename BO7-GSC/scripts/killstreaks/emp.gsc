@@ -3,9 +3,9 @@
  * Script: scripts\killstreaks\emp.gsc
 ***************************************/
 
-#using script_1fbeee99aa30f848;
-#using script_3d06c41d9bc72c6e;
-#using script_42831e17551507bf;
+#using scripts\mp\utility\dialog_utility.gsc;
+#using scripts\mp\utility\audio_utility.gsc;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 #using scripts\common\vehicle;

@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_13865ca76df87ea;
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_26633cc19c31f1db;
 #using script_2bf5529af94c9a0;
 #using script_35ea2ad71d73089b;
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using script_400030cfadc03f31;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;

@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1ef7929fc3abf81c;
+#using scripts\common\status_effects\effect_stun.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\callbacks;
 #using scripts\common\math;

@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_rewards.gsc
 ***********************************************/
 
-#using script_2dd474dd34f5b91d;
-#using script_6d8b7d16980bf2e6;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\airdrop_loadout_crate.gsc;
 #using scripts\common\utility;
 #using scripts\mp\gameobjects;
 #using scripts\mp\gametypes\br;

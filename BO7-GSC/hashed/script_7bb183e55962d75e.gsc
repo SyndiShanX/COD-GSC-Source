@@ -3,7 +3,7 @@
  * Script: hashed\script_7bb183e55962d75e.gsc
 **********************************************/
 
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\shared\utility;
 

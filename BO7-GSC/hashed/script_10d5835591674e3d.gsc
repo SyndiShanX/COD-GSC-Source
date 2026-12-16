@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_169d47bdecd29782;
-#using script_3f14905e6bfa4fbb;
-#using script_4eb10b8076cd40c;
+#using scripts\common\ai\aitypes\combat.gsc;
+#using scripts\common\ai\aitypes\stealth.gsc;
 #using scripts\anim\combat_utility;
 #using scripts\anim\shared;
 #using scripts\asm\asm_bb;

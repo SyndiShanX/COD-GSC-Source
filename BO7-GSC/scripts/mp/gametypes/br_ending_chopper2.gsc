@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_ending_chopper2.gsc
 *******************************************************/
 
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using scripts\common\math;
 #using scripts\common\ui;
 #using scripts\common\utility;

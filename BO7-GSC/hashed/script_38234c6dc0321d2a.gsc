@@ -3,12 +3,12 @@
  * Script: hashed\script_38234c6dc0321d2a.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_27623f7ac600060c;
-#using script_640075fcb077c6bc;
-#using script_654bc92fd279c444;
-#using script_657b2a82bbbae3f0;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\common\weapons\weap_scarabww.gsc;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\easing;

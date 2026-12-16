@@ -3,7 +3,7 @@
  * Script: hashed\script_6746ec137e606adb.gsc
 **********************************************/
 
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using script_76a5a0fecaa92dae;
 #using scripts\common\system;
 #using scripts\common\weapon;

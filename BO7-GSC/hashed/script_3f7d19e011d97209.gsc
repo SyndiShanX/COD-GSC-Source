@@ -6,7 +6,7 @@
 #using script_26449e17ccb5e71b;
 #using script_27f04264fa1bb0cd;
 #using script_31ee2a173f3499b7;
-#using script_4269c5cb8b71e86e;
+#using scripts\mp\purchasemenu.gsc;
 #using script_5441a11286579ddc;
 #using script_6d87e612fb874e64;
 #using script_76f5f1eaf33e3f1b;

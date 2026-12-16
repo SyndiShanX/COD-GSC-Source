@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_26ccbfe3954cacf4;
-#using script_7ca5b222c6505db8;
+#using scripts\mp\gametypes\shock_buff.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\telemetry_utils;
 #using scripts\common\trace;

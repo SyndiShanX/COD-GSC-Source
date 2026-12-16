@@ -3,21 +3,21 @@
  * Script: hashed\script_61ec20548f3fb2e2.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16d8789bae43669e;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_21f6168ac622f17e;
 #using script_2a9058c1321cd25d;
 #using script_389453bced5e788e;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_3baaedef64f29ab7;
 #using script_3edd59d0d3fc3262;
 #using script_5fc1b76d5342bc8c;
 #using script_5fe72c07c7c7fc91;
 #using script_636bd827a012af12;
 #using script_648d6db075416416;
-#using script_6dfd03280678b65d;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_bc583bbfb8daf6b;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;

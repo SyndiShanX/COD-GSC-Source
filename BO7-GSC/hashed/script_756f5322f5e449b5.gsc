@@ -3,17 +3,17 @@
  * Script: hashed\script_756f5322f5e449b5.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_239a365a92ee4476;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
-#using script_3270b3444900be78;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_gametype_resurgence.gsc;
 #using script_32d93a194074fa6a;
-#using script_35fb601da585a5f6;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_6395e6ab2f9d20a6;
 #using script_6981400abfcd765c;
-#using script_6e874715492d7515;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
 #using script_d661692006989e6;
 #using script_df8c162c8d4de02;
 #using scripts\common\callbacks;

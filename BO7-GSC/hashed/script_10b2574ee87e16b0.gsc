@@ -3,7 +3,7 @@
  * Script: hashed\script_10b2574ee87e16b0.gsc
 **********************************************/
 
-#using script_3063a3a5a2e024a0;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_leap_attack.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

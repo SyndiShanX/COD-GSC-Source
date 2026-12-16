@@ -30,7 +30,7 @@ function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"chicken", #"hash_1f119304435ec399", &function_6d67434c1c46df29);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"chicken", #"hash_3836c356bfe5bc30", &function_2c983537c15e53e7);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"big_chicken", #"hash_1f119304435ec399", &function_30149567ccbf022f);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"big_chicken", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"big_chicken", #"canautouse", &function_c2243f35e77648b2);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"big_chicken", #"hash_3836c356bfe5bc30", &function_2c983537c15e53e7);
   initanims();
   namespace_c6844df2197438db::function_4ac735395b173fe("chicken_intro_OS", "evt_ztron_pickup_chicken_squawk");

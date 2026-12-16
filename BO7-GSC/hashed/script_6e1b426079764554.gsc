@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_35ea2ad71d73089b;
-#using script_4f24ca7a470a5fa8;
+#using scripts\mp\pack_a_punch.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\system;
 #using scripts\common\weapon;

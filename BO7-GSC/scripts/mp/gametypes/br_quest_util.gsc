@@ -3,12 +3,12 @@
  * Script: scripts\mp\gametypes\br_quest_util.gsc
 **************************************************/
 
-#using script_35fb601da585a5f6;
+#using scripts\mp\loot\common_kiosk.gsc;
 #using script_3ceee332bf1eaf4b;
 #using script_3d673608ac7d4738;
-#using script_56413c6de5ff86d4;
-#using script_5690feaa6b54a81f;
-#using script_6d8b7d16980bf2e6;
+#using scripts\mp\killstreaks\uav.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\airdrop_loadout_crate.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\script;
 #using scripts\common\trace;
@@ -55,7 +55,7 @@ function init_quest_util() {
   if(common_item::items_isenabled()) {
     common_item::function_4b30c091d3b04a25("activitystarter");
     common_item::function_84174b793b5fe9a7("activitystarter", #"use", &function_e53aaf28ba448bcf);
-    common_item::function_84174b793b5fe9a7("activitystarter", #"hash_7e229a719d57bfe1", &function_646e596034672318);
+    common_item::function_84174b793b5fe9a7("activitystarter", #"canautouse", &function_646e596034672318);
     common_item::function_84174b793b5fe9a7("activitystarter", #"hash_9e49dfaa7c147654", &function_190d28195fb735f5);
   }
 

@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_21f5dabc5643eba5;
-#using script_5a3ddb5a243b5221;
+#using scripts\mp\equipmentroundscaling.gsc;
 #using script_686729055b66c6e4;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -452,7 +452,7 @@ function function_d8a99b09669dec77(var_6fdd2f80be44e1bf) {
       var_6fdd2f80be44e1bf.var_2c3d88b57e7c5da3 notify(#"end_siren_attractor");
     }
 
-    utility::callsharedfunc(#"zombie", #"hash_4f42e9c8d7becc14", var_6fdd2f80be44e1bf.origin);
+    utility::callsharedfunc(#"zombie", #"energy_mine_scatter", var_6fdd2f80be44e1bf.origin);
     wait var_fec056fdf1d8fbe9;
 
     if(isDefined(self.var_57436ea3d87868a1) && isDefined(var_6fdd2f80be44e1bf)) {

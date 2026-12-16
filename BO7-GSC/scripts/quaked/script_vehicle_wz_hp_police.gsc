@@ -3,7 +3,7 @@
  * Script: scripts\quaked\script_vehicle_wz_hp_police.gsc
 **********************************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_4f9ce8d249a99f4a;
 #using scripts\common\devgui;
 #using scripts\common\utility;

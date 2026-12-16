@@ -4,7 +4,7 @@
 ***************************************************/
 
 #using script_13865ca76df87ea;
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using script_74b851b7aa1ef32d;
 #using scripts\common\ae_utility;
 #using scripts\common\elevator;

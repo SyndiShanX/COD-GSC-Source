@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_2d9d24f7c63ac143;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
-#using script_5a457d76a5a4424b;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\equipment\geiger_counter.gsc;
 #using scripts\common\script;
 #using scripts\mp\ai_fortress;
 #using scripts\mp\equipment;

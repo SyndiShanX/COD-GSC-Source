@@ -5,7 +5,7 @@
 
 #using script_4ca4a30b15eb95bb;
 #using script_4f9ce8d249a99f4a;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using scripts\common\callbacks;
 
 #namespace specialty_gas_grenade_resist;

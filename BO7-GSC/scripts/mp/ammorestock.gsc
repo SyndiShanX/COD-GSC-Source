@@ -4,8 +4,8 @@
 **************************************/
 
 #using script_33e3590e7eb028f3;
-#using script_40deca91d1fd4f1e;
-#using script_4440095dbe990b46;
+#using scripts\mp\br\ammorestock.gsc;
+#using scripts\mp\structspawnconfig.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_734dce84c468439b;
@@ -679,7 +679,6 @@ function ammorestock_playeruse(player, instance) {
   }
 
   if(isDefined(level.var_c95a4556478f1db8[guid][instance.index])) {
-
     player hud_message::showerrormessage(%"mp_ingame_only/ammo_restock_on_cooldown", int((level.var_c95a4556478f1db8[guid][instance.index] - gettime()) / 1000));
     player playlocalsound("fly_pickup_deny");
     return 2;

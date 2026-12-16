@@ -3,12 +3,12 @@
  * Script: hashed\script_3dd4276fd1dbbd5e.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
-#using script_533b5daa4ff3e374;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\common\field_upgrades\field_upgrades_energy_mine.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\throttle;
@@ -41,7 +41,7 @@ function function_e824124c91f597e2() {
   callback::add(#"player_connect", &function_23d282e90609c60c);
   callback::add("base_energy_mine_landed", &base_energy_mine_landed);
   callback::add("field_upgrade_edit_notify", &function_d93a558ed06975f3);
-  utility::registersharedfunc(#"zombie", #"hash_4f42e9c8d7becc14", &function_d1f13c16d3625ced);
+  utility::registersharedfunc(#"zombie", #"energy_mine_scatter", &function_d1f13c16d3625ced);
   utility::registersharedfunc(#"zombie", #"energy_mine_spire", &energy_mine_spire);
   utility::registersharedfunc(#"zombie", #"energy_mine_smart_mine", &function_b9923dcdbf9c0f08);
 }
@@ -1019,7 +1019,7 @@ function function_9dd0f08c56f3b4f0(player) {
 
         if(isDefined(self.var_6fdd2f80be44e1bf.origin)) {
           playFX(utility::getfx("energy_mine_split"), self.var_6fdd2f80be44e1bf.origin);
-          playsoundatpos(self.var_6fdd2f80be44e1bf.origin, #"hash_4114e3167f291748");
+          playsoundatpos(self.var_6fdd2f80be44e1bf.origin, #"eqp_fug_energymine_recycle");
         }
 
         if(isDefined(self.var_6fdd2f80be44e1bf) && isDefined(self.var_6fdd2f80be44e1bf.scriptable)) {
@@ -1038,7 +1038,7 @@ function function_9dd0f08c56f3b4f0(player) {
 
         player function_45a9b3ccf266ad24(self.spire);
         playFX(utility::getfx("energy_mine_split"), self.spire.origin);
-        playsoundatpos(self.spire.origin, #"hash_4114e3167f291748");
+        playsoundatpos(self.spire.origin, #"eqp_fug_energymine_recycle");
 
         if(isDefined(self.spire) && isDefined(self.spire.scriptable)) {
           self.spire.scriptable freescriptable();

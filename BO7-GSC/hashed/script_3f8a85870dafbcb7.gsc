@@ -3,7 +3,7 @@
  * Script: hashed\script_3f8a85870dafbcb7.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\gamescore;

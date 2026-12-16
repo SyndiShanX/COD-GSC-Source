@@ -3,10 +3,10 @@
  * Script: hashed\script_398b96b8e4eca33d.gsc
 **********************************************/
 
-#using script_3a9d7a7cfee99885;
-#using script_6340bdfe35a88c1c;
-#using script_712f04198a3847d2;
-#using script_9d2dd4972220e50;
+#using scripts\mp\currency.gsc;
+#using scripts\zm\systems\zm_vo.gsc;
+#using scripts\zm\systems\loot_drops.gsc;
+#using scripts\zm\systems\zm_round_reward_bundle.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\math;

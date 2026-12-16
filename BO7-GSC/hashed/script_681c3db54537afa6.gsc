@@ -3,7 +3,7 @@
  * Script: hashed\script_681c3db54537afa6.gsc
 **********************************************/
 
-#using script_3d1056703e480320;
+#using scripts\mp\equipment\haywire.gsc;
 #using scripts\common\elevators;
 #using scripts\common\vehicle;
 #using scripts\mp\damage;

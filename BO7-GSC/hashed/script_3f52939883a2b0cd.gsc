@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_49e4a4c208f44b76;
-#using script_5803e34c2aa664ce;
-#using script_681a06cc8e9fcb34;
-#using script_aa65e7ac54707a2;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_ltm_echo_cs.gsc;
+#using scripts\mp\doorbuy.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_pap_quest.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

@@ -3,7 +3,7 @@
  * Script: hashed\script_2bf3e938b69d70ba.gsc
 **********************************************/
 
-#using script_114d47110519ed2;
+#using scripts\zm\systems\zm_powerups.gsc;
 #using script_76a5a0fecaa92dae;
 #using scripts\common\system;
 #using scripts\common\utility;

@@ -4,9 +4,9 @@
 *****************************************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_7b1e082b2533e255;
-#using script_d6d19e875fd7d86;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_toxic_gas.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

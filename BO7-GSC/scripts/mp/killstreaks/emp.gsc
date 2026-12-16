@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\emp.gsc
 ******************************************/
 
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\killstreaks\killstreaks;

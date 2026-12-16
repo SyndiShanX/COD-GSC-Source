@@ -5,12 +5,12 @@
 
 #using script_11083f13727030d8;
 #using script_14d76aa023628152;
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_1b633080ceb74fc3;
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_26f5997b01261edd;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_353e34c229ca1589;
 #using script_3c8ea7f78632414c;
 #using script_49ad4836e54c2e6b;
@@ -18,8 +18,8 @@
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;
 #using script_60e83c26eb0cc317;
-#using script_6578cb0a011753f1;
-#using script_67605b5c43809ec1;
+#using scripts\mp\squads.gsc;
+#using scripts\mp\quickprompt.gsc;
 #using script_6995a3eb7d571a9f;
 #using script_d661692006989e6;
 #using scripts\common\callbacks;

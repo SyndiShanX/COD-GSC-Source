@@ -3,7 +3,7 @@
  * Script: scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_metabones.gsc
 *******************************************************************************/
 
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\devgui;
 #using scripts\common\metabone;
 

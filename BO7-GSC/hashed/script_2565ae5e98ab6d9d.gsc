@@ -6,7 +6,7 @@
 #using script_214060780e647f61;
 #using script_2b51dca51198db31;
 #using script_4775ad0a02cebe9c;
-#using script_4966d09e65e628d2;
+#using scripts\mp\common\equipment\shock_stick.gsc;
 #using script_49ad4836e54c2e6b;
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;

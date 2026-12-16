@@ -3,19 +3,19 @@
  * Script: hashed\script_689cb4531fef0acb.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1eaed13c599e2b34;
-#using script_1edc39044588162b;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\systems\agent_manager.gsc;
+#using scripts\mp\zm\spawners\zone_spawner.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4e3b2b1d9542e66b;
-#using script_640075fcb077c6bc;
-#using script_657b2a82bbbae3f0;
-#using script_6c2f6a14fa53759e;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_7ebf3468c1644f46;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;
@@ -27,7 +27,7 @@
 #namespace namespace_490594c1624661a9;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_4c36e3e2cbe0b561", undefined, &pre_main, &post_main);
+  system::register(#"zm_sat_mantis_ee_scarf", undefined, &pre_main, &post_main);
 }
 
 function private pre_main() {

@@ -3,12 +3,12 @@
  * Script: hashed\script_6ede66b00b8f3c33.gsc
 **********************************************/
 
-#using script_110f3a07c5099e1c;
-#using script_1347bee40d8c5ee9;
-#using script_4bc38131d8ecd20b;
-#using script_5004300c8ee32b35;
-#using script_685fe4333d8372d8;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\zm\systems\zm_livingworld.gsc;
+#using scripts\mp\common\equipment\grappling_hook.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_dismemberment.gsc;
+#using scripts\mp\common\weapons\ww_shared.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\metabone;
 #using scripts\common\system;

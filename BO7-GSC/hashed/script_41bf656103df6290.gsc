@@ -3,8 +3,8 @@
  * Script: hashed\script_41bf656103df6290.gsc
 **********************************************/
 
-#using script_27623f7ac600060c;
-#using script_4f24ca7a470a5fa8;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\pack_a_punch.gsc;
 #using scripts\common\utility;
 #using scripts\common\vehicle;
 

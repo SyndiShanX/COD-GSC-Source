@@ -3,9 +3,9 @@
  * Script: scripts\ob\points.gsc
 **************************************/
 
-#using script_14003b3684e50190;
-#using script_1e4284c6f878216d;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\ai\ai_category.gsc;
+#using scripts\mp\cash.gsc;
+#using scripts\mp\currency.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\throttle;
 #using scripts\common\utility;

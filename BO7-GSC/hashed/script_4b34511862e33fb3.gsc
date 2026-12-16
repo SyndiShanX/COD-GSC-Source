@@ -3,8 +3,8 @@
  * Script: hashed\script_4b34511862e33fb3.gsc
 **********************************************/
 
-#using script_35fb601da585a5f6;
-#using script_d83c56652e0be18;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 
 #namespace namespace_fa672be1e28ad75f;
 

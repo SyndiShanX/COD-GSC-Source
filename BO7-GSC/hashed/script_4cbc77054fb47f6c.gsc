@@ -323,7 +323,7 @@ function function_d32b48f0d4628b15() {
   if(function_e5313195f2ef217d(1)) {
     foreach(item in level.ztron.itemdef.spawneditems) {
       bundlename = namespace_bf36a39c10a995db::function_2f7a695f25056625(item);
-      itemtype = getscriptbundlefieldvalue(bundlename, #"hash_19d96f2896a51b3");
+      itemtype = getscriptbundlefieldvalue(bundlename, #"genericstring");
 
       if(itemtype == #"money") {
         function_59b355957644682a("crab_hint_context_treasure");

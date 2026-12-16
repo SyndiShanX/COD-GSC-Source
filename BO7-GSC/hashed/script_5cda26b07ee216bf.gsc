@@ -6,8 +6,8 @@
 #using script_14f857806c1ea0cc;
 #using script_16ea1b94f0f381b3;
 #using script_640b69521097c6a5;
-#using script_6c2f6a14fa53759e;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -238,7 +238,7 @@ function function_beb4b6db05298dd8(count, var_84e2dfa8660cffd7 = 0) {
     self clearpath();
     var_f4fb26ca919a4e7e = self.origin;
     callback::callback("weyward_enter_immune_phase", {});
-    playworldsound(var_f4fb26ca919a4e7e, #"hash_11d23dfeee0d77bc");
+    playworldsound(var_f4fb26ca919a4e7e, #"fly_ai_weyward_teleport_out");
     var_273bbd81583d158a = utility::array_random(utility::getStructArray("weyward_immune_pos", "script_noteworthy"));
 
     if(isDefined(var_273bbd81583d158a)) {
@@ -256,7 +256,7 @@ function function_beb4b6db05298dd8(count, var_84e2dfa8660cffd7 = 0) {
     }
 
     asm::function_7256f5ba459c840b("immune_in");
-    playworldsound(self.origin, #"hash_51de8bb8c9be8e97");
+    playworldsound(self.origin, #"fly_ai_weyward_teleport_in");
 
     if(self.var_96eb4eec60875abc == 2) {
       thread function_257578735511440f();
@@ -279,7 +279,7 @@ function function_beb4b6db05298dd8(count, var_84e2dfa8660cffd7 = 0) {
     thread namespace_9d8e359c3b1041e5::animscripted_sharedfunc("teleport", "teleport", self.origin, self.angles);
     utility::function_7c10ea82c1e305b8("portal", "on");
     wait 2;
-    playworldsound(self.origin, #"hash_11d23dfeee0d77bc");
+    playworldsound(self.origin, #"fly_ai_weyward_teleport_out");
 
     foreach(player in level.players) {
       player thread namespace_83b3fe93c7a4b9b4::function_e5a4de300c61a650(0);
@@ -294,7 +294,7 @@ function function_beb4b6db05298dd8(count, var_84e2dfa8660cffd7 = 0) {
     self clearpath();
     self clearbtgoal(0);
     self clearbtgoal(4);
-    playworldsound(var_f4fb26ca919a4e7e, #"hash_11d23dfeee0d77bc");
+    playworldsound(var_f4fb26ca919a4e7e, #"fly_ai_weyward_teleport_out");
     function_228f2c79c68827dd();
     function_20febd4353a82b70(self.var_96eb4eec60875abc + 1);
     utility::ent_flag_clear("in_soul_phase_transition");

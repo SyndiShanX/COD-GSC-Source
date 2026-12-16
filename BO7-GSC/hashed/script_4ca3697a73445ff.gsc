@@ -6,7 +6,7 @@
 #using script_208a12cbcccbfa63;
 #using script_49ad4836e54c2e6b;
 #using script_4f9ce8d249a99f4a;
-#using script_73f8a94f71cc2f5c;
+#using scripts\mp\gametypes\frun_free_run.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

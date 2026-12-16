@@ -5,11 +5,11 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_208a12cbcccbfa63;
-#using script_28a83740eebde5cc;
+#using scripts\mp\maps\mp_sat_homestead\mp_sat_homestead_lighting.gsc;
 #using script_353e34c229ca1589;
 #using script_4f9ce8d249a99f4a;
-#using script_62eeaa04aa1884dc;
-#using script_76d71b3e7efaeea6;
+#using scripts\mp\maps\mp_sat_homestead\gen\mp_sat_homestead_art.gsc;
+#using scripts\mp\maps\mp_sat_homestead\mp_sat_homestead_fx.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\compass;

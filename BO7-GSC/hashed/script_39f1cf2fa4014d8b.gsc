@@ -3,7 +3,7 @@
  * Script: hashed\script_39f1cf2fa4014d8b.gsc
 **********************************************/
 
-#using script_425689b6934d1bfd;
+#using scripts\mp\ammomods\shatterblast.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

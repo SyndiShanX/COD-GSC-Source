@@ -3,8 +3,8 @@
  * Script: hashed\script_49c765628a027f20.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_52b84e9c2380dcaf;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\killstreaks\chopper_support.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

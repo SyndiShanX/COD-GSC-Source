@@ -3,8 +3,8 @@
  * Script: scripts\mp\maps\mp_sat_ob_leo\mp_sat_ob_leo.gsc
 ***********************************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_285497d06aec3901;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\ob\jailbreak_machine.gsc;
 #using script_3d4b3584d0660f20;
 #using script_441ed1e831256735;
 #using script_b6e1b91bd537d5b;

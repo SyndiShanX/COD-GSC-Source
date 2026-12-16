@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_26ccbfe3954cacf4;
-#using script_28320ecc98c34e49;
-#using script_2db0f4bfa718d997;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_weapons.gsc;
 #using scripts\common\utility;
 #using scripts\mp\bots\bots_gametype_br_super;
 #using scripts\mp\bots\bots_util;

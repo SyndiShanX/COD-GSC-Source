@@ -3,14 +3,14 @@
  * Script: scripts\ob\systems\ob_laststand.gsc
 ***********************************************/
 
-#using script_14003b3684e50190;
+#using scripts\mp\ai\ai_category.gsc;
 #using script_21c19cfc7139d773;
-#using script_35fb601da585a5f6;
+#using scripts\mp\loot\common_kiosk.gsc;
 #using script_3bffd75190cbe71a;
 #using script_41ca4cfec8297132;
 #using script_553b6790cb8ec0d0;
-#using script_638d701d263ee1ed;
-#using script_6578cb0a011753f1;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\squads.gsc;
 #using script_6c127c3e52a25f42;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;

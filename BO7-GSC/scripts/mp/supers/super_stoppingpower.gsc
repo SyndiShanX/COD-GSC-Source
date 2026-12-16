@@ -3,7 +3,7 @@
  * Script: scripts\mp\supers\super_stoppingpower.gsc
 *****************************************************/
 
-#using script_21ccec1b02773674;
+#using scripts\mp\utility\callback_group.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 #using scripts\common\weapon;

@@ -3,16 +3,16 @@
  * Script: hashed\script_56b2a816e88029e4.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_1eaed13c599e2b34;
-#using script_22626725274cd681;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\systems\agent_manager.gsc;
+#using scripts\mp\zm\systems\zm_fasttravel.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_49e4a4c208f44b76;
-#using script_592a106b17510a5d;
-#using script_657b2a82bbbae3f0;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\fasttravel\zm_fasttravel_jumppad.gsc;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\powerups;

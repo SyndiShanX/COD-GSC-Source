@@ -3,9 +3,9 @@
  * Script: hashed\script_2309445930f7a519.gsc
 **********************************************/
 
-#using script_1e6436c24c84ed65;
-#using script_3d1056703e480320;
-#using script_608c50392df8c7d1;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\trace;
 #using scripts\common\utility;

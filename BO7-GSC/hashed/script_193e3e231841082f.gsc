@@ -7,7 +7,7 @@
 #using script_16ea1b94f0f381b3;
 #using script_260830c4068c44eb;
 #using script_636b34758a0fb434;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\ai;
 #using scripts\common\ai\aitypes\zombie_deathworm\zombie_deathworm_metabones;

@@ -4,8 +4,8 @@
 **************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1c1c075eae656377;
-#using script_55cd2da8630bf6e8;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\common\status_effects\status_tracking.gsc;
 #using script_74b851b7aa1ef32d;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;

@@ -4,14 +4,14 @@
 **********************************************/
 
 #using script_1637b912f50c85d2;
-#using script_250dd6455670190c;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_supply_drops_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_400030cfadc03f31;
-#using script_46881a911642c15b;
+#using scripts\mp\br\gametypes\br_lootchopper.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4d5934d09ed188d8;
-#using script_5690feaa6b54a81f;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\script;
 #using scripts\common\utility;
 #using scripts\mp\loot\common_item;

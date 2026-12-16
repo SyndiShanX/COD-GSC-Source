@@ -11,10 +11,10 @@
 function function_b847a3344456118d() {
   common_item::function_4b30c091d3b04a25("lethal");
   common_item::function_84174b793b5fe9a7("lethal", #"use", &function_2eb6c3f2703e35e1);
-  common_item::function_84174b793b5fe9a7("lethal", #"hash_7e229a719d57bfe1", &function_e294b0a684dbadf2);
+  common_item::function_84174b793b5fe9a7("lethal", #"canautouse", &function_e294b0a684dbadf2);
   common_item::function_4b30c091d3b04a25("tactical");
   common_item::function_84174b793b5fe9a7("tactical", #"use", &function_2eb6c3f2703e35e1);
-  common_item::function_84174b793b5fe9a7("tactical", #"hash_7e229a719d57bfe1", &function_e294b0a684dbadf2);
+  common_item::function_84174b793b5fe9a7("tactical", #"canautouse", &function_e294b0a684dbadf2);
 }
 
 function function_e294b0a684dbadf2(itembundle, item, autouse, allowswap) {

@@ -3,9 +3,9 @@
  * Script: hashed\script_7d9001172983db36.gsc
 **********************************************/
 
-#using script_2f9543776d129cd;
-#using script_52000d51c914acf6;
-#using script_73a03aaf11b641f5;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using scripts\common\conditional_container;
 #using scripts\common\devgui;
 

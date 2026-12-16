@@ -3,18 +3,18 @@
  * Script: hashed\script_6676d13bfa27d4e.gsc
 *********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_1667bc66bcc6e6e2;
-#using script_1e43bd77ad5dde8c;
-#using script_22626725274cd681;
-#using script_27623f7ac600060c;
-#using script_30970d772ce45da1;
-#using script_4e3b2b1d9542e66b;
-#using script_5734f982c50530c8;
-#using script_6a4be0ffaf614226;
-#using script_77dca3b46e01eb1e;
-#using script_7be4e7aa981d7545;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\systems\zm_ncfdpedestal.gsc;
+#using scripts\mp\zm\systems\zm_fasttravel.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\zm_rabbithole.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\mp\common\equipment\c4.gsc;
+#using scripts\mp\zm\maps\zm_sat_scarab\zm_sat_scarab_phone.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\augments\aether_shroud_augments.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scriptable;
@@ -805,7 +805,7 @@ function function_7df89d475877b970(object, Landing, middle) {
   struct_params.var_a5477de10888cfb8 = object.toy;
   struct_params.toy = object;
   struct_params.var_77fb28a8d2d1b0b8 = {
-    #endalias: #"hash_f690b967d7c16a2b", #var_8bee59e397c66fa0: #"hash_6ce4ae84a719a787", #var_deac89db5aa6990a: #"hash_ba98b31b21b9adf6"};
+    #endalias: #"hash_f690b967d7c16a2b", #var_8bee59e397c66fa0: #"evt_generic_soul_lp", #var_deac89db5aa6990a: #"hash_ba98b31b21b9adf6"};
   level.var_8d5ac9d9dfc16679 = function_e09b04e0d437487();
   level callback::add("on_zombie_ai_killed", &function_d7541e3069b36c3c, struct_params);
 }

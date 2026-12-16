@@ -3,10 +3,10 @@
  * Script: hashed\script_225eb4c9da1bad1b.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_1aae2eb1ef28b239;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_49c765628a027f20;
-#using script_52b84e9c2380dcaf;
+#using scripts\mp\killstreaks\chopper_support.gsc;
 #using script_53c2c322b3861114;
 #using script_60cd1c57e94be8d7;
 #using scripts\common\trace;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\manual_turret_mp.gsc
 *******************************************************/
 
-#using script_4107cebe8eda1cd9;
+#using scripts\mp\killstreaks\manual_turret.gsc;
 #using scripts\common\utility;
 #using scripts\mp\damage;
 #using scripts\mp\equipment;

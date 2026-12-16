@@ -3,11 +3,11 @@
  * Script: hashed\script_27ada916a0c173d1.gsc
 **********************************************/
 
-#using script_25a8fa2ac8997425;
-#using script_27623f7ac600060c;
-#using script_3a9d7a7cfee99885;
-#using script_4f24ca7a470a5fa8;
-#using script_7b92812967b04687;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\powerups;

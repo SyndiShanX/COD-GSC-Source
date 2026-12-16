@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_552c5d5857c49ef4;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

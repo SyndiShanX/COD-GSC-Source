@@ -3,9 +3,9 @@
  * Script: hashed\script_47dfdc6ed6920774.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
-#using script_28320ecc98c34e49;
-#using script_43d9ab9f7b0ea793;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_twotwo_gulag.gsc;
 #using script_6962ddc481c4af49;
 #using script_762e73cd6088bff;
 #using scripts\common\utility;

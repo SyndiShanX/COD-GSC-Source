@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3b0857aacc0e973b;
 #using script_3c8ea7f78632414c;
 #using script_50689c1d9e3ef00a;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using scripts\common\devgui;
 #using scripts\common\killstreaks\killstreak_shared;
 #using scripts\common\trace;

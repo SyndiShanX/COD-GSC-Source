@@ -3,12 +3,12 @@
  * Script: scripts\mp\equipment\tactical_camera.gsc
 ****************************************************/
 
-#using script_176a23bf33ecb7df;
-#using script_1e6436c24c84ed65;
-#using script_2b499275e54a90c0;
+#using scripts\mp\chaff_debuff.gsc;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\superdeploy.gsc;
 #using script_2d9d24f7c63ac143;
-#using script_3d1056703e480320;
-#using script_608c50392df8c7d1;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\elevators;
 #using scripts\common\trace;

@@ -3,16 +3,16 @@
  * Script: hashed\script_75a83d3be24140ff.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_44403a3c00963171;
 #using script_53c2c322b3861114;
 #using script_60cd1c57e94be8d7;
-#using script_638d701d263ee1ed;
-#using script_73a03aaf11b641f5;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_7edf952f8921aa6b;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\aitypes\stealth;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;

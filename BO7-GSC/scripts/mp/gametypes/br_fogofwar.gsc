@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_fogofwar.gsc
 ************************************************/
 
-#using script_41ad3c6f74f4b8ef;
+#using scripts\mp\fogofwar.gsc;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\br_public;
 #using scripts\mp\utility\points;

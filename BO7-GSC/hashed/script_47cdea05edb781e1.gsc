@@ -3,16 +3,16 @@
  * Script: hashed\script_47cdea05edb781e1.gsc
 **********************************************/
 
-#using script_173ce52127e2f80d;
+#using scripts\mp\br\gametypes\br_dev.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
-#using script_255deb6b2aeb2dfd;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_assassination_quest.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_5925e714a9b193a8;
-#using script_6a15e432500b045a;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\omnvar_utility;

@@ -6,7 +6,7 @@
 #using script_13865ca76df87ea;
 #using script_14d76aa023628152;
 #using script_16ea1b94f0f381b3;
-#using script_176a23bf33ecb7df;
+#using scripts\mp\chaff_debuff.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_2bf5529af94c9a0;
 #using script_33e3590e7eb028f3;
@@ -16,7 +16,7 @@
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
-#using script_5a8c477067090fe4;
+#using scripts\mp\common\equipment\haywire.gsc;
 #using script_5c71abbf7c9f54bc;
 #using script_629fd7d4479d556d;
 #using script_785265c2027066bf;

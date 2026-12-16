@@ -3,16 +3,16 @@
  * Script: hashed\script_17ecb46df92fab1.gsc
 *********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2b51dca51198db31;
 #using script_30a611dc97bb45c;
 #using script_48437a83a49fc22f;
-#using script_4966d09e65e628d2;
-#using script_4bc38131d8ecd20b;
+#using scripts\mp\common\equipment\shock_stick.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_608c50392df8c7d1;
-#using script_6ed201c5af7d130e;
-#using script_f01501ac138f999;
+#using scripts\common\functionals_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;
 #using scripts\common\math;

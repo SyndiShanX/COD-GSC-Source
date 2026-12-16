@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_accolades.gsc
 *************************************************/
 
-#using script_3a9d7a7cfee99885;
-#using script_db8f38aba9636d6;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\personal_bests.gsc;
 #using scripts\common\progression_utility;
 #using scripts\common\utility;
 #using scripts\mp\bots\bots_gametype_br_super;

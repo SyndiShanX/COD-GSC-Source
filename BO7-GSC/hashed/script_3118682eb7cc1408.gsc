@@ -3,14 +3,14 @@
  * Script: hashed\script_3118682eb7cc1408.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
-#using script_4bc38131d8ecd20b;
-#using script_5023ad5a73bdb7af;
-#using script_5f77a79da71bf6dd;
-#using script_6c2f6a14fa53759e;
-#using script_745fbeefab97b560;
-#using script_9feae597f1fdab2;
-#using script_b09f2ef46511520;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\zombie_parasite\zombie_parasite_ranged_attack.gsc;
+#using scripts\common\ai\aitypes\zombie_parasite\zombie_parasite_audio.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_parasite\zombie_parasite_emergence_spawning.gsc;
+#using scripts\common\ai\aitypes\zombie_parasite\zombie_parasite_evolve.gsc;
+#using scripts\common\ai\aitypes\zombie_parasite\zombie_parasite_medal.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\trace;
 #using scripts\common\utility;

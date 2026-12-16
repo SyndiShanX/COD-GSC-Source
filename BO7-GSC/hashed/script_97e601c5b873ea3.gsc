@@ -3,7 +3,7 @@
  * Script: hashed\script_97e601c5b873ea3.gsc
 *********************************************/
 
-#using script_36c02bb9541a917c;
+#using scripts\zm\systems\zm_armor.gsc;
 #using script_72d1ece3cbd0884a;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
@@ -16,15 +16,15 @@
 function function_cbcd7e6da76a5262() {
   common_item::function_4b30c091d3b04a25("armor");
   common_item::function_84174b793b5fe9a7("armor", #"use", &function_4c060dceff8dd725);
-  common_item::function_84174b793b5fe9a7("armor", #"hash_7e229a719d57bfe1", &function_3aec8160a52506ca);
+  common_item::function_84174b793b5fe9a7("armor", #"canautouse", &function_3aec8160a52506ca);
   common_item::function_84174b793b5fe9a7("armor", #"hash_9e49dfaa7c147654", &function_3aec8160a52506ca);
   common_item::function_4b30c091d3b04a25("health");
   common_item::function_84174b793b5fe9a7("health", #"use", &function_4c060dceff8dd725);
-  common_item::function_84174b793b5fe9a7("health", #"hash_7e229a719d57bfe1", &function_3aec8160a52506ca);
+  common_item::function_84174b793b5fe9a7("health", #"canautouse", &function_3aec8160a52506ca);
   common_item::function_84174b793b5fe9a7("health", #"hash_9e49dfaa7c147654", &function_3aec8160a52506ca);
   common_item::function_4b30c091d3b04a25("plate_carrier");
   common_item::function_84174b793b5fe9a7("plate_carrier", #"use", &function_a15811aa53445ba1);
-  common_item::function_84174b793b5fe9a7("plate_carrier", #"hash_7e229a719d57bfe1", &function_b9fa0b82b60375c4);
+  common_item::function_84174b793b5fe9a7("plate_carrier", #"canautouse", &function_b9fa0b82b60375c4);
 
   if(getdvarint(@ "hash_1a0aac3eab65ce39", 1)) {
     namespace_4bd17a2ee56036fa::function_5cfef02beb796343("armor");

@@ -4,14 +4,14 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_24f7ed44210ca8cc;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_3edd59d0d3fc3262;
 #using script_48619caa0ec627d8;
 #using script_49e4a4c208f44b76;
-#using script_51348e81b2177b8b;
+#using scripts\mp\ob\systems\ob_laststand.gsc;
 #using script_df8c162c8d4de02;
 #using scripts\common\callbacks;
 #using scripts\common\debug;

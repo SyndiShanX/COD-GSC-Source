@@ -7,7 +7,7 @@
 #using script_3c8ea7f78632414c;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_56b9d85267fc33cd;
+#using scripts\mp\gametypes\skirmish_util.gsc;
 #using script_596b87215f1ff115;
 #using script_629fd7d4479d556d;
 #using script_7af4b8f37e520205;

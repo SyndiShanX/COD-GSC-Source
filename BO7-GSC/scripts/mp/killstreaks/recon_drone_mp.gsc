@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\recon_drone_mp.gsc
 *****************************************************/
 
-#using script_7155003efc264976;
+#using scripts\mp\killstreaks\recon_drone.gsc;
 #using scripts\common\utility;
 #using scripts\mp\flags;
 #using scripts\mp\killstreaks\helper_drone;

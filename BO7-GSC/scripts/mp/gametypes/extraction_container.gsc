@@ -4,10 +4,10 @@
 *********************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_1ade2fa7cae9593d;
-#using script_2aa77b5f4dfc2051;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_63a08d721a3267bc;
 #using script_69ea0c12304c130;
 #using script_734dce84c468439b;

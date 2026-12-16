@@ -3,7 +3,7 @@
  * Script: scripts\mp\juggernaut.gsc
 **************************************/
 
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_2b51dca51198db31;
 #using script_2bf5529af94c9a0;
 #using script_353e34c229ca1589;
@@ -11,7 +11,7 @@
 #using script_56e2519a4d33f9a2;
 #using script_5efe37e054c73937;
 #using script_629fd7d4479d556d;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using script_734dce84c468439b;
 #using script_74b851b7aa1ef32d;
 #using script_762e73cd6088bff;

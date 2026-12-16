@@ -3,12 +3,12 @@
  * Script: hashed\script_2c92f3b5c431083f.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_2aa77b5f4dfc2051;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3c8ea7f78632414c;
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\swim_common;

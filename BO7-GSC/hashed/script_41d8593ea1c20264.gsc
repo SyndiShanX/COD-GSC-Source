@@ -3,9 +3,9 @@
  * Script: hashed\script_41d8593ea1c20264.gsc
 **********************************************/
 
-#using script_2aa77b5f4dfc2051;
-#using script_4d5934d09ed188d8;
-#using script_5b1a7d2a95d1348b;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\br\gametypes\br_jugg_common.gsc;
 
 #namespace br_publicevent_juggernaut;
 

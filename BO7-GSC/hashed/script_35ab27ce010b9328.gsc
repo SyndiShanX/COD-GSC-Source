@@ -5,10 +5,10 @@
 
 #using script_1251a562fb9b0cd1;
 #using script_1284b3cfbb3c5dff;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_42f1b4ddcbbf98b4;
-#using script_569138730a0a130f;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\system;

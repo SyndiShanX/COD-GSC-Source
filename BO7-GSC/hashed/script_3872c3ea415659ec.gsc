@@ -25,7 +25,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"motorcycle", #"use", &function_fd16d9185a02c90c);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"motorcycle", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"motorcycle", #"canautouse", &function_c2243f35e77648b2);
   namespace_c6844df2197438db::function_4ac735395b173fe("motorcycle_item_pickup_activated_OS", "evt_ztron_pickup_hind_consumed");
   utility::registersharedfunc(%"hash_665b43758bdf7d56", #"exitstart", &function_c2e6fb469d748e69);
 }

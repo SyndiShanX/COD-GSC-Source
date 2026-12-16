@@ -12,7 +12,7 @@
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_6995a3eb7d571a9f;
-#using script_6a1b268260f5489a;
+#using scripts\mp\common\equipment\support_box.gsc;
 #using script_6bfbb3133de71bd5;
 #using script_762e73cd6088bff;
 #using script_7a62a760eea61a84;

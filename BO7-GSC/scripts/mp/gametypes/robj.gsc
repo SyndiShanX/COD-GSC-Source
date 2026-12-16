@@ -11,10 +11,10 @@
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_4b675da9f6a1fd20;
-#using script_4cd18ca9a7233a86;
-#using script_57d36367f2709557;
+#using scripts\mp\uav_tower.gsc;
+#using scripts\mp\common\equipment\smoke_grenade.gsc;
 #using script_596b87215f1ff115;
-#using script_68b97d9e79132ec0;
+#using scripts\mp\anim_scene.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

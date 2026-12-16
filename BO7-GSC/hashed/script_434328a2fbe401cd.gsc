@@ -3,13 +3,13 @@
  * Script: hashed\script_434328a2fbe401cd.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
 #using script_493d3716c5966d74;
 #using script_636bd827a012af12;
 #using script_6cb474d53fa1382c;
 #using script_74256c1eb0dd700f;
-#using script_b90e9249b83faa5;
+#using scripts\common\activity_nexus\activity_progress_tracking.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\system;

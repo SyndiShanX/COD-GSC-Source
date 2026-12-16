@@ -3,8 +3,8 @@
  * Script: hashed\script_7ef17c442d76c9b9.gsc
 **********************************************/
 
-#using script_681a06cc8e9fcb34;
-#using script_6c949ab597646715;
+#using scripts\mp\doorbuy.gsc;
+#using scripts\mp\zm\gametypes\zm_rb_startroom_sat.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

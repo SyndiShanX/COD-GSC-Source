@@ -3,7 +3,7 @@
  * Script: hashed\script_46774d443b311d9a.gsc
 **********************************************/
 
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 
 #namespace namespace_25dc0c69c91b4981;
 

@@ -5,7 +5,7 @@
 
 #using script_288f44ad5a5fd07f;
 #using script_3b191b2e09722437;
-#using script_6899515ff500b795;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_96c87e3da36868b;
 #using scripts\common\utility;
 #using scripts\mp\ammorestock;

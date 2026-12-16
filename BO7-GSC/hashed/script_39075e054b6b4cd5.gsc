@@ -3,7 +3,7 @@
  * Script: hashed\script_39075e054b6b4cd5.gsc
 **********************************************/
 
-#using script_4eb10b8076cd40c;
+#using scripts\common\ai\aitypes\stealth.gsc;
 #using scripts\asm\asm_bb;
 
 #namespace civilian_logic;

@@ -3,7 +3,7 @@
  * Script: hashed\script_2186c13c5826ef3b.gsc
 **********************************************/
 
-#using script_64242b56109110ca;
+#using scripts\common\ai\aitypes\zombie_shade\zombie_shade_loot_consume.gsc;
 #using scripts\asm\asm;
 #using scripts\asm\shared\utility;
 #using scripts\common\callbacks;

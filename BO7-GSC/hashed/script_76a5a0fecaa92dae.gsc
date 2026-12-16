@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_2ed4478111b4ea41;
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\anim\utility;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;
@@ -1647,7 +1647,7 @@ function function_c1f3a463f59450e4() {
 }
 
 function function_64fa2014af44a6ca(var_5a31aca7393bf0e7, var_f1049b8a723a44d5, var_ee74f5c08773dd01, var_9d750119fbee4b60) {
-  utility::callsharedfunc(#"bgb", #"hash_24958efd2d514701", var_5a31aca7393bf0e7, var_f1049b8a723a44d5, var_ee74f5c08773dd01, var_9d750119fbee4b60);
+  utility::callsharedfunc(#"bgb", #"player_proximity_watcher", var_5a31aca7393bf0e7, var_f1049b8a723a44d5, var_ee74f5c08773dd01, var_9d750119fbee4b60);
 }
 
 function function_c697fa83a109543f(n_distance, var_de24f5a9128dc755, var_de24f2a9128dc0bc) {

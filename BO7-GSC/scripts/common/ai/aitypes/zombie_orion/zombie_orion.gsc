@@ -3,14 +3,14 @@
  * Script: scripts\common\ai\aitypes\zombie_orion\zombie_orion.gsc
 *******************************************************************/
 
-#using script_151f9510acfc6ac9;
-#using script_1622db5f27c31c3f;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_projectile_attack.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_19a8f6f5754115cf;
 #using script_2cd07641bf71242a;
 #using script_560d962e39114107;
-#using script_6c2f6a14fa53759e;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\common\ai\aitypes\zombie_orion\zombie_orion_metabones;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

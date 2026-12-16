@@ -24,7 +24,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"sat_firefly_pluto", #"use", &function_bf476366135f4d1e);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"sat_firefly_pluto", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"sat_firefly_pluto", #"canautouse", &function_c2243f35e77648b2);
   utility::registersharedfunc(%"hash_27037d40e620d881", #"exitstart", &function_bd8abdf4a4bd22c9);
 }
 

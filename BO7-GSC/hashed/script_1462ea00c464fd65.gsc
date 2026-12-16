@@ -3,11 +3,11 @@
  * Script: hashed\script_1462ea00c464fd65.gsc
 **********************************************/
 
-#using script_106be1f5705ac33;
-#using script_1667bc66bcc6e6e2;
-#using script_2ce176059cbb9be;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_ee_rocker.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_ee_jump_cs.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

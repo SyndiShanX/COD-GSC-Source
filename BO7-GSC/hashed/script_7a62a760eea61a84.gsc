@@ -10,7 +10,7 @@
 #using script_4f7cbc7a2a2ba890;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
-#using script_597273a17e42cbdc;
+#using scripts\common\focus.gsc;
 #using script_7f23d8e377c5b6c4;
 #using scripts\anim\dialogue;
 #using scripts\common\devgui;

@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_169d47bdecd29782;
-#using script_398091378a840fd8;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\callbacks;
 #using scripts\common\script;

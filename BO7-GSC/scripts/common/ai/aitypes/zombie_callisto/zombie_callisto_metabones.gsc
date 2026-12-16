@@ -4,8 +4,8 @@
 ***********************************************************************************/
 
 #using script_33fa4c207bbcdc40;
-#using script_6c2f6a14fa53759e;
-#using script_7c2e89079a7b7f97;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_callisto\zombie_callisto_zombeehive.gsc;
 #using scripts\asm\asm;
 #using scripts\common\metabone;
 #using scripts\common\utility;

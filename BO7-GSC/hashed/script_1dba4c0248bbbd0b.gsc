@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_41ca4cfec8297132;
-#using script_569138730a0a130f;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
 #using script_6a5bf3f75430c3e9;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai\ai_spawn_director;

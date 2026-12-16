@@ -5,7 +5,7 @@
 
 #using script_35ea2ad71d73089b;
 #using script_400030cfadc03f31;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\scripted_weapons.gsc;
 #using script_56e2519a4d33f9a2;
 #using scripts\common\ae_utility;
 #using scripts\common\utility;

@@ -3,9 +3,9 @@
  * Script: scripts\mp\gametypes\br_publicevent_roguesignal.gsc
 ***************************************************************/
 
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_32d93a194074fa6a;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_6981400abfcd765c;
 #using scripts\common\callbacks;
 #using scripts\common\debug;

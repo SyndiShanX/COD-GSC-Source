@@ -4,16 +4,16 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_294bdda953661ca4;
 #using script_2b51dca51198db31;
 #using script_30a611dc97bb45c;
 #using script_353e34c229ca1589;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_47921c3b43f0ab85;
 #using script_4f9ce8d249a99f4a;
 #using script_5c221b3ec14e0ff7;
-#using script_6899515ff500b795;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_6dabfc832d68f8f6;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;

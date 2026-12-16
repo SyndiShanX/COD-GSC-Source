@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_1180c859f9cc1fbc;
-#using script_1e8f3bc97f602082;
+#using scripts\mp\dragonsbreath.gsc;
 #using script_353e34c229ca1589;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;

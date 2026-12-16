@@ -3,9 +3,9 @@
  * Script: hashed\script_343777a7e7ab61ab.gsc
 **********************************************/
 
-#using script_165df5d347746248;
-#using script_538512cecf9385ca;
-#using script_755b3ae3f241c8e6;
+#using scripts\mp\maps\mp_sat_den\mp_sat_den_fx.gsc;
+#using scripts\mp\maps\mp_sat_den\gen\mp_sat_den_art.gsc;
+#using scripts\mp\maps\mp_sat_den\mp_sat_den_lighting.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\compass;
 #using scripts\mp\load;

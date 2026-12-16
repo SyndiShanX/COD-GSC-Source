@@ -4,7 +4,7 @@
 **************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3d1056703e480320;
+#using scripts\mp\equipment\haywire.gsc;
 #using script_404931e7da63a26f;
 #using script_74b851b7aa1ef32d;
 #using scripts\common\ae_utility;

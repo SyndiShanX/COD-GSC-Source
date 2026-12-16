@@ -3,7 +3,7 @@
  * Script: hashed\script_5907bad9d2eef165.gsc
 **********************************************/
 
-#using script_1ef7929fc3abf81c;
+#using scripts\common\status_effects\effect_stun.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\utility\shellshock_utility;
 

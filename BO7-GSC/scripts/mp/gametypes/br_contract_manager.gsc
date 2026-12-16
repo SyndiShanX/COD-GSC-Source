@@ -4,17 +4,17 @@
 ********************************************************/
 
 #using script_135f13d8aa1c1f19;
-#using script_15cfcb3ef3b9c20b;
-#using script_1c1c075eae656377;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\talking_gun.gsc;
 #using script_1c9fa9bfb0a2fd44;
 #using script_2190c693b7121ab3;
 #using script_28a1eb678d22e4e3;
-#using script_35fb601da585a5f6;
+#using scripts\mp\loot\common_kiosk.gsc;
 #using script_3ceee332bf1eaf4b;
 #using script_3ff2458477d23489;
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using script_4e77eb48df5875ee;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using script_7cf8223c43bbe80b;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -96,7 +96,7 @@ function function_2c05e0c3d3568609() {
   if(common_item::items_isenabled()) {
     common_item::function_4b30c091d3b04a25("activitystarter");
     common_item::function_84174b793b5fe9a7("activitystarter", #"use", &function_e53aaf28ba448bcf);
-    common_item::function_84174b793b5fe9a7("activitystarter", #"hash_7e229a719d57bfe1", &function_646e596034672318);
+    common_item::function_84174b793b5fe9a7("activitystarter", #"canautouse", &function_646e596034672318);
     common_item::function_84174b793b5fe9a7("activitystarter", #"hash_9e49dfaa7c147654", &function_190d28195fb735f5);
 
     common_item::function_9c9e4c71569f3ae8(&function_bdbdeb959248f26e);

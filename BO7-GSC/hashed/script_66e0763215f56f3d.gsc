@@ -3,7 +3,7 @@
  * Script: hashed\script_66e0763215f56f3d.gsc
 **********************************************/
 
-#using script_63f793d4434ae05d;
+#using scripts\common\ai\aitypes\zombie_loom\zombie_loom_ride.gsc;
 #using scripts\asm\asm;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

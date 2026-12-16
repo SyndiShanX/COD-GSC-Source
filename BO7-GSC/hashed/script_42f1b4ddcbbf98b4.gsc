@@ -4,13 +4,13 @@
 **********************************************/
 
 #using script_1284b3cfbb3c5dff;
-#using script_1aae2eb1ef28b239;
-#using script_4a2005cdcbf64b88;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\common\activity_nexus\activity_scriptables.gsc;
 #using script_4fa7e9e11630166c;
-#using script_638d701d263ee1ed;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using script_689f8728d45cb7e6;
-#using script_73a03aaf11b641f5;
-#using script_f01501ac138f999;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\conditional_container;
 #using scripts\common\create_script_utility;

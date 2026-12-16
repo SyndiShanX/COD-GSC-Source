@@ -4,12 +4,12 @@
 *******************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_1ade2fa7cae9593d;
-#using script_4df88f92d46bd747;
+#using scripts\mp\loot\common_item_quest.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_5560f3066718e34c;
 #using script_5ae27f052cdec39;
 #using script_6276e85e5a96fa38;
@@ -488,15 +488,15 @@ function function_2b5e2ff57d5f392(item, autouse = 0, var_8ec9bd311c662237, newit
   if(autouse) {
     var_c2243f35e77648b2 = 1;
 
-    if(isDefined(callbacks.funcs[#"hash_7e229a719d57bfe1"])) {
-      var_c2243f35e77648b2 = self[[callbacks.funcs[#"hash_7e229a719d57bfe1"]]](newitembundle, item, autouse, 0);
+    if(isDefined(callbacks.funcs[#"canautouse"])) {
+      var_c2243f35e77648b2 = self[[callbacks.funcs[#"canautouse"]]](newitembundle, item, autouse, 0);
     }
 
     var_c2243f35e77648b2 = var_c2243f35e77648b2 && !var_459ea739d7f959cc;
 
     if(var_c2243f35e77648b2) {
-      if(isDefined(callbacks.funcs[#"hash_81f5492dbb4688f"])) {
-        var_c2243f35e77648b2 = self[[callbacks.funcs[#"hash_81f5492dbb4688f"]]]({
+      if(isDefined(callbacks.funcs[#"caninteract"])) {
+        var_c2243f35e77648b2 = self[[callbacks.funcs[#"caninteract"]]]({
           #item: item, #itembundle: newitembundle
         }) ?? 0;
       } else {
@@ -529,8 +529,8 @@ function function_2b5e2ff57d5f392(item, autouse = 0, var_8ec9bd311c662237, newit
     canuse = canuse && !var_459ea739d7f959cc;
 
     if(canuse) {
-      if(isDefined(callbacks.funcs[#"hash_81f5492dbb4688f"])) {
-        canuse = self[[callbacks.funcs[#"hash_81f5492dbb4688f"]]]({
+      if(isDefined(callbacks.funcs[#"caninteract"])) {
+        canuse = self[[callbacks.funcs[#"caninteract"]]]({
           #itembundlename: newitembundlename, #item: item, #itembundle: newitembundle
         }) ?? 1;
       } else {
@@ -1227,16 +1227,16 @@ function function_5f81801cb8c86ac2(itembundlename, itembundle, item, autouse = 0
   canuse = 1;
 
   if(autouse) {
-    if(isDefined(callbacks.funcs[#"hash_7e229a719d57bfe1"])) {
-      canuse = self[[callbacks.funcs[#"hash_7e229a719d57bfe1"]]](itembundle, item, autouse, 0);
+    if(isDefined(callbacks.funcs[#"canautouse"])) {
+      canuse = self[[callbacks.funcs[#"canautouse"]]](itembundle, item, autouse, 0);
 
       if(!canuse) {
         return 0;
       }
     }
 
-    if(isDefined(callbacks.funcs[#"hash_81f5492dbb4688f"])) {
-      canuse = self[[callbacks.funcs[#"hash_81f5492dbb4688f"]]]({
+    if(isDefined(callbacks.funcs[#"caninteract"])) {
+      canuse = self[[callbacks.funcs[#"caninteract"]]]({
         #item: item, #itembundle: itembundle
       }) ?? 0;
     } else {
@@ -1253,8 +1253,8 @@ function function_5f81801cb8c86ac2(itembundlename, itembundle, item, autouse = 0
       }
     }
 
-    if(isDefined(callbacks.funcs[#"hash_81f5492dbb4688f"])) {
-      canuse = self[[callbacks.funcs[#"hash_81f5492dbb4688f"]]]({
+    if(isDefined(callbacks.funcs[#"caninteract"])) {
+      canuse = self[[callbacks.funcs[#"caninteract"]]]({
         #item: item, #itembundle: itembundle
       }) ?? 0;
     } else {
@@ -2496,8 +2496,8 @@ function function_f8d1af7ca2a38061(itembundle) {
   typeref = function_16e8c106491eeaca(itembundle);
   callbacks = function_9f00d6361edd38ce(typeref);
 
-  if(isDefined(callbacks.funcs[#"hash_3459376aa4403b66"])) {
-    var_7237854e3be197ca = [[callbacks.funcs[#"hash_3459376aa4403b66"]]](itembundle);
+  if(isDefined(callbacks.funcs[#"getmaxcount"])) {
+    var_7237854e3be197ca = [[callbacks.funcs[#"getmaxcount"]]](itembundle);
 
     if(isDefined(var_7237854e3be197ca)) {
       return var_7237854e3be197ca;
@@ -2515,8 +2515,8 @@ function function_38334193bd9b5956(itembundle) {
   typeref = function_16e8c106491eeaca(itembundle);
   callbacks = function_9f00d6361edd38ce(typeref);
 
-  if(isDefined(callbacks.funcs[#"hash_3459376aa4403b66"])) {
-    var_7237854e3be197ca = [[callbacks.funcs[#"hash_3459376aa4403b66"]]](itembundle);
+  if(isDefined(callbacks.funcs[#"getmaxcount"])) {
+    var_7237854e3be197ca = [[callbacks.funcs[#"getmaxcount"]]](itembundle);
 
     if(isDefined(var_7237854e3be197ca)) {
       return var_7237854e3be197ca;
@@ -2540,8 +2540,8 @@ function function_5f3f8e423378acd6(itembundle, typeref = function_16e8c106491eea
   callbacks = function_9f00d6361edd38ce(typeref);
   additionalmaxcount = function_b4f0ead21220e631(typeref, itembundle.ref);
 
-  if(isDefined(callbacks.funcs[#"hash_3459376aa4403b66"])) {
-    maxcount = [[callbacks.funcs[#"hash_3459376aa4403b66"]]](itembundle);
+  if(isDefined(callbacks.funcs[#"getmaxcount"])) {
+    maxcount = [[callbacks.funcs[#"getmaxcount"]]](itembundle);
 
     if(isDefined(maxcount)) {
       return (maxcount + additionalmaxcount);
@@ -2793,11 +2793,11 @@ function function_82b75f5bfa85d5b(item, player) {
   itemtype = function_16e8c106491eeaca(newitembundle);
   callbacks = function_9f00d6361edd38ce(itemtype, 0);
 
-  if(!isDefined(callbacks) || !isDefined(callbacks.funcs) || !isDefined(callbacks.funcs[#"hash_7e229a719d57bfe1"])) {
+  if(!isDefined(callbacks) || !isDefined(callbacks.funcs) || !isDefined(callbacks.funcs[#"canautouse"])) {
     return var_8206812b0ae6e37;
   }
 
-  var_c6a3e4c65520b714 = player[[callbacks.funcs[#"hash_7e229a719d57bfe1"]]](newitembundle, item, 1, 1);
+  var_c6a3e4c65520b714 = player[[callbacks.funcs[#"canautouse"]]](newitembundle, item, 1, 1);
 
   if(var_c6a3e4c65520b714) {
     var_8206812b0ae6e37 = 1;
@@ -2895,8 +2895,8 @@ function function_38df6d1d823e03b3(item, part, state, player, autouse) {
 
   callbacks = function_9f00d6361edd38ce(itemtype);
 
-  if(isDefined(callbacks.funcs[#"hash_81f5492dbb4688f"])) {
-    caninteract = player[[callbacks.funcs[#"hash_81f5492dbb4688f"]]]({
+  if(isDefined(callbacks.funcs[#"caninteract"])) {
+    caninteract = player[[callbacks.funcs[#"caninteract"]]]({
       #itembundlename: itembundlename, #item: item, #itembundle: itembundle
     });
   } else {
@@ -3061,8 +3061,8 @@ function private function_34b10e179e59aabd(lifetime) {
 }
 
 function items_scriptable_waitandcleanup(waitseconds) {
-  self notify(#"hash_3ae3c300e1469d62");
-  self endon(#"hash_3ae3c300e1469d62");
+  self notify(#"items_scriptable_waitandcleanup");
+  self endon(#"items_scriptable_waitandcleanup");
   self endon(#"death");
 
   overridelifetime = getdvarint(@ "hash_4fa90c2ce3766d92", 0);

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_26633cc19c31f1db;
-#using script_4bff9d64f9f711a3;
+#using scripts\mp\br\gametypes\br_c130.gsc;
 #using scripts\common\math;
 #using scripts\common\script;
 #using scripts\common\system;

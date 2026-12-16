@@ -4,22 +4,22 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2304453c69e996e2;
 #using script_2a9058c1321cd25d;
 #using script_2b51dca51198db31;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_3455b106458253e7;
 #using script_3ab6e780a7cbd499;
 #using script_499d04fa6ff12c91;
 #using script_60cd1c57e94be8d7;
-#using script_6d32c773f74edb3d;
+#using scripts\mp\ob\ob_soldier_util.gsc;
 #using script_6e05fdc2c6f5fa06;
 #using script_70843a09189799b6;
 #using script_7775f591698cd091;
 #using script_78c71390bb3043df;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\system;

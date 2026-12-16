@@ -10,11 +10,11 @@
 #using script_30a611dc97bb45c;
 #using script_33e3590e7eb028f3;
 #using script_3974b3af2266f240;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_3c73e783818a9a01;
 #using script_3ceee332bf1eaf4b;
 #using script_4f9ce8d249a99f4a;
-#using script_501664a0dffc664d;
+#using scripts\mp\common\equipment\molotov.gsc;
 #using script_7db80de62748c769;
 #using script_d63697598f8e713;
 #using scripts\asm\asm_bb;

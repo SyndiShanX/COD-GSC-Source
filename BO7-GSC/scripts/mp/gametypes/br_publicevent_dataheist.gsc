@@ -6,7 +6,7 @@
 #using script_16ea1b94f0f381b3;
 #using script_21c19cfc7139d773;
 #using script_252fa7d2b1b1b50b;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using scripts\common\devgui;
 #using scripts\common\scriptable;
 #using scripts\common\utility;

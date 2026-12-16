@@ -3,10 +3,10 @@
  * Script: hashed\script_2080ac10818deebc.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_589e3e2722521c84;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\debug;
 #using scripts\common\devgui;

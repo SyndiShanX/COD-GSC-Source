@@ -3,9 +3,9 @@
  * Script: hashed\script_293f54b8846d23b6.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
-#using script_4d5934d09ed188d8;
-#using script_5b1a7d2a95d1348b;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\br\gametypes\br_jugg_common.gsc;
 #using scripts\mp\ai_behavior;
 #using scripts\mp\ai_mp_controller;
 #using scripts\mp\hud_util;

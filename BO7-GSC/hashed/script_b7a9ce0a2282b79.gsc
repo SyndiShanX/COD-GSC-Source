@@ -3,7 +3,7 @@
  * Script: hashed\script_b7a9ce0a2282b79.gsc
 *********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_2d9d24f7c63ac143;
 #using scripts\common\ae_utility;
 #using scripts\common\gasmask;

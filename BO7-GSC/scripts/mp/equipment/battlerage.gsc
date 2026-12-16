@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\battlerage.gsc
 ***********************************************/
 
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_74b851b7aa1ef32d;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;

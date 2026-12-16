@@ -4,7 +4,7 @@
 *****************************************************************/
 
 #using script_1f0925d68f1e342a;
-#using script_34460de4e57118e0;
+#using scripts\common\active_env\portals.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 #using scripts\mp\maps\mp_sat_freerun_2\gen\mp_sat_freerun_2_art;

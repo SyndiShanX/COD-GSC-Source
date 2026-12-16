@@ -3,7 +3,7 @@
  * Script: hashed\script_7e730253b8d999ef.gsc
 **********************************************/
 
-#using script_25a8fa2ac8997425;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\callbacks;
 #using scripts\common\system;

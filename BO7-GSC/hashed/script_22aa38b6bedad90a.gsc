@@ -3,9 +3,9 @@
  * Script: hashed\script_22aa38b6bedad90a.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_3ab6e780a7cbd499;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_56c5d4a1842a6f0c;
 #using scripts\common\rewards\reward_cache_settings;
 

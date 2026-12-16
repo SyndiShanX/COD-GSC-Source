@@ -3,18 +3,18 @@
  * Script: scripts\mp\bots\bots_gametype_br_super.gsc
 ******************************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_14d76aa023628152;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_23bed1d401001564;
-#using script_255deb6b2aeb2dfd;
+#using scripts\mp\br\gametypes\br_vip_quest.gsc;
+#using scripts\mp\br\gametypes\br_assassination_quest.gsc;
 #using script_26ccbfe3954cacf4;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_353e34c229ca1589;
 #using script_4c9bd9a3bf3f8cf7;
 #using script_4f9ce8d249a99f4a;
-#using script_6a17e01ba790f073;
+#using scripts\mp\br\gametypes\br_spectate.gsc;
 #using script_72af5a878a9d3397;
 #using scripts\common\telemetry_utils;
 #using scripts\common\utility;

@@ -3,24 +3,24 @@
  * Script: hashed\script_3d91366b290e8832.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_26449e17ccb5e71b;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_27f04264fa1bb0cd;
 #using script_380ce71bf263d28b;
-#using script_3b3991e0b89ff57b;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\weaponmetadata.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_407972ed40797fe5;
 #using script_4ce55cfc81c444ad;
-#using script_4f24ca7a470a5fa8;
+#using scripts\mp\pack_a_punch.gsc;
 #using script_5151aa1c43d055dc;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_54a05cbb2455bc6f;
-#using script_633a6a3dbebf725c;
+#using scripts\mp\ammomods\shadowvortex.gsc;
 #using script_678806a161fee2b3;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using script_764cab28b23ab290;
-#using script_7bef99a2b184bfd5;
+#using scripts\mp\content_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\trace;

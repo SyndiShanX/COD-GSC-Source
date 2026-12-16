@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\flags;

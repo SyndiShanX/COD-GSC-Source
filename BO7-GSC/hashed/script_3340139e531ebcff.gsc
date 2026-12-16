@@ -3,10 +3,10 @@
  * Script: hashed\script_3340139e531ebcff.gsc
 **********************************************/
 
-#using script_25a8fa2ac8997425;
-#using script_3a9d7a7cfee99885;
-#using script_53d9b43dfecd95ed;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\ammomods\ammo_mod.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_734dce84c468439b;
 #using scripts\common\callbacks;
 #using scripts\common\system;

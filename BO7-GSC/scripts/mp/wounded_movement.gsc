@@ -6,7 +6,7 @@
 #using script_4ca4a30b15eb95bb;
 #using script_4f9ce8d249a99f4a;
 #using script_762e73cd6088bff;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\dev;
 #using scripts\common\math;

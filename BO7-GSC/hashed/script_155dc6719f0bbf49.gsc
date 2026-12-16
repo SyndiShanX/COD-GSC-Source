@@ -5,8 +5,8 @@
 
 #using script_148f412c569f3293;
 #using script_16d8789bae43669e;
-#using script_27623f7ac600060c;
-#using script_285497d06aec3901;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\ob\jailbreak_machine.gsc;
 #using script_2a9058c1321cd25d;
 #using script_35713297c4efa490;
 #using script_37a744a25af7aac9;
@@ -14,7 +14,7 @@
 #using script_61b40095fd0502f0;
 #using script_636bd827a012af12;
 #using script_6cb474d53fa1382c;
-#using script_6d32c773f74edb3d;
+#using scripts\mp\ob\ob_soldier_util.gsc;
 #using script_b15152321286ea3;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\scene;

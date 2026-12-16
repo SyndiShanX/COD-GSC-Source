@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
-#using script_1c1c075eae656377;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\talking_gun.gsc;
 #using script_2bf5529af94c9a0;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;

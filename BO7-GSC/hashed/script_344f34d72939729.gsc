@@ -3,8 +3,8 @@
  * Script: hashed\script_344f34d72939729.gsc
 *********************************************/
 
-#using script_2be15e5f1287e350;
-#using script_54a96aed1df7d83a;
+#using scripts\mp\maps\mp_sat_co_sm_flat\mp_sat_co_sm_flat_lighting.gsc;
+#using scripts\mp\maps\mp_sat_co_sm_flat\mp_sat_co_sm_flat_fx.gsc;
 #using script_a15120cc4d77962;
 #using scripts\mp\compass;
 #using scripts\mp\load;

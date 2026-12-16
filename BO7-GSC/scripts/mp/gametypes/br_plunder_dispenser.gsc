@@ -4,7 +4,7 @@
 *********************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_4440095dbe990b46;
+#using scripts\mp\structspawnconfig.gsc;
 #using scripts\common\scriptable;
 #using scripts\mp\gametypes\br_functional_poi;
 

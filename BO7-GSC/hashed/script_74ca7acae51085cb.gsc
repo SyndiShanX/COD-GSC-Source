@@ -3,9 +3,9 @@
  * Script: hashed\script_74ca7acae51085cb.gsc
 **********************************************/
 
-#using script_18c018773eb02ba8;
-#using script_197a6cc2f40062ea;
-#using script_5b12d8990c6c50c6;
+#using scripts\mp\maps\mp_sat_rm_gridlock\mp_sat_rm_gridlock_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_gridlock\gen\mp_sat_rm_gridlock_art.gsc;
+#using scripts\mp\maps\mp_sat_rm_gridlock\mp_sat_rm_gridlock_lighting.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

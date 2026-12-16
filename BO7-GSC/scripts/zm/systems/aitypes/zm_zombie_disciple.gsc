@@ -3,7 +3,7 @@
  * Script: scripts\zm\systems\aitypes\zm_zombie_disciple.gsc
 *************************************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\zm\systems\zone_manager;
 #using scripts\zm\zm_utility;

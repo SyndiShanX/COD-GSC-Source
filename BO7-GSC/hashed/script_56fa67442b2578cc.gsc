@@ -5,7 +5,7 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_4f9ce8d249a99f4a;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scriptable;

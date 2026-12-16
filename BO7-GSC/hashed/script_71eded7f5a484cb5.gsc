@@ -3,10 +3,10 @@
  * Script: hashed\script_71eded7f5a484cb5.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_49e4a4c208f44b76;
-#using script_5a8c477067090fe4;
-#using script_608c50392df8c7d1;
+#using scripts\mp\common\equipment\haywire.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\ae_utility;
 #using scripts\common\game_utility;

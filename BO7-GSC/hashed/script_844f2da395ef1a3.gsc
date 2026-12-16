@@ -4,10 +4,10 @@
 *********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_486c4bb8f592ed72;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_69ea0c12304c130;
 #using script_c0066ee0cb9ef55;
 #using scripts\common\script;

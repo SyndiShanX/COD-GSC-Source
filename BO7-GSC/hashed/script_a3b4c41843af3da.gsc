@@ -3,14 +3,14 @@
  * Script: hashed\script_a3b4c41843af3da.gsc
 *********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_18efd858026d70d2;
-#using script_2e262e1987b0b66f;
-#using script_3ca070ee1ba8337c;
-#using script_53640cdf4c3c6c0c;
-#using script_657b2a82bbbae3f0;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\player_banter.gsc;
+#using scripts\mp\zm\zm_player.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\maps\zm_sat_scarab\zm_sat_scarab_rb.gsc;
+#using scripts\mp\zm\systems\zm_round_reward_bundle.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

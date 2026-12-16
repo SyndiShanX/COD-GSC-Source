@@ -3,14 +3,14 @@
  * Script: hashed\script_3e24b5d1cc84b043.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_1caeae196852962;
-#using script_2aa77b5f4dfc2051;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_53d999e26576a580;
-#using script_5690feaa6b54a81f;
-#using script_7acec0c0a67ad677;
-#using script_86b2d0e5abc6da7;
-#using script_f01501ac138f999;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\mp\br\gametypes\br_scavenger_quest.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\system;

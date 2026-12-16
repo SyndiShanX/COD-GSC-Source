@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_11b1dfcd25787e62;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_44d041e3f6378fc4;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;

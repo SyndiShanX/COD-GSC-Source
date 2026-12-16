@@ -3,11 +3,11 @@
  * Script: hashed\script_689f8728d45cb7e6.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_31805e8ef07bfa53;
-#using script_638d701d263ee1ed;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using script_77873e194e406c6d;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\conditional_container;
 #using scripts\common\player_broadcasting;

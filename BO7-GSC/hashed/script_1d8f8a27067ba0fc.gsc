@@ -5,37 +5,37 @@
 
 #using script_1637b912f50c85d2;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_255deb6b2aeb2dfd;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_assassination_quest.gsc;
 #using script_26ccbfe3954cacf4;
 #using script_27eff8a0f8eb1edc;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2bf5529af94c9a0;
-#using script_3270b3444900be78;
+#using scripts\mp\br\gametypes\br_gametype_resurgence.gsc;
 #using script_353e34c229ca1589;
 #using script_3953cae29477fdd4;
 #using script_395a6bcc7fd838a6;
 #using script_400030cfadc03f31;
 #using script_49e4a4c208f44b76;
-#using script_4b19eeae27382e36;
-#using script_4cf2f0ada9bfa864;
+#using scripts\mp\br\gametypes\br_utility.gsc;
+#using scripts\mp\br\gametypes\br_gametype_bongo.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_53d999e26576a580;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_58b4700241e5cea2;
-#using script_5925e714a9b193a8;
-#using script_59fa90977ebe24c4;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\objective_marker_bundle_helper_mp.gsc;
 #using script_5b34ba0cf5f2a07;
 #using script_69528c03da3f4e0f;
-#using script_6a17e01ba790f073;
+#using scripts\mp\br\gametypes\br_spectate.gsc;
 #using script_6e841597aa154b0f;
-#using script_6e874715492d7515;
-#using script_7acec0c0a67ad677;
-#using script_c1669dee369bdb5;
-#using script_d83c56652e0be18;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using script_f7379e1a7ba288a;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
@@ -615,7 +615,7 @@ function private function_ef5e121d6c1f39d9(weapon, var_f32a60d91704ce68, count) 
   var_dec58e88721dc3db = itemname;
 
   for(i = 0; i < count; i++) {
-    var_874bcecb5b6136fb = getscriptbundlefieldvalue(var_dec58e88721dc3db, #"hash_27507899f7d4697c");
+    var_874bcecb5b6136fb = getscriptbundlefieldvalue(var_dec58e88721dc3db, #"weaponupgradeitem");
 
     if(!isDefined(var_874bcecb5b6136fb)) {
       break;
@@ -1323,7 +1323,7 @@ function private function_feb74144d42bb1eb() {
       self notify(#"hash_57d51c353d570f20");
 
       if(self.var_2657075a5e883b6a) {
-        self stoploopsound(#"hash_1eba958c0459d1f6");
+        self stoploopsound(#"eqp_thrust_jump_lp");
         self.var_2657075a5e883b6a = 0;
       }
 
@@ -1363,7 +1363,7 @@ function private function_f880d3354b0fb753() {
   wait 0.05;
 
   if(self.var_6be60a41db593718 == "active" && !self.var_2657075a5e883b6a) {
-    self playLoopSound(#"hash_1eba958c0459d1f6");
+    self playLoopSound(#"eqp_thrust_jump_lp");
     self.var_2657075a5e883b6a = 1;
   }
 }

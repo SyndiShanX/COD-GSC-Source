@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_56d586e1114dd388;
 #using script_5cda26b07ee216bf;
 #using script_67ffbe87dc9436fa;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\utility;

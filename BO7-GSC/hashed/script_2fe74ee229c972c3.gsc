@@ -233,7 +233,7 @@ function private function_9e18ccbb29fa31f4(params) {
     var_b0da27edf99ed2e = 0;
 
     foreach(var_68ffb124ecf20c1c in self.loadoutSkills) {
-      skillbundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+      skillbundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
       if(isDefined(skillbundle)) {
         var_b0da27edf99ed2e++;

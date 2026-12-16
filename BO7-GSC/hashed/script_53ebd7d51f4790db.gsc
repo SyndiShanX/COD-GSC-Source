@@ -3,11 +3,11 @@
  * Script: hashed\script_53ebd7d51f4790db.gsc
 **********************************************/
 
-#using script_1edc39044588162b;
-#using script_3ca070ee1ba8337c;
-#using script_6c2f6a14fa53759e;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\spawners\zone_spawner.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\system;
 #using scripts\common\throttle;
 #using scripts\common\utility;

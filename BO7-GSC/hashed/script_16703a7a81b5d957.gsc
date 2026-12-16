@@ -3,27 +3,27 @@
  * Script: hashed\script_16703a7a81b5d957.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_1d23236f809ebb5f;
 #using script_2b51dca51198db31;
 #using script_2bf5529af94c9a0;
 #using script_2d110487966779fc;
 #using script_353e34c229ca1589;
 #using script_376710f138a3aae7;
-#using script_4303b9176b116c16;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\common\equipment\snapshot_grenade.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4ca4a30b15eb95bb;
-#using script_4cd18ca9a7233a86;
+#using scripts\mp\uav_tower.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_5ad24b30e5045cbe;
 #using script_5adc0ee463b8a974;
-#using script_651411145972e333;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
 #using script_6995a3eb7d571a9f;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using script_734dce84c468439b;
 #using script_762e73cd6088bff;
 #using script_7af4b8f37e520205;

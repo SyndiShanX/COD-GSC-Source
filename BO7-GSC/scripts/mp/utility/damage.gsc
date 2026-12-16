@@ -3,7 +3,7 @@
  * Script: scripts\mp\utility\damage.gsc
 *****************************************/
 
-#using script_1e8f3bc97f602082;
+#using scripts\mp\dragonsbreath.gsc;
 #using scripts\common\damage_effects;
 #using scripts\common\trace;
 #using scripts\common\utility;

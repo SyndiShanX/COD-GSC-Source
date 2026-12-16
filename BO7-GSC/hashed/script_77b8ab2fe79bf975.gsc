@@ -3,7 +3,7 @@
  * Script: hashed\script_77b8ab2fe79bf975.gsc
 **********************************************/
 
-#using script_63155964030ba08f;
+#using scripts\mp\player\grapple.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

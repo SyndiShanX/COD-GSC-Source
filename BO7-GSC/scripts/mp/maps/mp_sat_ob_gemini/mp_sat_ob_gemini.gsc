@@ -3,9 +3,9 @@
  * Script: scripts\mp\maps\mp_sat_ob_gemini\mp_sat_ob_gemini.gsc
 *****************************************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_21f6168ac622f17e;
-#using script_285497d06aec3901;
+#using scripts\mp\ob\jailbreak_machine.gsc;
 #using script_73b3762a3f857e9f;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

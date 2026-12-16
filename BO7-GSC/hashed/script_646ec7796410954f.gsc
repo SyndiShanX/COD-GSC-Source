@@ -3,7 +3,7 @@
  * Script: hashed\script_646ec7796410954f.gsc
 **********************************************/
 
-#using script_173ce52127e2f80d;
+#using scripts\mp\br\gametypes\br_dev.gsc;
 #using script_4ca4a30b15eb95bb;
 #using script_762e73cd6088bff;
 #using scripts\common\callbacks;
@@ -22,7 +22,7 @@ function autoexec init() {
 function function_ba9249686f2f5239() {
   common_item::function_4b30c091d3b04a25("perk");
   common_item::function_84174b793b5fe9a7("perk", #"use", &function_64940c9cf32e23d);
-  common_item::function_84174b793b5fe9a7("perk", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  common_item::function_84174b793b5fe9a7("perk", #"canautouse", &function_c2243f35e77648b2);
   common_item::function_84174b793b5fe9a7("perk", #"hash_9e49dfaa7c147654", &function_b61432f518934c0f);
   callback::add(#"player_death", &onplayerdeath);
   thread function_5a5ce83a5fc1c82c();
@@ -430,7 +430,7 @@ function private function_971fe331e52e42bd(params) {
 
 function private handledevcommand(command, args) {
   switch (command) {
-    case #"hash_b402afe818d4c99":
+    case #"dropperkpack":
       level.players[0] function_874a3e1a75bd89a6(args, 0);
       break;
   }

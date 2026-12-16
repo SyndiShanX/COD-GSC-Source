@@ -5,8 +5,8 @@
 
 #using script_26ccbfe3954cacf4;
 #using script_4a0d1f5f6be0f8c7;
-#using script_50bca8faff139478;
-#using script_f77d02678c2061d;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\utility\rejoin_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\omnvar_utility;
 #using scripts\common\script;

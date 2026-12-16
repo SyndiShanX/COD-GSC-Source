@@ -3,25 +3,25 @@
  * Script: hashed\script_71213035889a5216.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_1e1ab6f613139ca1;
-#using script_28320ecc98c34e49;
+#using scripts\mp\br\gametypes\br.gsc;
 #using script_30a611dc97bb45c;
-#using script_33bfee5f725b7de5;
+#using scripts\mp\br\gametypes\br_vehicles.gsc;
 #using script_353e34c229ca1589;
 #using script_3bdadfff7554ceba;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4bff9d64f9f711a3;
-#using script_4ed993bc019d4aea;
+#using scripts\mp\br\gametypes\br_c130.gsc;
+#using scripts\mp\br\gametypes\br_c130airdrop.gsc;
 #using script_4ee44c794c53009e;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_596b87215f1ff115;
-#using script_6578cb0a011753f1;
-#using script_6a17e01ba790f073;
-#using script_6e874715492d7515;
-#using script_c1669dee369bdb5;
+#using scripts\mp\squads.gsc;
+#using scripts\mp\br\gametypes\br_spectate.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

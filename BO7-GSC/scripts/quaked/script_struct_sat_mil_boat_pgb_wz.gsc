@@ -3,7 +3,7 @@
  * Script: scripts\quaked\script_struct_sat_mil_boat_pgb_wz.gsc
 ****************************************************************/
 
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using scripts\common\utility;
 #using scripts\common\vehicle;
 #using scripts\common\vehicle_occupancy;

@@ -4,15 +4,15 @@
 **********************************************/
 
 #using script_1ade2fa7cae9593d;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_239a365a92ee4476;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2f981f68661d5e1a;
 #using script_32d93a194074fa6a;
 #using script_35ee5e2cef30eea2;
 #using script_458ce44388c14a5f;
 #using script_45e6947be98e16e3;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_47a7dd805c87b33f;
 #using script_4bcf78b337139620;
 #using script_5dfa1fb6b030bdcb;
@@ -611,7 +611,7 @@ function function_6351cb9a97bc5363() {
 }
 
 function function_655dbd39bdca1172(params) {
-  if(utility::callsharedfunc(#"hash_1b8ba96907204b9c", #"hash_7db603b46356b014")) {
+  if(utility::callsharedfunc(#"br_movingtrain_control", #"hash_7db603b46356b014")) {
     foreach(train in level.wztrain_info.trains) {
       if(distancesquared(self.origin, train[0].origin) <= 1000000) {
         return true;

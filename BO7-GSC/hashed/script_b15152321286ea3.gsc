@@ -3,7 +3,7 @@
  * Script: hashed\script_b15152321286ea3.gsc
 *********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using scripts\common\utility;
 #using scripts\mp\maps\mp_sat_ob_capricorn\mp_sat_ob_capricorn_audio;
 

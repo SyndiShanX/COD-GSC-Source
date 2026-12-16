@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
-#using script_3270b3444900be78;
-#using script_35fb601da585a5f6;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_gametype_resurgence.gsc;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\currency.gsc;
 #using script_53d999e26576a580;
 #using script_6395e6ab2f9d20a6;
 #using script_d661692006989e6;

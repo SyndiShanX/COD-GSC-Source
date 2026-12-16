@@ -3,7 +3,7 @@
  * Script: hashed\script_44c033c00a89e56d.gsc
 **********************************************/
 
-#using script_2e262e1987b0b66f;
+#using scripts\mp\zm\zm_player.gsc;
 #using script_53600bb9c82cbdf2;
 #using scripts\common\devgui;
 #using scripts\common\math;

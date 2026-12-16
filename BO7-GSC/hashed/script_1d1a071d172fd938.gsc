@@ -3,9 +3,9 @@
  * Script: hashed\script_1d1a071d172fd938.gsc
 **********************************************/
 
-#using script_173ce52127e2f80d;
+#using scripts\mp\br\gametypes\br_dev.gsc;
 #using script_25641095b05aeb4d;
-#using script_34a396b44ede2542;
+#using scripts\mp\br\gametypes\br_armory_kiosk.gsc;
 #using script_7883270b8ba2eccc;
 
 #namespace namespace_750cbbebd1081e7f;

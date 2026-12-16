@@ -6,7 +6,7 @@
 #using script_353e34c229ca1589;
 #using script_74e6f1aa7cbd0a56;
 #using script_ae3d6d8e8ba78b9;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

@@ -3,8 +3,8 @@
  * Script: hashed\script_7729cb692e91498a.gsc
 **********************************************/
 
-#using script_4bc38131d8ecd20b;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

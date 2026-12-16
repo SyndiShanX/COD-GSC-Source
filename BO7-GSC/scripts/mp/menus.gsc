@@ -11,7 +11,7 @@
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;
 #using script_60e83c26eb0cc317;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using script_76a9469bdb2c8bb1;
 #using script_7cab86232cdd30ba;
 #using script_d661692006989e6;

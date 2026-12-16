@@ -3,7 +3,7 @@
  * Script: hashed\script_1468b83a85ce67ca.gsc
 **********************************************/
 
-#using script_4c317673c276d697;
+#using scripts\mp\agents\agent_init.gsc;
 #using scripts\aitypes\aitype;
 #using scripts\aitypes\bt_util;
 #using scripts\asm\asm;

@@ -3,7 +3,7 @@
  * Script: hashed\script_5e0cc00f069082d4.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_33e3590e7eb028f3;
 #using script_3528d80049ffbcc0;
 #using script_35ea2ad71d73089b;

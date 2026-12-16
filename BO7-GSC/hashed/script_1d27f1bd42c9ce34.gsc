@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_636b34758a0fb434;
 #using script_6549c4611bbb9960;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_bdb08507b3b7b94;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

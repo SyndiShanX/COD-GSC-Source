@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_595089f78ef8e11b;
-#using script_60dd6e3992c1f29;
+#using scripts\aitypes\zombie_mimic\zombie_mimic_prop_spawn.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

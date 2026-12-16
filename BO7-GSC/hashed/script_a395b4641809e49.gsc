@@ -3,7 +3,7 @@
  * Script: hashed\script_a395b4641809e49.gsc
 *********************************************/
 
-#using script_6c949ab597646715;
+#using scripts\mp\zm\gametypes\zm_rb_startroom_sat.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

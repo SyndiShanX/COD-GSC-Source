@@ -3,13 +3,13 @@
  * Script: hashed\script_620ccc95b4c66c54.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_4dbf393b22261d86;
-#using script_51348e81b2177b8b;
+#using scripts\mp\ob\systems\ob_laststand.gsc;
 #using script_5fc1b76d5342bc8c;
 #using script_60cd1c57e94be8d7;
-#using script_6578cb0a011753f1;
-#using script_f01501ac138f999;
+#using scripts\mp\squads.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\devgui;
 #using scripts\common\system;

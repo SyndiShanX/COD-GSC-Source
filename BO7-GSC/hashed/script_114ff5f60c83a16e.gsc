@@ -7,7 +7,7 @@
 #using script_3c8ea7f78632414c;
 #using script_56e2519a4d33f9a2;
 #using script_596b87215f1ff115;
-#using script_608c50392df8c7d1;
+#using scripts\common\functionals_utility.gsc;
 #using script_629fd7d4479d556d;
 #using script_6995a3eb7d571a9f;
 #using script_7af4b8f37e520205;

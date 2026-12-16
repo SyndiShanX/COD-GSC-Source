@@ -5,8 +5,8 @@
 
 #using script_169d47bdecd29782;
 #using script_459d37d348a75c7f;
-#using script_64704521879e3d88;
-#using script_70f7beddf801a87e;
+#using scripts\mp\shadow_rift_common.gsc;
+#using scripts\mp\ammomods\cryofreeze.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\utility\player_utility;

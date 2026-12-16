@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\gunship_mp.gsc
 *************************************************/
 
-#using script_25ecc4113cb97904;
+#using scripts\mp\killstreaks\gunship.gsc;
 #using scripts\common\missilelauncher;
 #using scripts\common\utility;
 #using scripts\killstreaks\toma_strike;

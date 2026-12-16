@@ -16,7 +16,7 @@
 function function_5799dc3336ba7d41() {
   common_item::function_4b30c091d3b04a25("ammo");
   common_item::function_84174b793b5fe9a7("ammo", #"use", &function_1a34e930468f0e5);
-  common_item::function_84174b793b5fe9a7("ammo", #"hash_7e229a719d57bfe1", &function_81c4f8c09e6032c4);
+  common_item::function_84174b793b5fe9a7("ammo", #"canautouse", &function_81c4f8c09e6032c4);
   common_item::function_84174b793b5fe9a7("ammo", #"hash_9e49dfaa7c147654", &function_81c4f8c09e6032c4);
   common_item::function_84174b793b5fe9a7("ammo", #"database_additem", &function_87d214afcb21b724);
 

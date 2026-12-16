@@ -3,7 +3,7 @@
  * Script: hashed\script_1193c0b83fce13b.gsc
 *********************************************/
 
-#using script_c92f8fcc00de7bc;
+#using scripts\mp\dmz_poi.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\ai_fortress;

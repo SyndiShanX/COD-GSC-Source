@@ -3,14 +3,14 @@
  * Script: scripts\asm\zombie_mangler\zombie_mangler_asm.gsc
 *************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_1f827eec11f3e4ef;
 #using script_2b848668600efa30;
 #using script_2cd07641bf71242a;
 #using script_33781ab60ef13663;
 #using script_5b7daaca1fd43817;
 #using script_620eb610e5593d47;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

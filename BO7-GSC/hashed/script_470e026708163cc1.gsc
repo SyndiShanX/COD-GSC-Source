@@ -5,7 +5,7 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using scripts\mp\calloutmarkerping;
 #using scripts\mp\loot\common_item;
 

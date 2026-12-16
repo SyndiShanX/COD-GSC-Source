@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_32d93a194074fa6a;
 #using script_3c8ea7f78632414c;
 #using script_4f9ce8d249a99f4a;

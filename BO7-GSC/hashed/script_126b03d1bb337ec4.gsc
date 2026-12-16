@@ -3,9 +3,9 @@
  * Script: hashed\script_126b03d1bb337ec4.gsc
 **********************************************/
 
-#using script_31e159e3b40e909e;
-#using script_3ca070ee1ba8337c;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

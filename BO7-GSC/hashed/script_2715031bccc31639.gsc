@@ -5,9 +5,9 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_21f5dabc5643eba5;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_3b78d23dad7ec5be;
-#using script_5a3ddb5a243b5221;
+#using scripts\mp\equipmentroundscaling.gsc;
 #using script_7edf952f8921aa6b;
 #using script_a12e958c96b6c57;
 #using scripts\asm\asm;

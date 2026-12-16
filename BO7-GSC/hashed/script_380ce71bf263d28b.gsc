@@ -17,12 +17,12 @@
 #using script_318bf1750f5608d0;
 #using script_31ee2a173f3499b7;
 #using script_380ce71bf263d28b;
-#using script_3a9d7a7cfee99885;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_3d91366b290e8832;
 #using script_404639602411b94b;
 #using script_407972ed40797fe5;
-#using script_4269c5cb8b71e86e;
+#using scripts\mp\purchasemenu.gsc;
 #using script_4270f9a42eb76d6f;
 #using script_44cd18225e55c2ac;
 #using script_456cc4da5869140b;
@@ -30,7 +30,7 @@
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5151aa1c43d055dc;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_547ba35b29c2bc7f;
 #using script_54a05cbb2455bc6f;
 #using script_5fd8b25d8184394a;
@@ -651,7 +651,7 @@ function private function_895ee48d98db3668() {
   level thread utility::callsharedfunc(#"dev", #"hash_8346b110c4eeaf2d");
   namespace_9d8e359c3b1041e5::function_95538e4344ab0bfb(#"hash_f8f5eb3644a8df89", &namespace_e8cf454f51a4286b::function_d2a08bf013133960);
   namespace_9d8e359c3b1041e5::function_95538e4344ab0bfb(#"hash_3824d0572b9e392d", &namespace_e8cf454f51a4286b::function_4d16891b99caf058);
-  namespace_9d8e359c3b1041e5::function_95538e4344ab0bfb(#"hash_4ca9206f340f2506", &namespace_bf36a39c10a995db::function_9e822e3538d2d889);
+  namespace_9d8e359c3b1041e5::function_95538e4344ab0bfb(#"debug_spawn_item", &namespace_bf36a39c10a995db::function_9e822e3538d2d889);
 }
 
 function function_958862d40299420f(refid, dialogentry) {

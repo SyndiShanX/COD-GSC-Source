@@ -9,9 +9,9 @@
 #using script_38c251115537f16e;
 #using script_3badb8914eb5ac16;
 #using script_4a8c20678bd6a83e;
-#using script_5340aa5d76a4c257;
-#using script_6279d0c69c456116;
-#using script_6bb5e537b242be6e;
+#using scripts\aitypes\zombie_amalgam\zombie_amalgam_medal.gsc;
+#using scripts\aitypes\zombie_amalgam\zombie_amalgam_parts.gsc;
+#using scripts\aitypes\zombie_amalgam\zombie_amalgam_audio.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\asm\asm;
 #using scripts\asm\shared\variant_asm;

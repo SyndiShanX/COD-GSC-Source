@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_2ed4478111b4ea41;
-#using script_3a9d7a7cfee99885;
-#using script_60f5f171f8299455;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\health_overcharge.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

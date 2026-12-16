@@ -4,20 +4,20 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_1caeae196852962;
-#using script_255deb6b2aeb2dfd;
-#using script_2aa77b5f4dfc2051;
-#using script_3a9d7a7cfee99885;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_assassination_quest.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\currency.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_53d999e26576a580;
-#using script_5690feaa6b54a81f;
-#using script_651411145972e333;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using script_d661692006989e6;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\math;

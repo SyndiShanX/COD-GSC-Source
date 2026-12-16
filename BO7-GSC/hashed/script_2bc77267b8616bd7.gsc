@@ -3,7 +3,7 @@
  * Script: hashed\script_2bc77267b8616bd7.gsc
 **********************************************/
 
-#using script_8f5fd77c34416a9;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_enraged.gsc;
 #using scripts\asm\asm_bb;
 #using scripts\common\math;
 #using scripts\common\utility;

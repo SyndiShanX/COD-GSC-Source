@@ -4,9 +4,9 @@
 ********************************************/
 
 #using script_4f9ce8d249a99f4a;
-#using script_501664a0dffc664d;
+#using scripts\mp\common\equipment\molotov.gsc;
 #using script_629fd7d4479d556d;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using script_7af4b8f37e520205;
 #using script_7b1e082b2533e255;
 #using scripts\asm\asm;

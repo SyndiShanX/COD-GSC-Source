@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\skydive_protection.gsc
 *******************************************************/
 
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\mp\damage;

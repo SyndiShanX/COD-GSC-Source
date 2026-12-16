@@ -3,10 +3,10 @@
  * Script: scripts\mp\gametypes\br_analytics.gsc
 *************************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2444b97a3516cbb0;
 #using script_26ccbfe3954cacf4;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using script_7381472113d2aa0b;
 #using scripts\common\callbacks;
 #using scripts\common\throttle;
@@ -54,7 +54,7 @@ function branalytics_init() {
   utility::registersharedfunc(#"analytics", #"agent_alloc", &function_23f12d9752a5ffac);
   utility::registersharedfunc(#"analytics", #"agent_spawn", &function_678567c990494032);
   utility::registersharedfunc(#"analytics", #"agent_killed", &function_4abae0b31fa92566);
-  utility::registersharedfunc(#"analytics", #"hash_357c523e0ebb1d87", &function_d835cd7af2ad595c);
+  utility::registersharedfunc(#"analytics", #"branalytics_xpearned", &function_d835cd7af2ad595c);
   callback::add(#"br_circle_closed", &function_8f374dc9989d5f5d);
   level.branalytics_enabled = istrue(level.var_1d0723ba4b98bfcd);
   level.matchdata_br_onmatchstart = &onmatchstartbr;

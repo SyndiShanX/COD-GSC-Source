@@ -9,7 +9,7 @@
 #using script_353e34c229ca1589;
 #using script_49e4a4c208f44b76;
 #using script_56e2519a4d33f9a2;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using script_7c5632db7555b4f5;
 #using script_df8c162c8d4de02;
 #using scripts\common\callbacks;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_functional_poi.gsc
 ******************************************************/
 
-#using script_4440095dbe990b46;
+#using scripts\mp\structspawnconfig.gsc;
 #using script_67cc94c07ab18d3a;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

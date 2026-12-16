@@ -9,10 +9,10 @@
 #using script_28903b44edf078c7;
 #using script_2b51dca51198db31;
 #using script_3865eabfc59f0765;
-#using script_38a2a2c62d6be2ed;
-#using script_398091378a840fd8;
+#using scripts\mp\common\equipment\trophy_system.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_3c8ea7f78632414c;
-#using script_6a1b268260f5489a;
+#using scripts\mp\common\equipment\support_box.gsc;
 #using script_6dcf9f54cbf3594f;
 #using script_7af4b8f37e520205;
 #using script_7b1e082b2533e255;

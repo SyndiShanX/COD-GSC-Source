@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\white_phosphorus_mp.gsc
 **********************************************************/
 
-#using script_61c8255f1a851f23;
+#using scripts\mp\killstreaks\white_phosphorus.gsc;
 #using scripts\common\utility;
 #using scripts\mp\killstreaks\killstreaks;
 #using scripts\mp\killstreaks\mapselect;

@@ -3,16 +3,16 @@
  * Script: hashed\script_30f6bcc4528ad312.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_1eaed13c599e2b34;
-#using script_27623f7ac600060c;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\systems\agent_manager.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_64242b56109110ca;
-#using script_6f7f9b88d57c2feb;
+#using scripts\common\ai\aitypes\zombie_shade\zombie_shade_loot_consume.gsc;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_sq_echoes_cs.gsc;
 #using script_7c5632db7555b4f5;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\utility;
 #using scripts\common\callbacks;
 #using scripts\common\math;

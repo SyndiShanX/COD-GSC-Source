@@ -3,16 +3,16 @@
  * Script: hashed\script_5ae27f052cdec39.gsc
 *********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_2aa77b5f4dfc2051;
-#using script_45795d34fc12632a;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
-#using script_6899515ff500b795;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_77f7bab3424bb943;
 #using scripts\common\callbacks;
 #using scripts\common\system;
@@ -45,7 +45,7 @@ function private function_7aa914e7b99624b2() {
   callback::add(#"player_assimilated", &onteamchange);
   common_item::function_4b30c091d3b04a25("dogtag");
   common_item::function_84174b793b5fe9a7("dogtag", #"use", &usedogtag);
-  common_item::function_84174b793b5fe9a7("dogtag", #"hash_7e229a719d57bfe1", &function_ef411319f71e7850);
+  common_item::function_84174b793b5fe9a7("dogtag", #"canautouse", &function_ef411319f71e7850);
   common_item::function_84174b793b5fe9a7("dogtag", #"hash_9886eb1395647ce1", &function_3f23879132f430f);
   common_item::function_84174b793b5fe9a7("dogtag", #"hash_3b20384273982dc8", &function_716a9ec0bf85a9c1);
   common_item::function_84174b793b5fe9a7("dogtag", #"database_additem", &function_17f9580e28cb1ba8);

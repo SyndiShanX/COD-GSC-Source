@@ -5,10 +5,10 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_2b51dca51198db31;
-#using script_6c2f6a14fa53759e;
-#using script_6ed201c5af7d130e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using script_75cfaf905999d816;
-#using script_7c2e89079a7b7f97;
+#using scripts\common\ai\aitypes\zombie_callisto\zombie_callisto_zombeehive.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\status_effects\status_effects;

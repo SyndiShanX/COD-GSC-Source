@@ -5,7 +5,7 @@
 
 #using script_260830c4068c44eb;
 #using script_2b51dca51198db31;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_5560f3066718e34c;
 #using scripts\common\debug;
 #using scripts\common\shellshock_utility;

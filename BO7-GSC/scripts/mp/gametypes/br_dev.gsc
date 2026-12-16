@@ -7,11 +7,11 @@
 #using script_188008b85f8b14d4;
 #using script_239a365a92ee4476;
 #using script_263974019a8ba3fa;
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_3c9b67071a28b0ed;
 #using script_3ceee332bf1eaf4b;
-#using script_50bca8faff139478;
-#using script_568e616e7bced6de;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\killstreaks\airstrike.gsc;
 #using script_6893a0a79807f057;
 #using script_6981400abfcd765c;
 #using script_b7a9ce0a2282b79;
@@ -1692,7 +1692,7 @@ function handledevcommand_br(command, args) {
     case #"hash_463130f7d049b6de":
       exclusion_zones::function_3f2c0d88b393edc0();
       break;
-    case #"hash_599f47fdda66d86c":
+    case #"inexcl":
       exclusion_zones::function_2a52f92f8b6d9e94(0);
       break;
     case #"hash_5e65d1e602f57ce":
@@ -2044,7 +2044,7 @@ function handledevcommand_br(command, args) {
 
       br_elite_broken_arrow::function_5ced56aa00d4886e();
       break;
-    case #"hash_53e5ed063c1a74e2":
+    case #"spawnquestcircle":
       if(args.size < 1) {
         iprintlnbold("<dev string:x918>");
         break;

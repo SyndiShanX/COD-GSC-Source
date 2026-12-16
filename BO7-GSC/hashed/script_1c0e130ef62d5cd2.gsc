@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_790c61e9438e5f33;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\utility;
 #using scripts\mp\common\powerups\full_ammo;
 

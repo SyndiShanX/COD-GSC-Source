@@ -3,14 +3,14 @@
  * Script: hashed\script_6c59fbff35e230b8.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_30a19d5ee7e2506d;
-#using script_45e06723853e90bc;
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
+#using scripts\mp\common\equipment\disguise.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_5560f3066718e34c;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;
@@ -33,7 +33,7 @@ function function_32eece37853668cc() {
 
   common_item::function_4b30c091d3b04a25("generic");
   common_item::function_84174b793b5fe9a7("generic", #"use", &function_c8d64b4eff824cff);
-  common_item::function_84174b793b5fe9a7("generic", #"hash_7e229a719d57bfe1", &function_21c67edfac35c297);
+  common_item::function_84174b793b5fe9a7("generic", #"canautouse", &function_21c67edfac35c297);
   common_item::function_84174b793b5fe9a7("generic", #"hash_9e49dfaa7c147654", &function_8a263df80be41be8);
   common_item::function_84174b793b5fe9a7("generic", #"hash_2d3b76ff260f2d68", &function_e84dc6fcb81ebb97);
   common_item::function_84174b793b5fe9a7("generic", #"hash_e2da6c78fc49f200", &function_8645741d3ca3bbbd);

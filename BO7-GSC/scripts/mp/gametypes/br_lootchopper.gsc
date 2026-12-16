@@ -3,9 +3,9 @@
  * Script: scripts\mp\gametypes\br_lootchopper.gsc
 ***************************************************/
 
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_3c9b67071a28b0ed;
-#using script_52b84e9c2380dcaf;
+#using scripts\mp\killstreaks\chopper_support.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

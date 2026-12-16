@@ -3,15 +3,15 @@
  * Script: hashed\script_75be2c45d5dd5a6c.gsc
 **********************************************/
 
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_34d8cc089bba023e;
 #using script_3bfb44b9a43a83f8;
 #using script_3c8ea7f78632414c;
 #using script_4f9ce8d249a99f4a;
 #using script_5181bc20b17bf91;
-#using script_55cd2da8630bf6e8;
+#using scripts\common\status_effects\status_tracking.gsc;
 #using script_74b851b7aa1ef32d;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;
 #using scripts\common\shellshock_utility;

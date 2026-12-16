@@ -3,19 +3,19 @@
  * Script: hashed\script_2c751cf74eafeb9a.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_1858eec3c7a0a3ef;
-#using script_27623f7ac600060c;
-#using script_3a9d7a7cfee99885;
-#using script_3ca070ee1ba8337c;
-#using script_4966d09e65e628d2;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\maps\zm_sat_firefly\zm_sat_firefly.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\common\equipment\shock_stick.gsc;
 #using script_49e4a4c208f44b76;
-#using script_640075fcb077c6bc;
-#using script_6c2f6a14fa53759e;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_7c5632db7555b4f5;
 #using script_ac28d65e8605696;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

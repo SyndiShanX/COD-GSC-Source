@@ -4,13 +4,13 @@
 **********************************************/
 
 #using script_14d95c611b71b01;
-#using script_16700203c75fe75f;
+#using scripts\mp\common\field_upgrades\field_upgrades_dark_flare.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_4714f11e284c32a4;
 #using script_53600bb9c82cbdf2;
 #using script_5ad24b30e5045cbe;
-#using script_6c2f6a14fa53759e;
-#using script_6ed201c5af7d130e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\anim;
 #using scripts\common\callbacks;

@@ -6,9 +6,9 @@
 #using script_14d76aa023628152;
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
-#using script_2f9543776d129cd;
-#using script_496d48fd4f2cd3db;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\ob\systems\ob_analytics.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_636bd827a012af12;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ae_utility;

@@ -4,18 +4,18 @@
 *****************************************************************/
 
 #using script_1284b3cfbb3c5dff;
-#using script_19050e12e1446bb4;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\mp\tripwire.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_41b44f1eb238e6ff;
 #using script_53c2c322b3861114;
-#using script_5690feaa6b54a81f;
-#using script_59f29fbfc3381ae1;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\ob\jailbreak_machine.gsc;
 #using script_60cd1c57e94be8d7;
-#using script_638d701d263ee1ed;
-#using script_73a03aaf11b641f5;
-#using script_f01501ac138f999;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai\ai_spawn_director;
@@ -43,7 +43,7 @@
 #namespace ob_activity_merc_stronghold;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_213e9f5af6cc22cf", #"activity_common", &function_74e7ba836873b011, undefined);
+  system::register(#"ob_activity_merc_stronghold", #"activity_common", &function_74e7ba836873b011, undefined);
 }
 
 function private function_74e7ba836873b011() {

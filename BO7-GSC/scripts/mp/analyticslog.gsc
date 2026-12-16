@@ -1057,7 +1057,7 @@ function logevent_killstreakexpired(params) {
 function logevent_xpearned(player, playerxp, weaponname, weaponxp, type) {
   life_index = player.pers["telemetry"].life.life_index ?? -1;
   player dlog_recordplayerevent("dlog_event_player_xp_earned", ["player_life_index", life_index, "player_xp_earned", playerxp, "weapon_s", weaponname, "weapon_xp_earned", weaponxp, "xp_event", type]);
-  var_32dbca3143d9c4a5 = level.sharedfuncs[#"analytics"][#"hash_357c523e0ebb1d87"];
+  var_32dbca3143d9c4a5 = level.sharedfuncs[#"analytics"][#"branalytics_xpearned"];
 
   if(isDefined(var_32dbca3143d9c4a5)) {
     self[[var_32dbca3143d9c4a5]](playerxp, weaponxp, life_index, weaponname, player, type);

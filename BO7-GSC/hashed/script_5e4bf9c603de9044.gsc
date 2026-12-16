@@ -3,10 +3,10 @@
  * Script: hashed\script_5e4bf9c603de9044.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_1a6a1f7bdb57d7ff;
-#using script_3ca070ee1ba8337c;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\heartbeat;

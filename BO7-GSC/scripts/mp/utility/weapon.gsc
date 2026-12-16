@@ -3,7 +3,7 @@
  * Script: scripts\mp\utility\weapon.gsc
 *****************************************/
 
-#using script_2b499275e54a90c0;
+#using scripts\mp\superdeploy.gsc;
 #using scripts\common\utility;
 #using scripts\common\vehicle;
 #using scripts\common\weapon;

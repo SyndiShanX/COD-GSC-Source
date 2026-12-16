@@ -5,7 +5,7 @@
 
 #using script_2b51dca51198db31;
 #using script_3528d80049ffbcc0;
-#using script_5a8c477067090fe4;
+#using scripts\mp\common\equipment\haywire.gsc;
 #using script_6995a3eb7d571a9f;
 #using scripts\common\throttle;
 #using scripts\common\trace;

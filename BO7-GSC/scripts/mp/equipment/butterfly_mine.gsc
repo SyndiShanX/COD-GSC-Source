@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\butterfly_mine.gsc
 ***************************************************/
 
-#using script_3d1056703e480320;
+#using scripts\mp\equipment\haywire.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

@@ -5,8 +5,8 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_193e3e231841082f;
-#using script_6c2f6a14fa53759e;
-#using script_6ed201c5af7d130e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using script_75cfaf905999d816;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

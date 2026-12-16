@@ -27,7 +27,7 @@ function function_4f99bf76629a28b9() {
   level.var_63ee1bd04ece86ae[3] = "iw9_mg_patrol_boat_back_mp";
   common_item::function_4b30c091d3b04a25("upgrade");
   common_item::function_84174b793b5fe9a7("upgrade", #"use", &use_upgrade);
-  common_item::function_84174b793b5fe9a7("upgrade", #"hash_7e229a719d57bfe1", &can_use_upgrade);
+  common_item::function_84174b793b5fe9a7("upgrade", #"canautouse", &can_use_upgrade);
   common_item::function_84174b793b5fe9a7("upgrade", #"hash_9e49dfaa7c147654", &can_use_upgrade);
   common_item::function_84174b793b5fe9a7("upgrade", #"hash_2d3b76ff260f2d68", &function_d3bcda63b29b89c4);
 }
@@ -128,7 +128,7 @@ function can_use_upgrade(itembundle, item, autouse, allowswap) {
       return false;
     }
 
-    if(utility::callsharedfunc(#"ammo_mod", #"hash_4f3b91e6539bb512", weapon)) {
+    if(utility::callsharedfunc(#"ammo_mod", #"can_get_ammo_mod", weapon)) {
       return true;
     }
   } else if(upgradetype == "aethertool") {

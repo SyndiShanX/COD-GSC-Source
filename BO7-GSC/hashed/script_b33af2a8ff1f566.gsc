@@ -4,10 +4,10 @@
 *********************************************/
 
 #using script_1369f66fa8958a74;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
 #using script_33603468db56cdce;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_3d4b3584d0660f20;
 #using script_636bd827a012af12;
 #using script_66878054d141dbc0;

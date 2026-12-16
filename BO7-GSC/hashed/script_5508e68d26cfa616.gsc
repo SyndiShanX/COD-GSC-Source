@@ -3,8 +3,8 @@
  * Script: hashed\script_5508e68d26cfa616.gsc
 **********************************************/
 
-#using script_50bca8faff139478;
-#using script_67605b5c43809ec1;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\quickprompt.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;
@@ -24,9 +24,9 @@ function function_f8834c04c5bdc6() {
 
   common_item::function_4b30c091d3b04a25("parachute");
   common_item::function_84174b793b5fe9a7("parachute", #"use", &function_38437cf93247ad5d);
-  common_item::function_84174b793b5fe9a7("parachute", #"hash_7e229a719d57bfe1", &function_5822363eefc0c325);
+  common_item::function_84174b793b5fe9a7("parachute", #"canautouse", &function_5822363eefc0c325);
   common_item::function_84174b793b5fe9a7("parachute", #"hash_9e49dfaa7c147654", &function_5822363eefc0c325);
-  common_item::function_84174b793b5fe9a7("parachute", #"hash_81f5492dbb4688f", &function_2fa19b99f8af8db);
+  common_item::function_84174b793b5fe9a7("parachute", #"caninteract", &function_2fa19b99f8af8db);
   common_item::function_84174b793b5fe9a7("parachute", #"hash_3a8f206ff8490fd2", &function_aa692dad3adbb300);
   common_item::function_84174b793b5fe9a7("parachute", #"hash_3b20384273982dc8", &function_3e7bd79c20d60046);
   common_item::function_84174b793b5fe9a7("parachute", #"database_additem", &function_e0c2c29a7bd50d36);
@@ -66,8 +66,8 @@ function function_3e7bd79c20d60046(...) {
 function function_2fa19b99f8af8db(itemstruct) {
   item = itemstruct.item;
 
-  if(isDefined(item.type) && utility::issharedfuncdefined(item.type, #"hash_81f5492dbb4688f")) {
-    caninteract = self[[utility::getsharedfunc(item.type, #"hash_81f5492dbb4688f")]](itemstruct);
+  if(isDefined(item.type) && utility::issharedfuncdefined(item.type, #"caninteract")) {
+    caninteract = self[[utility::getsharedfunc(item.type, #"caninteract")]](itemstruct);
     return caninteract;
   }
 

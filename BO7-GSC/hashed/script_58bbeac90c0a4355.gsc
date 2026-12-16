@@ -3,12 +3,12 @@
  * Script: hashed\script_58bbeac90c0a4355.gsc
 **********************************************/
 
-#using script_25bf71578e00560d;
+#using scripts\common\puzzles\signal_detected.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4ab410c0ed8f2f8c;
 #using script_4f9ce8d249a99f4a;
 #using script_5abeb7e19040f2da;
-#using script_6fd2f8dba4845b5a;
+#using scripts\mp\ob\ob_interactions_util.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\scripted_widgets;

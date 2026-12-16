@@ -3,7 +3,7 @@
  * Script: hashed\script_459d37d348a75c7f.gsc
 **********************************************/
 
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_6da9862b2d4478b5;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -205,7 +205,7 @@ function private function_9e18ccbb29fa31f4(params) {
     var_b0da27edf99ed2e = 0;
 
     foreach(var_68ffb124ecf20c1c in self.loadoutSkills) {
-      skillbundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+      skillbundle = getscriptbundlefieldvalues(var_68ffb124ecf20c1c, [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
       if(isDefined(skillbundle)) {
         var_b0da27edf99ed2e++;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_publicevent_restock.gsc
 ***********************************************************/
 
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\mp\gametypes\br_public;
 #using scripts\mp\gametypes\br_publicevents;
 

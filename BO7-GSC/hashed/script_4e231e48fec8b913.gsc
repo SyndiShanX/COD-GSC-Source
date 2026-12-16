@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -420,8 +420,8 @@ function private canactivate() {
     return false;
   }
 
-  if(utility::issharedfuncdefined(#"mutant_injection", #"hash_2a902222712ecc30")) {
-    if(!self[[utility::getsharedfunc(#"mutant_injection", #"hash_2a902222712ecc30")]]()) {
+  if(utility::issharedfuncdefined(#"mutant_injection", #"canactivate")) {
+    if(!self[[utility::getsharedfunc(#"mutant_injection", #"canactivate")]]()) {
       function_5316ad8325da7f35();
       return false;
     }

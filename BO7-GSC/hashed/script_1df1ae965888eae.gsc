@@ -4,10 +4,10 @@
 *********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
-#using script_24d4e30945486681;
-#using script_2aa77b5f4dfc2051;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_strongholds.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using scripts\mp\ai_fortress;
 
 #namespace namespace_384fce4a31518799;

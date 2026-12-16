@@ -11,7 +11,7 @@
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_5ad24b30e5045cbe;
-#using script_5ae77e5c120fd54;
+#using scripts\mp\common\equipment\battlerage.gsc;
 #using script_629fd7d4479d556d;
 #using script_6995a3eb7d571a9f;
 #using script_734dce84c468439b;

@@ -15,7 +15,7 @@
 #using script_4bc071ceee4f6a86;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_56e2519a4d33f9a2;
 #using script_596b87215f1ff115;
 #using script_60e83c26eb0cc317;
@@ -4573,7 +4573,7 @@ function killstreakcratecapturecallback(player) {
         if(utility::issharedfuncdefined(#"airdrop", #"applyimmediatejuggernaut")) {
           player[[utility::getsharedfunc(#"airdrop", #"applyimmediatejuggernaut")]](useimmediate, var_caff9af74141de98);
         } else if(var_caff9af74141de98) {
-          var_9765e1eeacd819d8 = level.sharedfuncs[#"killstreak_juggernaut_recon"][#"hash_de6e33eee211848"];
+          var_9765e1eeacd819d8 = level.sharedfuncs[#"killstreak_juggernaut_recon"][#"tryusejuggernautrecon"];
 
           if(isDefined(var_9765e1eeacd819d8)) {
             player[[var_9765e1eeacd819d8]](useimmediate);

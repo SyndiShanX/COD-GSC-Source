@@ -3,8 +3,8 @@
  * Script: hashed\script_33603468db56cdce.gsc
 **********************************************/
 
-#using script_46d1e884b696efc3;
-#using script_5ef1ce2770f4ebb5;
+#using scripts\common\spatial_grid.gsc;
+#using scripts\common\waypoint.gsc;
 #using scripts\common\debug;
 #using scripts\common\system;
 #using scripts\common\utility;

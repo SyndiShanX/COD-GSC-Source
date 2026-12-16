@@ -4,7 +4,7 @@
 ***************************************************/
 
 #using script_100ca300e1fe4dde;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

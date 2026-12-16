@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_27f04264fa1bb0cd;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_5151aa1c43d055dc;
 #using script_52b2d6abd048104c;
 #using script_6137b1347e4f3445;
@@ -21,7 +21,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"arcade", #"use", &function_97105fd70f9dfc81);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"arcade", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"arcade", #"canautouse", &function_c2243f35e77648b2);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"arcade", #"canspawn", &function_2e2835fa3b5c2a9e);
   namespace_c6844df2197438db::function_4ac735395b173fe("ztron_pickup_arcade_active_lp", "evt_ztron_pickup_arcade_active_lp", 1);
   namespace_c6844df2197438db::function_4ac735395b173fe("ztron_lightning_bolt", "evt_ztron_lightning_bolt_large");

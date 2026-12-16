@@ -5,16 +5,16 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_18c2f6d91cbc576a;
-#using script_2778910d68a42532;
+#using scripts\mp\common_training_course.gsc;
 #using script_315aa86810d944c;
 #using script_353e34c229ca1589;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_3cb3908b3094b567;
 #using script_4f7cbc7a2a2ba890;
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;
 #using script_6995a3eb7d571a9f;
-#using script_6a1b268260f5489a;
+#using scripts\mp\common\equipment\support_box.gsc;
 #using script_6bfbb3133de71bd5;
 #using script_71028291285363d;
 #using script_7af4b8f37e520205;

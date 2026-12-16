@@ -4,27 +4,27 @@
 *******************************************/
 
 #using script_1ade2fa7cae9593d;
-#using script_1e4284c6f878216d;
+#using scripts\mp\cash.gsc;
 #using script_22f61a68d5c6190b;
 #using script_26f5997b01261edd;
 #using script_2f4866552f0ba818;
 #using script_30a611dc97bb45c;
 #using script_353e34c229ca1589;
-#using script_35fb601da585a5f6;
+#using scripts\mp\loot\common_kiosk.gsc;
 #using script_3c73e783818a9a01;
 #using script_3c8ea7f78632414c;
 #using script_400030cfadc03f31;
 #using script_44d041e3f6378fc4;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;
 #using script_60e83c26eb0cc317;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using script_6995a3eb7d571a9f;
 #using script_7ca947eb17954434;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using script_df8c162c8d4de02;
 #using scripts\common\game_utility;
 #using scripts\common\trace;

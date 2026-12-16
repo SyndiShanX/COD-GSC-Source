@@ -3,10 +3,10 @@
  * Script: hashed\script_a6bb89f435fae48.gsc
 *********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
-#using script_1ef7929fc3abf81c;
-#using script_6c2f6a14fa53759e;
-#using script_abf203d95a8ff29;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\status_effects\effect_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_loom\zombie_loom_web.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

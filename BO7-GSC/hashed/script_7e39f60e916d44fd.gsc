@@ -3,11 +3,11 @@
  * Script: hashed\script_7e39f60e916d44fd.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1e11556dad6c9df0;
 #using script_53d999e26576a580;
-#using script_7acec0c0a67ad677;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;
@@ -81,7 +81,6 @@ function activity_begin() {
     #activity: self
   };
   level callback::add(#"cache_opened", &function_4866044da4d91cd8, self.callbackparams);
-
 }
 
 function activity_ended() {

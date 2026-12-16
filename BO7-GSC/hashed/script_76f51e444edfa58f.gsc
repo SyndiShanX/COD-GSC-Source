@@ -10,7 +10,7 @@
 #using script_3c8ea7f78632414c;
 #using script_44280f644740bac;
 #using script_4f9ce8d249a99f4a;
-#using script_73f8a94f71cc2f5c;
+#using scripts\mp\gametypes\frun_free_run.gsc;
 #using scripts\common\utility;
 #using scripts\mp\flags;
 #using scripts\mp\gamelogic;

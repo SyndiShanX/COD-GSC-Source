@@ -3,13 +3,13 @@
  * Script: hashed\script_26c663cfa8d6015.gsc
 *********************************************/
 
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
-#using script_5b1a7d2a95d1348b;
-#using script_6e874715492d7515;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_jugg_common.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\utility;
 #using scripts\mp\flags;
 #using scripts\mp\hud_message;

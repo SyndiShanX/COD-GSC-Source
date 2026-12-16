@@ -11,7 +11,7 @@
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_4b675da9f6a1fd20;
-#using script_57d36367f2709557;
+#using scripts\mp\common\equipment\smoke_grenade.gsc;
 #using script_596b87215f1ff115;
 #using script_d661692006989e6;
 #using scripts\common\callbacks;

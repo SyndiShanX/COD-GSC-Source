@@ -3,8 +3,8 @@
  * Script: scripts\common\active_env\utility.gsc
 *************************************************/
 
-#using script_593d3c2f92cbc61b;
-#using script_7e08b74a0a0053c0;
+#using scripts\mp\common\equipment\ammo_box.gsc;
+#using scripts\mp\common\equipment\proximity_alarm.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\damage;

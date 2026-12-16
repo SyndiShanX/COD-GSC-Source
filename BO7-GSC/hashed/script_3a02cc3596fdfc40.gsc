@@ -3,24 +3,24 @@
  * Script: hashed\script_3a02cc3596fdfc40.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1caeae196852962;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_319c90e90d9e6ecb;
 #using script_3c73e783818a9a01;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4bff9d64f9f711a3;
+#using scripts\mp\br\gametypes\br_c130.gsc;
 #using script_629fd7d4479d556d;
 #using script_6995a3eb7d571a9f;
-#using script_6a15e432500b045a;
-#using script_6a17e01ba790f073;
-#using script_6e874715492d7515;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\br\gametypes\br_spectate.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
 #using script_734dce84c468439b;
-#using script_c1669dee369bdb5;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\trace;
 #using scripts\common\utility;

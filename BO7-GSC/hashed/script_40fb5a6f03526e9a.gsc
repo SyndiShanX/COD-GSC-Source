@@ -3,10 +3,10 @@
  * Script: hashed\script_40fb5a6f03526e9a.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_3ca070ee1ba8337c;
-#using script_55e67a4f5aad1233;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_ee_phonos_cs.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

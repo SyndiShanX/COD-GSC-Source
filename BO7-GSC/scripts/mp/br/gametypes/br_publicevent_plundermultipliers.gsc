@@ -3,8 +3,8 @@
  * Script: scripts\mp\br\gametypes\br_publicevent_plundermultipliers.gsc
 *************************************************************************/
 
-#using script_2aa77b5f4dfc2051;
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 
 #namespace br_publicevent_plundermultipliers;
 

@@ -3,7 +3,7 @@
  * Script: hashed\script_67bb89fd60460e95.gsc
 **********************************************/
 
-#using script_589e3e2722521c84;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

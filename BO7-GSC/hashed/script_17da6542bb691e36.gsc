@@ -5,7 +5,7 @@
 
 #using script_2202b0478c57bf0d;
 #using script_26633cc19c31f1db;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\system;
 #using scripts\common\trace;

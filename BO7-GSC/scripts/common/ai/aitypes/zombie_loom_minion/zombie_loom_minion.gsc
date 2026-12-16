@@ -5,12 +5,12 @@
 
 #using script_10b2574ee87e16b0;
 #using script_12cac594068d4e8d;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_2dfa5ec484fda770;
-#using script_41b1474d00ad9bdd;
+#using scripts\common\ai\aitypes\zombie_loom_minion\zombie_loom_minion_web.gsc;
 #using script_62e7adba38537fff;
-#using script_6c2f6a14fa53759e;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

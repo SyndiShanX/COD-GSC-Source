@@ -5,8 +5,8 @@
 
 #using script_400030cfadc03f31;
 #using script_4f9ce8d249a99f4a;
-#using script_51348e81b2177b8b;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\ob\systems\ob_laststand.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_6e05fdc2c6f5fa06;
 #using script_6e06c9de0f7c1b09;
 #using script_96d3ed6f46e10f4;

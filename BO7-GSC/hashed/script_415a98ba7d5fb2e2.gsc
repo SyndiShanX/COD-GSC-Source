@@ -3,7 +3,7 @@
  * Script: hashed\script_415a98ba7d5fb2e2.gsc
 **********************************************/
 
-#using script_5262c59c62fa4892;
+#using scripts\asm\cap\interactions\cap_ai_revival.gsc;
 #using script_53651341190c5aab;
 #using scripts\asm\asm;
 #using scripts\common\cap;

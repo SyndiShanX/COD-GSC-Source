@@ -3,9 +3,9 @@
  * Script: hashed\script_ed90db65b7740f8.gsc
 *********************************************/
 
-#using script_1ef7929fc3abf81c;
-#using script_26063cef13ebd0fb;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\status_effects\effect_stun.gsc;
+#using scripts\mp\zm\traps\traps.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\throttle;
 #using scripts\common\utility;

@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_2bf5529af94c9a0;
 #using script_32cba61b15fa420b;
 #using script_376710f138a3aae7;
-#using script_45795d34fc12632a;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_486c4bb8f592ed72;
 #using script_4b675da9f6a1fd20;
 #using script_4f9ce8d249a99f4a;

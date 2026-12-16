@@ -4,7 +4,7 @@
 ************************************************/
 
 #using script_439d01e25d19543b;
-#using script_4440095dbe990b46;
+#using scripts\mp\structspawnconfig.gsc;
 #using scripts\common\script;
 #using scripts\common\utility;
 #using scripts\common\vehicle;

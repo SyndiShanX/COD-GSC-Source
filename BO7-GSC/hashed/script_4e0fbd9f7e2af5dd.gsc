@@ -3,10 +3,10 @@
  * Script: hashed\script_4e0fbd9f7e2af5dd.gsc
 **********************************************/
 
-#using script_3b3a22c705fc5c80;
+#using scripts\mp\maps\mp_sat_rm_meltdown\gen\mp_sat_rm_meltdown_art.gsc;
 #using script_49e4a4c208f44b76;
-#using script_49fc7bc97fdffe86;
-#using script_50cda946aba617ac;
+#using scripts\mp\maps\mp_sat_rm_meltdown\mp_sat_rm_meltdown_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_meltdown\mp_sat_rm_meltdown_lighting.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

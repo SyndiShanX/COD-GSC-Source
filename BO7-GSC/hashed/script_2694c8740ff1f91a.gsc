@@ -3,8 +3,8 @@
  * Script: hashed\script_2694c8740ff1f91a.gsc
 **********************************************/
 
-#using script_2a32cdb96db94cf;
-#using script_3a9d7a7cfee99885;
+#using scripts\zm\zm_player.gsc;
+#using scripts\mp\currency.gsc;
 #using script_47313c6690f445f4;
 #using scripts\common\callbacks;
 #using scripts\common\system;

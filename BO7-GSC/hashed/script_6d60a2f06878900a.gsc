@@ -3,11 +3,11 @@
  * Script: hashed\script_6d60a2f06878900a.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1f139695c61f1549;
-#using script_2838bf44b7dbfea;
-#using script_68283b3e4663b14f;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_reward_cache_settings.gsc;
+#using scripts\common\rewards\managed_reward_cache.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\rewards\reward_cache_settings;
 

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_4fb7a9021a570c8a;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_6d4c5bf7d72d6d4a;
 #using script_79edb4ed1f52fb62;
 #using scripts\asm\asm;

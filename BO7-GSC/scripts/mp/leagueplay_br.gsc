@@ -5,7 +5,7 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_21a04df18edbd7c9;
-#using script_28320ecc98c34e49;
+#using scripts\mp\br\gametypes\br.gsc;
 #using script_49e4a4c208f44b76;
 #using scripts\common\ae_utility;
 #using scripts\common\utility;

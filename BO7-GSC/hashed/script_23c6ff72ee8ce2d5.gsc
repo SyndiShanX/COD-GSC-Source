@@ -19,7 +19,7 @@ function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"weapon", #"use", &useweapon);
 
   foreach(var_ea94fc492cd8775f, _ in level.ztron.itemdef.itemdata) {
-    bundle = getscriptbundlefieldvalues(var_ea94fc492cd8775f, [#"hash_19d96f2896a51b3", #"hash_120487cb7d780d84"]);
+    bundle = getscriptbundlefieldvalues(var_ea94fc492cd8775f, [#"genericstring", #"hash_120487cb7d780d84"]);
     type = bundle.genericstring;
 
     if(type == #"weapon") {

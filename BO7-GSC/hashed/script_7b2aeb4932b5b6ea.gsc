@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_49e4a4c208f44b76;
-#using script_651411145972e333;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\utility;
 

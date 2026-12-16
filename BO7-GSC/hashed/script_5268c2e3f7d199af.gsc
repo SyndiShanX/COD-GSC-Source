@@ -3,7 +3,7 @@
  * Script: hashed\script_5268c2e3f7d199af.gsc
 **********************************************/
 
-#using script_32480f6e847aa788;
+#using scripts\mp\common\weapons\underbarrel.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_734dce84c468439b;
 #using scripts\common\ai;

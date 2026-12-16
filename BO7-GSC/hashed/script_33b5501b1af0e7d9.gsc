@@ -3,12 +3,12 @@
  * Script: hashed\script_33b5501b1af0e7d9.gsc
 **********************************************/
 
-#using script_1fa94cdf07fb3fcf;
+#using scripts\mp\zm\systems\zm_interaction.gsc;
 #using script_35efc59124dbb5db;
-#using script_640075fcb077c6bc;
-#using script_7b92812967b04687;
-#using script_7c8eac47648e6881;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 

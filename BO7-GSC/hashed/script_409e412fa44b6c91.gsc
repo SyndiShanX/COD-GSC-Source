@@ -3,7 +3,7 @@
  * Script: hashed\script_409e412fa44b6c91.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_7a62a760eea61a84;
 #using script_7af4b8f37e520205;
 #using scripts\common\damage_effects;

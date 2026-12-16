@@ -3,8 +3,8 @@
  * Script: hashed\script_76710ffb9f59cf40.gsc
 **********************************************/
 
-#using script_34a396b44ede2542;
-#using script_35fb601da585a5f6;
+#using scripts\mp\br\gametypes\br_armory_kiosk.gsc;
+#using scripts\mp\loot\common_kiosk.gsc;
 #using script_40bdc07c52e35fc3;
 #using scripts\common\math;
 #using scripts\common\utility;

@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\callbacks;
 #using scripts\common\powerups;

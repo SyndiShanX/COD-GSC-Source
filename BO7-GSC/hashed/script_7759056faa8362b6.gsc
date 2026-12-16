@@ -4,13 +4,13 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_25a8fa2ac8997425;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
 #using script_2bf5529af94c9a0;
-#using script_3ca070ee1ba8337c;
-#using script_4bc38131d8ecd20b;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_5560f3066718e34c;
-#using script_60f5f171f8299455;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\health_overcharge.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_734dce84c468439b;
 #using script_7b1e082b2533e255;
 #using scripts\common\system;

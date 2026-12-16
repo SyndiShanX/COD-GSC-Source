@@ -3,10 +3,10 @@
  * Script: scripts\mp\supers\smokeairdrop.gsc
 **********************************************/
 
-#using script_1e6436c24c84ed65;
-#using script_2b499275e54a90c0;
-#using script_3d1056703e480320;
-#using script_4c329fef77c1d45a;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\superdeploy.gsc;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\mp\scripted_weapons.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\ai;
 #using scripts\common\anim;

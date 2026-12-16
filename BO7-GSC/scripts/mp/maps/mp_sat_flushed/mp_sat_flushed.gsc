@@ -3,7 +3,7 @@
  * Script: scripts\mp\maps\mp_sat_flushed\mp_sat_flushed.gsc
 *************************************************************/
 
-#using script_34460de4e57118e0;
+#using scripts\common\active_env\portals.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\mp\animation_suite;
 #using scripts\mp\compass;

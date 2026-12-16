@@ -3,11 +3,11 @@
  * Script: scripts\mp\bots\bots_gametype_br.gsc
 ************************************************/
 
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3d2770dc09c1243;
 #using script_49e4a4c208f44b76;
-#using script_4bff9d64f9f711a3;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_c130.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\utility;
 #using scripts\mp\flags;
 

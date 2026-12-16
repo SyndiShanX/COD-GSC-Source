@@ -3,13 +3,13 @@
  * Script: scripts\common\ai\aitypes\zombie_disciple\zombie_disciple.gsc
 *************************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_3b849bc26ec78e90;
 #using script_3e4f26df9dc4b465;
 #using script_4d5690421d14cda9;
 #using script_4fa22bc28608e9bd;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_ac32c5a74321662;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

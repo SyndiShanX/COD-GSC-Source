@@ -4,20 +4,20 @@
 ***************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_24d4e30945486681;
+#using scripts\mp\br\gametypes\br_strongholds.gsc;
 #using script_30a611dc97bb45c;
 #using script_30e61fa8c96e13b3;
 #using script_3c8ea7f78632414c;
 #using script_49e4a4c208f44b76;
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_5ee6e4822826d120;
 #using script_63a08d721a3267bc;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\script;
 #using scripts\common\scriptable;
@@ -1832,7 +1832,6 @@ function function_e620bce5dc20b6c() {
   function_34c0a35533f87da5("4_delta", "delta_cityhall", 1);
   function_34c0a35533f87da5("4_delta", "delta_firestation", 1);
   function_34c0a35533f87da5("4_delta", "delta_terminal", 1);
-
 }
 
 function function_34c0a35533f87da5(category, keyname, var_4db8a0a3942ed87d) {

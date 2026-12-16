@@ -3,8 +3,8 @@
  * Script: hashed\script_bc9158c8b87c0b1.gsc
 *********************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_5fcd2d34484df23e;
 #using scripts\common\callbacks;
 #using scripts\common\dev;
@@ -27,11 +27,11 @@ function init() {
 
   common_item::function_4b30c091d3b04a25("resource");
   common_item::function_84174b793b5fe9a7("resource", #"use", &function_337dd1aaf65806ec);
-  common_item::function_84174b793b5fe9a7("resource", #"hash_7e229a719d57bfe1", &function_e33017d8db152344);
+  common_item::function_84174b793b5fe9a7("resource", #"canautouse", &function_e33017d8db152344);
   common_item::function_84174b793b5fe9a7("resource", #"hash_9e49dfaa7c147654", &function_1b81915944ff6ced);
-  common_item::function_84174b793b5fe9a7("resource", #"hash_81f5492dbb4688f", &function_e13142d99ea4a1d1);
+  common_item::function_84174b793b5fe9a7("resource", #"caninteract", &function_e13142d99ea4a1d1);
   common_item::function_84174b793b5fe9a7("resource", #"hash_9886eb1395647ce1", &function_8535b3a6e6adef54);
-  common_item::function_84174b793b5fe9a7("resource", #"hash_3459376aa4403b66", &function_83aefa41912c342e);
+  common_item::function_84174b793b5fe9a7("resource", #"getmaxcount", &function_83aefa41912c342e);
   common_item::function_84174b793b5fe9a7("resource", #"database_additem", &function_80a5bd4594d5c3d0);
   common_item::function_84174b793b5fe9a7("resource", #"hash_3b20384273982dc8", &function_d8a189c01230f90d);
   common_item::function_84174b793b5fe9a7("resource", #"hash_3a8f206ff8490fd2", &function_592447471708d649);

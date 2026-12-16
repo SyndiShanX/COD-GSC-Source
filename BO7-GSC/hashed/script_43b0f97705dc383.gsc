@@ -19,7 +19,7 @@ function function_4d03c9482a4d3385() {
 
   common_item::function_4b30c091d3b04a25("manual");
   common_item::function_84174b793b5fe9a7("manual", #"use", &function_a53550613428d9c0);
-  common_item::function_84174b793b5fe9a7("manual", #"hash_7e229a719d57bfe1", &function_d5474de460fb3038);
+  common_item::function_84174b793b5fe9a7("manual", #"canautouse", &function_d5474de460fb3038);
   common_item::function_84174b793b5fe9a7("manual", #"hash_9e49dfaa7c147654", &function_d5474de460fb3038);
 }
 

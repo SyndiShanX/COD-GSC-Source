@@ -5,7 +5,7 @@
 
 #using script_2bf5529af94c9a0;
 #using script_353e34c229ca1589;
-#using script_4966d09e65e628d2;
+#using scripts\mp\common\equipment\shock_stick.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_7f744468f2c6a371;

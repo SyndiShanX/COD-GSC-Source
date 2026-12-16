@@ -3,13 +3,13 @@
  * Script: hashed\script_430a91bb3cca0f9d.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
-#using script_2aa77b5f4dfc2051;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_4a3480d2e0833b9b;
-#using script_569138730a0a130f;
-#using script_5925e714a9b193a8;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\devgui;

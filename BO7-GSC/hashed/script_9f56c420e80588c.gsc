@@ -3,10 +3,10 @@
  * Script: hashed\script_9f56c420e80588c.gsc
 *********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_3ca070ee1ba8337c;
-#using script_610d4a9bb9b2d531;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
 #using script_71028291285363d;
 #using scripts\common\scene;
 #using scripts\common\system;

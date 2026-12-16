@@ -3,7 +3,7 @@
  * Script: hashed\script_b97a07160786107.gsc
 *********************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
 #using scripts\asm\shared\mp\utility;
 #using scripts\common\callbacks;
@@ -41,7 +41,7 @@ function function_6a29a724b2396239(asmname, statename, params) {
 
 function function_aa40647fd314df22(params) {
   if(isDefined(params.body)) {
-    playworldsound(params.body.origin, #"hash_45caa435d8b4e3e8");
+    playworldsound(params.body.origin, #"evt_ai_shadowsoul_destroy");
     params.body utility::function_7c10ea82c1e305b8("shadow_soul_fx", "death");
     wait 1;
 

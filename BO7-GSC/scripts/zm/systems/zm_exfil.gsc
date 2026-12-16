@@ -3,17 +3,17 @@
  * Script: scripts\zm\systems\zm_exfil.gsc
 *******************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_162f01e3286930e2;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\vote_system_shared.gsc;
 #using script_41192eca2fff2db6;
 #using script_499d04fa6ff12c91;
 #using script_49ac83f84e13d6e6;
 #using script_5042b079d760caf3;
-#using script_575d9c2bc5544ad1;
+#using scripts\mp\utility\musicbank_utility.gsc;
 #using script_596296b8381b144c;
 #using script_7edf952f8921aa6b;
-#using script_b90e9249b83faa5;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_progress_tracking.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
@@ -1488,11 +1488,11 @@ function function_8f261015e4f861ae(var_9d6a772a7881a455) {
 
   foreach(player in level.players) {
     if(var_9d6a772a7881a455) {
-      player playlocalsound(#"hash_a53e1ebf9c8b09d");
+      player playlocalsound(#"cin_t10_zm_vig_squad_success");
       continue;
     }
 
-    player playlocalsound(#"hash_58071393496dd03e");
+    player playlocalsound(#"cin_t10_zm_vig_squad_eliminated");
   }
 
   wait 1.75;

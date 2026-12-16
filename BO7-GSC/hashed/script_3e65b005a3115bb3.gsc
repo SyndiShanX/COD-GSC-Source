@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1e6436c24c84ed65;
+#using scripts\mp\supers\supers.gsc;
 #using script_9880b9dc28bc25e;
 #using scripts\anim\battlechatter;
 #using scripts\common\callbacks;

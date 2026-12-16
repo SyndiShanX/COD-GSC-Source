@@ -10,8 +10,8 @@
 #namespace namespace_8818f0d84e34e2bb;
 
 function private autoexec function_10e6462b25871cbd() {
-  utility::registersharedfunc(#"hash_591d5e7ae6622870", #"init_debug", &init_debug);
-  utility::registersharedfunc(#"hash_591d5e7ae6622870", #"hash_3cb77d76691c1485", &function_9b515861da4008e7);
+  utility::registersharedfunc(#"staged_items_debug", #"init_debug", &init_debug);
+  utility::registersharedfunc(#"staged_items_debug", #"hash_3cb77d76691c1485", &function_9b515861da4008e7);
 }
 
 function private function_9b515861da4008e7() {

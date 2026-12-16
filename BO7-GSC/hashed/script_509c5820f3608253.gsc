@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_255deb6b2aeb2dfd;
+#using scripts\mp\br\gametypes\br_assassination_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

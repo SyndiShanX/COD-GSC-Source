@@ -3,16 +3,16 @@
  * Script: scripts\common\activity_nexus\activity_common.gsc
 *************************************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1f139695c61f1549;
-#using script_31805e8ef07bfa53;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_4e1f1a7ef824ddd5;
-#using script_569138730a0a130f;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
 #using script_570f992e202c79b4;
-#using script_69192f0994851b83;
+#using scripts\common\activity_nexus\activity_nexus_debug.gsc;
 #using script_6d60a2f06878900a;
 #using script_77873e194e406c6d;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;
 #using scripts\common\conditional_container;

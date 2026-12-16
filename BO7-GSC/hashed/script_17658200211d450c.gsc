@@ -3,10 +3,10 @@
  * Script: hashed\script_17658200211d450c.gsc
 **********************************************/
 
-#using script_37c8c518abd07c24;
-#using script_43a8093656c84856;
-#using script_52a473ac9352028b;
-#using script_5cc5299a9510992c;
+#using scripts\mp\scene.gsc;
+#using scripts\mp\music_br.gsc;
+#using scripts\mp\winners_circle.gsc;
+#using scripts\mp\emote.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\omnvar_utility;
 #using scripts\common\script;

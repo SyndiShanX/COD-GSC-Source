@@ -3,19 +3,19 @@
  * Script: hashed\script_5cb6af9395d116c0.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_191ba368ff79359f;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_208a12cbcccbfa63;
 #using script_24ca45b70d66c3c3;
 #using script_4e2becc40a3e7251;
-#using script_52000d51c914acf6;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
 #using script_636bd827a012af12;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_cdbbc61db6e8ab4;
 #using script_df8c162c8d4de02;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\math;
 #using scripts\common\scene;
@@ -1233,7 +1233,6 @@ function function_ea68b192b3cfd8dd(damage_origin, var_709eb5c68a771b5f) {
 
   foreach(var_c770061daa16ca81 in var_97d4a248bccf117e) {
     self radiusdamage(var_c770061daa16ca81, var_abef4f71bf4ecef6, 9999, 9999, self, "MOD_EXPLOSIVE", undefined, 1, 0, 1, 1);
-
   }
 
   foreach(var_c770061daa16ca81 in var_94d75258d6c4c19f) {

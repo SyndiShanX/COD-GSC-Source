@@ -3,14 +3,14 @@
  * Script: hashed\script_54962d59583c087a.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_1a6a1f7bdb57d7ff;
-#using script_2e262e1987b0b66f;
-#using script_3a6bad88bb71f15d;
-#using script_3b9345851af5d8d3;
-#using script_4d53992d3c41e0f5;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\zm\zm_player.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_weather_ash.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_ee_kodomo_cs.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_assault_rounds.gsc;
 #using script_7c5632db7555b4f5;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\common\values;

@@ -3,19 +3,19 @@
  * Script: hashed\script_5276744b4f6a38c1.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
-#using script_173ce52127e2f80d;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
-#using script_3270b3444900be78;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
+#using scripts\mp\br\gametypes\br_dev.gsc;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_gametype_resurgence.gsc;
 #using script_44d041e3f6378fc4;
-#using script_46c74a41a5ef9f4b;
-#using script_651411145972e333;
-#using script_6e874715492d7515;
-#using script_8706ed8c5212a15;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_killstreaks.gsc;
 #using script_a195974d0e328b0;
 #using script_d661692006989e6;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using script_df8c162c8d4de02;
 #using scripts\common\callbacks;
 #using scripts\common\trace;

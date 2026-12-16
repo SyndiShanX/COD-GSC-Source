@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\proxyagent.gsc
 *************************************************/
 
-#using script_42831e17551507bf;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
 #using scripts\common\utility;
 #using scripts\mp\archetypes\archassault;
 #using scripts\mp\challenges;
@@ -113,7 +113,6 @@ function watchplayerkillstreakemp(endnotifymsg) {
 
   while(true) {
     self waittill(#"emp_damage", attacker, duration);
-
   }
 }
 

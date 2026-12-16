@@ -3,13 +3,13 @@
  * Script: hashed\script_3891d1638aab5edf.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_2592833fa358b770;
-#using script_2aa77b5f4dfc2051;
-#using script_4d5934d09ed188d8;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_publicevent_choppers.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using script_53d999e26576a580;
-#using script_5925e714a9b193a8;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\system;
 #using scripts\common\utility;

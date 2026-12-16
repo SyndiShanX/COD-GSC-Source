@@ -3,7 +3,7 @@
  * Script: hashed\script_4fb4b17c84834a75.gsc
 **********************************************/
 
-#using script_2b263e58660de8a3;
+#using scripts\zm\systems\time_travel.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\zm\systems\zone_manager;

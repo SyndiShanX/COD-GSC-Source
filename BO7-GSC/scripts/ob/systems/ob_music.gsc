@@ -3,9 +3,9 @@
  * Script: scripts\ob\systems\ob_music.gsc
 *******************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_575d9c2bc5544ad1;
-#using script_73a03aaf11b641f5;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\utility\musicbank_utility.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

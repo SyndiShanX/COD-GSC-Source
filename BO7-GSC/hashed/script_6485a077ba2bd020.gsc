@@ -3,7 +3,7 @@
  * Script: hashed\script_6485a077ba2bd020.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_26449e17ccb5e71b;
 #using script_27f04264fa1bb0cd;
 #using script_31ee2a173f3499b7;
@@ -27,7 +27,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"helicopter", #"use", &usehelicopter);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"helicopter", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"helicopter", #"canautouse", &function_c2243f35e77648b2);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"helicopter", #"hash_1f119304435ec399", &function_f0017c9827c6c80e);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"helicopter", #"canspawn", &function_2e2835fa3b5c2a9e);
   utility::registersharedfunc(%"hash_1cc68ca83a7fc620", #"exitstart", &function_f673263c798b41ca);

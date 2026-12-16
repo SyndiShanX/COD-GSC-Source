@@ -3,7 +3,7 @@
  * Script: hashed\script_261e315c49e5e4ef.gsc
 **********************************************/
 
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\script;
 #using scripts\common\utility;

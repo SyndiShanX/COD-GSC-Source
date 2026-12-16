@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_281f743dd62ba3d7;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_56e2519a4d33f9a2;
 #using script_6995a3eb7d571a9f;
 #using script_aa3bac81ad4fc8e;

@@ -3,9 +3,9 @@
  * Script: hashed\script_4b83724b6ad1f6d.gsc
 *********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_1ff57d66a05aaa52;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_telescope.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

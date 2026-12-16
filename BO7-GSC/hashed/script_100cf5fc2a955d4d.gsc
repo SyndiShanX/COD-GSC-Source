@@ -3,7 +3,7 @@
  * Script: hashed\script_100cf5fc2a955d4d.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\damage;

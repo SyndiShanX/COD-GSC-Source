@@ -3,7 +3,7 @@
  * Script: scripts\common\ai\aitypes\zombie_viper_mini\zombie_viper_mini_metabones.gsc
 ***************************************************************************************/
 
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using scripts\asm\asm;
 #using scripts\common\ai\aitypes\zombie_viper_mini\zombie_viper_mini;
 #using scripts\common\metabone;

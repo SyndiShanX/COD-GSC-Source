@@ -3,7 +3,7 @@
  * Script: hashed\script_130d36f66baea3af.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using scripts\common\script;
 #using scripts\common\utility;
 

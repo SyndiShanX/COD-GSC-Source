@@ -3,9 +3,9 @@
  * Script: hashed\script_3df72947b6b02061.gsc
 **********************************************/
 
-#using script_330947e3aa023142;
-#using script_5835ef97e6134ebe;
-#using script_5f4cd8a8f8b2a458;
+#using scripts\mp\maps\mp_sat_rm_village\mp_sat_rm_village_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_village\gen\mp_sat_rm_village_art.gsc;
+#using scripts\mp\maps\mp_sat_rm_village\mp_sat_rm_village_lighting.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

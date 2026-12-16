@@ -5,11 +5,11 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_26633cc19c31f1db;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3c8ea7f78632414c;
 #using script_400030cfadc03f31;
 #using script_4f9ce8d249a99f4a;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\math;
 #using scripts\common\script;
 #using scripts\common\system;

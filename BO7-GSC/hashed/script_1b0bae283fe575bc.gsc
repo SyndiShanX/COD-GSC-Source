@@ -3,8 +3,8 @@
  * Script: hashed\script_1b0bae283fe575bc.gsc
 **********************************************/
 
-#using script_40ef2aaf893fbec9;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\maps\zm_sat_firefly\zm_sat_firefly_script_garage.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

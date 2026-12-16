@@ -7,7 +7,7 @@
 #using script_35ea2ad71d73089b;
 #using script_4f9ce8d249a99f4a;
 #using script_56e2519a4d33f9a2;
-#using script_5a8c477067090fe4;
+#using scripts\mp\common\equipment\haywire.gsc;
 #using script_641f981cc2b70c1a;
 #using script_69b805511ed79cb8;
 #using script_785265c2027066bf;

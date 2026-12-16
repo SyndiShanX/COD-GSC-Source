@@ -3,7 +3,7 @@
  * Script: hashed\script_30cced411ccf372c.gsc
 **********************************************/
 
-#using script_2a32cdb96db94cf;
+#using scripts\zm\zm_player.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

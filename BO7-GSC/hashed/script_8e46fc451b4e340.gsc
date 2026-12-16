@@ -3,7 +3,7 @@
  * Script: hashed\script_8e46fc451b4e340.gsc
 *********************************************/
 
-#using script_2ffe6b9e7733fa59;
+#using scripts\mp\ob\points.gsc;
 #using script_3ab6e780a7cbd499;
 
 #namespace namespace_e3929a09068f219a;

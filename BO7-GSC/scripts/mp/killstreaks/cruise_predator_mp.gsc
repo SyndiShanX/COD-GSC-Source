@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\cruise_predator_mp.gsc
 *********************************************************/
 
-#using script_39d6745b45df6997;
+#using scripts\mp\killstreaks\cruise_predator.gsc;
 #using scripts\common\utility;
 #using scripts\mp\events;
 #using scripts\mp\killstreaks\killstreaks;

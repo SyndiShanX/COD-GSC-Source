@@ -3,9 +3,9 @@
  * Script: hashed\script_3d4b3584d0660f20.gsc
 **********************************************/
 
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2ac9beb1e2a3768f;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_5ee6e4822826d120;
 #using script_61b40095fd0502f0;
 #using script_636bd827a012af12;

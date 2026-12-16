@@ -3,10 +3,10 @@
  * Script: hashed\script_53fe1a91461cecb9.gsc
 **********************************************/
 
-#using script_28320ecc98c34e49;
+#using scripts\mp\br\gametypes\br.gsc;
 #using script_47a7dd805c87b33f;
 #using script_7b1e082b2533e255;
-#using script_d635bcdc5850bf7;
+#using scripts\mp\br\gametypes\br_ending.gsc;
 #using scripts\common\utility;
 #using scripts\mp\gamelogic;
 

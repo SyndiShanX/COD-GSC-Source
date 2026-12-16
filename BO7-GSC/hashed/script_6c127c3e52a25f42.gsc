@@ -5,8 +5,8 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_41ca4cfec8297132;
-#using script_5690feaa6b54a81f;
-#using script_638d701d263ee1ed;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;

@@ -3,15 +3,15 @@
  * Script: hashed\script_4e8d311726bc0556.gsc
 **********************************************/
 
-#using script_1caeae196852962;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3ceee332bf1eaf4b;
 #using script_49e4a4c208f44b76;
-#using script_4bff9d64f9f711a3;
-#using script_5925e714a9b193a8;
-#using script_6e874715492d7515;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_c130.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\utility;
 #using scripts\mp\hud_message;
 

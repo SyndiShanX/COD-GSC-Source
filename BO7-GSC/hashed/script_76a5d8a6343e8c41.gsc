@@ -3,7 +3,7 @@
  * Script: hashed\script_76a5d8a6343e8c41.gsc
 **********************************************/
 
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\mp\loot\common_item;
@@ -26,7 +26,7 @@ function function_25345dc374999c2b() {
 
   common_item::function_4b30c091d3b04a25("perk");
   common_item::function_84174b793b5fe9a7("perk", #"use", &use_perk);
-  common_item::function_84174b793b5fe9a7("perk", #"hash_7e229a719d57bfe1", &utility::always_false);
+  common_item::function_84174b793b5fe9a7("perk", #"canautouse", &utility::always_false);
   common_item::function_84174b793b5fe9a7("perk", #"hash_9e49dfaa7c147654", &can_use_perk);
   common_item::function_84174b793b5fe9a7("perk", #"hash_2d3b76ff260f2d68", &function_541e93a9762816e8);
   common_item::function_84174b793b5fe9a7("perk", #"database_additem", &function_f448700e00dfef8d);

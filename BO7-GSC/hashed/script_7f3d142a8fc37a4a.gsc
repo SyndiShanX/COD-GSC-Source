@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_208a12cbcccbfa63;
-#using script_23131bd305bbd11b;
+#using scripts\mp\crafting_table.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\mp\damage;

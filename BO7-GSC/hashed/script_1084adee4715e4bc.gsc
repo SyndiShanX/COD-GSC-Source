@@ -3,7 +3,7 @@
  * Script: hashed\script_1084adee4715e4bc.gsc
 **********************************************/
 
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\autotests\autotests;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

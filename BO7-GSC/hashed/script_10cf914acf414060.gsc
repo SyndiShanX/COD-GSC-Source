@@ -4,28 +4,28 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_19050e12e1446bb4;
-#using script_1aae2eb1ef28b239;
+#using scripts\mp\tripwire.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1d595888aac12e52;
-#using script_27623f7ac600060c;
-#using script_285497d06aec3901;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\ob\jailbreak_machine.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
-#using script_30152080457bb762;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\ob\systems\ob_locksandkeys.gsc;
 #using script_30a611dc97bb45c;
-#using script_39ed36ec8127fdd0;
-#using script_3a459cb70cbfb426;
+#using scripts\mp\ob\systems\ob_music.gsc;
+#using scripts\mp\common\equipment\at_mine.gsc;
 #using script_3ab6e780a7cbd499;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_5c67a8e3564266df;
 #using script_60cd1c57e94be8d7;
-#using script_6d32c773f74edb3d;
-#using script_6fd2f8dba4845b5a;
-#using script_73a03aaf11b641f5;
+#using scripts\mp\ob\ob_soldier_util.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_78c71390bb3043df;
 #using script_96d3ed6f46e10f4;
-#using script_a27124fa08ab811;
-#using script_f01501ac138f999;
+#using scripts\mp\ob\systems\ob_humans.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai\ai_spawn_director;
@@ -43,7 +43,7 @@
 #namespace namespace_ffbe7c041054dc96;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_213e9f5af6cc22cf", #"activity_common", &function_74e7ba836873b011, undefined);
+  system::register(#"ob_activity_merc_stronghold", #"activity_common", &function_74e7ba836873b011, undefined);
 }
 
 function private function_74e7ba836873b011() {

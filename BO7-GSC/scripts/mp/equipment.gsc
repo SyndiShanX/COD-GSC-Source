@@ -4,7 +4,7 @@
 **************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2b51dca51198db31;
 #using script_2bf5529af94c9a0;
 #using script_2d7afcaab397c334;
@@ -13,10 +13,10 @@
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
-#using script_562c77a4eda834c6;
+#using scripts\mp\gestures.gsc;
 #using script_63a08d721a3267bc;
 #using script_6995a3eb7d571a9f;
-#using script_6a15e432500b045a;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
 #using script_7349d2e65d470f3b;
 #using script_734dce84c468439b;
 #using script_7b1e082b2533e255;

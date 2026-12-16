@@ -3,8 +3,8 @@
  * Script: hashed\script_b41552f55aa81d0.gsc
 *********************************************/
 
-#using script_3d1056703e480320;
-#using script_608c50392df8c7d1;
+#using scripts\mp\equipment\haywire.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\utility;

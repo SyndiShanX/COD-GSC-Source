@@ -3,25 +3,25 @@
  * Script: scripts\common\ai\aitypes\zombie_phobos\zombie_phobos.gsc
 *********************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1f14fd3ab70df73b;
-#using script_1f2efc9aa0b828dc;
-#using script_380194b81c38cd1a;
-#using script_38bf59b696e85857;
-#using script_3b2bc94f89bfce04;
-#using script_3ff59e7e6c39c05f;
-#using script_4021b4ae35d7cc31;
-#using script_40855c3e2afd73f4;
-#using script_4bd418e0654b69e5;
-#using script_4d010b95de45c8b1;
-#using script_5ff46d0bfc571e71;
-#using script_6c2f6a14fa53759e;
-#using script_6cff0e2cbf0ff341;
-#using script_6f66d4820ddf84f2;
-#using script_7129baf8ee832ed2;
-#using script_7bacc3dc7e169bff;
-#using script_8f5fd77c34416a9;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_jumpout.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_puke.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_vox.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_melee.gsc;
+#using scripts\mp\agents\nearby_player_scaling.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_collision.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_audio.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_spithose.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_tail_slam.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_head.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_leap.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_spit.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_move.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_roar.gsc;
+#using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_enraged.gsc;
 #using scripts\common\ai;
 #using scripts\common\ai\aitypes\zombie_phobos\zombie_phobos_metabones;
 #using scripts\common\callbacks;

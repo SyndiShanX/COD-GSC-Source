@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_2fe74ee229c972c3;
-#using script_661434d5dbcf80dd;
+#using scripts\mp\ammopouch.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\armor;

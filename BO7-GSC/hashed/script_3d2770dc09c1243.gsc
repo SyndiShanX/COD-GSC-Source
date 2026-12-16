@@ -8,8 +8,8 @@
 #using script_2986aa4b0ff2bddf;
 #using script_2d110487966779fc;
 #using script_47e50634bcd54a6d;
-#using script_4bff9d64f9f711a3;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_c130.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_77aea2ef08e83635;
 #using script_79a6268aa7298ac4;
 #using script_dfbffa20f9a73d;

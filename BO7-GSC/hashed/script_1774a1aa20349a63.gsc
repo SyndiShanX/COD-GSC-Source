@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_633a6a3dbebf725c;
+#using scripts\mp\ammomods\shadowvortex.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\throttle;

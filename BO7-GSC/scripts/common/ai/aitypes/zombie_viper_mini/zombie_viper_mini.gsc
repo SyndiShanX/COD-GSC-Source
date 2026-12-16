@@ -3,13 +3,13 @@
  * Script: scripts\common\ai\aitypes\zombie_viper_mini\zombie_viper_mini.gsc
 *****************************************************************************/
 
-#using script_151f9510acfc6ac9;
-#using script_1622db5f27c31c3f;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_projectile_attack.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
-#using script_2504e76a9fdd60f9;
-#using script_4e2ccef041d697aa;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\zombie_viper_mini\zombie_viper_mini_audio.gsc;
+#using scripts\common\ai\aitypes\zombie_viper_mini\zombie_viper_mini_shield.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_9add55567111158;
 #using scripts\asm\asm;
 #using scripts\common\ai;

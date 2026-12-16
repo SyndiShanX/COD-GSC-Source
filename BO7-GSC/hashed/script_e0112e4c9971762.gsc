@@ -12,7 +12,7 @@
 function function_25345dc374999c2b() {
   common_item::function_4b30c091d3b04a25("perk");
   common_item::function_84174b793b5fe9a7("perk", #"use", &function_af93f5340a696e9f);
-  common_item::function_84174b793b5fe9a7("perk", #"hash_7e229a719d57bfe1", &function_d37d521f98011b3e);
+  common_item::function_84174b793b5fe9a7("perk", #"canautouse", &function_d37d521f98011b3e);
   common_item::function_84174b793b5fe9a7("perk", #"hash_9e49dfaa7c147654", &function_d37d521f98011b3e);
   common_item::function_84174b793b5fe9a7("perk", #"hash_2d3b76ff260f2d68", &function_541e93a9762816e8);
 }

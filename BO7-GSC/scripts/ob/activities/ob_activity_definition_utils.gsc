@@ -3,7 +3,7 @@
  * Script: scripts\ob\activities\ob_activity_definition_utils.gsc
 ******************************************************************/
 
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\mp\rank;

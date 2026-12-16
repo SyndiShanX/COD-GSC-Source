@@ -19,7 +19,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"firstperson", #"use", &usefirstperson, "item_firstperson");
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"firstperson", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"firstperson", #"canautouse", &function_c2243f35e77648b2);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"firstperson", #"canspawn", &function_2e2835fa3b5c2a9e);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"firstperson", #"hash_3836c356bfe5bc30", &function_2c983537c15e53e7);
   namespace_c6844df2197438db::function_4ac735395b173fe("ztron_pickup_1p_intro_OS", "evt_ztron_pickup_firstperson_enter_2d");

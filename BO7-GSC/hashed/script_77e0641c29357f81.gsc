@@ -3,9 +3,9 @@
  * Script: hashed\script_77e0641c29357f81.gsc
 **********************************************/
 
-#using script_3a533236ede3d122;
-#using script_4ee40bd0f462bab8;
-#using script_c8bf9159174083a;
+#using scripts\mp\maps\mp_sat_shipyard\mp_sat_shipyard_fx.gsc;
+#using scripts\mp\maps\mp_sat_shipyard\mp_sat_shipyard_lighting.gsc;
+#using scripts\mp\maps\mp_sat_shipyard\gen\mp_sat_shipyard_art.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\compass;
 #using scripts\mp\load;

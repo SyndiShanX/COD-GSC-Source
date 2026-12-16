@@ -5,7 +5,7 @@
 
 #using script_208a12cbcccbfa63;
 #using script_209a67eebb325da8;
-#using script_4440095dbe990b46;
+#using scripts\mp\structspawnconfig.gsc;
 #using scripts\common\devgui;
 #using scripts\common\killstreaks\killstreak_shared;
 #using scripts\common\trace;

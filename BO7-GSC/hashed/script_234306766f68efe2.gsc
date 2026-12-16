@@ -3,7 +3,7 @@
  * Script: hashed\script_234306766f68efe2.gsc
 **********************************************/
 
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using scripts\common\utility;
 #using scripts\mp\challenges;
 #using scripts\mp\gametypes\br_analytics;
@@ -22,7 +22,7 @@ function autoexec init() {
 function function_7fbefcaff444fcce() {
   common_item::function_4b30c091d3b04a25("perk");
   common_item::function_84174b793b5fe9a7("perk", #"use", &function_64940c9cf32e23d);
-  common_item::function_84174b793b5fe9a7("perk", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  common_item::function_84174b793b5fe9a7("perk", #"canautouse", &function_c2243f35e77648b2);
   common_item::function_84174b793b5fe9a7("perk", #"hash_9e49dfaa7c147654", &function_b61432f518934c0f);
   common_item::function_84174b793b5fe9a7("perk", #"hash_2d3b76ff260f2d68", &function_adfb1042da94470f);
   common_item::function_84174b793b5fe9a7("perk", #"hash_e2da6c78fc49f200", &function_5cf54d96a17a99ed);

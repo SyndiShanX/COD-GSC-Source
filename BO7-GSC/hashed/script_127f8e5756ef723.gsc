@@ -3,7 +3,7 @@
  * Script: hashed\script_127f8e5756ef723.gsc
 *********************************************/
 
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\throttle;
 #using scripts\mp\loot\common_item;

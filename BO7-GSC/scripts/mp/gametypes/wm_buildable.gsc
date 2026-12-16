@@ -5,7 +5,7 @@
 
 #using script_26f5997b01261edd;
 #using script_2bf5529af94c9a0;
-#using script_35e1a0bf98fae03a;
+#using scripts\mp\br\gametypes\br_safecrack_quest.gsc;
 #using script_3c8ea7f78632414c;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;

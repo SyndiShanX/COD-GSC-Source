@@ -3,20 +3,20 @@
  * Script: scripts\aitypes\zombie_callisto\zombie_callisto.gsc
 ***************************************************************/
 
-#using script_1123b92cd0ff523f;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_medal.gsc;
 #using script_1b396f50949abc02;
 #using script_2257e7d3e6c39148;
-#using script_33637fc798f42576;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_audio.gsc;
 #using script_38c251115537f16e;
 #using script_3badb8914eb5ac16;
-#using script_40d6cec0134e51fc;
-#using script_466e63292002f5df;
-#using script_48e4d1bdd858ef6a;
-#using script_63f5383497861e9b;
-#using script_6a87c475bba42f5f;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_melee_mode.gsc;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_wound.gsc;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_zombeehive.gsc;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_zombees.gsc;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_vehicle_attack.gsc;
 #using script_7edf952f8921aa6b;
-#using script_7fa749c6de95b236;
-#using script_a932b5731695784;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_roar.gsc;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_claw_attack.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

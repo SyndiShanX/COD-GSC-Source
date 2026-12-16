@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_76a5a0fecaa92dae;
-#using script_7df061afe12b8318;
+#using scripts\mp\wallbuy.gsc;
 #using scripts\common\system;
 
 #namespace namespace_ded2d35ac5e891d4;

@@ -3,12 +3,12 @@
  * Script: hashed\script_602540919c7f6f7d.gsc
 **********************************************/
 
-#using script_2bdf8eafdb703418;
-#using script_354ffedb88b6691e;
+#using scripts\mp\zm\gametypes\zm_rb_echo.gsc;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis_ltm_echo_cs.gsc;
 #using script_3ee737e622a49ddb;
 #using script_49e4a4c208f44b76;
-#using script_4b576523c81e6ee3;
-#using script_6f3813f0ad1fc030;
+#using scripts\mp\perk_machines.gsc;
+#using scripts\mp\zm\maps\zm_sat_mantis\systems\zm_sat_mantis_destructibles.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

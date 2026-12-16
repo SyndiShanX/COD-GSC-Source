@@ -5,18 +5,18 @@
 
 #using script_1637b912f50c85d2;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_2aa77b5f4dfc2051;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3c8ea7f78632414c;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
-#using script_515da5efd18c91fc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\br\gametypes\br_circle_peek.gsc;
 #using script_53d999e26576a580;
-#using script_5925e714a9b193a8;
-#using script_6a15e432500b045a;
-#using script_6e874715492d7515;
-#using script_7acec0c0a67ad677;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

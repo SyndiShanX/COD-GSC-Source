@@ -5,15 +5,15 @@
 
 #using script_1637b912f50c85d2;
 #using script_17267ea0966a3768;
-#using script_1caeae196852962;
-#using script_23bed1d401001564;
-#using script_255deb6b2aeb2dfd;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_vip_quest.gsc;
+#using scripts\mp\br\gametypes\br_assassination_quest.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_3e64ce907951397b;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_5560f3066718e34c;
-#using script_651411145972e333;
-#using script_86b2d0e5abc6da7;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
+#using scripts\mp\br\gametypes\br_scavenger_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

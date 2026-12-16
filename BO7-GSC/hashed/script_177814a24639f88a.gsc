@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_4b6117e9579324ad;
+#using scripts\mp\common\equipment\monkey_bomb.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\battlechatter_mp;

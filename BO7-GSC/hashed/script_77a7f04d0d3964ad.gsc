@@ -5,7 +5,7 @@
 
 #using script_1847cd33f2e06647;
 #using script_21a04df18edbd7c9;
-#using script_2e781d07aab11f1f;
+#using scripts\mp\zm\globallogic.gsc;
 #using script_31ee2a173f3499b7;
 #using script_353e34c229ca1589;
 #using script_380ce71bf263d28b;

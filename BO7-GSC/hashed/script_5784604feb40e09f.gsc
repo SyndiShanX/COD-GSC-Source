@@ -5,14 +5,14 @@
 
 #using script_12a881b6c7ad6f5e;
 #using script_16ea1b94f0f381b3;
-#using script_1eaef12e871bbd2;
+#using scripts\mp\maps\mp_sat_rm_nt2025\mp_sat_rm_nt2025_lighting.gsc;
 #using script_22f61a68d5c6190b;
 #using script_353e34c229ca1589;
 #using script_49e4a4c208f44b76;
-#using script_4fed313e48c639da;
-#using script_561499fc862ecc04;
+#using scripts\mp\maps\mp_sat_rm_nt2025\gen\mp_sat_rm_nt2025_art.gsc;
+#using scripts\mp\maps\mp_sat_rm_nt2025\mp_sat_rm_nt2025_fx.gsc;
 #using script_56e2519a4d33f9a2;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using script_7c5632db7555b4f5;
 #using script_df8c162c8d4de02;
 #using scripts\common\callbacks;

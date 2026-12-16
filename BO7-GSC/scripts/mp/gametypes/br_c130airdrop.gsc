@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\br_c130airdrop.gsc
 ***************************************************/
 
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_3c9b67071a28b0ed;
 #using scripts\common\script;
 #using scripts\common\trace;

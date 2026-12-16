@@ -3,9 +3,9 @@
  * Script: scripts\mp\killstreaks\helper_drone.gsc
 ***************************************************/
 
-#using script_42831e17551507bf;
-#using script_6f918cddb2eb977e;
-#using script_6fc00a129d5e5f8a;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\killstreaks\assault_drone.gsc;
+#using scripts\mp\utility\train_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\elevators;
 #using scripts\common\targetmarkergroups;

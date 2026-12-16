@@ -5,8 +5,8 @@
 
 #using script_11135abf83b49078;
 #using script_14f857806c1ea0cc;
-#using script_151f9510acfc6ac9;
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_190e128009243fcb;
 #using script_1ccff940e7de18ed;
@@ -14,7 +14,7 @@
 #using script_1fc20b38e0fc8291;
 #using script_38a61e43967bfd11;
 #using script_46e6a605b00ce67c;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_4cc8a0ecc1f50901;
 #using script_5cda26b07ee216bf;
 #using script_5d3960c405a24eb9;
@@ -22,9 +22,9 @@
 #using script_640b69521097c6a5;
 #using script_67ffbe87dc9436fa;
 #using script_6a71daf1a601e6f5;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_6de1b9fbdf8db6bb;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_80384e18a067d91;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;

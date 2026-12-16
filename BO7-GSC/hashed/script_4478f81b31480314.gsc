@@ -3,8 +3,8 @@
  * Script: hashed\script_4478f81b31480314.gsc
 **********************************************/
 
-#using script_27623f7ac600060c;
-#using script_7bef99a2b184bfd5;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\content_manager.gsc;
 #using script_aa3bac81ad4fc8e;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

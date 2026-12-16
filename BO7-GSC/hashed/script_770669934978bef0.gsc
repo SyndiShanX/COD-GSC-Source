@@ -4,17 +4,17 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2bf5529af94c9a0;
 #using script_3e64ce907951397b;
-#using script_45795d34fc12632a;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
 #using script_486c4bb8f592ed72;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_599653855a4317f1;
 #using script_5999909e6e379c3a;
-#using script_5f2318e436282ba1;
+#using scripts\mp\br\gametypes\br_dmz_radiation.gsc;
 #using script_69ea0c12304c130;
 #using script_7f744468f2c6a371;
 #using script_c0066ee0cb9ef55;

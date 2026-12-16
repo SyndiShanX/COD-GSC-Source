@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_263974019a8ba3fa;
-#using script_35fb601da585a5f6;
-#using script_3a9d7a7cfee99885;
-#using script_f77d02678c2061d;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\utility\rejoin_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\script;
 #using scripts\common\utility;

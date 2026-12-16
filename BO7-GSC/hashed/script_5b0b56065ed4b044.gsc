@@ -3,13 +3,13 @@
  * Script: hashed\script_5b0b56065ed4b044.gsc
 **********************************************/
 
-#using script_14bca90b87a324c;
-#using script_28320ecc98c34e49;
-#using script_430db7aa7226b2f3;
+#using scripts\mp\br\gametypes\br_maphints.gsc;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_ai_encounters.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4bff9d64f9f711a3;
-#using script_5925e714a9b193a8;
-#using script_6f63cd4045c57150;
+#using scripts\mp\br\gametypes\br_c130.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_anims.gsc;
 
 #namespace namespace_85b75a62cd87e791;
 

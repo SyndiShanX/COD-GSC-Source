@@ -3,7 +3,7 @@
  * Script: hashed\script_51497c7579f0749c.gsc
 **********************************************/
 
-#using script_112673e9f8209cf8;
+#using scripts\common\ai\aitypes\bt_util.gsc;
 #using scripts\anim\shared;
 #using scripts\asm\soldier\death;
 #using scripts\common\utility;

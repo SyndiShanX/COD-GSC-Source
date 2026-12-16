@@ -5,11 +5,11 @@
 
 #using script_208a12cbcccbfa63;
 #using script_4f9ce8d249a99f4a;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_629fd7d4479d556d;
-#using script_67605b5c43809ec1;
+#using scripts\mp\quickprompt.gsc;
 #using script_6995a3eb7d571a9f;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\dev;
 #using scripts\common\system;

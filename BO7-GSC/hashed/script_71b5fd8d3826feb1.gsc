@@ -3,14 +3,14 @@
  * Script: hashed\script_71b5fd8d3826feb1.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_1caeae196852962;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2aa77b5f4dfc2051;
-#using script_31805e8ef07bfa53;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_3528d80049ffbcc0;
 #using script_3c73e783818a9a01;
 #using script_40ba88e19d658263;
@@ -18,11 +18,11 @@
 #using script_50a639638e0e98f7;
 #using script_53614ca43888b438;
 #using script_53d999e26576a580;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_60cd1c57e94be8d7;
-#using script_6a15e432500b045a;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
 #using script_7d28d246d9a74d6;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai\ai_spawn_director;

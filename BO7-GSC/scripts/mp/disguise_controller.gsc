@@ -3,8 +3,8 @@
  * Script: scripts\mp\disguise_controller.gsc
 **********************************************/
 
-#using script_45795d34fc12632a;
-#using script_45e06723853e90bc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
+#using scripts\mp\common\equipment\disguise.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_63a08d721a3267bc;
 #using scripts\common\utility;

@@ -3,25 +3,25 @@
  * Script: hashed\script_4c9bd9a3bf3f8cf7.gsc
 **********************************************/
 
-#using script_12e9f63dac5ec9fe;
+#using scripts\mp\br\gametypes\br_gulag.gsc;
 #using script_14d76aa023628152;
 #using script_194f8050b4a6d3a1;
 #using script_23eca243497ca70a;
 #using script_2444b97a3516cbb0;
 #using script_26ccbfe3954cacf4;
-#using script_28320ecc98c34e49;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_353e34c229ca1589;
 #using script_4a7080e904a6380e;
-#using script_4b19eeae27382e36;
+#using scripts\mp\br\gametypes\br_utility.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_6276e85e5a96fa38;
 #using script_72af5a878a9d3397;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using script_7b1e082b2533e255;
-#using script_c1669dee369bdb5;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\utility;
 #using scripts\mp\bots\bots;
 #using scripts\mp\bots\bots_gametype_br_super;

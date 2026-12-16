@@ -7,13 +7,13 @@
 #using script_26ccbfe3954cacf4;
 #using script_45f92bdf8beeb527;
 #using script_4a0d1f5f6be0f8c7;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
-#using script_59fa90977ebe24c4;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\objective_marker_bundle_helper_mp.gsc;
 #using script_5b557d6d63a5762a;
 #using script_69528c03da3f4e0f;
 #using script_71b5fd8d3826feb1;
-#using script_8e995bc27975aa1;
+#using scripts\mp\gametypes\br_gametype_bongo.gsc;
 #using script_cf99b3cf14a336f;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\anim;

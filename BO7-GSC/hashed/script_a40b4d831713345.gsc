@@ -3,9 +3,9 @@
  * Script: hashed\script_a40b4d831713345.gsc
 *********************************************/
 
-#using script_2ffa81eb11247344;
-#using script_69505ed1e5652abe;
-#using script_6bb7fc9443bd9bf8;
+#using scripts\mp\maps\mp_sat_coolant\mp_sat_coolant_lighting.gsc;
+#using scripts\mp\maps\mp_sat_coolant\mp_sat_coolant_fx.gsc;
+#using scripts\mp\maps\mp_sat_coolant\gen\mp_sat_coolant_art.gsc;
 #using scripts\mp\animation_suite;
 #using scripts\mp\compass;
 #using scripts\mp\load;

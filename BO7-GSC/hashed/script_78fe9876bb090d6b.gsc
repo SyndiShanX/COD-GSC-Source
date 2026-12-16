@@ -3,8 +3,8 @@
  * Script: hashed\script_78fe9876bb090d6b.gsc
 **********************************************/
 
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_b7a9ce0a2282b79;
 #using scripts\common\script;
 #using scripts\common\utility;

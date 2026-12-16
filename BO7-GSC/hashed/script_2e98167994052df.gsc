@@ -4,9 +4,9 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3ca070ee1ba8337c;
-#using script_6c2f6a14fa53759e;
-#using script_7129baf8ee832ed2;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_fd54ba823d404ad;
 #using scripts\asm\asm;
 #using scripts\common\ai\aitypes\zombie_neptune\zombie_neptune;

@@ -3,17 +3,17 @@
  * Script: hashed\script_3f29a58c17c32449.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_42f1b4ddcbbf98b4;
 #using script_44403a3c00963171;
 #using script_481cf6624aaf18dd;
-#using script_4cd18ca9a7233a86;
+#using scripts\mp\uav_tower.gsc;
 #using script_53c2c322b3861114;
-#using script_638d701d263ee1ed;
-#using script_f01501ac138f999;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

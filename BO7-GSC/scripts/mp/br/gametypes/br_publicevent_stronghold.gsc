@@ -3,7 +3,7 @@
  * Script: scripts\mp\br\gametypes\br_publicevent_stronghold.gsc
 *****************************************************************/
 
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using scripts\common\utility;
 
 #namespace br_publicevent_stronghold;

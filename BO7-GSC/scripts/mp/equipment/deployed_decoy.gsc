@@ -3,8 +3,8 @@
  * Script: scripts\mp\equipment\deployed_decoy.gsc
 ***************************************************/
 
-#using script_1e6436c24c84ed65;
-#using script_3d1056703e480320;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\equipment\haywire.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\elevators;
 #using scripts\common\math;

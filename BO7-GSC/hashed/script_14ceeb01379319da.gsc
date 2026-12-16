@@ -3,10 +3,10 @@
  * Script: hashed\script_14ceeb01379319da.gsc
 **********************************************/
 
-#using script_1d39a5cfaa26c5f;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_infils_common.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_353e34c229ca1589;
-#using script_4bff9d64f9f711a3;
+#using scripts\mp\br\gametypes\br_c130.gsc;
 #using scripts\common\devgui;
 #using scripts\common\scene;
 #using scripts\common\utility;

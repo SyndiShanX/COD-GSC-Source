@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_169d47bdecd29782;
-#using script_33a1b7b6fff66ada;
+#using scripts\mp\supers\drone_launcher.gsc;
 #using script_459d37d348a75c7f;
 #using scripts\common\callbacks;
 #using scripts\common\trace;

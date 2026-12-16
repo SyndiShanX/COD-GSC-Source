@@ -3,17 +3,17 @@
  * Script: hashed\script_149ff34eed9c940e.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_26633cc19c31f1db;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4a3480d2e0833b9b;
-#using script_4cf2f0ada9bfa864;
+#using scripts\mp\br\gametypes\br_gametype_bongo.gsc;
 #using script_53d999e26576a580;
 #using script_62b1bbb2845c8d38;
-#using script_6a15e432500b045a;
+#using scripts\mp\br\gametypes\br_analytics.gsc;
 #using script_73e4e47f896b8240;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;
@@ -261,7 +261,7 @@ function function_8d91dbbe93e5a68b(var_43afd42204b001ce) {
   var_c314dc369c906fbd = spawnscriptable(%"saw_scriptable_bongo_cradle_gas_bomb", missileorigin, missileangles);
   var_c314dc369c906fbd.var_43afd42204b001ce = var_43afd42204b001ce;
   instance.var_c314dc369c906fbd = var_c314dc369c906fbd;
-  playsoundatpos(var_43afd42204b001ce.var_838640e7c9cf34be.origin + (0, 0, 2500), #"hash_4f74628170cbe786");
+  playsoundatpos(var_43afd42204b001ce.var_838640e7c9cf34be.origin + (0, 0, 2500), #"evt_cradle_bomb_incoming_siren_01");
   wait time;
   missileent = spawn("script_model", missileorigin);
   missileent.angles = missileangles;

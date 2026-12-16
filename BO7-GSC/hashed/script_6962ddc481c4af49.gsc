@@ -3,10 +3,10 @@
  * Script: hashed\script_6962ddc481c4af49.gsc
 **********************************************/
 
-#using script_43d9ab9f7b0ea793;
-#using script_4b12601ad9ca80f1;
-#using script_6e874715492d7515;
-#using script_6f2fe508a41b56d5;
+#using scripts\mp\br\gametypes\br_twotwo_gulag.gsc;
+#using scripts\mp\br\gametypes\br_ai_gulag.gsc;
+#using scripts\mp\br\gametypes\br_gametypes.gsc;
+#using scripts\mp\br\gametypes\br_dom_gulag.gsc;
 #using script_71c7d79a732a4312;
 #using scripts\common\script;
 

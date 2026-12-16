@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_ending_cq.gsc
 *************************************************/
 
-#using script_3d06c41d9bc72c6e;
-#using script_43a8093656c84856;
+#using scripts\mp\utility\audio_utility.gsc;
+#using scripts\mp\music_br.gsc;
 #using scripts\common\scene;
 #using scripts\common\script;
 #using scripts\common\ui;

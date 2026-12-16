@@ -4,14 +4,14 @@
 *******************************************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3774b0533d79d9a0;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_4fa22bc28608e9bd;
-#using script_5a066818bbd675a6;
+#using scripts\common\ai\aitypes\zombie_disciple\zombie_disciple_passive_spawn.gsc;
 #using script_63647a1499c0ba49;
 #using script_667342288b9d34f2;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using script_7729cb692e91498a;
 #using script_7ea6a500235b9e44;
 #using script_ac32c5a74321662;

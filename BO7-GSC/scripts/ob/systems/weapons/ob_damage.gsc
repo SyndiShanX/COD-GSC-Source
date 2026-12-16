@@ -6,7 +6,7 @@
 #using script_169d47bdecd29782;
 #using script_16ea1b94f0f381b3;
 #using script_3e14de319bce19ea;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_77be8cd2b6610d5;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

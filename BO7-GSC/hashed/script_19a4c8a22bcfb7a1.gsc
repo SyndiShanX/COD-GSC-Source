@@ -3,13 +3,13 @@
  * Script: hashed\script_19a4c8a22bcfb7a1.gsc
 **********************************************/
 
-#using script_2d3340a1fd855682;
-#using script_3272fef1244d8698;
+#using scripts\mp\maps\mp_sat_rm_raid\mp_sat_rm_raid_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_raid\mp_sat_rm_raid_lighting.gsc;
 #using script_33e3590e7eb028f3;
 #using script_49e4a4c208f44b76;
 #using script_6454dce02f69d251;
 #using script_7787612c171213e1;
-#using script_7c8e5b72096904a4;
+#using scripts\mp\maps\mp_sat_rm_raid\gen\mp_sat_rm_raid_art.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\compass;

@@ -3,8 +3,8 @@
  * Script: scripts\mp\zm\systems\aitypes\zm_zombie_shade.gsc
 *************************************************************/
 
-#using script_3ca070ee1ba8337c;
-#using script_4e3b2b1d9542e66b;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
 #using scripts\common\callbacks;
 
 #namespace namespace_66884ca1b30f627c;

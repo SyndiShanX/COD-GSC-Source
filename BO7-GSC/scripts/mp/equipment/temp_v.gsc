@@ -3,8 +3,8 @@
  * Script: scripts\mp\equipment\temp_v.gsc
 *******************************************/
 
-#using script_1c1c075eae656377;
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\utility\audio_utility.gsc;
 #using script_75ec3104e260fc21;
 #using scripts\common\utility;
 #using scripts\mp\equipment\temp_v_melee_superpower;

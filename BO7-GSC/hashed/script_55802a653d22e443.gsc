@@ -3,8 +3,8 @@
  * Script: hashed\script_55802a653d22e443.gsc
 **********************************************/
 
-#using script_25a8fa2ac8997425;
-#using script_31e159e3b40e909e;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\zm\systems\relics\zm_relic_challenges.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 

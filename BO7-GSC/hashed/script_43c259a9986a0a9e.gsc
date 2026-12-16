@@ -3,9 +3,9 @@
  * Script: hashed\script_43c259a9986a0a9e.gsc
 **********************************************/
 
-#using script_25a8fa2ac8997425;
-#using script_27623f7ac600060c;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\currency.gsc;
 #using script_54d7585f0a1791e6;
 #using scripts\common\utility;
 #using scripts\common\values;

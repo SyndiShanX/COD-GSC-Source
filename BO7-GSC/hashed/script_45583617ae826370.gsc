@@ -3,19 +3,19 @@
  * Script: hashed\script_45583617ae826370.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_1caeae196852962;
-#using script_3290191a2f4fb417;
-#using script_45795d34fc12632a;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
+#using scripts\mp\common\equipment\geiger_counter.gsc;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_486c4bb8f592ed72;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_599653855a4317f1;
-#using script_5f2318e436282ba1;
+#using scripts\mp\br\gametypes\br_dmz_radiation.gsc;
 #using script_c0066ee0cb9ef55;
 #using scripts\common\script;
 #using scripts\common\utility;

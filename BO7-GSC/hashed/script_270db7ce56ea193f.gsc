@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2dd474dd34f5b91d;
-#using script_43a8093656c84856;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\music_br.gsc;
 #using scripts\common\math;
 #using scripts\common\omnvar_utility;
 #using scripts\common\trace;

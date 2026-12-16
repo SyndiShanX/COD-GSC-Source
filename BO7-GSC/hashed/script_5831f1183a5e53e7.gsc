@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_27f04264fa1bb0cd;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_46a67238111daff0;
 #using script_5151aa1c43d055dc;
 #using script_678806a161fee2b3;
@@ -119,7 +119,6 @@ function private function_f2955b005751881f(trigger) {
   asm::function_24133a663bba593c();
 
   while(isalive(self) && isDefined(trigger) && self istouching(trigger)) {
-
     wait 0.5;
   }
 

@@ -3,11 +3,11 @@
  * Script: hashed\script_f945c530220cb83.gsc
 *********************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_2cd07641bf71242a;
 #using script_359b0b3edb7487ee;
 #using script_612247297c9694c8;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_769dd81873f99e4f;
 #using scripts\asm\asm;
 #using scripts\asm\shared\variant_asm;

@@ -3,8 +3,8 @@
  * Script: scripts\mp\supers\super_suppression_rounds.gsc
 **********************************************************/
 
-#using script_1c1c075eae656377;
-#using script_21ccec1b02773674;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\utility\callback_group.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\utility;
 #using scripts\common\values;

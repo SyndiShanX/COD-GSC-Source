@@ -4,24 +4,24 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
-#using script_2ffe6b9e7733fa59;
-#using script_30152080457bb762;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\ob\points.gsc;
+#using scripts\mp\ob\systems\ob_locksandkeys.gsc;
 #using script_30a611dc97bb45c;
 #using script_3ab6e780a7cbd499;
-#using script_4eb10b8076cd40c;
-#using script_52000d51c914acf6;
+#using scripts\common\ai\aitypes\stealth.gsc;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
 #using script_60cd1c57e94be8d7;
-#using script_6c2f6a14fa53759e;
-#using script_6d32c773f74edb3d;
-#using script_6fd2f8dba4845b5a;
-#using script_73a03aaf11b641f5;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\ob\ob_soldier_util.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_7775f591698cd091;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

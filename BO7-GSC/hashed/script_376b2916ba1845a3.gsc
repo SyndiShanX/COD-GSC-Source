@@ -3,7 +3,7 @@
  * Script: hashed\script_376b2916ba1845a3.gsc
 **********************************************/
 
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\callbacks;
 
 #namespace specialty_looter;

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_21a04df18edbd7c9;
-#using script_4df88f92d46bd747;
+#using scripts\mp\loot\common_item_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

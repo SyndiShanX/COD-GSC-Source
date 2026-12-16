@@ -3,16 +3,16 @@
  * Script: hashed\script_d4343cc8d54c793.gsc
 *********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
 #using script_2d7afcaab397c334;
 #using script_3c8ea7f78632414c;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_4f9ce8d249a99f4a;
 #using script_596b87215f1ff115;
 #using script_6549c4611bbb9960;
-#using script_65b3f2452e7f22e0;
+#using scripts\mp\common\equipment\flash_grenade.gsc;
 #using script_762e73cd6088bff;
 #using script_7af4b8f37e520205;
 #using script_7b1e082b2533e255;

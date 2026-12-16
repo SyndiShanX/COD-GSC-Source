@@ -4,13 +4,13 @@
 **********************************************/
 
 #using script_120071a48c5721b9;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_3256648b54dbcce4;
 #using script_331ef457bc246ab7;
-#using script_3774b0533d79d9a0;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_636bd827a012af12;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\ai\aitypes\aries_boss\aries_boss;

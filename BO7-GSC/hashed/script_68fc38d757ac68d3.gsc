@@ -4,16 +4,16 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_294bdda953661ca4;
 #using script_3c8ea7f78632414c;
 #using script_44d041e3f6378fc4;
-#using script_45795d34fc12632a;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_gametype_dmz.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_486c4bb8f592ed72;
-#using script_5f2318e436282ba1;
+#using scripts\mp\br\gametypes\br_dmz_radiation.gsc;
 #using script_c0066ee0cb9ef55;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\ai_fortress;

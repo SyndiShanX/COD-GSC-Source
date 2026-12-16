@@ -3,7 +3,7 @@
  * Script: scripts\mp\killstreaks\uav_bigmap_mp.gsc
 ****************************************************/
 
-#using script_66e44b031800298f;
+#using scripts\mp\killstreaks\uav_bigmap.gsc;
 #using scripts\mp\killstreaks\killstreaks;
 
 #namespace uav_bigmap_mp;

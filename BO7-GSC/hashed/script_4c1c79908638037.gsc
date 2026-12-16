@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2097ba89a07c57e4;
+#using scripts\common\intel.gsc;
 #using script_49e4a4c208f44b76;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;

@@ -3,8 +3,8 @@
  * Script: hashed\script_654331b73425c043.gsc
 **********************************************/
 
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
 #using script_762e73cd6088bff;
 #using scripts\common\callbacks;
 #using scripts\common\system;
@@ -28,14 +28,14 @@ function function_355b839b4ac3e514() {
 
   common_item::function_4b30c091d3b04a25("perk_rig");
   common_item::function_84174b793b5fe9a7("perk_rig", #"use", &function_345913acfca065c9);
-  common_item::function_84174b793b5fe9a7("perk_rig", #"hash_7e229a719d57bfe1", &function_345913acfca065c9);
+  common_item::function_84174b793b5fe9a7("perk_rig", #"canautouse", &function_345913acfca065c9);
   common_item::function_84174b793b5fe9a7("perk_rig", #"hash_9e49dfaa7c147654", &function_7f4b195f9f5ac06f);
   common_item::function_84174b793b5fe9a7("perk_rig", #"hash_3b20384273982dc8", &function_15f8358a34a0e49b);
   common_item::function_84174b793b5fe9a7("perk_rig", #"hash_3a8f206ff8490fd2", &function_b0b92104f231af6b);
   common_item::function_84174b793b5fe9a7("perk_rig", #"getspawncount", &function_8a8fdcc39cb4a0b8);
   common_item::function_4b30c091d3b04a25("perk_rig_module");
   common_item::function_84174b793b5fe9a7("perk_rig_module", #"use", &function_77cf3c94e20111e5);
-  common_item::function_84174b793b5fe9a7("perk_rig_module", #"hash_7e229a719d57bfe1", &utility::always_false);
+  common_item::function_84174b793b5fe9a7("perk_rig_module", #"canautouse", &utility::always_false);
   common_item::function_84174b793b5fe9a7("perk_rig_module", #"hash_9e49dfaa7c147654", &function_50e02e416f9dfceb);
   common_item::function_84174b793b5fe9a7("perk_rig_module", #"hash_3b20384273982dc8", &function_ad775440fdf9c17);
   level.commonitem.var_ed61472acfd82ccc = [];

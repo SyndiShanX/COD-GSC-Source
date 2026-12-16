@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
-#using script_31805e8ef07bfa53;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using script_3ab6e780a7cbd499;
 #using script_56c5d4a1842a6f0c;
-#using script_5f2318e436282ba1;
-#using script_6fd2f8dba4845b5a;
+#using scripts\mp\br\gametypes\br_dmz_radiation.gsc;
+#using scripts\mp\ob\ob_interactions_util.gsc;
 #using script_c0066ee0cb9ef55;
 #using scripts\anim\utility;
 #using scripts\common\activity_nexus\activity_participation;
@@ -37,7 +37,7 @@ function function_f7e67b142e5c0110() {
   utility::flag_wait("common_items_init");
   common_item::function_4b30c091d3b04a25("activitystarter");
   common_item::function_84174b793b5fe9a7("activitystarter", #"use", &function_ca1008a00c603258);
-  common_item::function_84174b793b5fe9a7("activitystarter", #"hash_7e229a719d57bfe1", &function_4a0f3c1794b67700);
+  common_item::function_84174b793b5fe9a7("activitystarter", #"canautouse", &function_4a0f3c1794b67700);
   common_item::function_84174b793b5fe9a7("activitystarter", #"hash_9e49dfaa7c147654", &function_7e1ef2bf7ff6cb97);
   scriptable::scriptable_addusedcallbackbypart("nexus_activity_joiner_phone", &function_155f215f9079002a);
 

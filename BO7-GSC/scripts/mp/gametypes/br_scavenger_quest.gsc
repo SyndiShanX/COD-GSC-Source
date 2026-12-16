@@ -4,8 +4,8 @@
 *******************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_2dd474dd34f5b91d;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\script;
 #using scripts\common\utility;

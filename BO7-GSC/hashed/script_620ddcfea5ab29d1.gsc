@@ -6,7 +6,7 @@
 #using script_2b51dca51198db31;
 #using script_49e4a4c208f44b76;
 #using script_5ad24b30e5045cbe;
-#using script_6ed201c5af7d130e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\game_utility;
 #using scripts\common\system;

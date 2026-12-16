@@ -4,8 +4,8 @@
 ****************************************/
 
 #using script_353e34c229ca1589;
-#using script_398091378a840fd8;
-#using script_3fe8ff087627520e;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\mtx_weapon.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5ad24b30e5045cbe;

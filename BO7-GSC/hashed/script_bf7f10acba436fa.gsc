@@ -4,8 +4,8 @@
 *********************************************/
 
 #using script_117af1647d87ca8e;
-#using script_191ec2bcea8f4f11;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\autotests\autotests;
 #using scripts\autotests\autotests_utility;
 #using scripts\autotests\autotests_utility_bot;

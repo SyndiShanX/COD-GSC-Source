@@ -7,7 +7,7 @@
 #using script_16ea1b94f0f381b3;
 #using script_2bf5529af94c9a0;
 #using script_3c8ea7f78632414c;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

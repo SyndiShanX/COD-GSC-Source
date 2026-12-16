@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\disguise.gsc
 *********************************************/
 
-#using script_59bb0101c6219b18;
+#using scripts\mp\utility\vision_utility.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 #using scripts\mp\ai_mp_controller;

@@ -5,8 +5,8 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_4f9ce8d249a99f4a;
-#using script_6fd2f8dba4845b5a;
-#using script_7129baf8ee832ed2;
+#using scripts\mp\ob\ob_interactions_util.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_d4343cc8d54c793;
 #using scripts\anim\shared;
 #using scripts\asm\asm;

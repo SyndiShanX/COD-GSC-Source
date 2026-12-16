@@ -3,7 +3,7 @@
  * Script: hashed\script_a64520ec0df3518.gsc
 *********************************************/
 
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\script;
 #using scripts\common\utility;

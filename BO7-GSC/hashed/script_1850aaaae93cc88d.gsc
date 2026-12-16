@@ -11,8 +11,8 @@
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;
-#using script_5a8c477067090fe4;
-#using script_608c50392df8c7d1;
+#using scripts\mp\common\equipment\haywire.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using script_6549c4611bbb9960;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;

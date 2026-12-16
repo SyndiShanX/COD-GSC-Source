@@ -3,9 +3,9 @@
  * Script: hashed\script_4139c625b446185b.gsc
 **********************************************/
 
-#using script_151f9510acfc6ac9;
-#using script_40b59d0e3258fa0e;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_wander.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

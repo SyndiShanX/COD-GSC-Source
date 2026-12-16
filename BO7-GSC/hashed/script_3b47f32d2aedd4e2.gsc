@@ -3,7 +3,7 @@
  * Script: hashed\script_3b47f32d2aedd4e2.gsc
 **********************************************/
 
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_6276e85e5a96fa38;
 #using scripts\common\callbacks;
 #using scripts\common\system;
@@ -27,14 +27,14 @@ function function_cbcd7e6da76a5262() {
   } else {
     common_item::function_4b30c091d3b04a25("armor");
     common_item::function_84174b793b5fe9a7("armor", #"use", &use_armor_plate);
-    common_item::function_84174b793b5fe9a7("armor", #"hash_7e229a719d57bfe1", &function_8620d9d8ce3aaf36);
+    common_item::function_84174b793b5fe9a7("armor", #"canautouse", &function_8620d9d8ce3aaf36);
     common_item::function_84174b793b5fe9a7("armor", #"hash_9e49dfaa7c147654", &function_aca0b701e15e0d7f);
     common_item::function_84174b793b5fe9a7("armor", #"hash_3b20384273982dc8", &function_fb48805588341e87);
     common_item::function_84174b793b5fe9a7("armor", #"hash_3a8f206ff8490fd2", &function_a3b79e7b8cd5cbfb);
     common_item::function_84174b793b5fe9a7("armor", #"hash_2d3b76ff260f2d68", &function_332bec1984512059);
     common_item::function_4b30c091d3b04a25("plate_carrier");
     common_item::function_84174b793b5fe9a7("plate_carrier", #"use", &function_43ec22ff67329ea1);
-    common_item::function_84174b793b5fe9a7("plate_carrier", #"hash_7e229a719d57bfe1", &function_b678258172d3c849);
+    common_item::function_84174b793b5fe9a7("plate_carrier", #"canautouse", &function_b678258172d3c849);
     common_item::function_84174b793b5fe9a7("plate_carrier", #"hash_9e49dfaa7c147654", &function_c9f52bfb88194ea0);
     common_item::function_84174b793b5fe9a7("plate_carrier", #"hash_3b20384273982dc8", &function_f43cfa6854f9bc18);
     common_item::function_84174b793b5fe9a7("plate_carrier", #"hash_3a8f206ff8490fd2", &function_cd5ab3cc49a0c94);

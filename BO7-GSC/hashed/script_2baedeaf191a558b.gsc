@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_2ed4478111b4ea41;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\system;
@@ -88,7 +88,7 @@ function function_7d7c6a7334105586() {
     }
 
     if(isDefined(self.var_15c8a1faad39f870)) {
-      utility::callsharedfunc(#"pack_a_punch", #"hash_4fb89d74adceafac", self.var_3bf72dcd2775aa78, self.var_15c8a1faad39f870, 0);
+      utility::callsharedfunc(#"pack_a_punch", #"set_pap_level", self.var_3bf72dcd2775aa78, self.var_15c8a1faad39f870, 0);
     }
 
     if(isDefined(self.var_bbc0991cb44019fc)) {

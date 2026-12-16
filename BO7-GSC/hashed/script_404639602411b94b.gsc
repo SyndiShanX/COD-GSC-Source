@@ -3,13 +3,13 @@
  * Script: hashed\script_404639602411b94b.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_21a04df18edbd7c9;
 #using script_26449e17ccb5e71b;
 #using script_27f04264fa1bb0cd;
 #using script_31ee2a173f3499b7;
 #using script_380ce71bf263d28b;
-#using script_3d65c29bb3088049;
+#using scripts\mp\common\field_upgrades\field_upgrades.gsc;
 #using script_3d91366b290e8832;
 #using script_407972ed40797fe5;
 #using script_44d041e3f6378fc4;
@@ -1477,8 +1477,8 @@ function function_dd1fa62b48800adb(player) {
     stopfxontagforclients(utility::getfx("ztron_explosive_warning_light"), player, "tag_origin", var_d1b9a1ee24a15dc1);
   }
 
-  if(utility::issharedfuncdefined(#"player", #"hash_37b3f2d6339ef1bd")) {
-    utility::callsharedfunc(#"player", #"hash_37b3f2d6339ef1bd", player);
+  if(utility::issharedfuncdefined(#"player", #"onrejoin")) {
+    utility::callsharedfunc(#"player", #"onrejoin", player);
   }
 
   level notify(#"hash_2bc51110a02eb3c3", player);

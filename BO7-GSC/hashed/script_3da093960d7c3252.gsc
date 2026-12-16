@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_117af1647d87ca8e;
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using scripts\autotests\autotests;
 #using scripts\autotests\autotests_utility;
 #using scripts\autotests\autotests_utility_bot;

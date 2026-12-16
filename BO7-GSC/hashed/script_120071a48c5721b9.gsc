@@ -379,7 +379,6 @@ function function_83e549c18a3cd0f9(var_b171067dd5489f35, var_d9938ded2cbe2a69, i
     hit = physics_raycast(start_pos, end_pos, var_62ddc858cee09ea, ignore_list, 0, "physicsquery_any");
 
     if(!hit) {
-
       return true;
     }
   }

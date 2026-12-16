@@ -3,7 +3,7 @@
  * Script: scripts\mp\gestures_mp.gsc
 **************************************/
 
-#using script_562c77a4eda834c6;
+#using scripts\mp\gestures.gsc;
 #using script_76a9469bdb2c8bb1;
 #using scripts\common\notetrack;
 

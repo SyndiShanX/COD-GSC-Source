@@ -7,8 +7,8 @@
 #using script_27f25067f25f18e3;
 #using script_30a611dc97bb45c;
 #using script_33e3590e7eb028f3;
-#using script_398091378a840fd8;
-#using script_3ba0d6b2ea8bbfb1;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\agents\agent_juggernaut.gsc;
 #using script_47921c3b43f0ab85;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;

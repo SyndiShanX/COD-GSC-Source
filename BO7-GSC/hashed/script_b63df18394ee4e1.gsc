@@ -3,11 +3,11 @@
  * Script: hashed\script_b63df18394ee4e1.gsc
 *********************************************/
 
-#using script_19257419c08672c2;
+#using scripts\mp\maps\mp_sat_whiteout\mp_sat_whiteout_fx.gsc;
 #using script_1f0925d68f1e342a;
 #using script_49e4a4c208f44b76;
-#using script_542015daa0749822;
-#using script_7f2f443704e39d8;
+#using scripts\mp\maps\mp_sat_whiteout\gen\mp_sat_whiteout_art.gsc;
+#using scripts\mp\maps\mp_sat_whiteout\mp_sat_whiteout_lighting.gsc;
 #using scripts\common\active_env\utility;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;

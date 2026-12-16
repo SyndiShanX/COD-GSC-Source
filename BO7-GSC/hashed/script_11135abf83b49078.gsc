@@ -5,9 +5,9 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_46e6a605b00ce67c;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_5cda26b07ee216bf;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using script_6de1b9fbdf8db6bb;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
@@ -1064,7 +1064,7 @@ function private function_4268ec65442d96f4(bomb, carrier) {
   explosion_radius = getdvarfloat(@ "hash_588b2680714b9877", self.var_eeba27db1331930d);
   var_dda8c6da80633aab = getdvarint(@ "hash_5efca4605fce5b53", self.var_dfe787d378520a8d);
   function_121878fa916990f6(var_ed8bab9657750de2, explosion_radius, int(var_ec9ab0b29c0db98b), int(var_ec9ab0b29c0db98b * 0.5));
-  playworldsound(var_ed8bab9657750de2, #"hash_495a243f11a56093");
+  playworldsound(var_ed8bab9657750de2, #"evt_ai_weyward_portal_despawn");
   start_yaw = bomb.var_1f02b0c7c2ac0374 ?? randomfloat(360);
   var_ef601ec82bf9b2ed = 360 / max(1, var_dda8c6da80633aab);
 

@@ -5,10 +5,10 @@
 
 #using script_169d47bdecd29782;
 #using script_16ea1b94f0f381b3;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_596b87215f1ff115;
-#using script_6c2f6a14fa53759e;
-#using script_7bef99a2b184bfd5;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\content_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;

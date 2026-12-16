@@ -5,8 +5,8 @@
 
 #using script_1acbde7abea69d06;
 #using script_353e34c229ca1589;
-#using script_6cfea802faf6622c;
-#using script_b7f37c2334a0196;
+#using scripts\mp\maps\mp_sat_sm_nexus\mp_sat_sm_nexus_lighting.gsc;
+#using scripts\mp\maps\mp_sat_sm_nexus\gen\mp_sat_sm_nexus_art.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\utility;
 #using scripts\mp\animation_suite;

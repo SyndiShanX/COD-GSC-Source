@@ -4,8 +4,8 @@
 **************************************/
 
 #using script_6549c4611bbb9960;
-#using script_65b3f2452e7f22e0;
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\flash_grenade.gsc;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using scripts\common\concussion_utility;
 #using scripts\common\shellshock_utility;
 #using scripts\common\utility;

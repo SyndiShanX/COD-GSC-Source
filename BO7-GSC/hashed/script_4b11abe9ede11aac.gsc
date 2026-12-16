@@ -3,9 +3,9 @@
  * Script: hashed\script_4b11abe9ede11aac.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_6238cbef0c541c71;
-#using script_c92f8fcc00de7bc;
+#using scripts\mp\dmz_poi.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\ai_mp_controller;

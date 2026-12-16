@@ -3,9 +3,9 @@
  * Script: hashed\script_3ff4e20325020e8d.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\common\values;
@@ -222,7 +222,7 @@ function function_1a8c1cec23118bd0(players) {
         player.var_bee25557c00cac5d = 0;
         player notify(#"hash_87a3a9469853aaf9");
         player stoplocalsound("evt_ee_ts_tv_stare_riser");
-        player playlocalsound(#"hash_268a30637a07c64b");
+        player playlocalsound(#"evt_ee_ts_tv_stare_riser_cancel");
       }
     }
 

@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\thermite.gsc
 *********************************************/
 
-#using script_4c329fef77c1d45a;
+#using scripts\mp\scripted_weapons.gsc;
 #using script_5bb86c1a1c095034;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;

@@ -7,9 +7,9 @@
 #using script_1f0925d68f1e342a;
 #using script_208a12cbcccbfa63;
 #using script_4592670a60fb0195;
-#using script_61dfc918534f32c0;
-#using script_670856766058450e;
-#using script_6ff620dc8c2dea2a;
+#using scripts\mp\maps\mp_sat_sm_abyss\mp_sat_sm_abyss_lighting.gsc;
+#using scripts\mp\maps\mp_sat_sm_abyss\gen\mp_sat_sm_abyss_art.gsc;
+#using scripts\mp\maps\mp_sat_sm_abyss\mp_sat_sm_abyss_fx.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

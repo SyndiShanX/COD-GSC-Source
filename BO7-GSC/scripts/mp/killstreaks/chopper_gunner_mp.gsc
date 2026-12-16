@@ -3,8 +3,8 @@
  * Script: scripts\mp\killstreaks\chopper_gunner_mp.gsc
 ********************************************************/
 
-#using script_52b84e9c2380dcaf;
-#using script_7df6b557bf691551;
+#using scripts\mp\killstreaks\chopper_support.gsc;
+#using scripts\mp\killstreaks\chopper_gunner.gsc;
 #using scripts\common\targetmarkergroups;
 #using scripts\common\utility;
 #using scripts\common\vehicle_damage;

@@ -3,9 +3,9 @@
  * Script: hashed\script_58e057e9ca1a5ed6.gsc
 **********************************************/
 
-#using script_3c3d55308e3ac31b;
-#using script_6adcf39e08e45fe9;
-#using script_6c949ab597646715;
+#using scripts\mp\zm\gametypes\zm_rb_battle.gsc;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis_ltm_startroom.gsc;
+#using scripts\mp\zm\gametypes\zm_rb_startroom_sat.gsc;
 #using scripts\common\system;
 
 #namespace namespace_73953a7a3ad89418;

@@ -4,12 +4,12 @@
 *********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_23131bd305bbd11b;
-#using script_27623f7ac600060c;
+#using scripts\mp\crafting_table.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2b51dca51198db31;
-#using script_46fecad419c065b2;
-#using script_4b576523c81e6ee3;
-#using script_6ed201c5af7d130e;
+#using scripts\mp\arsenal.gsc;
+#using scripts\mp\perk_machines.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

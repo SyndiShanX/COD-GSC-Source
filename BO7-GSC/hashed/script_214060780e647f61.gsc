@@ -4,16 +4,16 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_4775ad0a02cebe9c;
 #using script_49e4a4c208f44b76;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_524a786d8eddd2bd;
-#using script_60f5f171f8299455;
-#using script_610d4a9bb9b2d531;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_bloat.gsc;
+#using scripts\mp\health_overcharge.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_traverse.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;

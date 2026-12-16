@@ -4,8 +4,8 @@
 *********************************************/
 
 #using script_1369f66fa8958a74;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2b130da9c9a8b980;
 #using script_33603468db56cdce;
 #using script_3d4b3584d0660f20;

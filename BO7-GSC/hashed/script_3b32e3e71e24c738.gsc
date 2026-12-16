@@ -3,14 +3,14 @@
  * Script: hashed\script_3b32e3e71e24c738.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1eaed13c599e2b34;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\mp\zm\systems\agent_manager.gsc;
 #using script_242cf49dd9ae59e0;
 #using script_26449e17ccb5e71b;
 #using script_27f04264fa1bb0cd;
 #using script_3401cf8ba2ee045;
 #using script_34480588ab049163;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_4752051716e28258;
 #using script_5151aa1c43d055dc;
 #using script_52b2d6abd048104c;

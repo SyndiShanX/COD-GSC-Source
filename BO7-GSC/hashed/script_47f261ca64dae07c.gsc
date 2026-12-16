@@ -3,7 +3,7 @@
  * Script: hashed\script_47f261ca64dae07c.gsc
 **********************************************/
 
-#using script_60b9c6f799b0d5d8;
+#using scripts\mp\zm\gametypes\zm_rb_r_mod.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

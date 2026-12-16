@@ -4,7 +4,7 @@
 *******************************************************/
 
 #using script_135f13d8aa1c1f19;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\devgui;
 #using scripts\common\scriptable;
 #using scripts\common\utility;

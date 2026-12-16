@@ -3,9 +3,9 @@
  * Script: hashed\script_430c239f8f7ddd2a.gsc
 **********************************************/
 
-#using script_131cc90c86f287aa;
-#using script_2e2bebf65fa4ae5f;
-#using script_5134b22070912369;
+#using scripts\autotests\mp\test_mp_gametype_arena.gsc;
+#using scripts\autotests\mp\test_mp_gametype_war.gsc;
+#using scripts\autotests\mp\test_mp_gametype_dom.gsc;
 #using scripts\autotests\autotests;
 
 #namespace namespace_371b1edf4c8a5dd1;

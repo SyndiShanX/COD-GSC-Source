@@ -3,9 +3,9 @@
  * Script: hashed\script_d5975b0ee86e0f6.gsc
 *********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_2097ba89a07c57e4;
-#using script_27623f7ac600060c;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\common\intel.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_4c1c79908638037;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;

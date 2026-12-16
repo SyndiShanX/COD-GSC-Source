@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_assassination_quest.gsc
 ***********************************************************/
 
-#using script_3a9d7a7cfee99885;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\math;
 #using scripts\common\script;
 #using scripts\common\utility;

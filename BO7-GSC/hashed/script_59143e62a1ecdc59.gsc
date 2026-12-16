@@ -5,9 +5,9 @@
 
 #using script_169d47bdecd29782;
 #using script_1ade2fa7cae9593d;
-#using script_398091378a840fd8;
-#using script_53d9b43dfecd95ed;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\ammomods\ammo_mod.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

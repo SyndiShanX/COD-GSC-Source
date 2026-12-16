@@ -3,8 +3,8 @@
  * Script: hashed\script_719e019babd3e566.gsc
 **********************************************/
 
-#using script_2aa77b5f4dfc2051;
-#using script_4d5934d09ed188d8;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
 #using scripts\common\devgui;
 #using scripts\common\utility;
 #using scripts\mp\armor;

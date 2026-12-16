@@ -3,7 +3,7 @@
  * Script: hashed\script_1396c00f0991c72e.gsc
 **********************************************/
 
-#using script_4ccf8f7e270f2426;
+#using scripts\mp\magicbox.gsc;
 #using script_5a7d488c3685b75b;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

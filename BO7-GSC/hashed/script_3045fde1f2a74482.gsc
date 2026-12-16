@@ -3,11 +3,11 @@
  * Script: hashed\script_3045fde1f2a74482.gsc
 **********************************************/
 
-#using script_2e7868af1d8923cf;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_murder_holes.gsc;
 #using script_49e4a4c208f44b76;
-#using script_6fed2c217e2e21e7;
-#using script_7b92812967b04687;
-#using script_aa65e7ac54707a2;
+#using scripts\mp\zm\gametypes\zm_rb_survival.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_pap_quest.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\common\values;

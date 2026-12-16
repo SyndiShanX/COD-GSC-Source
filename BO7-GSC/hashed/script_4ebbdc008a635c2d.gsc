@@ -4,25 +4,25 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_22aa38b6bedad90a;
 #using script_260830c4068c44eb;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
-#using script_398091378a840fd8;
-#using script_39ed36ec8127fdd0;
-#using script_3a459cb70cbfb426;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\ob\systems\ob_music.gsc;
+#using scripts\mp\common\equipment\at_mine.gsc;
 #using script_3ab6e780a7cbd499;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5fc1b76d5342bc8c;
 #using script_60cd1c57e94be8d7;
-#using script_6d32c773f74edb3d;
-#using script_73a03aaf11b641f5;
+#using scripts\mp\ob\ob_soldier_util.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_78c71390bb3043df;
 #using script_7af4b8f37e520205;
 #using script_96d3ed6f46e10f4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\script;
 #using scripts\common\system;

@@ -3,9 +3,9 @@
  * Script: hashed\script_5e7dba7c18c08f5a.gsc
 **********************************************/
 
-#using script_6c2f6a14fa53759e;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

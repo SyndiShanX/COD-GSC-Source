@@ -4,13 +4,13 @@
 **********************************************/
 
 #using script_1251a562fb9b0cd1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
-#using script_31805e8ef07bfa53;
-#using script_36bfef3500280c3;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
+#using scripts\mp\killstreaks\dawg_mp.gsc;
 #using script_3e54bde0664cdff4;
-#using script_638d701d263ee1ed;
-#using script_f01501ac138f999;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\system;

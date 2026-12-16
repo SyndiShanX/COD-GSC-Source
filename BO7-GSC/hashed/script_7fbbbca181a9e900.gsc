@@ -3,7 +3,7 @@
  * Script: hashed\script_7fbbbca181a9e900.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_2456bc7aab0c01ca;
 #using script_25c4ed88766feb47;
 #using script_32a1e7eed6b19549;
@@ -12,7 +12,7 @@
 #using script_5d7ec2b299be2712;
 #using script_6dba81423ee30b72;
 #using script_75ca45517b8d4e33;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

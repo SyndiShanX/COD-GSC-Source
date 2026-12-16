@@ -6,7 +6,7 @@
 #using script_451a85c4240fcc59;
 #using script_456cc4da5869140b;
 #using script_489951dd86bc3532;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_7574fdd29cd7dec6;
 #using scripts\common\system;
 #using scripts\common\utility;

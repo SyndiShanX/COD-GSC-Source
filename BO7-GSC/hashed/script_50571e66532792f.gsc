@@ -3,9 +3,9 @@
  * Script: hashed\script_50571e66532792f.gsc
 *********************************************/
 
-#using script_4721af9e9cab81f4;
-#using script_5c16b29061845ce6;
-#using script_652d920357470b42;
+#using scripts\mp\maps\mp_sat_sm_hospital\mp_sat_sm_hospital_fx.gsc;
+#using scripts\mp\maps\mp_sat_sm_hospital\gen\mp_sat_sm_hospital_art.gsc;
+#using scripts\mp\maps\mp_sat_sm_hospital\mp_sat_sm_hospital_lighting.gsc;
 #using scripts\mp\animation_suite;
 #using scripts\mp\compass;
 #using scripts\mp\load;

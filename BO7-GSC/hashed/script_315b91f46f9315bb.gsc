@@ -3,13 +3,13 @@
  * Script: hashed\script_315b91f46f9315bb.gsc
 **********************************************/
 
-#using script_13d9e3095fb50e33;
+#using scripts\zm\zm_player_damage.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_2a32cdb96db94cf;
+#using scripts\zm\zm_player.gsc;
 #using script_2d788a41d439ad56;
-#using script_415ac50f27fdf7cb;
+#using scripts\zm\zm.gsc;
 #using script_596296b8381b144c;
-#using script_65c7da768b1c1e60;
+#using scripts\zm\systems\zm_exfil_sat.gsc;
 #using script_76a5a0fecaa92dae;
 #using script_7edf952f8921aa6b;
 #using scripts\common\ai;

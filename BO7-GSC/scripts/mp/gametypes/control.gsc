@@ -14,7 +14,7 @@
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_562c77a4eda834c6;
+#using scripts\mp\gestures.gsc;
 #using script_596b87215f1ff115;
 #using script_5b21ba28a2525703;
 #using script_5b78ae7272e25970;

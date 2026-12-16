@@ -3,11 +3,11 @@
  * Script: hashed\script_3b63a3e0026b877b.gsc
 **********************************************/
 
-#using script_307695074c174f9c;
-#using script_3ca070ee1ba8337c;
-#using script_4bc38131d8ecd20b;
-#using script_6c2f6a14fa53759e;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis_boss_fight.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\asm\asm;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

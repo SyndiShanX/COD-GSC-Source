@@ -3,12 +3,12 @@
  * Script: hashed\script_5d7a39b20bb114a3.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_1ef7929fc3abf81c;
-#using script_27623f7ac600060c;
-#using script_4f24ca7a470a5fa8;
-#using script_741ac5b3229539b4;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\common\status_effects\effect_stun.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\zm\maps\zm_sat_ruby\zm_sat_ruby_ee_simon_cs.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\powerups;
 #using scripts\common\system;
 #using scripts\common\utility;

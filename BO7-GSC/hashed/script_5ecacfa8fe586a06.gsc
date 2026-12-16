@@ -3,21 +3,21 @@
  * Script: hashed\script_5ecacfa8fe586a06.gsc
 **********************************************/
 
-#using script_13b844d6e9da8cd6;
-#using script_1667bc66bcc6e6e2;
-#using script_18efd858026d70d2;
-#using script_27623f7ac600060c;
+#using scripts\mp\electric_power_switch.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\player_banter.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4a3f958f74fe194e;
-#using script_54d715ffd004a854;
+#using scripts\mp\zm\systems\killstreaks\zm_robot_controller.gsc;
+#using scripts\mp\zm\systems\zm_music.gsc;
 #using script_56e2519a4d33f9a2;
-#using script_589e3e2722521c84;
-#using script_5de125a146ebcab7;
-#using script_640075fcb077c6bc;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\systems\killstreaks\zm_robot_controller_primary.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_7c5632db7555b4f5;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scene;
 #using scripts\common\system;

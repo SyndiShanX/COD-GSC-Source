@@ -3,7 +3,7 @@
  * Script: hashed\script_3d43fcf748e46bdf.gsc
 **********************************************/
 
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\common\debug;
 #using scripts\common\trace;
 #using scripts\common\vehicle;

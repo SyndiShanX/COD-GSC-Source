@@ -3,9 +3,9 @@
  * Script: hashed\script_a65d3b6c3b0c421.gsc
 *********************************************/
 
-#using script_36861e8631047418;
-#using script_3a9a265902bfb002;
-#using script_c2c4519412bd932;
+#using scripts\mp\maps\mp_sat_co_rm_firingrange2\mp_sat_co_rm_firingrange2_lighting.gsc;
+#using scripts\mp\maps\mp_sat_co_rm_firingrange2\mp_sat_co_rm_firingrange2_fx.gsc;
+#using scripts\mp\maps\mp_sat_co_rm_firingrange2\gen\mp_sat_co_rm_firingrange2_art.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

@@ -16,7 +16,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"extra_life", #"use", &function_9da06168ef7bffeb);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"extra_life", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"extra_life", #"canautouse", &function_c2243f35e77648b2);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"extra_life", #"hash_87300e1dbd3aa856", &function_ba65311de1bc3d5b);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"extra_life", #"hash_bf9815990d609ba5", &function_2fe762114e5874a6);
 }

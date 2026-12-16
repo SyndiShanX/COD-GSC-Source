@@ -3,7 +3,7 @@
  * Script: hashed\script_2d9bb0728a1dc33f.gsc
 **********************************************/
 
-#using script_2167bb17f6da435d;
+#using scripts\mp\common\perks\zombie\perk_phd_flopper.gsc;
 #using script_2fe74ee229c972c3;
 #using scripts\common\utility;
 

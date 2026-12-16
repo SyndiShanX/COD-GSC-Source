@@ -3,9 +3,9 @@
  * Script: hashed\script_30a19d5ee7e2506d.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_501664a0dffc664d;
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\common\equipment\molotov.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\system;

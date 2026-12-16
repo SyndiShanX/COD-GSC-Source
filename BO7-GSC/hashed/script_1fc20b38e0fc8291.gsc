@@ -4,14 +4,14 @@
 **********************************************/
 
 #using script_190e128009243fcb;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_38a61e43967bfd11;
 #using script_46e6a605b00ce67c;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_4cc8a0ecc1f50901;
 #using script_640b69521097c6a5;
 #using script_6a71daf1a601e6f5;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\devgui;
 #using scripts\common\utility;

@@ -8,7 +8,7 @@
 #using script_2ca476d6cde2b048;
 #using script_353e34c229ca1589;
 #using script_400030cfadc03f31;
-#using script_4303b9176b116c16;
+#using scripts\mp\common\equipment\snapshot_grenade.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_5560f3066718e34c;

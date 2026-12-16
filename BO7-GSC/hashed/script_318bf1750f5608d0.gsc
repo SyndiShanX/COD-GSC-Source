@@ -4,18 +4,18 @@
 **********************************************/
 
 #using script_109eecf951a8092b;
-#using script_1a6a1f7bdb57d7ff;
-#using script_1eaed13c599e2b34;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\mp\zm\systems\agent_manager.gsc;
 #using script_2498b7c75f1dee2d;
 #using script_380ce71bf263d28b;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_3d91366b290e8832;
 #using script_451a85c4240fcc59;
 #using script_5151aa1c43d055dc;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_54a05cbb2455bc6f;
-#using script_6dfd03280678b65d;
-#using script_6ed201c5af7d130e;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using script_764cab28b23ab290;
 #using script_76f5f1eaf33e3f1b;
 #using scripts\common\callbacks;

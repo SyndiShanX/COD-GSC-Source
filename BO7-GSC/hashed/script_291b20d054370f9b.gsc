@@ -30,7 +30,6 @@ function function_a2539931c560cc44(str_powerup, ent_powerup) {
 
 function function_8dfcaa8f3c3d2482() {
   var_127234c5fdc9f8ae = zombie_perks::function_ab9b4123275d6153();
-
 }
 
 function func_should_drop_with_regular_powerups() {

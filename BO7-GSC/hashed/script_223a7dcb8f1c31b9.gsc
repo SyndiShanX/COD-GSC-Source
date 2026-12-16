@@ -7,7 +7,7 @@
 #using script_2be31009a4044baf;
 #using script_3c8ea7f78632414c;
 #using script_4d593e52458540f5;
-#using script_73f8a94f71cc2f5c;
+#using scripts\mp\gametypes\frun_free_run.gsc;
 #using script_76f51e444edfa58f;
 #using script_77eccf1055ba6c0;
 #using script_7c5632db7555b4f5;

@@ -3,14 +3,14 @@
  * Script: hashed\script_959e1f542272fda.gsc
 *********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_168a94c1b2dee273;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_ee_roll_cs.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
-#using script_3a6bad88bb71f15d;
-#using script_3a9d7a7cfee99885;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_weather_ash.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;
 #using scripts\common\system;
@@ -498,7 +498,7 @@ function private function_f1adcf6e411f375b(var_3248d20086ef13a0, new_weapon) {
   }
 
   if(var_951c89546ec50477 > 0) {
-    utility::callsharedfunc(#"pack_a_punch", #"hash_4fb89d74adceafac", new_weapon, var_951c89546ec50477, 1, var_3248d20086ef13a0);
+    utility::callsharedfunc(#"pack_a_punch", #"set_pap_level", new_weapon, var_951c89546ec50477, 1, var_3248d20086ef13a0);
   }
 
   if(var_4c506782108851c7) {

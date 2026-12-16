@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_11083f13727030d8;
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_17aac58f7828f476;
 #using script_2498b7c75f1dee2d;
 #using script_26449e17ccb5e71b;
@@ -12,14 +12,14 @@
 #using script_2b3f8b011222f912;
 #using script_380ce71bf263d28b;
 #using script_38390664ae794177;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_46a67238111daff0;
 #using script_5151aa1c43d055dc;
 #using script_54a05cbb2455bc6f;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
-#using script_6ed201c5af7d130e;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using script_764cab28b23ab290;
 #using script_76f5f1eaf33e3f1b;
 #using script_778531fe28c80026;

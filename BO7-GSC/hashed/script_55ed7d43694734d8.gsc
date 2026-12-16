@@ -5,9 +5,9 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_194f8050b4a6d3a1;
-#using script_1caeae196852962;
+#using scripts\mp\br\gametypes\br_contract_manager.gsc;
 #using script_252fa7d2b1b1b50b;
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_30a611dc97bb45c;
 #using script_3528d80049ffbcc0;
 #using script_3b0670880a9f4b4f;
@@ -17,9 +17,9 @@
 #using script_50689c1d9e3ef00a;
 #using script_5218f92aaa1d8675;
 #using script_56e2519a4d33f9a2;
-#using script_651411145972e333;
+#using scripts\mp\br\gametypes\br_quest_util.gsc;
 #using script_695729716dc6f653;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using scripts\common\devgui;
 #using scripts\common\trace;
 #using scripts\common\utility;

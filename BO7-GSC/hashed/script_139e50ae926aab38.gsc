@@ -4,14 +4,14 @@
 **********************************************/
 
 #using script_148f412c569f3293;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2399696a9d953451;
 #using script_2ac9beb1e2a3768f;
 #using script_34b50456e3922412;
 #using script_4f9ce8d249a99f4a;
 #using script_636bd827a012af12;
 #using script_6cb474d53fa1382c;
-#using script_6ed201c5af7d130e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_damage.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\math;
 #using scripts\common\scriptable;

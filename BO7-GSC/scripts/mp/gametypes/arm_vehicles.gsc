@@ -4,10 +4,10 @@
 *************************************************/
 
 #using script_30a611dc97bb45c;
-#using script_358f8e0a88b313c8;
+#using scripts\mp\br\gametypes\br_helicopters.gsc;
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
-#using script_4bff9d64f9f711a3;
+#using scripts\mp\br\gametypes\br_c130.gsc;
 #using script_56e2519a4d33f9a2;
 #using script_7b1e082b2533e255;
 #using scripts\common\callbacks;

@@ -3,7 +3,7 @@
  * Script: scripts\autotests\mp\test_mp_equipment_gas_grenade.gsc
 ******************************************************************/
 
-#using script_6a3544644b02bfb7;
+#using scripts\mp\common\equipment\gas_grenade.gsc;
 #using scripts\autotests\autotests;
 #using scripts\autotests\autotests_utility_player;
 #using scripts\autotests\mp\autotests_utility_agents;

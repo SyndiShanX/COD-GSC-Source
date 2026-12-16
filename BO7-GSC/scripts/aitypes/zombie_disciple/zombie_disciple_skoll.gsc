@@ -4,12 +4,12 @@
 *********************************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1807a7e28668222d;
+#using scripts\aitypes\zombie_disciple\zombie_disciple_injection.gsc;
 #using script_4fa22bc28608e9bd;
 #using script_54c96f62be03d027;
 #using script_63647a1499c0ba49;
 #using script_686729055b66c6e4;
-#using script_69a97581373d16b9;
+#using scripts\aitypes\zombie_disciple\zombie_disciple_passive_spawn.gsc;
 #using script_7729cb692e91498a;
 #using script_7edf952f8921aa6b;
 #using script_a12e958c96b6c57;

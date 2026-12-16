@@ -4,18 +4,18 @@
 **********************************************/
 
 #using script_10f6fed49001c470;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_208a12cbcccbfa63;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_294e8d1ebcb1de03;
 #using script_31daebb3d39a2b9;
 #using script_48a5b607db42e429;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
 #using script_53d999e26576a580;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

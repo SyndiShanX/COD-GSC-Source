@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_234514c84a4a2895;
-#using script_28320ecc98c34e49;
-#using script_3270b3444900be78;
+#using scripts\mp\br\gametypes\br.gsc;
+#using scripts\mp\br\gametypes\br_gametype_resurgence.gsc;
 #using script_353e34c229ca1589;
 #using script_3c8ea7f78632414c;
 #using script_49e4a4c208f44b76;

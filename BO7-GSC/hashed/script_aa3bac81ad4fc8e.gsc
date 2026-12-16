@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_1ade2fa7cae9593d;
-#using script_25a8fa2ac8997425;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
 #using script_35ea2ad71d73089b;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
@@ -1647,7 +1647,7 @@ function function_c1f3a463f59450e4() {
 }
 
 function function_64fa2014af44a6ca(var_5a31aca7393bf0e7, var_f1049b8a723a44d5, var_ee74f5c08773dd01, var_9d750119fbee4b60) {
-  utility::callsharedfunc(#"bgb", #"hash_24958efd2d514701", var_5a31aca7393bf0e7, var_f1049b8a723a44d5, var_ee74f5c08773dd01, var_9d750119fbee4b60);
+  utility::callsharedfunc(#"bgb", #"player_proximity_watcher", var_5a31aca7393bf0e7, var_f1049b8a723a44d5, var_ee74f5c08773dd01, var_9d750119fbee4b60);
 }
 
 function function_c697fa83a109543f(n_distance, var_de24f5a9128dc755, var_de24f2a9128dc0bc) {

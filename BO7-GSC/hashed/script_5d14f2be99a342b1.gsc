@@ -3,9 +3,9 @@
  * Script: hashed\script_5d14f2be99a342b1.gsc
 **********************************************/
 
-#using script_5718cb2e0990a548;
-#using script_692b77037e9662;
-#using script_7ff4781d1729aeb2;
+#using scripts\mp\maps\mp_sat_sur_lighthouse\mp_sat_sur_lighthouse_lighting.gsc;
+#using scripts\mp\maps\mp_sat_sur_lighthouse\gen\mp_sat_sur_lighthouse_art.gsc;
+#using scripts\mp\maps\mp_sat_sur_lighthouse\mp_sat_sur_lighthouse_fx.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

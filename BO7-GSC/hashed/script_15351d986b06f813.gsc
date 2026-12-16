@@ -4,9 +4,9 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_501664a0dffc664d;
-#using script_62f0521afcf9e13f;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\common\equipment\molotov.gsc;
+#using scripts\mp\ammomods\napalmburst.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\status_effects\effect_burn;
 #using scripts\common\system;

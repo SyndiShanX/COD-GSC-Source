@@ -3,8 +3,8 @@
  * Script: scripts\ob\systems\aitypes\ob_zombie_mimic.gsc
 **********************************************************/
 
-#using script_398091378a840fd8;
-#using script_60dd6e3992c1f29;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\aitypes\zombie_mimic\zombie_mimic_prop_spawn.gsc;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

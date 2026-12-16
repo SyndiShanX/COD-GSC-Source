@@ -25,7 +25,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"hash_c8ba07f17af409f5", #"use", &usehelicopter);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"hash_c8ba07f17af409f5", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"hash_c8ba07f17af409f5", #"canautouse", &function_c2243f35e77648b2);
   utility::registersharedfunc(%"hash_70928681f4fb1025", #"exitstart", &function_f673263c798b41ca);
 }
 

@@ -6,9 +6,9 @@
 #using script_16ea1b94f0f381b3;
 #using script_2ed4478111b4ea41;
 #using script_3758d933d1f9f2a4;
-#using script_4f24ca7a470a5fa8;
+#using scripts\mp\pack_a_punch.gsc;
 #using script_5a7d488c3685b75b;
-#using script_6340bdfe35a88c1c;
+#using scripts\zm\systems\zm_vo.gsc;
 #using scripts\common\powerups;
 #using scripts\common\utility;
 #using scripts\common\values;

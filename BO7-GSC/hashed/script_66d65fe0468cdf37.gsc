@@ -3,11 +3,11 @@
  * Script: hashed\script_66d65fe0468cdf37.gsc
 **********************************************/
 
-#using script_1eaed13c599e2b34;
-#using script_2e262e1987b0b66f;
+#using scripts\mp\zm\systems\agent_manager.gsc;
+#using scripts\mp\zm\zm_player.gsc;
 #using script_4bf223434bdc0646;
-#using script_791c08c42f9bc356;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\spawners\agent_spawner.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\ai;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

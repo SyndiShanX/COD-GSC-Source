@@ -5,9 +5,9 @@
 
 #using script_17ecb46df92fab1;
 #using script_19f348fd45897bb3;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_33603468db56cdce;
 #using script_35713297c4efa490;
 #using script_49e4a4c208f44b76;

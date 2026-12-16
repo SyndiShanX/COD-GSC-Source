@@ -3,8 +3,8 @@
  * Script: scripts\ob\activities\ob_activity_starter.gsc
 *********************************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_31805e8ef07bfa53;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
 #using scripts\anim\utility;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;
@@ -37,7 +37,7 @@ function function_f7e67b142e5c0110() {
   utility::flag_wait("common_items_init");
   common_item::function_4b30c091d3b04a25("activitystarter");
   common_item::function_84174b793b5fe9a7("activitystarter", #"use", &function_ca1008a00c603258);
-  common_item::function_84174b793b5fe9a7("activitystarter", #"hash_7e229a719d57bfe1", &function_4a0f3c1794b67700);
+  common_item::function_84174b793b5fe9a7("activitystarter", #"canautouse", &function_4a0f3c1794b67700);
   common_item::function_84174b793b5fe9a7("activitystarter", #"hash_9e49dfaa7c147654", &function_7e1ef2bf7ff6cb97);
   scriptable::scriptable_addusedcallbackbypart("nexus_activity_joiner_phone", &function_155f215f9079002a);
 

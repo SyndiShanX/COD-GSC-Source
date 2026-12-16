@@ -3,8 +3,8 @@
  * Script: hashed\script_14d95c611b71b01.gsc
 *********************************************/
 
-#using script_14003b3684e50190;
-#using script_6c2f6a14fa53759e;
+#using scripts\mp\ai\ai_category.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\throttle;

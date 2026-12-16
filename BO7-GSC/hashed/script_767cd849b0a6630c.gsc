@@ -3,20 +3,20 @@
  * Script: hashed\script_767cd849b0a6630c.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\mp\overlord.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_3c1d9686de24f3f9;
 #using script_41ca4cfec8297132;
 #using script_53c2c322b3861114;
-#using script_569138730a0a130f;
-#using script_575d9c2bc5544ad1;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
+#using scripts\mp\utility\musicbank_utility.gsc;
 #using script_60cd1c57e94be8d7;
-#using script_638d701d263ee1ed;
-#using script_6899515ff500b795;
-#using script_73a03aaf11b641f5;
-#using script_f01501ac138f999;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\loot\common_instance_inventory.gsc;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\ai;

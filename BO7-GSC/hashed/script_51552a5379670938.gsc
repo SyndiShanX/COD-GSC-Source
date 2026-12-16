@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_4c835add53e48abe;
 #using script_9f373040138a030;
 #using scripts\common\callbacks;

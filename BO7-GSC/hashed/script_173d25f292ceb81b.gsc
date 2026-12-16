@@ -5,9 +5,9 @@
 
 #using script_194f8050b4a6d3a1;
 #using script_26ccbfe3954cacf4;
-#using script_2aa77b5f4dfc2051;
-#using script_4b19eeae27382e36;
-#using script_c1669dee369bdb5;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_utility.gsc;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
 #using scripts\common\utility;
 #using scripts\common\values;
 #using scripts\mp\flags;

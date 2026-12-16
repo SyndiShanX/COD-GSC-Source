@@ -3,8 +3,8 @@
  * Script: hashed\script_65a9a12b46a1fac2.gsc
 **********************************************/
 
-#using script_5925e714a9b193a8;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable_group;
 

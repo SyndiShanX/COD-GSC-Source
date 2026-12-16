@@ -3,10 +3,10 @@
  * Script: hashed\script_b1ecc839aa997f9.gsc
 *********************************************/
 
-#using script_190c70bf4c9441b6;
-#using script_29cafa62c104082a;
+#using scripts\mp\maps\mp_sat_sur_castle\gen\mp_sat_sur_castle_art.gsc;
+#using scripts\mp\maps\mp_sat_sur_castle\mp_sat_sur_castle_fx.gsc;
 #using script_6ab2268803ba358c;
-#using script_724dd82ff02fe0c0;
+#using scripts\mp\maps\mp_sat_sur_castle\mp_sat_sur_castle_lighting.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

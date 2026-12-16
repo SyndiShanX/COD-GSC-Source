@@ -3,7 +3,7 @@
  * Script: hashed\script_35a342a0af11a9c1.gsc
 **********************************************/
 
-#using script_209f40b97ba0bbe7;
+#using scripts\mp\common\weapons\weap_jetgun.gsc;
 #using script_456cc4da5869140b;
 #using script_489951dd86bc3532;
 #using script_678806a161fee2b3;

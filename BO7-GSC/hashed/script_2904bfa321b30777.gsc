@@ -5,7 +5,7 @@
 
 #using script_148f412c569f3293;
 #using script_194f8050b4a6d3a1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_33603468db56cdce;
 #using script_3edd59d0d3fc3262;
 #using script_55b30772fa27258;

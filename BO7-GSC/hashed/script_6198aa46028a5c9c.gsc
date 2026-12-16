@@ -3,18 +3,18 @@
  * Script: hashed\script_6198aa46028a5c9c.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2a9058c1321cd25d;
 #using script_2f2628d802eb2807;
 #using script_440a6f7f2d90cc3c;
-#using script_569138730a0a130f;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
 #using script_60cd1c57e94be8d7;
-#using script_638d701d263ee1ed;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using script_772861646614d63a;
 #using script_7edf952f8921aa6b;
 #using script_9880b9dc28bc25e;
 #using script_a62705cb078ec0a;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\scriptable;

@@ -5,12 +5,12 @@
 
 #using script_13865ca76df87ea;
 #using script_16ea1b94f0f381b3;
-#using script_1c1c075eae656377;
-#using script_1fbeee99aa30f848;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\utility\dialog_utility.gsc;
 #using script_3c9b67071a28b0ed;
-#using script_42831e17551507bf;
-#using script_562c77a4eda834c6;
-#using script_608c50392df8c7d1;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\gestures.gsc;
+#using scripts\common\functionals_utility.gsc;
 #using script_b7a9ce0a2282b79;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

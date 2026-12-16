@@ -3,17 +3,17 @@
  * Script: hashed\script_2cfff77311f25e2.gsc
 *********************************************/
 
-#using script_16700203c75fe75f;
+#using scripts\mp\common\field_upgrades\field_upgrades_dark_flare.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_2af91afcd2ee0028;
-#using script_4e3b2b1d9542e66b;
-#using script_53a8a0e046082048;
-#using script_589e3e2722521c84;
-#using script_58a7afb94c0d7832;
-#using script_640075fcb077c6bc;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
-#using script_7bef99a2b184bfd5;
+#using scripts\mp\zm\systems\weapons\zm_damage.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\common\status_effects\effect_frost.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\common\field_upgrades\field_upgrades_wiley_fox.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\content_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\debug;
 #using scripts\common\devgui;

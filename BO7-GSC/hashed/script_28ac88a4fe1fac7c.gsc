@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_34f07e700cc942a5;
-#using script_73f8a94f71cc2f5c;
+#using scripts\mp\gametypes\frun_free_run.gsc;
 
 #namespace namespace_e1afdb47ec3f7674;
 

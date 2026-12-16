@@ -19,7 +19,7 @@ function function_7dcc19e3fc726c9d() {
 
   common_item::function_4b30c091d3b04a25("recipe");
   common_item::function_84174b793b5fe9a7("recipe", #"use", &function_a3bef738c113ad0c);
-  common_item::function_84174b793b5fe9a7("recipe", #"hash_7e229a719d57bfe1", &function_edf300bc9ca85484);
+  common_item::function_84174b793b5fe9a7("recipe", #"canautouse", &function_edf300bc9ca85484);
   common_item::function_84174b793b5fe9a7("recipe", #"hash_9e49dfaa7c147654", &function_edf300bc9ca85484);
 }
 

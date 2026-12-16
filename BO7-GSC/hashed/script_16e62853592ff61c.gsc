@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_4c835add53e48abe;
-#using script_616f413c6c20f99;
+#using scripts\zm\points.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 

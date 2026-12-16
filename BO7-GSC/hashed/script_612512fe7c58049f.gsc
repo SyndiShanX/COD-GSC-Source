@@ -3,7 +3,7 @@
  * Script: hashed\script_612512fe7c58049f.gsc
 **********************************************/
 
-#using script_380194b81c38cd1a;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_vox.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

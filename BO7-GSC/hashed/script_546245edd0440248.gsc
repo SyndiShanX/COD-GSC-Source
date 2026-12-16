@@ -4,14 +4,14 @@
 **********************************************/
 
 #using script_17ecb46df92fab1;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_1d595888aac12e52;
 #using script_3ab6e780a7cbd499;
 #using script_49e4a4c208f44b76;
-#using script_569138730a0a130f;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
 #using script_78c71390bb3043df;
 #using script_7eca8aa39a084054;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\system;

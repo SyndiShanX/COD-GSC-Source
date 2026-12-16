@@ -3,9 +3,9 @@
  * Script: hashed\script_68d473e709325c15.gsc
 **********************************************/
 
-#using script_1e6ff175103c832e;
-#using script_51d7f003398826f4;
-#using script_906975eb2f14246;
+#using scripts\mp\maps\mp_sat_barrel\mp_sat_barrel_fx.gsc;
+#using scripts\mp\maps\mp_sat_barrel\mp_sat_barrel_lighting.gsc;
+#using scripts\mp\maps\mp_sat_barrel\gen\mp_sat_barrel_art.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\animation_suite;

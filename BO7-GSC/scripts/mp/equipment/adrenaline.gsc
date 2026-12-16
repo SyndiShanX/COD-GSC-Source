@@ -3,12 +3,12 @@
  * Script: scripts\mp\equipment\adrenaline.gsc
 ***********************************************/
 
-#using script_1c1c075eae656377;
+#using scripts\mp\talking_gun.gsc;
 #using script_5181bc20b17bf91;
 #using script_5461099e475fe75c;
-#using script_55cd2da8630bf6e8;
+#using scripts\common\status_effects\status_tracking.gsc;
 #using script_74b851b7aa1ef32d;
-#using script_a5e53c9730a706d;
+#using scripts\mp\health_chunks.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\callbacks;
 #using scripts\common\shellshock_utility;

@@ -3,8 +3,8 @@
  * Script: hashed\script_561d45d3fdcc6440.gsc
 **********************************************/
 
-#using script_48e4d1bdd858ef6a;
-#using script_63f5383497861e9b;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_zombeehive.gsc;
+#using scripts\aitypes\zombie_callisto\zombie_callisto_zombees.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\asm\asm;
 #using scripts\common\metabone;

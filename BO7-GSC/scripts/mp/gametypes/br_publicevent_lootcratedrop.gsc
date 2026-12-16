@@ -4,8 +4,8 @@
 *****************************************************************/
 
 #using script_261e315c49e5e4ef;
-#using script_2dd474dd34f5b91d;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\script;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\br_circle;

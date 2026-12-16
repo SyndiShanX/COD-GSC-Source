@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_3758d933d1f9f2a4;
-#using script_6340bdfe35a88c1c;
+#using scripts\zm\systems\zm_vo.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\powerups;
 #using scripts\common\utility;

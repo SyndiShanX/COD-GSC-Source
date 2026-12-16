@@ -4,12 +4,12 @@
 ***************************************************************************/
 
 #using script_1187904f70bad0ea;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_19fcb7d85fdc7f0f;
 #using script_200c1cd00f9ab885;
-#using script_6c2f6a14fa53759e;
-#using script_7129baf8ee832ed2;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
 #using scripts\common\ai\aitypes\zombie_deathworm\zombie_deathworm_metabones;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

@@ -3,7 +3,7 @@
  * Script: scripts\mp\gametypes\dmz_audio.gsc
 **********************************************/
 
-#using script_3d06c41d9bc72c6e;
+#using scripts\mp\utility\audio_utility.gsc;
 #using scripts\common\utility;
 #using scripts\common\vehicle;
 #using scripts\mp\gametypes\br_dmz_radiation;

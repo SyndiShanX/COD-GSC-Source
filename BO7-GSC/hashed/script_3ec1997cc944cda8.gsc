@@ -5,9 +5,9 @@
 
 #using script_260830c4068c44eb;
 #using script_27f25067f25f18e3;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_4cd4ef577b89a116;
-#using script_4eb10b8076cd40c;
+#using scripts\common\ai\aitypes\stealth.gsc;
 #using script_d63697598f8e713;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

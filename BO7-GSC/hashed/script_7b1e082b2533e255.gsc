@@ -3,7 +3,7 @@
  * Script: hashed\script_7b1e082b2533e255.gsc
 **********************************************/
 
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using scripts\common\trace;
 #using scripts\common\utility;
 #using scripts\common\values;

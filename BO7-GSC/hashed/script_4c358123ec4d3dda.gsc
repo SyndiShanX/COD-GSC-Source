@@ -5,7 +5,7 @@
 
 #using script_33fda96b9f626dbe;
 #using script_4ed13028b7b8af2c;
-#using script_6dd193bc79f364c6;
+#using scripts\mp\supers\teleport.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;

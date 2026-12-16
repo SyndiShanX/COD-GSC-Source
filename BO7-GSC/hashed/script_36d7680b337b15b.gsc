@@ -6,8 +6,8 @@
 #using script_1187904f70bad0ea;
 #using script_16ea1b94f0f381b3;
 #using script_193e3e231841082f;
-#using script_1a6a1f7bdb57d7ff;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\ai;
 #using scripts\common\devgui;
 #using scripts\common\math;

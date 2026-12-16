@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_1d595888aac12e52;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_3ab6e780a7cbd499;
-#using script_4a2005cdcbf64b88;
-#using script_5690feaa6b54a81f;
+#using scripts\common\activity_nexus\activity_scriptables.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_5c67a8e3564266df;
 #using script_5f501fbedf0953f;
 #using script_78c71390bb3043df;
@@ -23,7 +23,7 @@
 #namespace namespace_4d0ce7cd990ea3bb;
 
 function private autoexec __init__system__() {
-  system::register(#"hash_1e792c98047cfa28", #"activity_common", &function_7e507f17a2c1ccc0, undefined);
+  system::register(#"ob_activity_armored_convoy", #"activity_common", &function_7e507f17a2c1ccc0, undefined);
 }
 
 function private function_7e507f17a2c1ccc0() {

@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_16555c1140262e45;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\trace;

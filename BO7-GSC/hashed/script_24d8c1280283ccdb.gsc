@@ -3,11 +3,11 @@
  * Script: hashed\script_24d8c1280283ccdb.gsc
 **********************************************/
 
-#using script_2b499275e54a90c0;
+#using scripts\mp\superdeploy.gsc;
 #using script_30a611dc97bb45c;
 #using script_3c8ea7f78632414c;
-#using script_4c329fef77c1d45a;
-#using script_5a8c477067090fe4;
+#using scripts\mp\scripted_weapons.gsc;
+#using scripts\mp\common\equipment\haywire.gsc;
 #using script_6ecce26a00447bae;
 #using script_7b1e082b2533e255;
 #using scripts\common\ae_utility;

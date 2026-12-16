@@ -3,8 +3,8 @@
  * Script: hashed\script_49a7265b50bcbbb9.gsc
 **********************************************/
 
-#using script_3a9d7a7cfee99885;
-#using script_616f413c6c20f99;
+#using scripts\mp\currency.gsc;
+#using scripts\zm\points.gsc;
 #using script_72d1ece3cbd0884a;
 #using scripts\common\utility;
 #using scripts\mp\loot\common_item;
@@ -14,7 +14,7 @@
 function function_8f66f3d6c219c850() {
   common_item::function_4b30c091d3b04a25("currency");
   common_item::function_84174b793b5fe9a7("currency", #"use", &function_362e08096ba12c74);
-  common_item::function_84174b793b5fe9a7("currency", #"hash_7e229a719d57bfe1", &function_ccd5a182b4945bd1);
+  common_item::function_84174b793b5fe9a7("currency", #"canautouse", &function_ccd5a182b4945bd1);
   common_item::function_84174b793b5fe9a7("currency", #"hash_2d3b76ff260f2d68", &function_aecd3a675b0bc771);
   common_item::function_84174b793b5fe9a7("currency", #"database_additem", &function_563598851e75afab);
 

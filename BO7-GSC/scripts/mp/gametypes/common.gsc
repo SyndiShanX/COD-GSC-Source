@@ -4,15 +4,15 @@
 *******************************************/
 
 #using script_11083f13727030d8;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_1e4284c6f878216d;
+#using scripts\mp\cash.gsc;
 #using script_26f5997b01261edd;
 #using script_2d110487966779fc;
 #using script_3528d80049ffbcc0;
 #using script_353e34c229ca1589;
-#using script_35fb601da585a5f6;
-#using script_398091378a840fd8;
+#using scripts\mp\loot\common_kiosk.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_3c8ea7f78632414c;
 #using script_400030cfadc03f31;
 #using script_49e4a4c208f44b76;
@@ -27,7 +27,7 @@
 #using script_7b1e082b2533e255;
 #using script_a195974d0e328b0;
 #using script_d661692006989e6;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\trace;
 #using scripts\common\ui;

@@ -3,20 +3,20 @@
  * Script: hashed\script_552c5d5857c49ef4.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2ed4478111b4ea41;
 #using script_3845c36a88cfa78b;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using script_41192eca2fff2db6;
 #using script_4ae9da985541be6f;
-#using script_50bca8faff139478;
-#using script_575d9c2bc5544ad1;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\utility\musicbank_utility.gsc;
 #using script_5e3ab0259cbb6f19;
 #using script_686729055b66c6e4;
 #using script_76a5a0fecaa92dae;
-#using script_7bef99a2b184bfd5;
+#using scripts\mp\content_manager.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\ai;
 #using scripts\common\callbacks;

@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_22626725274cd681;
-#using script_27623f7ac600060c;
-#using script_3b3991e0b89ff57b;
+#using scripts\mp\zm\systems\zm_fasttravel.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\weaponmetadata.gsc;
 #using script_480ac8eb154c8bac;
-#using script_5690feaa6b54a81f;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\utility;

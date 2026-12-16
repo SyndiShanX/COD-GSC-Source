@@ -3,8 +3,8 @@
  * Script: hashed\script_38390664ae794177.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_24044d228e735dc0;
 #using script_2b3f8b011222f912;
 #using script_318bf1750f5608d0;

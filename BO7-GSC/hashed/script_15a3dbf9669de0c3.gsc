@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_1369f66fa8958a74;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_33603468db56cdce;
 #using script_3d4b3584d0660f20;
 #using script_636bd827a012af12;

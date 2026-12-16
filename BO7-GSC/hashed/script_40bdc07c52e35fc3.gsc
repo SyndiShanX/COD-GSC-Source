@@ -3,14 +3,14 @@
  * Script: hashed\script_40bdc07c52e35fc3.gsc
 **********************************************/
 
-#using script_2aa77b5f4dfc2051;
+#using scripts\mp\br\gametypes\br_public.gsc;
 #using script_2bf5529af94c9a0;
-#using script_34a396b44ede2542;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_armory_kiosk.gsc;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_63a08d721a3267bc;
 #using script_69ea0c12304c130;
 #using script_76a9469bdb2c8bb1;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\scriptable;
 #using scripts\common\telemetry_utils;
 #using scripts\common\weapon;

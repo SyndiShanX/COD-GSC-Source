@@ -3,7 +3,7 @@
  * Script: hashed\script_13322ced3fd388e9.gsc
 **********************************************/
 
-#using script_4ccf8f7e270f2426;
+#using scripts\mp\magicbox.gsc;
 #using script_76a5a0fecaa92dae;
 #using scripts\common\system;
 #using scripts\common\utility;

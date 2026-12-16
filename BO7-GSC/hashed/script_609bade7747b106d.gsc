@@ -4,12 +4,12 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1e6436c24c84ed65;
-#using script_27623f7ac600060c;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2ed4478111b4ea41;
-#using script_3a9d7a7cfee99885;
-#using script_4f24ca7a470a5fa8;
-#using script_59f29fbfc3381ae1;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\ob\jailbreak_machine.gsc;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\devgui;
 #using scripts\common\utility;

@@ -3,8 +3,8 @@
  * Script: hashed\script_4d97ac2023114888.gsc
 **********************************************/
 
-#using script_209f40b97ba0bbe7;
-#using script_54198e0a02e4a0cd;
+#using scripts\mp\common\weapons\weap_jetgun.gsc;
+#using scripts\mp\ammo_cache.gsc;
 #using scripts\common\system;
 
 #namespace zm_weap_jetgun;

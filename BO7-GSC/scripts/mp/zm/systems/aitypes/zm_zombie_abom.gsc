@@ -3,7 +3,7 @@
  * Script: scripts\mp\zm\systems\aitypes\zm_zombie_abom.gsc
 ************************************************************/
 
-#using script_1edc39044588162b;
+#using scripts\mp\zm\spawners\zone_spawner.gsc;
 
 #namespace namespace_4d091ddf5ad792a8;
 

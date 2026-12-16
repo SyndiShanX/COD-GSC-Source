@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_supply_drops_common.gsc
 ***********************************************************/
 
-#using script_2dd474dd34f5b91d;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\trace;
 #using scripts\common\utility;

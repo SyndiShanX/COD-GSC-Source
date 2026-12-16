@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\balloon_extract.gsc
 ****************************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_74b851b7aa1ef32d;
 #using scripts\common\scriptable;
 #using scripts\common\trace;

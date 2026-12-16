@@ -19,13 +19,13 @@
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_57d36367f2709557;
+#using scripts\mp\common\equipment\smoke_grenade.gsc;
 #using script_596b87215f1ff115;
 #using script_5adc0ee463b8a974;
 #using script_5b21ba28a2525703;
 #using script_5b78ae7272e25970;
 #using script_5c71abbf7c9f54bc;
-#using script_6578cb0a011753f1;
+#using scripts\mp\squads.gsc;
 #using script_6800334345ed1df0;
 #using script_762e73cd6088bff;
 #using script_7af4b8f37e520205;

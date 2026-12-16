@@ -4,7 +4,7 @@
 *********************************************/
 
 #using script_46a67238111daff0;
-#using script_71be54f9648a989a;
+#using scripts\mp\common\weapons\lightning_chain.gsc;
 #using scripts\common\ai;
 #using scripts\common\system;
 #using scripts\common\utility;

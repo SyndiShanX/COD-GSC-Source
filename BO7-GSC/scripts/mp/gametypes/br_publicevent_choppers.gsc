@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_publicevent_choppers.gsc
 ************************************************************/
 
-#using script_2dd474dd34f5b91d;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\loot\common_cache.gsc;
 #using scripts\common\utility;
 #using scripts\mp\gametypes\br_circle;
 #using scripts\mp\gametypes\br_functional_poi;

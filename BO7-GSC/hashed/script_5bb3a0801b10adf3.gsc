@@ -5,7 +5,7 @@
 
 #using script_169d47bdecd29782;
 #using script_16ea1b94f0f381b3;
-#using script_36bfef3500280c3;
+#using scripts\mp\killstreaks\dawg_mp.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\throttle;
 #using scripts\common\trace;

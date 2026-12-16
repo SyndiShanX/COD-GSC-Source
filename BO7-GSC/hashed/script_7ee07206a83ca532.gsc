@@ -5,7 +5,7 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_315aa86810d944c;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_4f7cbc7a2a2ba890;
 #using scripts\common\anim;
 #using scripts\common\utility;

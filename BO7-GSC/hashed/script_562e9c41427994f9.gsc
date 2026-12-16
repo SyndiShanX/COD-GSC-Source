@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_25a8fa2ac8997425;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\currency.gsc;
 #using script_4f9ce8d249a99f4a;
 #using scripts\common\callbacks;
 #using scripts\common\system;

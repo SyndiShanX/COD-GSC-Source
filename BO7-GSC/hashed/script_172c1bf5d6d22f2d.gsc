@@ -4,15 +4,15 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_194ea2e0ec5f8399;
+#using scripts\mp\br\gametypes\br_accolades.gsc;
 #using script_194f8050b4a6d3a1;
-#using script_37c8c518abd07c24;
-#using script_43a8093656c84856;
+#using scripts\mp\scene.gsc;
+#using scripts\mp\music_br.gsc;
 #using script_4f9ce8d249a99f4a;
-#using script_52a473ac9352028b;
-#using script_5cc5299a9510992c;
-#using script_6a17e01ba790f073;
-#using script_c1669dee369bdb5;
+#using scripts\mp\winners_circle.gsc;
+#using scripts\mp\emote.gsc;
+#using scripts\mp\br\gametypes\br_spectate.gsc;
+#using scripts\mp\br\gametypes\br_spawnrespawn.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\omnvar_utility;
 #using scripts\common\script;

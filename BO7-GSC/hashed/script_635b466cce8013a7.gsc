@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_14d76aa023628152;
-#using script_191ec2bcea8f4f11;
-#using script_2f9543776d129cd;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\throttle;

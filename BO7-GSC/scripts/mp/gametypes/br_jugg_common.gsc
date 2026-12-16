@@ -3,9 +3,9 @@
  * Script: scripts\mp\gametypes\br_jugg_common.gsc
 ***************************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_2dd474dd34f5b91d;
-#using script_4ee830036b13cf86;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\killstreaks\airdrop.gsc;
+#using scripts\mp\killstreaks\juggernaut.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\damage_effects;
 #using scripts\common\trace;

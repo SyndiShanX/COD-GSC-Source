@@ -3,9 +3,9 @@
  * Script: hashed\script_142c4b49b738e3d8.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
-#using script_3ef59a6cab975205;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\zombie_amalgam\zombie_amalgam_parts.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using scripts\common\ai\aitypes\zombie_amalgam\zombie_amalgam;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

@@ -3,20 +3,20 @@
  * Script: hashed\script_34b50456e3922412.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
+#using scripts\mp\overlord.gsc;
 #using script_16ea1b94f0f381b3;
 #using script_2399696a9d953451;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_2ac9beb1e2a3768f;
-#using script_2c52716c770ac80c;
+#using scripts\mp\common\equipment\mini_sentry.gsc;
 #using script_3016732d4c7eef02;
 #using script_3455b106458253e7;
 #using script_3c8ea7f78632414c;
 #using script_3ec57c71b0b61f00;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_48619caa0ec627d8;
-#using script_4966d09e65e628d2;
+#using scripts\mp\common\equipment\shock_stick.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4a9c301d3918fc47;
 #using script_4d0423a04b5e07d6;
@@ -24,20 +24,20 @@
 #using script_50689c1d9e3ef00a;
 #using script_5560f3066718e34c;
 #using script_56e2519a4d33f9a2;
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_5f4167d72f7173b;
 #using script_61b40095fd0502f0;
 #using script_6259287daff1e33b;
 #using script_636bd827a012af12;
 #using script_6549c4611bbb9960;
 #using script_66878054d141dbc0;
-#using script_6c2f6a14fa53759e;
-#using script_6d32c773f74edb3d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\ob\ob_soldier_util.gsc;
 #using script_6e05fdc2c6f5fa06;
 #using script_6e06c9de0f7c1b09;
 #using script_71d46d098c1ba864;
 #using script_759295c47621f000;
-#using script_b90e9249b83faa5;
+#using scripts\common\activity_nexus\activity_progress_tracking.gsc;
 #using scripts\common\ai\ai_spawn_director;
 #using scripts\common\callbacks;
 #using scripts\common\gasmask;

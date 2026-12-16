@@ -6,10 +6,10 @@
 #using script_1ad67fd5a48925d;
 #using script_353e34c229ca1589;
 #using script_3bfb44b9a43a83f8;
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using script_49e4a4c208f44b76;
 #using script_5efe37e054c73937;
-#using script_7897affa175bfab6;
+#using scripts\mp\common\equipment\nvg.gsc;
 #using script_7b1e082b2533e255;
 #using scripts\common\trace;
 #using scripts\common\utility;

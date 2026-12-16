@@ -6,9 +6,9 @@
 #using script_21c19cfc7139d773;
 #using script_2d9d24f7c63ac143;
 #using script_3c9b67071a28b0ed;
-#using script_43a8093656c84856;
-#using script_50bca8faff139478;
-#using script_56413c6de5ff86d4;
+#using scripts\mp\music_br.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\killstreaks\uav.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\omnvar_utility;

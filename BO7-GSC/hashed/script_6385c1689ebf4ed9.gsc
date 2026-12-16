@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_169d47bdecd29782;
-#using script_1e6436c24c84ed65;
-#using script_398091378a840fd8;
+#using scripts\mp\supers\supers.gsc;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\asm\shared\mp\utility;
 #using scripts\common\ai\ai_spawn_director;

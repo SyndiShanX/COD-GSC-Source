@@ -6,7 +6,7 @@
 #using script_14d76aa023628152;
 #using script_16ea1b94f0f381b3;
 #using script_497ff7fb3c0b15e4;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\ai\aitypes\juggernaut\sat_juggernaut;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

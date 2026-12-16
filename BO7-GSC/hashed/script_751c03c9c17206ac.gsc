@@ -4,11 +4,11 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_1edc39044588162b;
-#using script_3ca070ee1ba8337c;
-#using script_6c2f6a14fa53759e;
-#using script_7129baf8ee832ed2;
-#using script_7b92812967b04687;
+#using scripts\mp\zm\spawners\zone_spawner.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_boss_healthbar.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using script_bdb08507b3b7b94;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;

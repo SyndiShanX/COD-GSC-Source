@@ -10,11 +10,11 @@
 #using script_3067b01582da0888;
 #using script_33cd8a7250381109;
 #using script_353e34c229ca1589;
-#using script_488991890ba9d8b8;
+#using scripts\mp\gametypes\skirmish_activities.gsc;
 #using script_49ad4836e54c2e6b;
 #using script_49e4a4c208f44b76;
-#using script_55beca462718d1fa;
-#using script_56b9d85267fc33cd;
+#using scripts\mp\gametypes\skirmish_bounty.gsc;
+#using scripts\mp\gametypes\skirmish_util.gsc;
 #using script_60e83c26eb0cc317;
 #using script_70f06e0b75ac5dbd;
 #using scripts\common\callbacks;

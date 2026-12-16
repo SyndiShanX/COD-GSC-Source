@@ -5,8 +5,8 @@
 
 #using script_16ea1b94f0f381b3;
 #using script_2ed4478111b4ea41;
-#using script_398091378a840fd8;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\currency.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\anim\utility;
 #using scripts\common\callbacks;

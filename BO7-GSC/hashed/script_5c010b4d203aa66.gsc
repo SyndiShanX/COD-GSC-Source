@@ -4,9 +4,9 @@
 *********************************************/
 
 #using script_49e4a4c208f44b76;
-#using script_6fed2c217e2e21e7;
-#using script_74f37bb9f65747ec;
-#using script_79a970c12574b2f3;
+#using scripts\mp\zm\gametypes\zm_rb_survival.gsc;
+#using scripts\mp\zm\maps\zm_sat_firefly\zm_sat_firefly_pap_quest.gsc;
+#using scripts\mp\zm\systems\zm_fog_spawning.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

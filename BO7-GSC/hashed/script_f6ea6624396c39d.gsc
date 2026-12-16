@@ -3,7 +3,7 @@
  * Script: hashed\script_f6ea6624396c39d.gsc
 *********************************************/
 
-#using script_56413c6de5ff86d4;
+#using scripts\mp\killstreaks\uav.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

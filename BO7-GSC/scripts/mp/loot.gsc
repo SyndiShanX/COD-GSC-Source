@@ -4,27 +4,27 @@
 **************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_194f8050b4a6d3a1;
 #using script_1ade2fa7cae9593d;
-#using script_24d4e30945486681;
-#using script_2aa77b5f4dfc2051;
-#using script_2db0f4bfa718d997;
+#using scripts\mp\br\gametypes\br_strongholds.gsc;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_weapons.gsc;
 #using script_353e34c229ca1589;
 #using script_3c73e783818a9a01;
 #using script_3c8ea7f78632414c;
 #using script_3ceee332bf1eaf4b;
-#using script_46c74a41a5ef9f4b;
+#using scripts\mp\br\gametypes\br_pickups.gsc;
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_5690feaa6b54a81f;
+#using scripts\mp\loot\common_cache.gsc;
 #using script_5ae27f052cdec39;
-#using script_615b2c8d8d9d50db;
-#using script_67605b5c43809ec1;
+#using scripts\mp\br\gametypes\br_elite_broken_arrow.gsc;
+#using scripts\mp\quickprompt.gsc;
 #using script_69ea0c12304c130;
-#using script_70ac8a06d80020b0;
+#using scripts\mp\br\gametypes\br_perkpacks.gsc;
 #using script_734dce84c468439b;
-#using script_d83c56652e0be18;
+#using scripts\mp\br\gametypes\br_plunder.gsc;
 #using scripts\common\ae_utility;
 #using scripts\common\math;
 #using scripts\common\script;

@@ -3,11 +3,11 @@
  * Script: hashed\script_5be61bfb987decbe.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
+#using scripts\mp\zm\systems\zm_save.gsc;
 #using script_1eeb27472f818925;
 #using script_35efc59124dbb5db;
 #using script_6f175ab567ad9495;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\devgui;
 #using scripts\common\system;
 #using scripts\common\utility;

@@ -3,7 +3,7 @@
  * Script: hashed\script_cf99b3cf14a336f.gsc
 *********************************************/
 
-#using script_50bca8faff139478;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\common\weapon;
@@ -113,7 +113,7 @@ function function_2e03bb7a00789440(var_b9af2aa63e8b8169, var_b9af27a63e8b7ad0) {
 }
 
 function function_7ef1566b9f1d810f(var_9873c6a8c0262af2, var_43d2493830f3b85b) {
-  for(bundlename = getscriptbundlefieldvalue(var_43d2493830f3b85b, #"hash_27507899f7d4697c"); bundlename; bundlename = getscriptbundlefieldvalue(bundlename, #"hash_27507899f7d4697c")) {
+  for(bundlename = getscriptbundlefieldvalue(var_43d2493830f3b85b, #"weaponupgradeitem"); bundlename; bundlename = getscriptbundlefieldvalue(bundlename, #"weaponupgradeitem")) {
     if(bundlename == var_9873c6a8c0262af2) {
       return true;
     }
@@ -147,7 +147,7 @@ function private function_16e691241286a5d5(player, weapon) {
     itemname = player item_weapon::function_3c60845f4139b91d(weapon);
 
     if(itemname) {
-      var_24e0fe8c7eaf03da = getscriptbundlefieldvalue(itemname, #"hash_27507899f7d4697c");
+      var_24e0fe8c7eaf03da = getscriptbundlefieldvalue(itemname, #"weaponupgradeitem");
 
       if(var_24e0fe8c7eaf03da) {
         return common_item::function_90c3e0c1fd55d6b6(var_24e0fe8c7eaf03da);

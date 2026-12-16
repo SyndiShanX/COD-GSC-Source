@@ -4,21 +4,21 @@
 **********************************************/
 
 #using script_1637b912f50c85d2;
-#using script_1aae2eb1ef28b239;
-#using script_250dd6455670190c;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\br\gametypes\br_supply_drops_common.gsc;
 #using script_26633cc19c31f1db;
-#using script_2aa77b5f4dfc2051;
-#using script_2ddcac9beaec1ac6;
+#using scripts\mp\br\gametypes\br_public.gsc;
+#using scripts\mp\br\gametypes\br_challenges.gsc;
 #using script_400030cfadc03f31;
-#using script_46881a911642c15b;
+#using scripts\mp\br\gametypes\br_lootchopper.gsc;
 #using script_49e4a4c208f44b76;
-#using script_4d5934d09ed188d8;
-#using script_5690feaa6b54a81f;
-#using script_5925e714a9b193a8;
-#using script_6d8b7d16980bf2e6;
-#using script_73a03aaf11b641f5;
-#using script_7acec0c0a67ad677;
-#using script_f01501ac138f999;
+#using scripts\mp\br\gametypes\br_publicevents.gsc;
+#using scripts\mp\loot\common_cache.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\airdrop_loadout_crate.gsc;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

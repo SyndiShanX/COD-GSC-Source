@@ -3,10 +3,10 @@
  * Script: hashed\script_4d3dfef7b417e476.gsc
 **********************************************/
 
-#using script_15c9783737874618;
+#using scripts\common\ai\aitypes\zombie_callisto\zombie_callisto_wound.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
-#using script_4bc38131d8ecd20b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_stun.gsc;
 #using script_5dc2c78e95ce5a77;
 #using scripts\common\callbacks;
 #using scripts\common\shellshock_utility;

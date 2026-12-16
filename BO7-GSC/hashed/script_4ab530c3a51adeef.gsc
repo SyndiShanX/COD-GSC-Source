@@ -3,7 +3,7 @@
  * Script: hashed\script_4ab530c3a51adeef.gsc
 **********************************************/
 
-#using script_55cd2da8630bf6e8;
+#using scripts\common\status_effects\status_tracking.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\class;

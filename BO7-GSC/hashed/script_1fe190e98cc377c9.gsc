@@ -8,8 +8,8 @@
 #using script_1f01ba433c716f7f;
 #using script_353e34c229ca1589;
 #using script_4f9ce8d249a99f4a;
-#using script_52000d51c914acf6;
-#using script_6578cb0a011753f1;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
+#using scripts\mp\squads.gsc;
 #using script_737a4939d5e0cab9;
 #using script_7fb36ba07573578a;
 #using script_9b5f893c39bde3a;

@@ -3,14 +3,14 @@
  * Script: hashed\script_4ed969029bbaa7c4.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_25a8fa2ac8997425;
-#using script_27623f7ac600060c;
-#using script_2e262e1987b0b66f;
-#using script_344bfd1ab3b7d37d;
-#using script_3ca070ee1ba8337c;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\common\perks\zombie\zombie_perks.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\zm_player.gsc;
+#using scripts\mp\zm\maps\zm_sat_hornet\zm_sat_hornet_ee_cafe_cs.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\devgui;
 #using scripts\common\system;

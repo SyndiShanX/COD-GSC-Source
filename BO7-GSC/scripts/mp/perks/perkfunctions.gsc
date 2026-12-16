@@ -3,10 +3,10 @@
  * Script: scripts\mp\perks\perkfunctions.gsc
 **********************************************/
 
-#using script_15cfcb3ef3b9c20b;
-#using script_1c1c075eae656377;
-#using script_4cd18ca9a7233a86;
-#using script_50bca8faff139478;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\talking_gun.gsc;
+#using scripts\mp\uav_tower.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\math;
 #using scripts\common\script;

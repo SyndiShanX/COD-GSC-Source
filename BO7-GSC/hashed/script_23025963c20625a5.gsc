@@ -4,16 +4,16 @@
 **********************************************/
 
 #using script_148f412c569f3293;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_2399696a9d953451;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2ac9beb1e2a3768f;
 #using script_34b50456e3922412;
 #using script_49e4a4c208f44b76;
 #using script_50ee493a72a5e95b;
 #using script_636bd827a012af12;
 #using script_66878054d141dbc0;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\callbacks;
 #using scripts\common\system;

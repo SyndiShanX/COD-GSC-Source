@@ -5,7 +5,7 @@
 
 #using script_49e4a4c208f44b76;
 #using script_4f9ce8d249a99f4a;
-#using script_501664a0dffc664d;
+#using scripts\mp\common\equipment\molotov.gsc;
 #using script_734dce84c468439b;
 #using scripts\common\callbacks;
 #using scripts\common\trace;

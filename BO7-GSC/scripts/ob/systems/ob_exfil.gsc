@@ -3,17 +3,17 @@
  * Script: scripts\ob\systems\ob_exfil.gsc
 *******************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_2ed4478111b4ea41;
-#using script_31805e8ef07bfa53;
-#using script_3a9d7a7cfee99885;
+#using scripts\common\activity_nexus\activity_player_common.gsc;
+#using scripts\mp\currency.gsc;
 #using script_499d04fa6ff12c91;
-#using script_4f24ca7a470a5fa8;
-#using script_53d9b43dfecd95ed;
+#using scripts\mp\pack_a_punch.gsc;
+#using scripts\mp\ammomods\ammo_mod.gsc;
 #using script_553b6790cb8ec0d0;
-#using script_638d701d263ee1ed;
-#using script_6578cb0a011753f1;
-#using script_6899515ff500b795;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\mp\squads.gsc;
+#using scripts\mp\loot\common_instance_inventory.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;

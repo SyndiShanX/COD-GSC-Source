@@ -3,7 +3,7 @@
  * Script: scripts\mp\maps\mp_sat_enigma\mp_sat_enigma.gsc
 ***********************************************************/
 
-#using script_34460de4e57118e0;
+#using scripts\common\active_env\portals.gsc;
 #using script_353e34c229ca1589;
 #using scripts\common\active_env\utility;
 #using scripts\common\callbacks;

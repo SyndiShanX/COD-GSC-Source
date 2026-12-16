@@ -3,9 +3,9 @@
  * Script: hashed\script_3ce4f9ce5ebf153f.gsc
 **********************************************/
 
-#using script_5d2d7cc4857dcd75;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_loot_buddy_chompy.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\system;

@@ -8,7 +8,7 @@
 #using script_294bdda953661ca4;
 #using script_30a611dc97bb45c;
 #using script_3974b3af2266f240;
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\mp\ai_mp_controller;

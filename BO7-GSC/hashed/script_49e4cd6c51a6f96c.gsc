@@ -3,7 +3,7 @@
  * Script: hashed\script_49e4cd6c51a6f96c.gsc
 **********************************************/
 
-#using script_575d9c2bc5544ad1;
+#using scripts\mp\utility\musicbank_utility.gsc;
 #using script_76a5a0fecaa92dae;
 #using scripts\common\system;
 #using scripts\common\utility;

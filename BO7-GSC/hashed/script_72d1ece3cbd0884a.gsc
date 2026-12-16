@@ -41,7 +41,7 @@ function private function_ec0d4ae21fd84a0d() {
 }
 
 function private function_8dfc5cb021d86355(itembundlename) {
-  itembundle = getscriptbundlefieldvalues(itembundlename, [#"subtype", #"scriptable", #"hash_8efed935bb4161a"]);
+  itembundle = getscriptbundlefieldvalues(itembundlename, [#"subtype", #"scriptable", #"perplayerscriptable"]);
 
   if(!isDefined(level.commonitem.var_d477430b22cb1a46) || !arraycontains(level.commonitem.var_d477430b22cb1a46, itembundle.subtype)) {
     return;

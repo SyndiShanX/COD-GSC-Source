@@ -3,9 +3,9 @@
  * Script: hashed\script_3b0d1df8d206fe2c.gsc
 **********************************************/
 
-#using script_3c3d55308e3ac31b;
-#using script_6c2364babe02dae3;
-#using script_6c949ab597646715;
+#using scripts\mp\zm\gametypes\zm_rb_battle.gsc;
+#using scripts\mp\zm\maps\zm_sat_firefly\zm_sat_firefly_ltm_startroom.gsc;
+#using scripts\mp\zm\gametypes\zm_rb_startroom_sat.gsc;
 #using scripts\common\system;
 
 #namespace namespace_25e4990fc8693881;

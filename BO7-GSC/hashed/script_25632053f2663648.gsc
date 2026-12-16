@@ -4,10 +4,10 @@
 **********************************************/
 
 #using script_1c64a2d2dbfae714;
-#using script_1da5e5086386a243;
+#using scripts\mp\zm\systems\time_travel.gsc;
 #using script_35efc59124dbb5db;
-#using script_7c8eac47648e6881;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\maps\zm_sat_mantis\zm_sat_mantis.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\utility;
 
 #namespace namespace_4ce8ccb0ce5a23f6;

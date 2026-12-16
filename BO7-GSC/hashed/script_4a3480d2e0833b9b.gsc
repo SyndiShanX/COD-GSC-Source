@@ -3,7 +3,7 @@
  * Script: hashed\script_4a3480d2e0833b9b.gsc
 **********************************************/
 
-#using script_5925e714a9b193a8;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using scripts\common\utility;
 
 #namespace exclusion_zones;

@@ -3,8 +3,8 @@
  * Script: hashed\script_21d72d6f6d110fe3.gsc
 **********************************************/
 
-#using script_1fa94cdf07fb3fcf;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_interaction.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\utility;
 
 #namespace namespace_9154afce9aa785d8;

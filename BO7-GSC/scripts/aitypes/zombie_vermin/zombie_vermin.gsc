@@ -3,14 +3,14 @@
  * Script: scripts\aitypes\zombie_vermin\zombie_vermin.gsc
 ***********************************************************/
 
-#using script_16510667c571f51a;
-#using script_339e935af6ffae4;
-#using script_389ab13b5dffdc1b;
+#using scripts\aitypes\zombie_vermin\zombie_vermin_audio.gsc;
+#using scripts\aitypes\zombie_vermin\zombie_vermin_ranged_attack.gsc;
+#using scripts\aitypes\zombie_vermin\zombie_vermin_medal.gsc;
 #using script_38c251115537f16e;
 #using script_3badb8914eb5ac16;
-#using script_43d540221057cdab;
+#using scripts\aitypes\zombie_vermin\zombie_vermin_leap_attack.gsc;
 #using script_4a8c20678bd6a83e;
-#using script_6cb27af5f5367e0d;
+#using scripts\aitypes\zombie_vermin\zombie_vermin_emergence_spawning.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;

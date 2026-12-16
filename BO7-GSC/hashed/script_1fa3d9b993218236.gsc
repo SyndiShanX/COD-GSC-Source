@@ -3,8 +3,8 @@
  * Script: hashed\script_1fa3d9b993218236.gsc
 **********************************************/
 
-#using script_3c3d55308e3ac31b;
-#using script_6c949ab597646715;
+#using scripts\mp\zm\gametypes\zm_rb_battle.gsc;
+#using scripts\mp\zm\gametypes\zm_rb_startroom_sat.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 

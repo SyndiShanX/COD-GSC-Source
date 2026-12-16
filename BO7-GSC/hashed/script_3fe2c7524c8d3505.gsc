@@ -3,7 +3,7 @@
  * Script: hashed\script_3fe2c7524c8d3505.gsc
 **********************************************/
 
-#using script_40b59d0e3258fa0e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_wander.gsc;
 #using script_60cc31ea91d0ad55;
 #using scripts\asm\asm;
 #using scripts\asm\shared\variant_asm;

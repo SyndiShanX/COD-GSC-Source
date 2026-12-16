@@ -3,9 +3,9 @@
  * Script: hashed\script_774a0f48f80121ad.gsc
 **********************************************/
 
-#using script_35ed6bf793d8415c;
-#using script_67870acc38ed3df6;
-#using script_769516414eb01ab2;
+#using scripts\mp\maps\mp_sat_cortex\mp_sat_cortex_lighting.gsc;
+#using scripts\mp\maps\mp_sat_cortex\mp_sat_cortex_fx.gsc;
+#using scripts\mp\maps\mp_sat_cortex\gen\mp_sat_cortex_art.gsc;
 #using scripts\common\active_env\active_env;
 #using scripts\common\utility;
 #using scripts\mp\animation_suite;

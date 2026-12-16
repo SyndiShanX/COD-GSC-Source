@@ -3,7 +3,7 @@
  * Script: hashed\script_184e38c9b9ab9ebe.gsc
 **********************************************/
 
-#using script_2db0f4bfa718d997;
+#using scripts\mp\br\gametypes\br_weapons.gsc;
 #using scripts\common\utility;
 #using scripts\mp\loot\common_item_ammo;
 

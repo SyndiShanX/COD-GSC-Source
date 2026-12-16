@@ -3,14 +3,14 @@
  * Script: scripts\aitypes\zombie_parasite\zombie_parasite.gsc
 ***************************************************************/
 
-#using script_1379b07daccd9673;
-#using script_168f69fafd0d190c;
+#using scripts\aitypes\zombie_parasite\zombie_parasite_medal.gsc;
+#using scripts\aitypes\zombie_parasite\zombie_parasite_ranged_attack.gsc;
 #using script_3badb8914eb5ac16;
-#using script_61a54b3d48b45075;
+#using scripts\aitypes\zombie_parasite\zombie_parasite_emergence_spawning.gsc;
 #using script_686729055b66c6e4;
-#using script_6d1032188ff4e232;
+#using scripts\aitypes\zombie_parasite\zombie_parasite_audio.gsc;
 #using script_7edf952f8921aa6b;
-#using script_e7d5224236221b7;
+#using scripts\aitypes\zombie_parasite\zombie_parasite_evolve.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\trace;
 #using scripts\common\utility;

@@ -10,7 +10,7 @@
 #using script_3badb8914eb5ac16;
 #using script_40510196b9a59795;
 #using script_5133812eb5db429a;
-#using script_60dd6e3992c1f29;
+#using scripts\aitypes\zombie_mimic\zombie_mimic_prop_spawn.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\aitypes\zombie_mimic\zombie_mimic_audio;
 #using scripts\asm\asm;

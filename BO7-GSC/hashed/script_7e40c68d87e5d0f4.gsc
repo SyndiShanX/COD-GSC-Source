@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_2b51dca51198db31;
-#using script_3fe8ff087627520e;
+#using scripts\mp\mtx_weapon.gsc;
 #using scripts\common\math;
 #using scripts\common\throttle;
 #using scripts\common\utility;

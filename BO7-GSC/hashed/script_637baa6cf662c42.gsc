@@ -3,16 +3,16 @@
  * Script: hashed\script_637baa6cf662c42.gsc
 *********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_15cfcb3ef3b9c20b;
-#using script_1667bc66bcc6e6e2;
-#using script_1eaed13c599e2b34;
-#using script_27623f7ac600060c;
-#using script_30970d772ce45da1;
-#using script_58a7afb94c0d7832;
-#using script_6c2f6a14fa53759e;
-#using script_7b92812967b04687;
-#using script_c1369b1abe9a0d1;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\mp\overlord.gsc;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\zm\systems\agent_manager.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\zm\systems\zm_rabbithole.gsc;
+#using scripts\mp\common\field_upgrades\field_upgrades_wiley_fox.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\system;
@@ -388,7 +388,7 @@ function function_6f87a3cdd98c2f55(params) {
     self.var_508e987d3198ea88 = undefined;
     end_point = utility::array_random(level.var_8d5f814da056a597);
     var_5aeac251bf8e959d = {
-      #endalias: #"hash_f690b967d7c16a2b", #var_8bee59e397c66fa0: #"hash_6ce4ae84a719a787", #var_deac89db5aa6990a: #"hash_ba98b31b21b9adf6"};
+      #endalias: #"hash_f690b967d7c16a2b", #var_8bee59e397c66fa0: #"evt_generic_soul_lp", #var_deac89db5aa6990a: #"hash_ba98b31b21b9adf6"};
     utility::function_24215250530eaebc(self getcentroid(), end_point.origin, level._effect[#"hash_94454633f0ef74e2"], undefined, var_5aeac251bf8e959d);
     self.forceannihilate = 0;
 

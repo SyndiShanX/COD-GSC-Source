@@ -26,7 +26,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"tank", #"use", &function_cd78246714748369);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"tank", #"hash_7e229a719d57bfe1", &function_c2243f35e77648b2);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"tank", #"canautouse", &function_c2243f35e77648b2);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"tank", #"hash_1f119304435ec399", &function_f0017c9827c6c80e);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"tank", #"canspawn", &function_2e2835fa3b5c2a9e);
   namespace_c6844df2197438db::function_4ac735395b173fe("tank_item_pickup_activated_OS", "evt_ztron_pickup_hind_consumed");

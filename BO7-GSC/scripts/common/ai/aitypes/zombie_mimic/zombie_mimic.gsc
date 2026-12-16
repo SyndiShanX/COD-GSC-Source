@@ -3,16 +3,16 @@
  * Script: scripts\common\ai\aitypes\zombie_mimic\zombie_mimic.gsc
 *******************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_16ea1b94f0f381b3;
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_1bfe8e965532ee8a;
 #using script_2b2668e14790af3f;
 #using script_40510196b9a59795;
 #using script_5133812eb5db429a;
-#using script_606754bc418969dc;
-#using script_6c2f6a14fa53759e;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\zombie_mimic\zombie_mimic_prop_spawn.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\killstreaks\killstreak_shared;

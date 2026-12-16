@@ -3,12 +3,12 @@
  * Script: hashed\script_3940e26d28ff3a75.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
 #using script_27f04264fa1bb0cd;
 #using script_46a67238111daff0;
 #using script_5151aa1c43d055dc;
 #using script_678806a161fee2b3;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using script_764cab28b23ab290;
 #using scripts\common\ai;
 #using scripts\common\system;

@@ -3,9 +3,9 @@
  * Script: hashed\script_676ed7757900937d.gsc
 **********************************************/
 
-#using script_4a8774ee1c7e4f72;
-#using script_58f3d1a4d13c558c;
-#using script_5da9cff9afecba66;
+#using scripts\mp\maps\mp_sat_odysseus\gen\mp_sat_odysseus_art.gsc;
+#using scripts\mp\maps\mp_sat_odysseus\mp_sat_odysseus_lighting.gsc;
+#using scripts\mp\maps\mp_sat_odysseus\mp_sat_odysseus_fx.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

@@ -3,7 +3,7 @@
  * Script: hashed\script_523d94bc87d08548.gsc
 **********************************************/
 
-#using script_6279d0c69c456116;
+#using scripts\aitypes\zombie_amalgam\zombie_amalgam_parts.gsc;
 #using scripts\common\metabone;
 
 #namespace namespace_9a66c28e727cc742;

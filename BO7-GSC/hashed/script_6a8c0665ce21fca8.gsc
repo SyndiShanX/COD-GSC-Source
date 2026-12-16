@@ -4,7 +4,7 @@
 **********************************************/
 
 #using script_2ed4478111b4ea41;
-#using script_3a9d7a7cfee99885;
+#using scripts\mp\currency.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\mp\utility\outline;

@@ -3,9 +3,9 @@
  * Script: hashed\script_23d6bb139ed8f75d.gsc
 **********************************************/
 
-#using script_1601977b7ef668ae;
-#using script_21e5b5d15417ff06;
-#using script_45965d573501342c;
+#using scripts\mp\maps\mp_sat_rm_slums\gen\mp_sat_rm_slums_art.gsc;
+#using scripts\mp\maps\mp_sat_rm_slums\mp_sat_rm_slums_fx.gsc;
+#using scripts\mp\maps\mp_sat_rm_slums\mp_sat_rm_slums_lighting.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

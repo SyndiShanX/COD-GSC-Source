@@ -3,10 +3,10 @@
  * Script: hashed\script_78c27ad5df83d2eb.gsc
 **********************************************/
 
-#using script_3ca070ee1ba8337c;
-#using script_4966d09e65e628d2;
-#using script_640075fcb077c6bc;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\common\equipment\shock_stick.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\anim\dialogue;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

@@ -5,12 +5,12 @@
 
 #using script_27f04264fa1bb0cd;
 #using script_380ce71bf263d28b;
-#using script_3ca070ee1ba8337c;
+#using scripts\mp\zm\zm_utility.gsc;
 #using script_4ce55cfc81c444ad;
 #using script_5151aa1c43d055dc;
 #using script_54a05cbb2455bc6f;
 #using script_678806a161fee2b3;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using script_764cab28b23ab290;
 #using script_778531fe28c80026;
 #using scripts\common\callbacks;
@@ -25,7 +25,7 @@ function private autoexec __init__system__() {
 
 function init() {
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"nuke", #"use", &function_1c218ddf8f2a1b20);
-  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"nuke", #"hash_7e229a719d57bfe1", &function_7d25c181433c3617);
+  namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"nuke", #"canautouse", &function_7d25c181433c3617);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"nuke", #"hash_3836c356bfe5bc30", &function_2c983537c15e53e7);
   namespace_bf36a39c10a995db::function_5844a9c240f7dc8d(#"nuke", #"hash_87300e1dbd3aa856", &function_7d25c181433c3617);
   utility::add_fx("ztron_nuke", "vfx_sat_zm_nuke_exp_ztron");

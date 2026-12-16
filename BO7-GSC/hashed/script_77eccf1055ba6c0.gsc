@@ -8,7 +8,7 @@
 #using script_353e34c229ca1589;
 #using script_37a945f9ae16cee7;
 #using script_44280f644740bac;
-#using script_73f8a94f71cc2f5c;
+#using scripts\mp\gametypes\frun_free_run.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

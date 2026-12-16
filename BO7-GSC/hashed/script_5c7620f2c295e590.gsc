@@ -3,7 +3,7 @@
  * Script: hashed\script_5c7620f2c295e590.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
+#using scripts\mp\agents\agent_utils.gsc;
 #using script_734dce84c468439b;
 #using scripts\common\math;
 #using scripts\common\trace;

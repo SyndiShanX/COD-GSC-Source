@@ -3,8 +3,8 @@
  * Script: scripts\mp\gametypes\br_weapons.gsc
 ***********************************************/
 
-#using script_191ec2bcea8f4f11;
-#using script_21ccec1b02773674;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\utility\callback_group.gsc;
 #using scripts\common\script;
 #using scripts\common\utility;
 #using scripts\common\weapon;

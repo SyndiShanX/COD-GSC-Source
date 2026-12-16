@@ -3,17 +3,17 @@
  * Script: hashed\script_4db394dc166c12ad.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using script_16d8789bae43669e;
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_21f6168ac622f17e;
 #using script_2399696a9d953451;
 #using script_2cd07641bf71242a;
 #using script_5fc1b76d5342bc8c;
 #using script_5fe72c07c7c7fc91;
 #using script_636bd827a012af12;
-#using script_6c2f6a14fa53759e;
-#using script_6dfd03280678b65d;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_base\zombie_base_dismemberment.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\ai;
 #using scripts\common\ai\ai_spawn_director;

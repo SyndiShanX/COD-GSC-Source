@@ -3,9 +3,9 @@
  * Script: hashed\script_47313c6690f445f4.gsc
 **********************************************/
 
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_76a5a0fecaa92dae;
-#using script_7bef99a2b184bfd5;
+#using scripts\mp\content_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\scriptable;

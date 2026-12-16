@@ -3,11 +3,11 @@
  * Script: scripts\mp\zm\systems\zm_powerups.gsc
 *************************************************/
 
-#using script_175692a62b8813a2;
-#using script_2301d27669c5a079;
-#using script_4e3b2b1d9542e66b;
-#using script_77dca3b46e01eb1e;
-#using script_7b92812967b04687;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_vehicle_attack.gsc;
+#using scripts\mp\zm\points.gsc;
+#using scripts\mp\zm\systems\zm_round_spawning.gsc;
+#using scripts\mp\zm\systems\zm_round_logic.gsc;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\powerups;
 #using scripts\common\trace;

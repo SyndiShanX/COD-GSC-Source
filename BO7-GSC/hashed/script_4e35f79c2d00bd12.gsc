@@ -3,7 +3,7 @@
  * Script: hashed\script_4e35f79c2d00bd12.gsc
 **********************************************/
 
-#using script_59bb0101c6219b18;
+#using scripts\mp\utility\vision_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 #using scripts\common\values;

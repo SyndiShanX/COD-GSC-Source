@@ -3,7 +3,7 @@
  * Script: scripts\mp\load.gsc
 **************************************/
 
-#using script_1c42ccce845bc50;
+#using scripts\mp\swim_cp_mp.gsc;
 #using script_26f5997b01261edd;
 #using script_32c2f4a699e57e1e;
 #using script_33e3590e7eb028f3;

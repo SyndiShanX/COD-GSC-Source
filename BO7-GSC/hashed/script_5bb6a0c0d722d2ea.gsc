@@ -3,7 +3,7 @@
  * Script: hashed\script_5bb6a0c0d722d2ea.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
 #using scripts\common\scene;
 #using scripts\common\utility;
 

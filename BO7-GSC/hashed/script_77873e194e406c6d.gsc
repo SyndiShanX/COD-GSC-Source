@@ -3,7 +3,7 @@
  * Script: hashed\script_77873e194e406c6d.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using scripts\common\logging\playtest_logger;
 #using scripts\common\utility;
 

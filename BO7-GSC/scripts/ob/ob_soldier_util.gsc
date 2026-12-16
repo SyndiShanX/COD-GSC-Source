@@ -6,10 +6,10 @@
 #using script_1284b3cfbb3c5dff;
 #using script_16ea1b94f0f381b3;
 #using script_2304453c69e996e2;
-#using script_3d1056703e480320;
+#using scripts\mp\equipment\haywire.gsc;
 #using script_4826e8d989e9435b;
 #using script_53c2c322b3861114;
-#using script_568e616e7bced6de;
+#using scripts\mp\killstreaks\airstrike.gsc;
 #using script_d8c202a343c56c2;
 #using script_f3a280c3232484d;
 #using scripts\common\anim;

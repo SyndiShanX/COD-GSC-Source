@@ -3,16 +3,16 @@
  * Script: hashed\script_5aa50822d5a27fae.gsc
 **********************************************/
 
-#using script_1667bc66bcc6e6e2;
-#using script_27623f7ac600060c;
-#using script_3a9d7a7cfee99885;
-#using script_3ca070ee1ba8337c;
-#using script_589e3e2722521c84;
-#using script_640075fcb077c6bc;
-#using script_6439d5e1b48a2ba2;
-#using script_6c2f6a14fa53759e;
-#using script_70f7beddf801a87e;
-#using script_c1369b1abe9a0d1;
+#using scripts\mp\zm\systems\zm_save.gsc;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\zm\zm_utility.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_util.gsc;
+#using scripts\mp\zm\systems\zm_vo.gsc;
+#using scripts\mp\zm\maps\zm_sat_locust\zm_sat_locust_fergus.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\mp\ammomods\cryofreeze.gsc;
+#using scripts\mp\zm\systems\zm_quest.gsc;
 #using scripts\common\ai\subclass_to_aitype_map;
 #using scripts\common\callbacks;
 #using scripts\common\debug;

@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_219cc48e66fc9e6c;
-#using script_42831e17551507bf;
-#using script_50bca8faff139478;
+#using scripts\mp\killstreaks\killstreakdeploy.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_5419a3cef3ae9d6;
 #using scripts\autotests\autotests;
 #using scripts\autotests\autotests_utility;

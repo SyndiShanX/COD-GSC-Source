@@ -6,12 +6,12 @@
 #using script_17ecb46df92fab1;
 #using script_19f348fd45897bb3;
 #using script_1d517e4b72132535;
-#using script_27623f7ac600060c;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
 #using script_35713297c4efa490;
 #using script_3ec57c71b0b61f00;
 #using script_3edd59d0d3fc3262;
-#using script_4966d09e65e628d2;
+#using scripts\mp\common\equipment\shock_stick.gsc;
 #using script_49e4a4c208f44b76;
 #using script_58d267a29a6a1d3f;
 #using script_5f4167d72f7173b;

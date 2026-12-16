@@ -3,9 +3,9 @@
  * Script: hashed\script_252fa7d2b1b1b50b.gsc
 **********************************************/
 
-#using script_398091378a840fd8;
-#using script_5925e714a9b193a8;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\agents\agent_utils.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using scripts\common\utility;
 #using scripts\mp\ai_behavior;
 #using scripts\mp\ai_mp_controller;

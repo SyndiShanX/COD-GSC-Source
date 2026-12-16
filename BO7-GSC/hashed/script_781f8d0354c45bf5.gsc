@@ -3,17 +3,17 @@
  * Script: hashed\script_781f8d0354c45bf5.gsc
 **********************************************/
 
-#using script_15ce43f40ea0fd2b;
-#using script_1aae2eb1ef28b239;
-#using script_27623f7ac600060c;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_attractor_manager.gsc;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_2a9058c1321cd25d;
-#using script_2f9543776d129cd;
+#using scripts\mp\ob\systems\region_difficulty_manager.gsc;
 #using script_3455b106458253e7;
 #using script_3ab6e780a7cbd499;
 #using script_49e4a4c208f44b76;
-#using script_569138730a0a130f;
-#using script_73a03aaf11b641f5;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_player_broadcasting.gsc;
+#using scripts\common\spatial_zone_container.gsc;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\activity_nexus\activity_participation;
 #using scripts\common\callbacks;

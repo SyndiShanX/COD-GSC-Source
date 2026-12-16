@@ -3,9 +3,9 @@
  * Script: hashed\script_667342288b9d34f2.gsc
 **********************************************/
 
-#using script_1a6a1f7bdb57d7ff;
-#using script_3774b0533d79d9a0;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_knockdown.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_emergence_spawning.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\utility;
 

@@ -3,8 +3,8 @@
  * Script: hashed\script_1abbcc5612847496.gsc
 **********************************************/
 
-#using script_162f01e3286930e2;
-#using script_27623f7ac600060c;
+#using scripts\common\vote_system_shared.gsc;
+#using scripts\mp\interaction.gsc;
 #using script_7edf952f8921aa6b;
 #using scripts\asm\asm_bb;
 #using scripts\common\callbacks;

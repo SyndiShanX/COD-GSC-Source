@@ -4,13 +4,13 @@
 ***************************************************************/
 
 #using script_14b386d73d058eb8;
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_2cd07641bf71242a;
 #using script_359b0b3edb7487ee;
 #using script_4d3dfef7b417e476;
 #using script_6390e8bc869949c0;
 #using script_65b679adf331f917;
-#using script_6c2f6a14fa53759e;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\utility;

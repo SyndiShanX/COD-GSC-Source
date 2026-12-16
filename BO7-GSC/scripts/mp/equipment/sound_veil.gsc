@@ -3,7 +3,7 @@
  * Script: scripts\mp\equipment\sound_veil.gsc
 ***********************************************/
 
-#using script_3d1056703e480320;
+#using scripts\mp\equipment\haywire.gsc;
 #using scripts\anim\combat_utility;
 #using scripts\common\ae_utility;
 #using scripts\common\elevators;

@@ -3,8 +3,8 @@
  * Script: hashed\script_309a79ed153f54e7.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
-#using script_52000d51c914acf6;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
+#using scripts\mp\ob\systems\ob_activity_manager.gsc;
 #using script_78c71390bb3043df;
 #using script_96d3ed6f46e10f4;
 #using scripts\common\activity_nexus\activity_common;

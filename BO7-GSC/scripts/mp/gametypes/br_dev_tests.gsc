@@ -4,10 +4,10 @@
 *************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_3a9d7a7cfee99885;
-#using script_4ee830036b13cf86;
-#using script_50bca8faff139478;
-#using script_6d8b7d16980bf2e6;
+#using scripts\mp\currency.gsc;
+#using scripts\mp\killstreaks\juggernaut.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\airdrop_loadout_crate.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\gasmask;
 #using scripts\common\scriptable;

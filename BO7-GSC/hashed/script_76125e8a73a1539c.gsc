@@ -3,15 +3,15 @@
  * Script: hashed\script_76125e8a73a1539c.gsc
 **********************************************/
 
-#using script_191ec2bcea8f4f11;
+#using scripts\mp\loot\common_inventory.gsc;
 #using script_3c73e783818a9a01;
 #using script_4f9ce8d249a99f4a;
-#using script_50bca8faff139478;
-#using script_52f6e21d675cefec;
-#using script_5925e714a9b193a8;
+#using scripts\mp\loot\common_item_database.gsc;
+#using scripts\mp\loot\common_inventory_groups.gsc;
+#using scripts\mp\br\gametypes\br_circle.gsc;
 #using script_5efe37e054c73937;
-#using script_6071a06f8cd1e95;
-#using script_7acec0c0a67ad677;
+#using scripts\mp\br\gametypes\br_headgear.gsc;
+#using scripts\mp\br\gametypes\br_circle_util.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\gasmask;
 #using scripts\common\system;
@@ -62,7 +62,7 @@ function function_abc795fcfb16683c() {
 
   common_item::function_4b30c091d3b04a25("gasmask");
   common_item::function_84174b793b5fe9a7("gasmask", #"use", &use_gasmask);
-  common_item::function_84174b793b5fe9a7("gasmask", #"hash_7e229a719d57bfe1", &function_a8a9d2240e009d6b);
+  common_item::function_84174b793b5fe9a7("gasmask", #"canautouse", &function_a8a9d2240e009d6b);
   common_item::function_84174b793b5fe9a7("gasmask", #"hash_3b20384273982dc8", &function_d81fd3fe2ec50302);
   common_item::function_84174b793b5fe9a7("gasmask", #"hash_3a8f206ff8490fd2", &remove_current_gasmask);
   common_item::function_84174b793b5fe9a7("gasmask", #"spawnscriptable", &function_b98d8380e9b23f43);

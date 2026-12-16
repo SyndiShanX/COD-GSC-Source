@@ -3,9 +3,9 @@
  * Script: hashed\script_29d14bdf8a668403.gsc
 **********************************************/
 
-#using script_14dca758522a5ef6;
-#using script_3bbcae026fe2dcce;
-#using script_508e085b822a3230;
+#using scripts\mp\maps\mp_sat_rm_socotra2\gen\mp_sat_rm_socotra2_art.gsc;
+#using scripts\mp\maps\mp_sat_rm_socotra2\mp_sat_rm_socotra2_lighting.gsc;
+#using scripts\mp\maps\mp_sat_rm_socotra2\mp_sat_rm_socotra2_fx.gsc;
 #using scripts\mp\compass;
 #using scripts\mp\load;
 

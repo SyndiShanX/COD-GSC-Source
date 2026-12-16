@@ -4,14 +4,14 @@
 **********************************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_191ec2bcea8f4f11;
-#using script_2dd474dd34f5b91d;
+#using scripts\mp\loot\common_inventory.gsc;
+#using scripts\mp\killstreaks\airdrop.gsc;
 #using script_3c9b67071a28b0ed;
 #using script_3ceee332bf1eaf4b;
-#using script_3d06c41d9bc72c6e;
-#using script_43a8093656c84856;
-#using script_61c8255f1a851f23;
-#using script_f77d02678c2061d;
+#using scripts\mp\utility\audio_utility.gsc;
+#using scripts\mp\music_br.gsc;
+#using scripts\mp\killstreaks\white_phosphorus.gsc;
+#using scripts\mp\utility\rejoin_utility.gsc;
 #using scripts\common\callbacks;
 #using scripts\common\devgui;
 #using scripts\common\math;

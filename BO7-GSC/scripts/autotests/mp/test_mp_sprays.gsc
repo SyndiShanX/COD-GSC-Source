@@ -4,7 +4,7 @@
 ***************************************************/
 
 #using script_410be767a7cf83aa;
-#using script_562c77a4eda834c6;
+#using scripts\mp\gestures.gsc;
 #using scripts\autotests\autotests;
 #using scripts\autotests\autotests_utility_player;
 

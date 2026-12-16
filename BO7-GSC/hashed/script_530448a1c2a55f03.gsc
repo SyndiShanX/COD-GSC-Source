@@ -113,7 +113,6 @@ function watchplayerkillstreakemp(endnotifymsg) {
 
   while(true) {
     self waittill(#"emp_damage", attacker, duration);
-
   }
 }
 

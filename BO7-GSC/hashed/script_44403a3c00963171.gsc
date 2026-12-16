@@ -3,10 +3,10 @@
  * Script: hashed\script_44403a3c00963171.gsc
 **********************************************/
 
-#using script_1aae2eb1ef28b239;
+#using scripts\common\activity_nexus\activity_instance_common.gsc;
 #using script_44403a3c00963171;
 #using script_53c2c322b3861114;
-#using script_638d701d263ee1ed;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
 #using scripts\common\utility;
 #using scripts\ob\systems\ob_activity_manager;
 

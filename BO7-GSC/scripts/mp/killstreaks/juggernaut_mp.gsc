@@ -4,7 +4,7 @@
 ****************************************************/
 
 #using script_3b191b2e09722437;
-#using script_4ee830036b13cf86;
+#using scripts\mp\killstreaks\juggernaut.gsc;
 #using scripts\common\callbacks;
 #using scripts\mp\hud_message;
 #using scripts\mp\killstreaks\killstreaks;

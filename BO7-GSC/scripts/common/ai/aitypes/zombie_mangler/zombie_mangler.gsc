@@ -3,15 +3,15 @@
  * Script: scripts\common\ai\aitypes\zombie_mangler\zombie_mangler.gsc
 ***********************************************************************/
 
-#using script_151f9510acfc6ac9;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_init.gsc;
 #using script_1f827eec11f3e4ef;
 #using script_2b848668600efa30;
 #using script_5b7daaca1fd43817;
-#using script_6be70be4ace2398d;
-#using script_6c2f6a14fa53759e;
-#using script_7112516e7848e4db;
+#using scripts\common\ai\aitypes\zombie_mangler\zombie_mangler_berserk.gsc;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_utils.gsc;
+#using scripts\common\ai\aitypes\zombie_mangler\zombie_mangler_ranged_attack.gsc;
 #using script_7b4d605886e29339;
-#using script_7e916efe0ee8c563;
+#using scripts\common\ai\aitypes\shared\zombie\zombie_melee.gsc;
 #using scripts\asm\asm;
 #using scripts\common\callbacks;
 #using scripts\common\metabone;

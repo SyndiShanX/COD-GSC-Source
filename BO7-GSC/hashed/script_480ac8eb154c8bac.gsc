@@ -45,7 +45,7 @@ function function_f4420bb5697bd134() {
 
   common_item::function_4b30c091d3b04a25("lootkey");
   common_item::function_84174b793b5fe9a7("lootkey", #"use", &function_553a21b99a568a87);
-  common_item::function_84174b793b5fe9a7("lootkey", #"hash_7e229a719d57bfe1", &utility::always_true);
+  common_item::function_84174b793b5fe9a7("lootkey", #"canautouse", &utility::always_true);
 
   level thread function_ad090627e3ca61b4();
 }

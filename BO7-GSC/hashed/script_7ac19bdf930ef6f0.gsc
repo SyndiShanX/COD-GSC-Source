@@ -3,7 +3,7 @@
  * Script: hashed\script_7ac19bdf930ef6f0.gsc
 **********************************************/
 
-#using script_7b92812967b04687;
+#using scripts\mp\zm\systems\zone_manager.gsc;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\mp\laststand;

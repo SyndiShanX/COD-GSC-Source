@@ -4,8 +4,8 @@
 **********************************************/
 
 #using script_16ea1b94f0f381b3;
-#using script_27623f7ac600060c;
-#using script_50bca8faff139478;
+#using scripts\mp\interaction.gsc;
+#using scripts\mp\loot\common_item_database.gsc;
 #using script_734dce84c468439b;
 #using script_9b5f893c39bde3a;
 #using scripts\common\callbacks;
@@ -632,7 +632,7 @@ function private function_68ba352ce854066b(instance, player) {
       var_40639cb5246475fb = 0;
 
       if(!var_c1611a65af8736a3 || var_72b4fdb97118db5e) {
-        var_40639cb5246475fb = getscriptbundlefieldvalue(var_aa5d6b7be73d367b, #"hash_3cffcc4b5cef55c4") ?? 0;
+        var_40639cb5246475fb = getscriptbundlefieldvalue(var_aa5d6b7be73d367b, #"skilllevel") ?? 0;
       } else {
         var_40639cb5246475fb = player.var_dca458d5323eaa16[skillref];
       }
@@ -693,7 +693,7 @@ function private function_68ba352ce854066b(instance, player) {
 
 function private function_21ba59c9071828bd(instance, player, index, xuid, option, newitembundle) {
   player endon(#"disconnect");
-  skillbundle = getscriptbundlefieldvalues(hashcat(%"skill:", newitembundle.ref), [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4", #"maxSkillLevel"]);
+  skillbundle = getscriptbundlefieldvalues(hashcat(%"skill:", newitembundle.ref), [#"hash_8a8689a416ba2897", #"skilllevel", #"maxSkillLevel"]);
 
   if(!skillbundle.skillref || player.var_dca458d5323eaa16[skillbundle.skillref] == skillbundle.skilllevel) {
     return;
@@ -772,7 +772,7 @@ function private function_389edea8a57ee508(instance, player, index, xuid, option
     waitframe();
   }
 
-  skillbundle = getscriptbundlefieldvalues(hashcat(%"skill:", newitembundle.ref), [#"hash_8a8689a416ba2897", #"hash_3cffcc4b5cef55c4"]);
+  skillbundle = getscriptbundlefieldvalues(hashcat(%"skill:", newitembundle.ref), [#"hash_8a8689a416ba2897", #"skilllevel"]);
 
   if(skillbundle.skillref && player utility::callsharedfunc(#"skills", #"hash_81c597e30e6a6cd1", skillbundle.skillref, skillbundle.skilllevel, 1)) {
     player thread hud_message::showsplash(#"hash_b87201b0fee931b2");
@@ -1035,7 +1035,7 @@ function private function_f5c0d2bd620169a4(params) {
 
 function private function_cd34c925ad699236(params) {
   params.item endon(#"death");
-  params.item notify(#"hash_3ae3c300e1469d62");
+  params.item notify(#"items_scriptable_waitandcleanup");
   wait params.itembundle.lifetime ?? 90;
 
   while(params.item.var_dc255ce39a079844 > 0) {

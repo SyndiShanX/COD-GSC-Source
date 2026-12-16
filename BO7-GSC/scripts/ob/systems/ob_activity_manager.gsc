@@ -4,10 +4,10 @@
 ******************************************************/
 
 #using script_1284b3cfbb3c5dff;
-#using script_638d701d263ee1ed;
-#using script_73a03aaf11b641f5;
+#using scripts\ob\systems\region_difficulty_manager.gsc;
+#using scripts\common\spatial_zone_container.gsc;
 #using script_77e63804ce189459;
-#using script_f01501ac138f999;
+#using scripts\common\activity_nexus\activity_definition_utils.gsc;
 #using script_fe797d0f2980f96;
 #using scripts\common\activity_nexus\activity_common;
 #using scripts\common\conditional_container;
