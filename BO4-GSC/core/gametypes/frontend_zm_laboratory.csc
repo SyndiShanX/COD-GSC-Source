@@ -832,7 +832,7 @@ function_d160164e(str_notify) {
   }
 }
 
-function_a1547af3(localclientnum, var_4379f16, var_34c8df6b, var_d5a65f15) {
+function_a1547af3(localclientnum, var_4379f16, var_34c8df6b, n_degrees) {
   self notify("8ada09c39754eed");
   self endon("8ada09c39754eed");
   mdl_wheel = getEnt(localclientnum, "alchemy_wheel", "targetname");

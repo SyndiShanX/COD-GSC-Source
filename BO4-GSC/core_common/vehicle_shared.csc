@@ -693,7 +693,7 @@ event_handler[enter_vehicle] codecallback_vehicleenter(eventstruct) {
   }
 }
 
-event_handler[change_seat] function_124469f4(eventstruct) {
+event_handler[change_seat] codecallback_vehiclechangeseat(eventstruct) {
   if(!isPlayer(self)) {
     return;
   }

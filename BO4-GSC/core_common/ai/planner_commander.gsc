@@ -922,9 +922,9 @@ _updateplanner(commander) {
     }
 
     time = gettime();
-    var_e1f110d9 = time - commander.lastupdatetime > commander.updaterate;
+    nextupdate = time - commander.lastupdatetime > commander.updaterate;
 
-    if(var_e1f110d9 || function_f9d38682(commander) > 0) {
+    if(nextupdate || function_f9d38682(commander) > 0) {
       _strategize(commander);
     }
 

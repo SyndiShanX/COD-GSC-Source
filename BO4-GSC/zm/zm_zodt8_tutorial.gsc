@@ -1101,7 +1101,7 @@ function_b375d3c3() {
 bot() {
   self.reset_score = self.score;
   trigger::wait_till("tutorial_spawn_nuke");
-  self thread function_e054ad69();
+  self thread nuke_vo();
   var_7d37d68d = getnode("tutorial_bot_spawn", "targetname");
   sessionmode = currentsessionmode();
 
@@ -1131,7 +1131,7 @@ bot() {
   function_a09d93d9();
 }
 
-function_e054ad69() {
+nuke_vo() {
   self endon(#"nuke_triggered");
   level function_68da8e33(#"vox_inter_nuke_narr_0");
   self thread function_261ed63c(#"vox_inter_nuke_nag_narr_0", 5, "nuke_triggered");
